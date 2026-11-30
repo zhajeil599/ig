@@ -80,7 +80,7 @@ th.c{text-align:center}
 <div class="page">
   <div class="top">
     <h1>交易记录-提现详情 · 交互原型 + 需求说明</h1>
-    <p>版本 V1.9 · 2026-10-26 · 左侧原型可点击：点卡片进入详情，点「全部 ▼」筛选状态，点复制图标复制订单号。右侧说明随当前页面切换。</p>
+    <p>版本 V2.0 · 2026-10-26 · 左侧原型可点击：点卡片进入详情，点「全部 ▼」筛选状态，点复制图标复制订单号。右侧说明随当前页面切换。</p>
   </div>
 
   <div class="proto">
@@ -120,7 +120,7 @@ th.c{text-align:center}
           <tr><td><strong>退回金额</strong></td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td>= 提现金额（含手续费），全额退回余额</td></tr>
           <tr><td><strong>完成时间</strong></td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td>出款成功或失败退回的时间</td></tr>
           <tr><td>订单号码</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td>可复制</td></tr>
-          <tr><td><strong>备注</strong></td><td class="y">有内容才展示</td><td class="y">有内容才展示</td><td class="y">有内容才展示</td><td>无内容不展示该行；提现失败为红字（一般为失败原因），其他为白字。列表卡片规则相同</td></tr>
+          <tr><td><strong>备注</strong></td><td class="n">— 一律不展示</td><td class="y">有内容才展示</td><td class="y">有内容才展示</td><td>无内容不展示该行；提现失败为红字（一般为失败原因），提现成功为白字。列表卡片规则相同</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -219,7 +219,7 @@ th.c{text-align:center}
         '<div class="row"><span style="font-size:15px;font-weight:700">' + esc(r.method) + '</span><span style="font-size:14px;font-weight:600;color:' + s.color + '">' + s.label + '</span></div>' +
         '<div class="row"><div class="sub" style="display:flex;align-items:center;gap:2px">订单号：' + r.orderNo + '<button class="copy" data-act="copy" data-v="' + r.orderNo + '" aria-label="复制订单号">' + COPY_ICON('#b4b6bb', 14) + '</button></div><span style="font-size:18px;font-weight:700">-' + r.amount.toFixed(2) + '</span></div>' +
         '<div class="sub">时间：' + r.time + '</div>' +
-        (r.remark ? '<div class="sub">备注：<span style="color:' + (r.status === 'failed' ? '#f04b5a' : '#e6e7ea') + '">' + esc(r.remark) + '</span></div>' : '') +
+        (r.remark && r.status !== 'pending' ? '<div class="sub">备注：<span style="color:' + (r.status === 'failed' ? '#f04b5a' : '#e6e7ea') + '">' + esc(r.remark) + '</span></div>' : '') +
         '</div></div>';
     });
     h += recs.length ? '<div class="more">没有更多了</div>' : '<div class="empty">暂无记录</div>';
@@ -249,7 +249,7 @@ th.c{text-align:center}
     else rows.push({ label: '预计到账', value: recv });
     if (r.status !== 'pending') rows.push({ label: '完成时间', value: slash(r.done) });
     rows.push({ label: '订单号码', value: r.orderNo, copy: true, mono: true });
-    if (r.remark) rows.push({ label: '备注', value: r.remark, color: r.status === 'failed' ? '#f04b5a' : '#fff' });
+    if (r.remark && r.status !== 'pending') rows.push({ label: '备注', value: r.remark, color: r.status === 'failed' ? '#f04b5a' : '#fff' });
     return rows;
   }
 
@@ -278,7 +278,7 @@ th.c{text-align:center}
         ['入口与跳转', '交易记录 → 提现 Tab。点击卡片任意位置，进入该笔订单的提现详情；点击订单号旁的复制图标只复制，不跳转。'],
         ['状态（3 种）', '申请中（灰）/ 提现成功（绿）/ 提现失败（红）。\n后台审核、出款等中间环节，前台统一显示「申请中」。'],
         ['卡片字段', '提现方式、状态、订单号（可复制）、金额（沿用 2 位小数，带负号）、时间。'],
-        ['备注', '提现成功、提现失败都可能有备注，有内容才展示，无内容不展示该行。\n提现失败为红字（一般为失败原因），提现成功为白字。'],
+        ['备注', '申请中一律不展示备注。\n提现成功、提现失败有内容才展示，无内容不展示该行。\n提现失败为红字（一般为失败原因），提现成功为白字。'],
         ['筛选', '「全部 ▼」可选：全部、申请中、提现成功、提现失败；选中后即时过滤，无数据显示「暂无记录」。']
       ];
     } else {
@@ -291,7 +291,7 @@ th.c{text-align:center}
         failed: '包含后台：审核拒绝、出款失败。提现金额全额退回余额，后台填写的原因展示在「备注」（红字）。'
       }[r.status];
       var fields = {
-        pending: '展示：预计到账。\n不展示：实际到账、退回金额、完成时间。\n备注：有内容才展示（一般为空）。',
+        pending: '展示：预计到账。\n不展示：实际到账、退回金额、完成时间。\n备注：一律不展示。',
         success: '展示：实际到账（绿字）、完成时间。\n不展示：预计到账、退回金额。\n备注：有内容才展示（白字）。',
         failed: '展示：退回金额、完成时间。\n不展示：预计到账、实际到账。\n备注：有内容才展示（红字，一般为失败原因）。'
       }[r.status] + (r.status === 'failed' ? '\n退回金额 = 提现金额。' : (r.method === '免提直充' ? '\n免提直充：到账金额 = 提现金额 − 手续费 + 赠送金额。' : '\n到账金额 =（提现金额 − 手续费）÷ 汇率。'));
