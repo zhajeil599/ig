@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IM聊天记录-删除会话 原型</title>
+<style>
+/*
+VOICE: 交付给研发/测试的高保真原型，安静、准确，贴近现网后台
+IDEA: 现网 Element 后台一比一复刻 + 右侧需求说明（编号对应原型红色标记）
+PICTURE: 可操作的后台页面：查询、看聊天、删单个会话、一键删全部、查删除记录
+COLOUR and TYPE: 固定浅色；沿用 #545c64 侧栏 / #409eff 主色 / #f56c6c 危险色
+LAYOUT: 左原型右说明，窄屏上下堆叠
+*/
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9ecf1;color:#303133;font:14px/1.55 "Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;overflow-x:clip}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px max(2vw,14px)}
+.top h1{font-size:20px;margin:0}
+.top .sub{color:#5a5e66;font-size:13px}
+.seg{display:inline-flex;border:1px solid #409eff;border-radius:4px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;color:#1f6fd1;padding:8px 18px;font-size:14px;cursor:pointer;min-height:36px}
+.seg button.on{background:#409eff;color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;padding:0 max(2vw,14px) 24px;align-items:start}
+@media(max-width:1150px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.adm{color:#606266;background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.08);overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);min-height:780px;position:relative}
+@media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.side{background:#545c64;color:#fff}
+.side .logo{height:50px;display:flex;align-items:center;padding:0 18px;font-weight:700;background:#474e55}
+.side .grp{padding:14px 18px}
+.side .it{padding:12px 18px 12px 38px;color:#e8eaec}
+.side .it.on{color:#ffd04b;background:#434a50}
+.main{display:flex;flex-direction:column}
+.nav{min-height:50px;display:flex;align-items:center;gap:10px;padding:6px 16px;box-shadow:0 1px 4px rgba(0,21,41,.08);flex-wrap:wrap}
+.nav .bal{color:#e04848}.pill{background:#409eff;color:#fff;border-radius:16px;padding:4px 12px;font-size:13px}
+.av{width:30px;height:30px;border-radius:50%;background:#c0c4cc}
+.tags{display:flex;border-bottom:1px solid #e4e7ed;font-size:13px}
+.tags span{padding:8px 18px;border-right:1px solid #e4e7ed;color:#303133}.tags span.on{color:#409eff}
+.body{padding:16px 20px;flex:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:12px}
+.bar label{font-weight:700}
+.in,.sel{height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:0 10px;font-size:14px;color:#303133;width:190px;background:#fff}
+.sel{width:130px}
+.in::placeholder{color:#8c9097}
+.btn{height:32px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;color:#303133;padding:0 15px;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.btn.p{background:#409eff;border-color:#409eff;color:#fff}.btn.d{background:#f56c6c;border-color:#f56c6c;color:#fff}
+.btn.sm{height:28px;padding:0 10px;font-size:12px}
+.btn.txt{border:0;background:none;padding:0 6px;color:#1f6fd1}.btn.txt.d{color:#e04848}
+.btn[disabled]{background:#f2f3f5;border-color:#e4e7ed;color:#8c9097;cursor:not-allowed}
+.btn.txt[disabled]{background:none;color:#a8abb2}
+.btn:focus-visible,.seg button:focus-visible,.in:focus-visible,.sel:focus-visible{outline:2px solid #409eff;outline-offset:2px}
+.sp{flex:1}
+.tip{background:#ecf5ff;border:1px solid #c6e2ff;color:#303133;border-radius:4px;padding:8px 12px;font-size:13px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#f5f7fa;color:#5a5e66;font-weight:700;padding:11px 10px;border:1px solid #ebeef5;text-align:center;white-space:nowrap}
+td{padding:10px;border:1px solid #ebeef5;text-align:center;color:#303133}
+td.empty{height:200px;color:#73767a}
+.ops{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center}
+.mk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e04848;color:#fff;font-size:11px;font-weight:700;vertical-align:middle;margin-left:4px;flex:none}
+.new{outline:2px dashed #e04848;outline-offset:2px;border-radius:4px}
+.q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid #8c9097;color:#73767a;font-size:10px;cursor:help;position:relative;margin-left:3px;font-weight:400}
+.q:hover::after{content:attr(data-t);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#303133;color:#fff;font-size:12px;line-height:1.5;padding:6px 10px;border-radius:4px;width:240px;white-space:normal;text-align:left;z-index:4}
+.pg{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:#5a5e66}
+.pg span.b{border:1px solid #dcdfe6;border-radius:3px;padding:3px 12px;color:#5a5e66;background:#fff}.pg span.on{background:#409eff;color:#fff;border-color:#409eff}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:50px 16px;z-index:5;overflow:auto}
+.mask.on{display:flex}
+.dlg{background:#fff;border-radius:4px;width:min(600px,100%);box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.dlg.wide{width:min(1040px,100%)}.dlg.sm{width:min(460px,100%)}
+.dh{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid #ebeef5;gap:10px}
+.dh h3{margin:0;font-size:18px;font-weight:400;color:#303133;flex:1}
+.x{border:0;background:none;font-size:20px;color:#73767a;cursor:pointer;width:32px;height:32px}
+.db{padding:18px 22px;color:#303133}
+.df{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 20px 18px}
+.warn{display:flex;gap:12px;align-items:flex-start;line-height:1.75}
+.warn .ic{flex:none;width:22px;height:22px;border-radius:50%;background:#e6a23c;color:#fff;display:grid;place-items:center;font-weight:700}
+.red{color:#e04848}
+.ck{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;cursor:pointer}
+.ck input{width:16px;height:16px}
+.chat{height:400px;overflow:auto;padding:4px 2px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:72%}.msg .who{font-size:13px;color:#5a5e66;margin-bottom:2px}
+.bub{background:#24272c;color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700}
+.bub small{display:block;text-align:right;font-weight:400;color:#d5d7db;margin-top:2px}
+.msg.me{align-self:flex-end;text-align:right}.msg.me .bub{background:#1f6fd1;text-align:left}
+.badge{display:inline-block;border-radius:3px;padding:0 8px;font-size:12px;line-height:22px;white-space:nowrap}
+.b-ok{background:#e1f3d8;color:#3d8a1e}.b-run{background:#faecd8;color:#a86a12}.b-err{background:#fde2e2;color:#c83b3b}.b-blue{background:#d9ecff;color:#1f6fd1}.b-gray{background:#e9e9eb;color:#4a4d52}
+.scroll{overflow-x:auto}
+.fbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:12px}
+.fbar label{font-weight:700;font-size:13px}
+.fbar .in{width:150px}.fbar .sel{width:120px}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#e1f3d8;border:1px solid #b3e19d;color:#3d8a1e;padding:10px 18px;border-radius:4px;z-index:50;display:none}
+.toast.on{display:block}
+.dis{position:relative;display:inline-block}
+.dis:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);right:0;background:#303133;color:#fff;font-size:12px;padding:6px 10px;border-radius:4px;white-space:nowrap;z-index:3}
+.notes{background:#fff;border-radius:6px;padding:18px 20px;border:1px solid #dcdfe6;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;color:#303133}
+@media(max-width:1150px){.notes{position:static;max-height:none}}
+.notes h2{font-size:17px;margin:0 0 4px}
+.notes .meta{color:#5a5e66;font-size:12px;margin-bottom:12px}
+.notes h4{font-size:14px;margin:16px 0 6px;display:flex;align-items:center;gap:6px}
+.notes h4 .mk{margin:0}
+.notes li,.notes p{font-size:13px;margin:4px 0}
+.notes ul{padding-left:18px;margin:4px 0}
+.notes .bg{background:#f5f7fa;border-radius:4px;padding:8px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>主播管理 · IM聊天记录 — 删除会话</h1>
+  <div class="seg" role="tablist">
+    <button id="tabM" class="on" role="tab">总后台 · IM聊天记录</button>
+    <button id="tabA" role="tab">商户后台 · 聊天记录</button>
+  </div>
+  <span class="sub">可点击操作；红色编号对应右侧需求说明，红色虚线框为本次新增</span>
+</div>
+
+<div class="wrap">
+  <section class="adm">
+    <aside class="side">
+      <div class="logo" id="logo"></div>
+      <div class="grp">主播管理 ▾</div>
+      <div id="menu"></div>
+    </aside>
+    <div class="main">
+      <div class="nav" id="nav"></div>
+      <div class="tags"><span>首页</span><span class="on" id="tagName"></span></div>
+      <div class="body">
+        <div class="bar" id="bar"></div>
+        <div class="tip new" id="tip" hidden></div>
+        <div class="scroll"><table>
+          <thead><tr><th>对方ID（所属商户）</th><th>对方昵称</th><th>最后聊天时间</th><th>操作 <span class="mk">2</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <div class="pg"><span class="b">上一页</span><span class="b on">1</span><span class="b">下一页</span></div>
+      </div>
+    </div>
+
+    <div class="mask" id="mChat"><div class="dlg">
+      <div class="dh"><h3>聊天详情</h3><button class="x" data-close>×</button></div>
+      <div class="db"><div class="chat" id="chatBody"></div></div>
+      <div class="df new"><span class="mk">3</span><span class="sp"></span><button class="btn" data-close>关闭</button><span id="chatDelWrap"></span></div>
+    </div></div>
+
+    <div class="mask" id="mOne"><div class="dlg sm">
+      <div class="dh"><h3>删除会话</h3><button class="x" data-close>×</button></div>
+      <div class="db"><div class="warn"><span class="ic">!</span><div id="oneTxt"></div></div></div>
+      <div class="df"><button class="btn" data-close>取消</button><button class="btn d" id="oneOk">确定删除</button></div>
+    </div></div>
+
+    <div class="mask" id="mAll"><div class="dlg sm">
+      <div class="dh"><h3>一键删除全部会话</h3><button class="x" data-close>×</button></div>
+      <div class="db"><div class="warn"><span class="ic">!</span><div id="allTxt"></div></div>
+        <label class="ck"><input type="checkbox" id="allCk">我已知晓删除后无法恢复</label></div>
+      <div class="df"><button class="btn" data-close>取消</button><button class="btn d" id="allOk" disabled>确定删除</button></div>
+    </div></div>
+
+    <div class="mask" id="mLog"><div class="dlg wide">
+      <div class="dh"><h3>会话删除记录</h3><button class="x" data-close>×</button></div>
+      <div class="db">
+        <div class="fbar" id="logBar"></div>
+        <div class="scroll"><table id="logTable"><thead id="logHead"></thead><tbody id="logRows"></tbody></table></div>
+        <div class="pg"><span id="logCnt"></span><span class="b on">1</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <aside class="notes">
+    <h2>需求说明</h2>
+    <div class="meta">适用：播放器 总后台-主播管理-IM聊天记录、商户后台-主播管理-聊天记录（综合盘共用代码，同步生效）</div>
+    <div class="bg"><b>背景：</b>运营需要在后台清理用户的私聊会话，比如违规引流、骚扰或用户申请清除聊天记录。目前这两个页面只能查看，不能删除。本需求新增两种删除方式：删除用户的单个会话，以及一键删除用户的全部会话，并且每次删除都有记录可查。</div>
+
+    <h4><span class="mk">1</span>查询后的会话概况与入口</h4>
+    <ul>
+      <li>按用户ID查询出会话后，列表上方显示「用户 xxx 当前共 N 个会话」，右侧放「一键删除全部会话」按钮。</li>
+      <li>没有查询用户或查询结果为空时，不显示这一行，不能一键删除。</li>
+      <li>搜索栏新增「会话删除记录」按钮，见 ⑤。</li>
+    </ul>
+
+    <h4><span class="mk">2</span>删除单个会话（列表操作列）</h4>
+    <ul>
+      <li>操作列「聊天记录」后面新增红色文字按钮「删除会话」。</li>
+      <li>点击后弹出确认框，写明用户ID、对方ID和昵称，并用红字提示删除后双方的聊天记录都会清空，且无法恢复。</li>
+      <li>确认后立即删除，提示「删除成功」，该行从列表移除，概况里的会话数同步减少。</li>
+    </ul>
+
+    <h4><span class="mk">3</span>聊天详情里删除</h4>
+    <ul><li>聊天详情弹窗底部新增「删除该会话」，规则和确认方式同 ②。删除成功后关闭弹窗、刷新列表。</li></ul>
+
+    <h4><span class="mk">4</span>一键删除全部会话</h4>
+    <ul>
+      <li>删除对象是当前查询的这个用户，不需要另外填商户或用户ID，避免填错人。</li>
+      <li>确认框写明用户ID和将要删除的会话数量，必须勾选「我已知晓删除后无法恢复」才能点「确定删除」。</li>
+      <li>会话较多时后台分批处理，不卡住页面。提交后提示「删除任务已提交」，进度和结果在「会话删除记录」里查看。完成后，列表自动刷新为空。</li>
+      <li>同一个用户的删除任务还在处理时，按钮显示「删除中…」且不可点击，防止重复提交。</li>
+    </ul>
+
+    <h4><span class="mk">5</span>会话删除记录</h4>
+    <ul>
+      <li>单个删除和一键删除都会生成记录。可以按用户ID、删除类型、状态、操作时间筛选。</li>
+      <li>列表展示：记录编号、用户ID、删除类型（单个会话 / 全部会话）、对方ID（一键删除显示「-」）、删除会话数、状态、说明、操作时间、完成时间、操作人。</li>
+      <li>状态分为处理中、已完成、部分失败、失败。部分失败或失败时，在「说明」里写明原因；商户后台一键删除跳过的会话数也写在这里，运营可以针对剩下的会话再删一次。</li>
+      <li>总后台能看到全部记录，并多一列「操作来源」（总后台 / 某商户后台）。商户后台只能看到本商户的记录。</li>
+    </ul>
+
+    <h4>删除后的效果</h4>
+    <ul>
+      <li>只针对一对一私聊会话，不涉及群组和聊天室。</li>
+      <li>删除后，该会话从双方前台的消息列表中移除，历史消息全部清空。双方好友关系保留，之后再发消息会作为新会话出现。</li>
+      <li>删除不会给用户发送任何通知。</li>
+      <li>聊天内容删除后不可恢复，删除记录里只保留操作信息，不保留聊天内容。</li>
+    </ul>
+
+    <h4>商户后台的范围</h4>
+    <ul>
+      <li>只能查询和删除本商户的用户。</li>
+      <li>对方属于其他商户时，「删除会话」置灰，悬停提示「对方为其他商户用户，如需删除请联系平台在总后台处理」。</li>
+      <li>一键删除时只删除该用户与本商户用户之间的会话，与其他商户用户的会话会跳过。确认框和删除记录里都会注明跳过的数量。</li>
+    </ul>
+
+    <h4>权限与日志</h4>
+    <ul>
+      <li>「删除会话」「一键删除全部会话」「会话删除记录」在角色权限里分开配置。没有删除权限的账号看不到删除按钮。</li>
+      <li>每次删除同步写入「操作日志」。</li>
+    </ul>
+    <p style="color:#5a5e66;margin-top:14px">示例数据：会话列表取自测试站用户 110783944，消息内容为示意。</p>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const SELF='test渠道', UID='110783944';
+let side='M', queried=UID, no=1052, pend=null;
+const seed=()=>[
+ {id:'100040152',mer:'huziA',nick:'194渠道A',t:'2026-11-30 17:36:46',msgs:[['o','我们已经成为好友了，快来聊天吧!','2026-11-30 17:36:46']]},
+ {id:'100040888',mer:'test渠道',nick:'青苔2TQ',t:'2026-11-30 14:32:52',msgs:[['o','你好呀，今晚有空吗','2026-11-30 14:20:11'],['m','有的，几点开始','2026-11-30 14:21:03'],['o','订单已经下好了，等你上线','2026-11-30 14:32:52']]},
+ {id:'100036988',mer:'test渠道',nick:'凹凸曼',t:'2026-11-17 19:07:09',msgs:[['o','我们已经成为好友了，快来聊天吧!','2026-11-17 19:05:40'],['m','在吗','2026-11-17 19:07:09']]}];
+const data={M:seed(),A:seed()};
+const busy={M:false,A:false};
+const logs=[
+ {no:1049,uid:'110522310',type:'全部会话',peer:'-',n:12,st:'已完成',why:'',at:'2026-11-28 10:12:03',end:'2026-11-28 10:12:09',op:'ben',src:'总后台',mer:'huziA'},
+ {no:1050,uid:'110618007',type:'单个会话',peer:'100039767',n:1,st:'已完成',why:'',at:'2026-11-29 16:40:22',end:'2026-11-29 16:40:22',op:'yolo01',src:'test渠道 商户后台',mer:SELF},
+ {no:1051,uid:'110702215',type:'全部会话',peer:'-',n:37,st:'部分失败',why:'2 个会话删除超时，请重试',at:'2026-11-30 09:03:51',end:'2026-11-30 09:04:30',op:'ben',src:'总后台',mer:SELF}];
+const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)};
+const open=id=>$(id).classList.add('on');
+const shut=id=>$(id).classList.remove('on');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.mask').classList.remove('on'));
+const canDel=r=>side==='M'||r.mer===SELF;
+const DIS='对方为其他商户用户，如需删除请联系平台在总后台处理';
+const list=()=>queried===UID?data[side]:[];
+const delCount=()=>side==='M'?data.M.length:data.A.filter(r=>r.mer===SELF).length;
+
+function shell(){
+  const m=side==='M';
+  $('logo').textContent=m?'播放器-总后台':'播放器-商户后台';
+  $('tagName').textContent=(m?'IM聊天记录':'聊天记录')+' ×';
+  $('menu').innerHTML=(m?['主播分类','主播列表','IM聊天记录','主播订单列表','主播资金明细']:['群组列表','聊天记录','订单列表','打赏记录']).map(x=>`<div class="it${/聊天记录/.test(x)?' on':''}">${x}</div>`).join('');
+  $('nav').innerHTML=(m?'<span>☰</span><span class="sp"></span>':'<span>☰</span><span>余额 <span class="bal">299141.39</span></span><span class="pill">人工存款</span><span class="pill">会员出款</span><span class="pill">免提直充</span><span class="sp"></span><span class="bal">到期时间: 2030-12-27</span>')+'<span class="av"></span><span>ben</span>';
+  $('bar').innerHTML=(m?'':`<label>商户</label><select class="sel"><option>${SELF}</option></select>`)+
+   `<label>用户ID</label><input class="in" id="qUid" value="${esc(queried)}" placeholder="请输入">`+
+   '<button class="btn p" id="qBtn">查询</button>'+(m?'':'<button class="btn p">IM拉黑解除</button><button class="btn p">免登录发起聊天</button>')+
+   '<button class="btn new" id="logBtn">会话删除记录 <span class="mk">5</span></button><span class="sp"></span><button class="btn p" id="rst">重置</button><button class="btn p">↻</button>';
+  $('qBtn').onclick=()=>{queried=$('qUid').value.trim();render()};
+  $('rst').onclick=()=>{queried='';$('qUid').value='';render()};
+  $('logBtn').onclick=()=>openLog('');
+  render();
+}
+function render(){
+  const L=list(),tip=$('tip');
+  tip.hidden=!L.length;
+  if(L.length){
+    const b=busy[side]?'<button class="btn d" disabled>删除中…</button>':'<button class="btn d" id="allBtn">一键删除全部会话</button>';
+    tip.innerHTML=`<span class="mk" style="margin:0">1</span><span>用户 <b>${esc(queried)}</b> 当前共 <b>${L.length}</b> 个会话</span><span class="sp"></span>${b}<span class="mk">4</span>`;
+    if(!busy[side])$('allBtn').onclick=askAll;
+  }
+  $('rows').innerHTML=L.length?L.map((r,i)=>{
+    const mer=side==='M'?r.mer:(r.mer===SELF?'本商户':'其他商户');
+    const del=canDel(r)?`<button class="btn txt d new" data-del="${i}">删除会话</button>`:`<span class="dis new" data-t="${DIS}"><button class="btn txt d" disabled>删除会话</button></span>`;
+    return `<tr><td>${esc(r.id)} (${esc(mer)})</td><td>${esc(r.nick)}</td><td>${esc(r.t)}</td><td><div class="ops"><button class="btn p sm" data-chat="${i}">聊天记录</button>${del}</div></td></tr>`}).join('')
+   :'<tr><td class="empty" colspan="4">暂无数据</td></tr>';
+  document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(+b.dataset.chat));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>askOne(+b.dataset.del));
+}
+function openChat(i){
+  const r=list()[i];
+  $('chatBody').innerHTML=r.msgs.map(([w,t,tm])=>`<div class="msg${w==='m'?' me':''}"><div class="who">${w==='m'?esc(queried):esc(r.nick)}</div><div class="bub">${esc(t)}<small>${esc(tm)}</small></div></div>`).join('');
+  $('chatDelWrap').innerHTML=canDel(r)?'<button class="btn d" id="chatDel">删除该会话</button>':`<span class="dis" data-t="${DIS}"><button class="btn d" disabled>删除该会话</button></span>`;
+  if(canDel(r))$('chatDel').onclick=()=>{shut('mChat');askOne(i)};
+  open('mChat');
+}
+function askOne(i){
+  const r=list()[i];pend=i;
+  $('oneTxt').innerHTML=`确定删除用户 <b>${esc(queried)}</b> 与 <b>${esc(r.id)}（${esc(r.nick)}）</b> 的会话吗？<br><span class="red">删除后双方的聊天记录都将清空，且无法恢复。</span>`;
+  open('mOne');
+}
+$('oneOk').onclick=()=>{
+  const r=data[side].splice(pend,1)[0],t=now();
+  logs.unshift({no:++no,uid:queried,type:'单个会话',peer:r.id,n:1,st:'已完成',why:'',at:t,end:t,op:'ben',src:side==='M'?'总后台':SELF+' 商户后台',mer:SELF});
+  shut('mOne');toast('删除成功');render();
+};
+function askAll(){
+  const n=delCount(),skip=list().length-n;
+  $('allTxt').innerHTML=`将删除用户 <b>${esc(queried)}</b> 的全部 <b>${n}</b> 个会话及聊天记录。`+(skip?`<br>另有 <b>${skip}</b> 个与其他商户用户的会话不在删除范围内，将跳过。`:'')+`<br><span class="red">删除后无法恢复，请谨慎操作。</span>`;
+  $('allCk').checked=false;$('allOk').disabled=true;open('mAll');
+}
+$('allCk').onchange=e=>$('allOk').disabled=!e.target.checked;
+$('allOk').onclick=()=>{
+  const s=side,n=delCount(),skip=list().length-n,t=now();
+  const rec={no:++no,uid:queried,type:'全部会话',peer:'-',n:0,st:'处理中',why:'',at:t,end:'-',op:'ben',src:s==='M'?'总后台':SELF+' 商户后台',mer:SELF};
+  logs.unshift(rec);busy[s]=true;shut('mAll');toast('删除任务已提交，可在「会话删除记录」查看进度');render();
+  setTimeout(()=>{rec.n=n;rec.st='已完成';rec.end=now();if(skip)rec.why=`已跳过 ${skip} 个其他商户会话`;
+    data[s]=s==='A'?data.A.filter(r=>r.mer!==SELF):[];busy[s]=false;
+    if(s===side)render();if($('mLog').classList.contains('on'))drawLog()},3000);
+};
+function openLog(){
+  $('logBar').innerHTML=`<label>用户ID</label><input class="in" id="fUid" value="${esc(queried)}" placeholder="请输入">
+   <label>删除类型</label><select class="sel" id="fType"><option>全部</option><option>单个会话</option><option>全部会话</option></select>
+   <label>状态</label><select class="sel" id="fSt"><option>全部</option><option>处理中</option><option>已完成</option><option>部分失败</option><option>失败</option></select>
+   <label>操作时间</label><input class="in" style="width:220px" placeholder="开始日期 ~ 结束日期">
+   <button class="btn p" id="fGo">查询</button><button class="btn" id="fRst">重置</button>`;
+  $('fGo').onclick=drawLog;$('fRst').onclick=()=>{$('fUid').value='';$('fType').value='全部';$('fSt').value='全部';drawLog()};
+  drawLog();open('mLog');
+}
+function drawLog(){
+  const m=side==='M',u=$('fUid').value.trim(),ty=$('fType').value,st=$('fSt').value;
+  const H=['记录编号','用户ID','删除类型','对方ID','删除会话数','状态','说明','操作时间','完成时间','操作人'].concat(m?['操作来源']:[]);
+  $('logHead').innerHTML='<tr>'+H.map(h=>`<th>${h}${h==='删除类型'?'<span class="q" data-t="单个会话：删除该用户与某一个对方的会话；全部会话：一键删除该用户的所有会话">?</span>':''}${h==='状态'?'<span class="q" data-t="部分失败或失败时可在「说明」查看原因，对剩余会话重新删除即可">?</span>':''}</th>`).join('')+'</tr>';
+  $('logTable').style.minWidth=m?'1100px':'1000px';
+  const L=logs.filter(r=>(m||r.mer===SELF)&&(!u||r.uid===u)&&(ty==='全部'||r.type===ty)&&(st==='全部'||r.st===st));
+  const cls={'已完成':'b-ok','处理中':'b-run','部分失败':'b-err','失败':'b-err'};
+  $('logRows').innerHTML=L.length?L.map(r=>`<tr><td>${r.no}</td><td>${esc(r.uid)}</td><td><span class="badge ${r.type==='全部会话'?'b-blue':'b-gray'}">${r.type}</span></td><td>${esc(r.peer)}</td><td>${r.n}</td><td><span class="badge ${cls[r.st]}">${r.st}</span></td><td>${esc(r.why||'-')}</td><td>${r.at}</td><td>${r.end}</td><td>${esc(r.op)}</td>${m?`<td>${esc(r.src)}</td>`:''}</tr>`).join('')
+    :`<tr><td class="empty" colspan="${H.length}">暂无数据</td></tr>`;
+  $('logCnt').textContent=`共 ${L.length} 条`;
+}
+$('tabM').onclick=()=>{side='M';$('tabM').classList.add('on');$('tabA').classList.remove('on');shell()};
+$('tabA').onclick=()=>{side='A';$('tabA').classList.add('on');$('tabM').classList.remove('on');shell()};
+shell();
+}
+</script>
+</body>
+</html>
