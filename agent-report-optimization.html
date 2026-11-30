@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代理报表优化 交互原型 v2</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9ecf1;color:#303133;font:14px/1.55 "Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif}
+button{font-family:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px max(1.5vw,12px);background:#fff;border-bottom:1px solid #dcdfe6;position:sticky;top:0;z-index:30}
+.top h1{font-size:18px;margin:0}
+.ver{font-size:12px;color:#5a5e66}
+.ends{display:flex;flex-wrap:wrap;gap:8px}
+.ends button{border:1px solid #409eff;background:#fff;color:#1f6fd1;border-radius:4px;padding:6px 14px;font-size:14px;cursor:pointer}
+.ends button.on{background:#409eff;color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px;padding:14px max(1.5vw,12px) 30px;align-items:start}
+@media(max-width:1250px){.wrap{grid-template-columns:minmax(0,1fr)}}
+/* ===== admin shell ===== */
+.adm{background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.08);display:grid;grid-template-columns:190px minmax(0,1fr);min-height:860px;position:relative;overflow:hidden}
+@media(max-width:800px){.adm{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.side{background:#545c64;color:#fff}
+.side.dark{background:#1d2b3a}
+.logo{height:50px;display:flex;align-items:center;padding:0 16px;font-weight:700;background:rgba(0,0,0,.12)}
+.grp{padding:12px 16px;color:#fff;font-size:14px}
+.it{padding:11px 16px 11px 32px;color:#e8eaec;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:6px}
+.it:hover{background:rgba(0,0,0,.12)}
+.it.on{color:#ffd04b;background:rgba(0,0,0,.18)}
+.it .nw{font-size:11px;background:#e04848;color:#fff;border-radius:8px;padding:0 6px;line-height:16px}
+.main{display:flex;flex-direction:column;min-width:0}
+.nav{min-height:50px;display:flex;align-items:center;gap:10px;padding:6px 16px;box-shadow:0 1px 4px rgba(0,21,41,.08);flex-wrap:wrap;font-size:13px}
+.pill{background:#409eff;color:#fff;border-radius:16px;padding:3px 12px}
+.red{color:#e04848}.grn{color:#3d8a1e}.org{color:#c27c0e}.mut{color:#73767a}
+.crumb{padding:8px 16px;border-bottom:1px solid #e4e7ed;font-size:13px;color:#5a5e66}
+.body{padding:14px 16px;flex:1;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:12px}
+.bar label{font-weight:700;font-size:13px;color:#303133}
+.in,.sel{height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:0 10px;font-size:13px;color:#303133;width:170px;background:#fff}
+.in::placeholder{color:#8c9097}
+.sel{width:130px}
+.btn{height:32px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;color:#303133;padding:0 14px;font-size:13px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.btn.p{background:#409eff;border-color:#409eff;color:#fff}.btn.d{background:#f56c6c;border-color:#f56c6c;color:#fff}.btn.w{background:#e6a23c;border-color:#e6a23c;color:#fff}
+.btn.sm{height:26px;padding:0 9px;font-size:12px}
+.btn.txt{border:0;background:none;padding:0 4px;color:#1f6fd1;height:auto}
+.btn[disabled]{background:#f2f3f5;border-color:#e4e7ed;color:#8c9097;cursor:not-allowed}
+.btn:focus-visible,.in:focus-visible,.ends button:focus-visible{outline:2px solid #409eff;outline-offset:2px}
+.qk{display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden}
+.qk span{padding:5px 10px;font-size:12px;cursor:pointer;border-right:1px solid #dcdfe6;background:#fff}
+.qk span:last-child{border:0}.qk span.on{background:#409eff;color:#fff}
+.tbl{overflow-x:auto;border:1px solid #ebeef5}
+table.op thead th:last-child,table.op tbody tr:not(.more)>td:last-child:not([colspan]){position:sticky;right:0;z-index:2;background:#fff;box-shadow:-6px 0 8px -4px rgba(0,0,0,.18)}
+table.op thead th:last-child{background:#f5f7fa;z-index:3}
+table.op{border-collapse:separate;border-spacing:0}table.op th,table.op td{border:0;border-right:1px solid #ebeef5;border-bottom:1px solid #ebeef5}table.op th:last-child,table.op td:last-child{border-right:0}table.op tbody tr:not(.more)>td:last-child:not([colspan]),table.op thead th:last-child{border-left:1px solid #e4e7ed}
+table.op tbody tr.hl>td:last-child{background:#fdf6ec}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f5f7fa;color:#4a4d52;font-weight:700;padding:9px 8px;border:1px solid #ebeef5;text-align:center;white-space:nowrap}
+th small{display:block;font-weight:400;color:#73767a;font-size:11px}
+td{padding:8px;border:1px solid #ebeef5;text-align:center;color:#303133;white-space:nowrap}
+td.l{text-align:left}
+td.empty{height:140px;color:#73767a}
+tr.hl td{background:#fdf6ec}
+.mk{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e04848;color:#fff;font-size:11px;font-weight:700;vertical-align:middle;margin-left:4px}
+.new{outline:2px dashed #e04848;outline-offset:2px;border-radius:3px}
+.q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid #8c9097;color:#5a5e66;font-size:10px;cursor:help;position:relative;margin-left:3px;font-weight:400;vertical-align:middle}
+.q:hover::after{content:attr(data-t);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#303133;color:#fff;font-size:12px;line-height:1.55;padding:7px 10px;border-radius:4px;width:250px;white-space:normal;text-align:left;z-index:40}
+.tag{display:inline-block;border-radius:3px;padding:0 6px;font-size:12px;line-height:20px;white-space:nowrap}
+.t-sp{background:#fde2e2;color:#c83b3b}.t-ok{background:#e1f3d8;color:#3d8a1e}.t-run{background:#faecd8;color:#a86a12}.t-gray{background:#e9e9eb;color:#4a4d52}.t-blue{background:#d9ecff;color:#1f6fd1}
+.chain{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:12px}
+.chain b{font-weight:400;color:#1f6fd1;cursor:pointer}
+.chain i{font-style:normal;color:#8c9097;margin:0 2px}
+.chain em{font-style:normal;color:#303133;font-weight:700}
+.tip{background:#ecf5ff;border:1px solid #c6e2ff;border-radius:4px;padding:8px 12px;font-size:13px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.warnbox{background:#fdf6ec;border:1px solid #f5dab1;border-radius:4px;padding:8px 12px;font-size:13px;color:#7a4f0c;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.card{border:1px solid #ebeef5;border-radius:4px;padding:10px 12px;background:#fafbfc}
+.card .k{font-size:12px;color:#5a5e66}
+.card .v{font-size:17px;font-weight:700;margin-top:2px}
+.card .s{font-size:12px;color:#5a5e66;margin-top:2px}
+.pg{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#5a5e66;flex-wrap:wrap}
+.pg span.b{border:1px solid #dcdfe6;border-radius:3px;padding:2px 10px;background:#fff}.pg span.on{background:#409eff;color:#fff;border-color:#409eff}
+.tg{display:inline-block;width:16px;cursor:pointer;color:#1f6fd1;font-size:12px;user-select:none}
+.more td{background:#fafbfc;color:#1f6fd1;cursor:pointer;font-size:12px}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 14px;z-index:20;overflow:auto}
+.mask.on{display:flex}
+.dlg{background:#fff;border-radius:4px;width:min(620px,100%);box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.dlg.wide{width:min(1100px,100%)}.dlg.sm{width:min(460px,100%)}
+.dh{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid #ebeef5;gap:10px}
+.dh h3{margin:0;font-size:17px;font-weight:400;flex:1}
+.x{border:0;background:none;font-size:20px;color:#73767a;cursor:pointer;width:32px;height:32px}
+.db{padding:16px 20px}
+.df{display:flex;justify-content:flex-end;gap:10px;padding:8px 20px 16px}
+.fr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:14px}
+.fr>span{text-align:right;font-weight:700;font-size:13px}.fr>span i{color:#e04848;font-style:normal;margin-right:2px}
+.fr .in,.fr .sel,.fr textarea{width:100%}
+textarea.in{height:70px;padding:6px 10px;resize:vertical}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.sw b{width:40px;height:20px;border-radius:10px;background:#dcdfe6;position:relative;display:inline-block}
+.sw b::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on b{background:#409eff}.sw.on b::after{left:22px}
+.step{font-weight:700;margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.step .n{width:22px;height:22px;border-radius:50%;background:#409eff;color:#fff;display:grid;place-items:center;font-size:12px}
+.formula{background:#f5f7fa;border-radius:4px;padding:8px 12px;font-size:13px;color:#303133;margin-top:8px;line-height:1.8}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#e1f3d8;border:1px solid #b3e19d;color:#3d8a1e;padding:9px 18px;border-radius:4px;z-index:90;display:none}
+.toast.on{display:block}
+.drop{position:relative;display:inline-block}
+.drop .menu{position:fixed;background:#fff;border:1px solid #e4e7ed;box-shadow:0 2px 12px rgba(0,0,0,.12);border-radius:4px;padding:4px 0;z-index:15;display:none;min-width:130px;text-align:left}
+.drop.on .menu{display:block}
+.drop .menu div{padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+.drop .menu div:hover{background:#ecf5ff;color:#1f6fd1}
+.drop .menu div.dis{color:#a8abb2;cursor:not-allowed}
+.drop .menu div.nw{color:#c83b3b}
+.ph{border:2px dashed #c0c4cc;border-radius:6px;height:300px;display:grid;place-items:center;color:#5a5e66;font-size:16px}
+/* login */
+.login{min-height:860px;display:grid;place-items:center;background:linear-gradient(135deg,#1d2b3a,#2f4a66);border-radius:6px;position:relative}
+.lbox{background:#fff;border-radius:6px;padding:28px 30px;width:min(400px,92%)}
+.lbox h2{margin:0 0 4px;font-size:22px}
+.lbox .fr{grid-template-columns:80px minmax(0,1fr)}
+.err{color:#e04848;font-size:12px;min-height:18px}
+/* ===== H5 ===== */
+.phoneWrap{display:flex;justify-content:center;padding:18px 0;background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.08);min-height:860px}
+.phone{width:375px;height:812px;background:#0d0d12;color:#e6e6e6;border-radius:28px;border:8px solid #222;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.ph-hd{height:46px;display:flex;align-items:center;justify-content:center;position:relative;background:#16161c;font-weight:700;flex:none}
+.ph-hd .bk{position:absolute;left:12px;cursor:pointer;font-size:20px;color:#ddd;background:none;border:0}
+.ph-bd{flex:1;overflow-y:auto;padding:12px}
+.ph-bd::-webkit-scrollbar{display:none}
+.blk{background:#1f1f26;border-radius:10px;padding:12px;margin-bottom:12px}
+.menuGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 0;text-align:center;font-size:12px}
+.menuGrid div{cursor:pointer}
+.menuGrid .ic{width:34px;height:34px;border-radius:10px;margin:0 auto 4px;display:grid;place-items:center;background:#2c2c34;font-size:16px}
+.htabs{display:flex;background:#2c2c34;border-radius:6px;margin-bottom:10px}
+.htabs span{flex:1;text-align:center;padding:6px 0;font-size:13px;cursor:pointer;color:#bbb}
+.htabs span.on{color:#ff4757;font-weight:700}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sc{background:#2c2c34;border-radius:8px;padding:9px 4px;text-align:center}
+.sc .t{font-size:11px;color:#aaa}
+.sc .v{font-size:14px;color:#ff6b7a;font-weight:700;margin-top:3px}
+.hsearch{display:flex;gap:8px;margin-bottom:10px}
+.hsearch input{flex:1;background:#25252b;border:0;border-radius:6px;color:#fff;padding:0 10px;height:34px;font-size:13px}
+.hsearch button{background:#ff4757;border:0;color:#fff;border-radius:6px;padding:0 12px}
+.hcard{background:#25252b;border-radius:8px;padding:12px;margin-bottom:10px;cursor:pointer}
+.hcard .hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px}
+.hcard .hh b{color:#ddd}
+.hcard .hrow{display:flex;justify-content:space-between;text-align:center;font-size:12px;color:#aaa}
+.hcard .hrow div{flex:1}
+.hcard .hrow strong{display:block;color:#fff;font-size:14px}
+.hset{background:linear-gradient(90deg,#ff6b81,#ff4757);color:#fff;border-radius:12px;padding:2px 10px;font-size:12px;border:0}
+.hchain{font-size:11px;color:#9a9aa5;margin-top:6px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1f1f26;border-radius:14px 14px 0 0;padding:14px;max-height:78%;overflow:auto;transform:translateY(105%);transition:.25s;z-index:5}
+.sheet.on{transform:none}
+.shmask{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;z-index:4}
+.shmask.on{display:block}
+.hl2{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2c2c34;font-size:13px}
+.hl2 .s{color:#9a9aa5;font-size:11px}
+.htoast{position:absolute;left:50%;top:45%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;display:none;z-index:9}
+/* members & misc */
+.mlf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin-bottom:14px}
+@media(max-width:1100px){.mlf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mlf>div{display:flex;align-items:center;gap:8px}.mlf>div>label{width:84px;flex:none;text-align:right;font-size:13px;color:#4a4d52}
+.mlf .in{flex:1;width:auto}.mlf .s2{grid-column:span 2}
+.avt{width:34px;height:34px;border-radius:50%;color:#fff;display:inline-grid;place-items:center;flex:none}
+td.kv>div{white-space:nowrap;line-height:1.75}td.kv .mut{display:inline-block;min-width:52px;font-size:12px}
+.lnk{color:#1f6fd1;cursor:pointer;font-weight:400}
+.drop .menu.mg{display:none;grid-template-columns:1fr 1fr;gap:6px;padding:8px;width:200px}
+.drop.on .menu.mg{display:grid}
+.menu.mg div{color:#fff;text-align:center;border-radius:4px;padding:6px 0;font-size:12px}
+.menu.mg .b1{background:#1677ff}.menu.mg .b2{background:#00b42a}.menu.mg .b3{background:#ff7d00}.menu.mg .b4{background:#f53f3f}.menu.mg .b5{background:#14c9c9}
+.menu.mg div:hover{filter:brightness(1.1);color:#fff;background-color:inherit}
+.menu.mg .b1:hover{background:#1677ff}.menu.mg .b2:hover{background:#00b42a}.menu.mg .b3:hover{background:#ff7d00}.menu.mg .b4:hover{background:#f53f3f}.menu.mg .b5:hover{background:#14c9c9}
+.menu.mg div.dis{background:#c9cdd4!important;cursor:not-allowed}
+.dtg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e5e6eb;border-radius:6px;overflow:hidden}
+.dti{display:flex;border-bottom:1px solid #e5e6eb;border-right:1px solid #e5e6eb;font-size:13px}.dti>span{width:96px;flex:none;background:#f7f8fa;padding:9px 12px;color:#4e5969}.dti>div{padding:9px 12px;word-break:break-all}
+.dti.full{grid-column:1/-1}
+.mq{display:flex;gap:8px;align-items:center;padding:8px 10px;font-size:12px;overflow:hidden}.mqw{overflow:hidden;flex:1}.mqt{white-space:nowrap;display:inline-block;animation:mq 14s linear infinite;color:#ddd}
+@keyframes mq{from{transform:translateX(30%)}to{transform:translateX(-60%)}}
+@media(prefers-reduced-motion:reduce){.mqt{animation:none}}
+.hdate{flex:1;min-width:0;background:#25252b;border:0;border-radius:6px;color:#fff;height:32px;padding:0 6px;font-size:12px;color-scheme:dark}
+.qchips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.qchips span{background:#2c2c34;color:#bbb;border-radius:12px;padding:3px 10px;font-size:12px;cursor:pointer}.qchips span.on{background:#ff4757;color:#fff}
+/* ===== clean mode ===== */
+body.clean .notes,body.clean .anno,body.clean .mk,body.clean .demo,body.clean .it .nw{display:none!important}
+body.clean .wrap{grid-template-columns:minmax(0,1fr)}
+body.clean .new{outline:none!important}
+/* ===== notes ===== */
+.notes{background:#fff;border-radius:6px;padding:16px 18px;border:1px solid #dcdfe6;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;color:#303133}
+@media(max-width:1250px){.notes{position:static;max-height:none}}
+.notes h2{font-size:16px;margin:0 0 2px}
+.notes .meta{color:#5a5e66;font-size:12px;margin-bottom:10px}
+.notes h4{font-size:14px;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+.notes h4 .mk{margin:0}
+.notes li,.notes p{font-size:13px;margin:4px 0}
+.notes ul{padding-left:18px;margin:4px 0}
+.notes .bg{background:#f5f7fa;border-radius:4px;padding:8px 10px;font-size:13px}
+.notes details{border:1px solid #e4e7ed;border-radius:4px;padding:8px 10px;margin-top:12px}
+.notes summary{cursor:pointer;font-weight:700;font-size:13px}
+.notes table{font-size:12px;margin-top:6px}
+.notes td,.notes th{white-space:normal;text-align:left;padding:5px 6px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>代理报表优化 · 交互原型</h1>
+  <span class="ver">v2 · 2026-11-30 · 播放器（综合盘共用）</span>
+  <div class="ends" id="ends"></div>
+  <span class="ver anno">红色虚线框/编号 = 本期新增或调整，编号对应右侧说明</span><label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
+</div>
+<div class="wrap">
+  <section id="stage"></section>
+  <aside class="notes" id="notes"></aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ---------------- helpers ---------------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const f2=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0=n=>Number(n).toLocaleString('en-US');
+const sg=n=>(n>0?'+':'')+f2(n);
+const wl=n=>`<span class="${n>=0?'grn':'red'}">${sg(n)}</span>`;
+const q=t=>`<span class="q" data-t="${esc(t)}">?</span>`;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
+const rnd=s=>{let x=s%2147483647||7;return()=>(x=x*16807%2147483647)/2147483647};
+const hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%1000003,7);
+
+/* ---------------- mock data ---------------- */
+const SPECIAL=[
+ {id:'100039429',nick:'推广王',tag:1,direct:3862,team:12480,nw:[126,1083,4210],bd:[64,590,2380,7920],rc:[612800,2186,342],wd:[168300,402],bet:4826400,win:-132100,cm:[3860.2,58230.4],reg:'2026-03-30 11:28:35',acc:'已开通'},
+ {id:'100039430',nick:'星火联盟',tag:1,direct:342,team:1208,nw:[12,96,388],bd:[8,61,240,802],rc:[63200,211,30],wd:[18800,35],bet:412500,win:12460,cm:[0,5800],reg:'2026-04-15 09:10:22',acc:'已开通'},
+ {id:'100041337',nick:'夜猫子推广',tag:1,direct:57,team:96,nw:[2,9,31],bd:[1,5,18,70],rc:[8800,26,5],wd:[1200,4],bet:52300,win:-3180,cm:[46.2,620.8],reg:'2026-08-02 20:15:40',acc:'未开通'}];
+const ORD={id:'110783944',nick:'停走zmLJ',tag:0,direct:3,team:5,nw:[0,1,3],bd:[0,1,2,4],rc:[1111,3,1],wd:[0,0],bet:2220,win:-111,cm:[0,6.2],reg:'2026-10-21 16:02:11',acc:'未开通'};
+/* 示例深度代理线：顶级 100039429 往下逐级（每个都是上一个的第1个直属下级） */
+const DEEP=[
+ {id:'100039500',direct:2150,team:5120,share:80},
+ {id:'100039601',direct:420,team:1380,share:75},
+ {id:'100039655',direct:96,team:520,share:70},
+ {id:'100039702',direct:40,team:210,share:65},
+ {id:'100039733',direct:18,team:75,share:60},
+ {id:'100039760',direct:12,team:30,share:50},
+ {id:'100039788',direct:0,team:0,share:45}];
+const DEEP_PATH=['100039429',...DEEP.map(d=>d.id)];
+const kidCache={},PARENT={};
+function kidAt(p,i){
+  const key=p.id+'#'+i;if(kidCache[key])return kidCache[key];
+  const r=rnd(hash(key)+i*13);const di=DEEP_PATH.indexOf(p.id);let k;
+  if(i===0&&di>=0&&di<DEEP.length)k={...DEEP[di]};
+  else{
+    const big=(i<12&&p.direct>200)?Math.round(p.team*.06/(i+1)):0;
+    const has=big>0||r()<(p.depth<3?.3:.15);
+    const d=big?Math.max(2,Math.round(big*.5)):has?Math.ceil(r()*(p.depth<3?30:8)):0;
+    const team=big||(d?d+Math.round(r()*d*1.8):0);
+    k={id:String(110000000+(hash(p.id)*137+i*7919)%8999999),direct:d,team,share:[90,85,80,75,70,65,60][Math.floor(r()*7)]};
+  }
+  const t=k.team,a=Math.round(r()*2+t*.004),b=a+Math.round(r()*5+t*.03),c=b+Math.round(r()*10+t*.09),bb=Math.round(r()*3+t*.02),cc=bb+Math.round(r()*6+t*.05);
+  Object.assign(k,{depth:p.depth+1,pid:p.id,nw:t?[a,b,c]:[0,0,0],bd:t?[Math.min(bb,a),bb,cc,cc+Math.round(r()*10+t*.4)]:[0,0,0,0],rc:[Math.round((r()*250+60)*(1+t/3)),Math.round(r()*3+t*.15)],bet:Math.round((r()*1800+200)*(1+t/2)),win:Math.round((r()-.55)*4000*(1+t/20)),cm:Math.round(r()*400*(1+t/50)*100)/100,reg:`2026-${String(4+Math.floor(r()*7)).padStart(2,'0')}-${String(1+Math.floor(r()*27)).padStart(2,'0')} ${String(Math.floor(r()*24)).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}:12`});
+  PARENT[k.id]=p.id;
+  return kidCache[key]=k;
+}
+const CHAINS={'100039701':['100039429','100039500','100039601','100039701'],'100039602':['100039429','100039500','100039602'],'110783944':['110783944'],'100039429':['100039429']};
+const TOPS=()=>[...SPECIAL.map(x=>x.id),ORD.id];
+const chainOf=id=>{if(!id)return[];if(TOPS().includes(id))return[id];const di=DEEP_PATH.indexOf(id);if(di>=0)return DEEP_PATH.slice(0,di+1);
+  if(PARENT[id]){const c=[id];let x=id;while(PARENT[x]){x=PARENT[x];c.unshift(x)}return c}
+  return CHAINS[id]||['100039429','100039500','100039601',id]};
+const chainHtml=(ids,target)=>`<span class="chain">${ids.map((x,i)=>i===ids.length-1&&target?`<em>${esc(x)}</em>`:`<b data-chain="${esc(x)}">${esc(x)}</b>`).join('<i>›</i>')}</span>`;
+const PLAT=[{p:'开元棋牌',s:'开元',tiers:[[1,.035]]},{p:'PG',s:'00000',tiers:[[10,.015]]},{p:'彩票',s:'1测试中误删/修改 / 2测试中误删/修改',tiers:[[1,.01],[10000,.02]]},{p:'熊猫体育',s:'体育',tiers:[[10,.005]]}];
+const SRC=[
+ {d:'2026-11-29',src:'100039701',chain:['100039429','100039500','100039601'],shares:[100,80,60],bets:[['开元棋牌',2000],['PG',1500],['彩票',12000]],adj:{'彩票':120},st:'已发放'},
+ {d:'2026-11-29',src:'100039602',chain:['100039429','100039500'],shares:[100,80],bets:[['熊猫体育',8000],['开元棋牌',600]],adj:{},st:'已发放'},
+ {d:'2026-11-29',src:'100039500',chain:['100039429'],shares:[100],bets:[['彩票',3500]],adj:{'彩票':120},st:'待发放'},
+ {d:'2026-11-28',src:'100039788',chain:DEEP_PATH.slice(0,-1),shares:[100,80,75,70,65,60,50],bets:[['PG',4200],['开元棋牌',1800]],adj:{},st:'发放失败'}];
+const LIMIT=5;
+function calc(r){
+  const rows=r.bets.map(([p,b])=>{const pl=PLAT.find(x=>x.p===p);let rate=pl.tiers[0][1];pl.tiers.forEach(([m,v])=>{if(b>=m)rate=v});const adj=r.adj[p]||100;const real=rate*adj/100;return{p,s:pl.s,b,rate,adj,real,c:Math.round(b*real*100)/100}});
+  const total=Math.round(rows.reduce((a,x)=>a+x.c,0)*100)/100;
+  const ups=[...r.chain].reverse(),sh=[...r.shares].reverse(),n=ups.length;let remain=total;
+  const last=Math.min(n,LIMIT)-1;
+  const dist=ups.map((id,i)=>{const rel=i===0?'直属上级':`上${i+1}级`;const isTop=i===n-1;
+    if(i>LIMIT-1)return{id,rel,share:sh[i],out:1,isTop,amt:0};
+    const base=remain;const takeAll=i===last;const amt=takeAll?remain:Math.round(remain*sh[i])/100;remain=Math.round((remain-amt)*100)/100;
+    return{id,rel,share:sh[i],base,amt,after:remain,isTop,takeAll}});
+  return{rows,total,bet:r.bets.reduce((a,x)=>a+x[1],0),dist,left:remain};
+}
+/* ---------------- state ---------------- */
+let END='m',PAGE='top';
+const S={topSearch:'',expanded:{'100039429':{page:1}},treeRoot:'100039429',teamSearch:'',srcQ:'',srcAgent:'',agentLogged:false,mlSpecial:{'100039429':1,'100039430':1,'100041337':1},acc:{'100039429':{name:'tgw888',on:1,ip:'45.32.118.6\n103.97.2.10',st:1},'100039430':{name:'xinghuo',on:1,ip:'',st:1}}};
+
+/* ---------------- definition of ends/pages ---------------- */
+const ENDS={
+ h:{name:'客户端 · 推广赚钱',pages:{home:'推广赚钱首页',team:'成员管理',report:'佣金报表'}},
+ m:{name:'商户后台（现网"代理后台"）',pages:{members:'会员列表',top:'顶级代理',query:'代理查询',daily:'每日数据',src:'佣金来源'}},
+ a:{name:'代理后台（新，PC）',pages:{login:'登录',dash:'首页·数据汇总',daily:'每日数据',gamerep:'游戏报表',team:'团队成员',recharge:'充值记录',withdraw:'提现记录',game:'游戏记录',promo:'优惠记录',consume:'消费记录',src:'佣金来源',sec:'账号安全'}},
+ p:{name:'总后台',pages:{channel:'渠道商列表',domain:'渠道域名配置'}}
+};
+function renderEnds(){
+  $('ends').innerHTML=Object.entries(ENDS).map(([k,v])=>`<button class="${k===END?'on':''}" data-end="${k}">${v.name}</button>`).join('');
+  $('ends').querySelectorAll('button').forEach(b=>b.onclick=()=>{END=b.dataset.end;PAGE=Object.keys(ENDS[END].pages)[END==='m'?1:0];if(END==='a'&&S.agentLogged&&PAGE==='login')PAGE='dash';go()});
+}
+function go(){renderEnds();({h:renderH5,m:renderM,a:renderA,p:renderP})[END]();renderNotes();bindCommon()}
+
+/* ================= admin shell ================= */
+function shell(o){
+  return `<div class="adm" id="adm">
+   <aside class="side ${o.dark?'dark':''}"><div class="logo">${o.logo}</div>${o.groups.map(g=>`<div class="grp">${g.t} ▾</div>${g.items.map(([k,t,nw])=>`<div class="it ${k===PAGE?'on':''}" data-pg="${k}">${t}${nw?`<span class="nw">${nw}</span>`:''}</div>`).join('')}`).join('')}</aside>
+   <div class="main"><div class="nav">${o.nav}</div><div class="crumb">${o.crumb}</div><div class="body" id="pbody">${o.body}</div></div>
+   ${modalsHtml()}
+  </div>`;
+}
+function modalsHtml(){return `
+ <div class="mask" id="mTeam"><div class="dlg wide"><div class="dh"><h3 id="mTeamT">团队数据详情</h3><button class="x" data-close>×</button></div><div class="db" id="mTeamB"></div></div></div>
+ <div class="mask" id="mCalc"><div class="dlg wide"><div class="dh"><h3>佣金计算明细</h3><button class="x" data-close>×</button></div><div class="db" id="mCalcB"></div></div></div>
+ <div class="mask" id="mChain"><div class="dlg sm"><div class="dh"><h3>代理线</h3><button class="x" data-close>×</button></div><div class="db" id="mChainB"></div><div class="df"><button class="btn" data-close>关闭</button></div></div></div>
+ <div class="mask" id="mAcc"><div class="dlg"><div class="dh"><h3>代理后台账号管理</h3><button class="x" data-close>×</button></div><div class="db" id="mAccB"></div><div class="df" id="mAccF"></div></div></div>
+ <div class="mask" id="mSp"><div class="dlg sm"><div class="dh"><h3 id="mSpT"></h3><button class="x" data-close>×</button></div><div class="db" id="mSpB"></div><div class="df"><button class="btn" data-close>取消</button><button class="btn p" id="mSpOk">确定</button></div></div></div>
+ <div class="mask" id="mDetail"><div class="dlg wide" style="width:min(960px,100%)"><div class="dh"><h3>会员详情</h3><button class="x" data-close>×</button></div><div class="db" id="mDetailB"></div><div class="df" style="justify-content:space-between"><div style="display:flex;gap:8px"><button class="btn w" data-same>对冲查询</button><button class="btn d" data-same>风控查询</button><button class="btn" style="background:#14c9c9;color:#fff;border-color:#14c9c9" data-same>更新日志</button></div><div style="display:flex;gap:8px"><button class="btn" style="background:#00b42a;color:#fff;border-color:#00b42a" data-same>刷新</button><button class="btn" data-close>关闭</button></div></div></div></div>
+ <div class="mask" id="mG"><div class="dlg"><div class="dh"><h3 id="mGT"></h3><button class="x" data-close>×</button></div><div class="db" id="mGB"></div><div class="df" id="mGF"></div></div></div>
+ <div class="mask" id="mCh"><div class="dlg"><div class="dh"><h3 id="mChT">新增渠道商</h3><button class="x" data-close>×</button></div><div class="db" id="mChB"></div><div class="df"><button class="btn" data-close>关闭</button><button class="btn p" data-close>提交</button></div></div></div>`}
+const openM=id=>$(id).classList.add('on');
+
+const timeBar=(extra='')=>`<label>时间</label><input class="in" style="width:220px" value="2026-11-01 ~ 2026-11-30"><span class="qk">${['今天','昨天','近7天','本月','上月'].map((t,i)=>`<span class="${i===3?'on':''}">${t}</span>`).join('')}</span>${extra}`;
+
+/* ---------- shared: agent metric table ---------- */
+const AG_HEAD=(first)=>`<tr><th>${first}</th><th>团队人数<small>直属 / 非直属 / 团队</small></th><th class="new">新增团队人数 ${q('按注册时间统计该代理团队（含所有层级）新增的人数，固定按今日、近7天、近30天统计，不受上方时间筛选影响。')}<small>今日 / 近7天 / 近30天</small></th><th class="new">绑定手机人数 ${q('团队中完成手机号绑定的人数。今日/近7天/近30天按绑定时间统计，累计为当前已绑定手机的团队总人数。')}<small>今日 / 近7天 / 近30天 / 累计</small></th><th class="new">团队充值 ${q('所选时间内团队成员成功充值的金额与充值人数（同一人多次充值记 1 人），首充人数为所选时间内首次充值的人数。')}<small>金额 / 人数 / 首充人数</small></th><th class="new">团队提现<small>金额 / 人数</small></th><th>团队有效投注</th><th>团队输赢 ${q('团队成员在所选时间内的游戏输赢合计，正数为会员赢、负数为会员输。')}</th><th>代理佣金 ${q('该代理在所选时间内获得的佣金：待发放 / 已发放。')}<small>待发 / 已发</small></th>`;
+const agCells=a=>`<td>${f0(a.direct)} / ${f0(a.team-a.direct)} / ${f0(a.team)}</td><td>${a.nw.join(' / ')}</td><td>${a.bd.join(' / ')}</td><td>${f2(a.rc[0])} / ${f0(a.rc[1])} / ${f0(a.rc[2]||0)}</td><td>${f2(a.wd[0])} / ${f0(a.wd[1])}</td><td>${f2(a.bet)}</td><td>${wl(a.win)}</td><td><span class="org">${f2(a.cm[0])}</span> / <span class="grn">${f2(a.cm[1])}</span></td>`;
+
+/* ---------- tree (团队成员 可展开列表) ---------- */
+const PS=20;
+function treeHtml(rootId){
+  const root=[...SPECIAL,ORD].find(x=>x.id===rootId)||SPECIAL[0];
+  return `<div class="tip new"><span class="mk" style="margin:0">3</span><b>团队成员</b>：点 ▸ 展开该代理的直属下级，每页 20 个，可翻页、跳页。<span class="mut">${esc(root.id)} 共 ${f0(root.direct)} 个直属下级、团队 ${f0(root.team)} 人，其中下1–5级 ${f0(Math.round(root.team*.97))} 人在返佣范围内</span></div>
+  <div class="bar"><label>查找成员</label><input class="in" id="trSearch" placeholder="输入团队内会员ID" value="${esc(S.teamSearch)}"><button class="btn p" id="trGo">定位</button><label>下级排序</label><select class="sel" style="width:150px"><option>团队人数从多到少</option><option>团队充值从多到少</option><option>团队投注从多到少</option><option>注册时间从新到旧</option></select><label style="font-weight:400"><input type="checkbox"> 只看有下级的代理</label></div>
+  <div id="trFound"></div>
+  <div class="tbl"><table><thead><tr><th style="min-width:210px">会员ID</th><th>层级 ${q('相对当前顶级代理的层级。超过下5级的会员，打码产生的佣金不再分给该顶级代理。')}</th><th>分成比例 ${q('上级为该会员设置的游戏佣金分成比例。顶级代理拿剩余全部，视为100%。')}</th><th>直属下级数</th><th>团队人数</th><th>新增团队<small>今日/7天/30天</small></th><th>绑定手机<small>7天/累计</small></th><th>团队充值</th><th>团队有效投注</th><th>团队输赢</th><th>代理佣金</th><th>注册时间</th><th>操作</th></tr></thead><tbody id="trRows"></tbody></table></div>`;
+}
+function treeRows(rootId){
+  const r0=[...SPECIAL,ORD].find(x=>x.id===rootId)||SPECIAL[0];const out=[];
+  const row=(n,isRoot)=>{
+    const exp=S.expanded[n.id];const can=n.direct>0;const d=n.depth;const o5=d>LIMIT;
+    out.push(`<tr class="${S.hl===n.id?'hl':''}" style="${o5?'color:#8c9097':''}"><td class="l" style="padding-left:${8+d*18}px">${can?`<span class="tg" data-tg="${n.id}">${exp?'▾':'▸'}</span>`:'<span class="tg"></span>'}${esc(n.id)}${isRoot?' <span class="tag t-sp">顶级</span>':''}</td><td>${isRoot?'顶级':'下'+d+'级'}${o5?' <span class="tag t-gray">超出5级</span>':''}</td><td>${isRoot?'100%':n.share+'%'}</td><td>${f0(n.direct)}</td><td>${f0(n.team)}</td><td>${n.nw.join(' / ')}</td><td>${n.bd[1]} / ${f0(n.bd[3])}</td><td>${f2(n.rc[0])}</td><td>${f2(n.bet)}</td><td>${wl(n.win)}</td><td>${f2(isRoot?n.cm[1]:n.cm)}</td><td>${n.reg}</td><td><button class="btn txt" data-team="${n.id}">团队数据</button>${isRoot?'':`<button class="btn txt" data-chain="${n.id}">代理线</button>`}</td></tr>`);
+    if(exp&&can){const pages=Math.ceil(n.direct/PS);const pg=Math.min(exp.page,pages);
+      for(let i=(pg-1)*PS;i<Math.min(n.direct,pg*PS);i++)row(kidAt(n,i),false);
+      if(pages>1)out.push(`<tr class="more"><td colspan="13" class="l" style="padding-left:${28+d*18}px;color:#303133">${esc(n.id)} 的直属下级共 ${f0(n.direct)} 个 · 第 ${pg} / ${f0(pages)} 页　<button class="btn sm" data-pg2="${n.id}" data-dir="-1" ${pg<=1?'disabled':''}>上一页</button> <button class="btn sm" data-pg2="${n.id}" data-dir="1" ${pg>=pages?'disabled':''}>下一页</button>　跳至 <input class="in" style="width:64px;height:26px" data-jump="${n.id}" placeholder="${pg}"> 页</td></tr>`)}
+  };
+  row({...r0,depth:0},true);return out.join('');
+}
+function bindTree(){
+  const tb=$('trRows');if(!tb)return;
+  tb.innerHTML=treeRows(S.treeRoot);
+  tb.querySelectorAll('[data-tg]').forEach(e=>e.onclick=()=>{const id=e.dataset.tg;S.expanded[id]=S.expanded[id]?null:{page:1};bindTree()});
+  tb.querySelectorAll('[data-pg2]').forEach(e=>e.onclick=()=>{S.expanded[e.dataset.pg2].page+=+e.dataset.dir;bindTree()});
+  tb.querySelectorAll('[data-jump]').forEach(e=>e.onkeydown=ev=>{if(ev.key==='Enter'){const v=parseInt(e.value);if(v>0){S.expanded[e.dataset.jump].page=v;bindTree()}}});
+  bindCommon(tb);
+  $('trGo').onclick=()=>{
+    const id=$('trSearch').value.trim();S.teamSearch=id;if(!id){$('trFound').innerHTML='';return}
+    const target=DEEP_PATH.includes(id)&&id!==DEEP_PATH[0]?id:'100039788';const path=chainOf(target);
+    S.expanded={};path.slice(0,-1).forEach(x=>S.expanded[x]={page:1});S.hl=target;const dep=path.length-1;
+    $('trFound').innerHTML=`<div class="tip">找到会员 <b>${esc(target)}</b>：代理线 ${chainHtml(path,true)} · 位于顶级代理的<b>下${dep}级</b>${dep>LIMIT?'，<span class="red">已超出5级返佣范围，该会员打码的佣金不再分给顶级代理</span>':''}${DEEP_PATH.includes(id)?'':' <span class="mut demo">（演示：未匹配的ID定位到示例会员）</span>'}</div>`;
+    bindTree();
+  };
+}
+/* ---------- team detail modal ---------- */
+function openTeam(id){
+  const a=[...SPECIAL,ORD].find(x=>x.id===id)||{id,direct:8,team:23,nw:[1,3,9],bd:[0,2,6,15],rc:[12500,9,2],wd:[3000,3],bet:86400,win:-2210,cm:[12.5,320.4]};
+  $('mTeamT').textContent=`团队数据详情 · ${id}`;
+  const A0={id,depth:chainOf(id).length-1,direct:Math.max(3,a.direct),team:Math.max(8,a.team)};const d0=kidAt(A0,0);const mem=[0,1,2].map(i=>kidAt(A0,i)).concat([0,1,2,3,4].map(i=>kidAt({...d0,direct:Math.max(5,d0.direct),team:Math.max(8,d0.team)},i)));
+  $('mTeamB').innerHTML=`<div class="bar">${timeBar()}</div>
+  <div class="tip"><span>代理线：</span>${chainHtml(chainOf(id),true)}</div>
+  <div class="cards new">
+   <div class="card"><div class="k">团队人数</div><div class="v">${f0(a.team)}</div><div class="s">直属 ${f0(a.direct)} · 非直属 ${f0(a.team-a.direct)}</div></div>
+   <div class="card"><div class="k">返佣范围内人数 ${q('下1–5级的团队成员人数。超过5级的成员打码，佣金不分给该代理。')}</div><div class="v">${f0(Math.round(a.team*.97))}</div><div class="s">超出5级 ${f0(a.team-Math.round(a.team*.97))} 人</div></div>
+   <div class="card"><div class="k">新增团队人数</div><div class="v">${a.nw[0]}</div><div class="s">今日 · 近7天 ${a.nw[1]} · 近30天 ${a.nw[2]}</div></div>
+   <div class="card"><div class="k">绑定手机人数</div><div class="v">${f0(a.bd[3])}</div><div class="s">累计 · 今日 ${a.bd[0]} · 7天 ${a.bd[1]} · 30天 ${a.bd[2]}</div></div>
+   <div class="card"><div class="k">团队充值</div><div class="v">${f2(a.rc[0])}</div><div class="s">${f0(a.rc[1])} 人 · 首充 ${f0(a.rc[2])} 人</div></div>
+   <div class="card"><div class="k">团队提现</div><div class="v">${f2(a.wd[0])}</div><div class="s">${f0(a.wd[1])} 人</div></div>
+   <div class="card"><div class="k">团队有效投注</div><div class="v">${f2(a.bet)}</div><div class="s">直属 ${f2(a.bet*.32)} · 非直属 ${f2(a.bet*.68)}</div></div>
+   <div class="card"><div class="k">团队输赢</div><div class="v">${wl(a.win)}</div><div class="s">会员视角，负数为会员输</div></div>
+   <div class="card"><div class="k">代理佣金</div><div class="v">${f2(a.cm[0]+a.cm[1])}</div><div class="s">待发 ${f2(a.cm[0])} · 已发 ${f2(a.cm[1])}</div></div>
+  </div>
+  <div class="bar new"><label>会员ID</label><input class="in" placeholder="搜索团队内会员ID"><label>关系</label><select class="sel"><option>全部</option><option>直属</option><option>非直属</option></select><label>是否充值</label><select class="sel"><option>全部</option><option>已充值</option><option>未充值</option></select><label>绑定手机</label><select class="sel"><option>全部</option><option>已绑定</option><option>未绑定</option></select><button class="btn p">查询</button><button class="btn">导出</button></div>
+  <div class="tbl"><table><thead><tr><th>会员ID</th><th>关系</th><th>层级</th><th>上级ID</th><th>注册时间</th><th>绑定手机</th><th>充值金额</th><th>提现金额</th><th>有效投注</th><th>输赢</th><th>产生总佣金 ${q('该会员打码在所选时间内产生的佣金总额（按佣金方案计算），会按级差分给其各级上级。')}</th><th>该代理获得 ${q('上述佣金中分给当前查看代理的金额。')}</th><th>操作</th></tr></thead><tbody>
+  ${mem.slice(0,8).map((m,i)=>{const tot=Math.round(m.bet*.02*100)/100;return `<tr><td>${m.id}</td><td>${i<3?'<span class="tag t-blue">直属</span>':'<span class="tag t-gray">非直属</span>'}</td><td>${i<3?'下1级':'下2级'}</td><td>${esc(PARENT[m.id]||id)}</td><td>${m.reg}</td><td>${i%3?'已绑定':'<span class="mut">未绑定</span>'}</td><td>${f2(m.rc[0])}</td><td>${f2(m.rc[0]*.3)}</td><td>${f2(m.bet)}</td><td>${wl(m.win)}</td><td>${f2(tot)}</td><td>${f2(tot*(i<3?.2:.2))}</td><td><button class="btn txt" data-chain="${m.id}">代理线</button><button class="btn txt" data-srcgo="${m.id}">佣金来源</button></td></tr>`}).join('')}
+  </tbody></table></div><div class="pg"><span>共 ${f0(a.team)} 条</span><span class="b on">1</span><span class="b">2</span><span class="b">…</span><span class="b">20条/页</span></div>`;
+  openM('mTeam');bindCommon($('mTeamB'));
+}
+function openChain(id){
+  const c=chainOf(id);
+  $('mChainB').innerHTML=`<div style="margin-bottom:10px">会员 <b>${esc(id)}</b> 的完整代理线（从顶级代理到该会员）：</div>
+   <div style="display:flex;flex-direction:column;gap:6px">${c.map((x,i)=>`<div style="padding-left:${i*18}px">${i?'└ ':''}<b style="color:${i===c.length-1?'#303133':'#1f6fd1'}">${esc(x)}</b> <span class="mut">${i===0?'顶级代理'+(S.mlSpecial[x]?' · <span class="tag t-sp">特殊代理</span>':''):(i===c.length-1?'当前会员':'第'+(i+1)+'级')}</span></div>`).join('')}</div>
+   <div class="formula">层级 ${c.length} 级 · 顶级代理 ${esc(c[0])}</div>`;
+  openM('mChain');
+}
+function openCalc(i){
+  const r=SRC[i],c=calc(r);const paid=Math.round(c.dist.reduce((a,d)=>a+d.amt,0)*100)/100;
+  $('mCalcB').innerHTML=`<div class="tip"><span>日期 <b>${r.d}</b></span><span>佣金来源（打码会员） <b>${r.src}</b></span><span>代理线 ${chainHtml([...r.chain,r.src],true)}</span><span>状态 <span class="tag ${r.st==='已发放'?'t-ok':r.st==='待发放'?'t-run':'t-sp'}">${r.st}</span></span></div>
+  <div class="step"><span class="n">1</span>按佣金方案计算该会员当日产生的总佣金</div>
+  <div class="tbl"><table><thead><tr><th>游戏平台</th><th>佣金方案</th><th>当日有效投注</th><th>命中档位返点比例 ${q('同一平台按当日有效投注达到的最高档位取返点比例（档位来自【代理费率配置】）。')}</th><th>顶级代理调整 ${q('来自【代理佣金设置】中为该顶级代理单独设置的比例，未设置按 100%。')}</th><th>实际返点比例</th><th>产生佣金</th></tr></thead><tbody>
+  ${c.rows.map(x=>`<tr><td>${x.p}</td><td>${esc(x.s)}</td><td>${f2(x.b)}</td><td>${(x.rate*100).toFixed(2)}%</td><td>${x.adj===100?'<span class="mut">100%</span>':'<b>'+x.adj+'%</b>'}</td><td>${(x.real*100).toFixed(2)}%</td><td>${f2(x.c)}</td></tr>`).join('')}
+  <tr><td colspan="2"><b>合计</b></td><td><b>${f2(c.bet)}</b></td><td colspan="3"></td><td><b class="red">${f2(c.total)}</b></td></tr></tbody></table></div>
+  <div class="formula">产生佣金 = 有效投注 × 档位返点比例 × 顶级代理调整比例</div>
+  <div class="step"><span class="n">2</span>从直属上级开始逐级往上分配（每级拿剩余佣金 × 自己的分成比例；最多分 5 级，最上面一级拿剩余全部）</div>
+  <div class="tbl"><table><thead><tr><th>分配顺序</th><th>获佣代理</th><th>与来源关系</th><th>分成比例 ${q('上级为其设置的游戏佣金分成比例。顶级代理拿剩余全部。')}</th><th>本级可分佣金 ${q('分到这一级时还剩下的佣金。第1级为总佣金。')}</th><th>本级实得</th><th>分后剩余</th></tr></thead><tbody>
+  ${c.dist.map((d,i)=>d.out?`<tr style="color:#8c9097;background:#fafafa"><td>—</td><td>${d.id}${d.isTop?' <span class="tag t-gray">顶级</span>':''}</td><td>${d.rel}</td><td>${d.isTop?'剩余':d.share+'%'}</td><td colspan="3">超出5级返佣范围，不参与分配</td></tr>`:`<tr><td>第 ${i+1} 级</td><td>${d.id}${d.isTop?' <span class="tag t-sp">顶级</span>':''}</td><td>${d.rel}</td><td>${d.takeAll?(d.isTop?'顶级，拿剩余全部':'第5级，拿剩余全部'):d.share+'%'}</td><td>${f2(d.base)}</td><td><b>${f2(d.amt)}</b></td><td>${f2(d.after)}</td></tr>`).join('')}
+  <tr><td colspan="5"><b>代理合计实得</b></td><td><b class="red">${f2(paid)}</b></td><td></td></tr></tbody></table></div>
+  <div class="formula">${(()=>{const a=c.dist.filter(d=>!d.out);return a.map(d=>d.takeAll?`${d.id}（${d.isTop?'顶级代理':'往上第5级'}）拿剩余全部 ${f2(d.amt)}`:`${d.id} 拿 ${f2(d.base)} × ${d.share}% = ${f2(d.amt)}`).join('；<br>')})()}${c.dist.some(d=>d.out)?'；<br>再往上的代理超出5级，不参与分配':''}</div>`;
+  openM('mCalc');
+}
+/* ---------- 佣金来源 page ---------- */
+function srcPage(scope){
+  const list=SRC.filter(r=>(!S.srcQ||r.src===S.srcQ)&&(!S.srcAgent||r.chain.includes(S.srcAgent)));
+  return `<div class="bar">${timeBar()}${scope==='m'?'<label>商户</label>'+merSel():''}<label>佣金来源ID ${q('打码产生佣金的会员ID')}</label><input class="in" id="sQ" value="${esc(S.srcQ)}" placeholder="打码会员ID"><label>获佣代理ID ${q('查看某个代理获得的佣金分别来自哪些会员')}</label><input class="in" id="sA" value="${esc(S.srcAgent)}" placeholder="代理ID"><label>状态</label><select class="sel"><option>全部</option><option>待发放</option><option>已发放</option><option>发放失败</option></select><button class="btn p" id="sGo">查询</button><button class="btn" id="sRst">重置</button><button class="btn">导出</button></div>
+  <div class="tbl new"><table><thead><tr><th>日期</th><th>佣金来源ID<small>打码会员</small></th><th>代理线</th><th>当日有效投注</th><th>涉及平台</th><th>产生总佣金</th><th>参与分配层级 ${q('最多分给打码会员往上5级的代理')}</th>${S.srcAgent?'<th>该代理实得</th>':''}<th>状态</th><th>操作</th></tr></thead><tbody>
+  ${list.length?list.map(r=>{const c=calc(r),i=SRC.indexOf(r);const mine=S.srcAgent?c.dist.find(d=>d.id===S.srcAgent):null;return `<tr><td>${r.d}</td><td>${r.src}</td><td class="l">${chainHtml([...r.chain,r.src],true)}</td><td>${f2(c.bet)}</td><td>${r.bets.map(b=>b[0]).join('、')}</td><td><b class="red">${f2(c.total)}</b></td><td>${c.dist.filter(d=>!d.out).length} 级${c.dist.some(d=>d.out)?' <span class="tag t-gray">超出5级</span>':''}</td>${S.srcAgent?`<td>${mine?(mine.out?'<span class="mut">0.00（超出5级）</span>':f2(mine.amt)):'-'}</td>`:''}<td><span class="tag ${r.st==='已发放'?'t-ok':r.st==='待发放'?'t-run':'t-sp'}">${r.st}</span></td><td><button class="btn p sm" data-calc="${i}">计算明细</button></td></tr>`}).join(''):'<tr><td class="empty" colspan="10">暂无数据</td></tr>'}
+  </tbody></table></div><div class="pg"><span>共 ${list.length} 条</span><span class="b on">1</span></div>`;
+}
+function bindSrc(){
+  if(!$('sGo'))return;
+  $('sGo').onclick=()=>{S.srcQ=$('sQ').value.trim();S.srcAgent=$('sA').value.trim();go()};
+  $('sRst').onclick=()=>{S.srcQ='';S.srcAgent='';go()};
+}
+/* ---------- daily ---------- */
+function dailyPage(scope){
+  const r=rnd(42);const days=[...Array(10)].map((_,i)=>{const d=new Date(2026,10,30-i);return{d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,nw:Math.round(30+r()*40),bd:Math.round(15+r()*25),rcn:Math.round(15+r()*30),fc:Math.round(3+r()*8),rc:Math.round(4000+r()*9000),wd:Math.round(1000+r()*3000),bet:Math.round(30000+r()*50000),win:Math.round((r()-.6)*6000)}});
+  const sum=k=>days.reduce((a,x)=>a+x[k],0);
+  return `<div class="bar">${timeBar()}${scope==='m'?'<label>商户</label>'+merSel()+'<label>代理ID</label><input class="in" value="100039429" placeholder="必填，输入代理ID">':'<label>数据范围</label><select class="sel"><option>整个团队</option><option>直属下级</option><option>指定下级代理</option></select><input class="in" placeholder="下级代理ID（选填）">'}<button class="btn p">查询</button><button class="btn">导出</button></div>
+  <div class="tip new"><span>代理 <b>100039429</b>（推广王）团队每日汇总</span><span class="mut">代理线 ${chainHtml(['100039429'],true)}</span></div>
+  <div class="tbl new"><table><thead><tr><th>日期</th><th>新增团队人数</th><th>绑定手机人数</th><th>充值人数</th><th>首充人数</th><th>充值金额</th><th>提现金额</th><th>充提差 ${q('充值金额 − 提现金额')}</th><th>团队有效投注</th><th>团队输赢</th><th>团队产生总佣金 ${q('团队成员当日打码按佣金方案产生的佣金合计')}</th><th>该代理获得佣金</th><th>操作</th></tr></thead><tbody>
+  <tr style="font-weight:700;background:#f5f7fa"><td>合计</td><td>${sum('nw')}</td><td>${sum('bd')}</td><td>${sum('rcn')}</td><td>${sum('fc')}</td><td>${f2(sum('rc'))}</td><td>${f2(sum('wd'))}</td><td>${f2(sum('rc')-sum('wd'))}</td><td>${f2(sum('bet'))}</td><td>${wl(sum('win'))}</td><td>${f2(sum('bet')*.021)}</td><td>${f2(sum('bet')*.021*.2)}</td><td></td></tr>
+  ${days.map(x=>`<tr><td>${x.d}</td><td>${x.nw}</td><td>${x.bd}</td><td>${x.rcn}</td><td>${x.fc}</td><td>${f2(x.rc)}</td><td>${f2(x.wd)}</td><td>${f2(x.rc-x.wd)}</td><td>${f2(x.bet)}</td><td>${wl(x.win)}</td><td>${f2(x.bet*.021)}</td><td>${f2(x.bet*.021*.2)}</td><td><button class="btn txt" data-srcday="1">佣金来源</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+/* ================= 商户后台 ================= */
+function renderM(){
+  const pages=ENDS.m.pages;
+  let body='';
+  if(PAGE==='members')body=membersPage();
+  if(PAGE==='top')body=topPage();
+  if(PAGE==='query')body=queryPage();
+  if(PAGE==='daily')body=dailyPage('m');
+  if(PAGE==='src')body=srcPage('m');
+  $('stage').innerHTML=shell({logo:'播放器-代理后台',groups:[{t:'会员管理',items:[['members','会员列表']]},{t:'代理系统',items:[['_r','代理费率配置'],['_s','代理佣金设置'],['top','顶级代理','改'],['query','代理查询','改'],['daily','每日数据','改'],['src','佣金来源','改']]}],
+   nav:'<span>☰</span><span>余额 <span class="red">299,137.14</span></span><span class="pill">人工存款</span><span class="pill">会员出款</span><span class="pill">免提直充</span><span style="flex:1"></span><span class="red">到期时间: 2030-12-27</span><span>ben</span>',
+   crumb:`首页 / ${PAGE==='members'?'会员管理':'代理系统'} / ${pages[PAGE]}`,body});
+  if(PAGE==='top')bindTop();
+  if(PAGE==='query')bindQuery();
+  if(PAGE==='members')bindMembers();
+  bindSrc();
+}
+function topPage(){
+  const sp=S.topSearch||S.onlySp===false?[]:SPECIAL.filter(x=>S.mlSpecial[x.id]);
+  const found=S.topSearch?[...SPECIAL,ORD].filter(x=>x.id===S.topSearch):[];
+  const notTop=S.topSearch&&!found.length;
+  const list=S.topSearch?found:sp;
+  const view=S.tree?`<div class="bar"><button class="btn" id="backTop">‹ 返回顶级代理列表</button><b>顶级代理 ${esc(S.treeRoot)} 的团队成员</b></div>${treeHtml(S.treeRoot)}`:
+  `<div class="bar">${timeBar()}<label>商户</label>${merSel()}<label class="new" style="font-weight:400;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="tOnly" ${S.onlySp!==false?'checked':''}> 只看特殊代理 ${q('勾选时只列出被设为特殊代理的顶级代理；取消勾选时需输入会员ID查询普通顶级代理。')}</label><label>会员ID</label><input class="in" id="tId" value="${esc(S.topSearch)}" placeholder="查询普通顶级代理须输入ID"><button class="btn p" id="tGo">查询</button><button class="btn" id="tRst">重置</button><button class="btn">导出</button></div>
+  <div class="tip new"><span class="mk" style="margin:0">1</span>${S.topSearch?(notTop?`会员 <b>${esc(S.topSearch)}</b> 不是顶级代理，其代理线为 ${chainHtml(chainOf(S.topSearch),true)}，可到【代理查询】查看`:`按会员ID查询结果`):(S.onlySp===false?'请输入会员ID查询顶级代理':'默认只列出已标记为<b>特殊代理</b>的顶级代理；普通顶级代理（所有无上级的会员）请输入会员ID查询。')}</div>
+  <div class="tbl"><table><thead>${AG_HEAD('顶级代理ID')}<th>代理后台 <span class="mk">5</span></th><th>注册时间</th><th>操作</th></tr></thead><tbody>
+  ${list.length?list.map(a=>`<tr><td>${a.id}<br>${S.mlSpecial[a.id]?'<span class="tag t-sp">特殊代理</span>':'<span class="tag t-gray">普通</span>'}</td>${agCells(a)}<td>${S.acc[a.id]?.on?'<span class="tag t-ok">已开通</span>':'<span class="tag t-gray">未开通</span>'}</td><td>${a.reg}</td><td><button class="btn p sm" data-tree="${a.id}">团队成员</button> <button class="btn p sm" data-team="${a.id}">团队数据</button><br><button class="btn txt" data-srcagent="${a.id}">佣金来源</button><button class="btn txt" data-acc="${a.id}">代理后台账号</button></td></tr>`).join(''):`<tr><td class="empty" colspan="13">${notTop?'无顶级代理数据':S.onlySp===false?'请输入会员ID查询':'暂无特殊代理，可在【会员列表】中将顶级代理设为特殊代理'}</td></tr>`}
+  </tbody></table></div><div class="pg"><span>共 ${list.length} 条</span><span class="b on">1</span></div>`;
+  return view;
+}
+function bindTop(){
+  if(S.tree){$('backTop').onclick=()=>{S.tree=0;go()};bindTree();return}
+  $('tGo').onclick=()=>{S.topSearch=$('tId').value.trim();go()};
+  $('tOnly').onchange=()=>{S.onlySp=$('tOnly').checked;go()};
+  $('tRst').onclick=()=>{S.topSearch='';go()};
+}
+function queryPage(){
+  const id=S.qId??'100039601';
+  const c=chainOf(id);
+  const a={id,direct:12,team:41,nw:[1,6,18],bd:[0,4,11,29],rc:[23600,31,4],wd:[6200,9],bet:186200,win:-8850,cm:[42.6,960.3]};
+  return `<div class="bar">${timeBar()}<label>商户</label>${merSel()}<label>会员ID</label><input class="in" id="qId" value="${esc(id)}" placeholder="必填"><label>上级ID</label><input class="in" placeholder="选填"><button class="btn p" id="qGo">查询</button><button class="btn">重置</button></div>
+  ${id?`<div class="tip new"><span class="mk" style="margin:0">2</span><span>代理线：</span>${chainHtml(c,true)}<span class="mut">点击任一上级可直接切换查询该代理</span></div>
+  <div class="tbl"><table><thead>${AG_HEAD('会员ID')}<th>上级ID</th><th>层级</th><th>分成比例</th><th>操作</th></tr></thead><tbody>
+  <tr><td>${esc(id)}</td>${agCells(a)}<td>${esc(c[c.length-2]||'-')}</td><td>${['一级','二级','三级','四级','五级'][c.length-1]||c.length+'级'}</td><td>${c.length>1?'60%':'100%'}</td><td><button class="btn p sm" data-team="${esc(id)}">团队数据</button> <button class="btn p sm" id="qTree">团队成员</button><br><button class="btn txt" data-srcagent="${esc(id)}">佣金来源</button></td></tr></tbody></table></div>`:'<div class="ph">请输入会员ID查询</div>'}`;
+}
+function bindQuery(){
+  $('qGo').onclick=()=>{S.qId=$('qId').value.trim();go()};
+  document.querySelectorAll('#pbody .chain b[data-chain]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.qId=b.dataset.chain;go()});
+  if($('qTree'))$('qTree').onclick=()=>{PAGE='top';S.tree=1;S.treeRoot='100039429';S.expanded={'100039429':{page:1}};go()};
+}
+const MERS=['test渠道','金沙娱乐','威尼斯人','皇冠体育','星辰传媒','永利国际'];
+const merSel=(all)=>`<select class="sel">${all?'<option>全部商户</option>':''}${MERS.map(m=>`<option>${m}</option>`).join('')}</select>`;
+const MEM=[
+ {id:'100039429',nick:'推广王',ch:'官方渠道',real:'王强',ph:'138****2211',bind:'2026-03-30 11:30',invite:'tgw88',team:12480,bal:'8,980.11',lv:'总充值10000以上会员可见',rcLv:5,rc:'186,520',tr:'+3,000',wd:'52,300',loss:'134,220',tip:'1,200 / 3,500',remark:'抖音推广团队负责人',st:'启用',lip:'45.32.118.6 新加坡',lt:'2026-11-30 21:40:12',act:'2026-11-30',rip:'45.32.118.6 新加坡',rt:'2026-03-30 11:28:35',dev:'9a1c22e0-77b1-4c0e-9f0e-1b2c3d4e5f60'},
+ {id:'100039500',nick:'阿杰推广',ch:'抖音推广',real:'李杰',ph:'139****8890',bind:'2026-04-02 10:15',invite:'aj520',team:5120,bal:'1,206.50',lv:'总充值2000-9999可见',rcLv:3,rc:'9,800',tr:'',wd:'2,100',loss:'7,700',tip:'300 / 600',remark:'',st:'启用',lip:'103.97.2.10 中国香港',lt:'2026-11-30 19:02:44',act:'2026-11-30',rip:'103.97.2.10 中国香港',rt:'2026-04-02 10:11:09',dev:'b2c3d4e5-1111-2222-3333-444455556666'},
+ {id:'100039601',nick:'小鱼',ch:'抖音推广',real:'',ph:'',bind:'',invite:'xy001',team:1380,bal:'56.20',lv:'默认层级 0-500可见',rcLv:1,rc:'2,300',tr:'',wd:'0',loss:'2,300',tip:'0 / 120',remark:'',st:'启用',lip:'114.114.114.114 中国',lt:'2026-11-29 22:18:09',act:'2026-11-29',rip:'114.114.114.114 中国',rt:'2026-04-15 09:10:22',dev:'c9d8e7f6-aaaa-bbbb-cccc-ddddeeeeffff'},
+ {id:'100039788',nick:'追风筝的人',ch:'官方渠道',real:'',ph:'137****0520',bind:'2026-06-11 08:22',invite:'zf788',team:0,bal:'12.00',lv:'默认层级 0-500可见',rcLv:0,rc:'500',tr:'',wd:'0',loss:'500',tip:'0 / 0',remark:'',st:'启用',lip:'27.38.4.21 中国',lt:'2026-11-28 13:01:55',act:'2026-11-28',rip:'27.38.4.21 中国',rt:'2026-06-11 08:20:31',dev:'1f2e3d4c-5b6a-7980-1234-56789abcdef0'},
+ {id:'110783944',nick:'停走zmLJ',ch:'官方渠道',real:'',ph:'',bind:'',invite:'zmLJ9',team:5,bal:'1,111.00',lv:'默认层级 0-500可见',rcLv:0,rc:'1,111',tr:'',wd:'0',loss:'1,111',tip:'0 / 111',remark:'',st:'启用',lip:'47.86.106.73 美国',lt:'2026-11-30 14:17:30',act:'2026-11-30',rip:'47.86.106.73 美国',rt:'2026-10-21 16:02:11',dev:'ad5c7a14-2e54-4f71-af20-372e89c6da18'}];
+const AV=['#4096ff','#13c2c2','#fa8c16','#722ed1','#52c41a'];
+function teamCell(m){
+  const c=chainOf(m.id);const top=c.length===1;
+  if(top)return `<div><span class="tag t-blue">顶级代理</span>${S.mlSpecial[m.id]?' <span class="tag t-sp">特殊代理</span>':''}</div><div><span class="mut">团队</span> ${f0(m.team)} 人</div><div><span class="mut">邀请码</span> ${m.invite}</div>`;
+  return `<div><span class="mut">直属上级</span> <b class="lnk" data-chain="${m.id}">${c[c.length-2]}</b></div><div><span class="mut">顶级代理</span> ${c[0]}</div><div><span class="mut">层级</span> 第${c.length}级 · <span class="mut">团队</span> ${f0(m.team)} 人</div><div><span class="mut">邀请码</span> ${m.invite} · <button class="btn txt" data-chain="${m.id}">查看完整代理线</button></div>`;
+}
+function membersPage(){
+  return `<div class="mlf">
+   <div><label>渠道商</label><select class="in"><option>全部</option><option>官方渠道</option><option>抖音推广</option></select></div>
+   <div><label>用户ID</label><input class="in" placeholder="请输入用户ID"></div>
+   <div><label>真实姓名</label><input class="in" placeholder="请输入真实姓名"></div>
+   <div><label>手机号码</label><input class="in" placeholder="请输入手机号码"></div>
+   <div><label>直属上级ID</label><input class="in" placeholder="请输入直属上级ID"></div>
+   <div class="new"><label>代理线 ${q('输入任意一个代理的会员ID，查出他整条线下所有层级的会员。')}</label><input class="in" placeholder="代理ID"></div>
+   <div class="new"><label>代理标签 ${q('顶级代理：没有上级的会员。特殊代理：被设为特殊代理的顶级代理。')}</label><select class="in"><option>全部</option><option>顶级代理</option><option>特殊代理</option><option>非顶级代理</option></select></div>
+   <div><label>是否充值</label><select class="in"><option>全部</option><option>已充值</option><option>未充值</option></select></div>
+   <div><label>绑定手机</label><select class="in"><option>全部</option><option>已绑定</option><option>未绑定</option></select></div>
+   <div><label>层级</label><select class="in"><option>全部</option><option>默认层级 0-500可见</option><option>总充值500-2000可见</option></select></div>
+   <div><label>设备来源</label><select class="in"><option>全部</option><option>iOS</option><option>Android</option><option>H5</option></select></div>
+   <div><label>注册设备码</label><input class="in" placeholder="请输入注册设备码"></div>
+   <div class="s2"><select class="in" style="width:100px;flex:none"><option>登录IP</option><option>注册IP</option></select><input class="in" placeholder="请输入IP"></div>
+   <div class="s2"><select class="in" style="width:100px;flex:none"><option>注册日期</option><option>登录日期</option></select><input class="in" value="2026-04-01 00:00:00 至 2026-11-30 23:59:59"></div>
+   <div><label>排序</label><select class="in"><option>注册时间倒序</option><option>注册时间正序</option><option>登录时间倒序</option><option>登录时间正序</option><option>活跃日期倒序</option><option>活跃日期正序</option></select></div>
+   <div style="justify-content:flex-end"><button class="btn p">查询</button><button class="btn">重置</button></div></div>
+  <div class="bar" style="justify-content:space-between"><div><b style="font-size:15px">会员列表</b> <span class="mut" style="font-size:12px">已选 <b id="mlChk">0</b> 项</span></div><div style="display:flex;gap:8px"><button class="btn d" data-same>批量禁用</button><button class="btn" style="background:#722ed1;color:#fff;border-color:#722ed1" data-same>批量解锁IM账号</button><button class="btn" style="background:#00b42a;color:#fff;border-color:#00b42a" data-same>导出会员列表</button><button class="btn p">↻</button></div></div>
+  <div class="tbl"><table style="min-width:1700px"><thead><tr><th><input type="checkbox" id="mlAll"></th><th>渠道商</th><th>会员信息</th><th>姓名 / 手机号</th><th class="new">团队 / 代理信息 <span class="mk">4</span></th><th>资产</th><th>金流 ${q('同现网：充值（含划转）、提现、客损＝充值−提现、打赏 / 消费。')}</th><th>备注</th><th>状态</th><th>登录信息</th><th>注册信息</th><th>操作</th></tr></thead><tbody>
+  ${MEM.map((m,i)=>{const top=chainOf(m.id).length===1;return `<tr><td><input type="checkbox" class="mlc"></td><td>${m.ch}</td>
+   <td class="l"><div style="display:flex;gap:8px"><span class="avt" style="background:${AV[i%5]}">${esc(m.nick[0])}</span><div>${esc(m.nick)}<div class="mut">ID ${m.id}</div><span class="tag t-blue">${m.lv}</span></div></div></td>
+   <td class="l">${m.real||'<span class="mut">未填写</span>'}<div class="mut">${m.ph||'未绑定'}</div>${m.bind?`<div class="mut">绑定于 ${m.bind}</div>`:''}</td>
+   <td class="l kv">${teamCell(m)}</td>
+   <td style="text-align:right"><b>${m.bal}</b><div class="mut">充值等级 ${m.rcLv}</div></td>
+   <td class="l kv"><div><span class="mut">充值</span> ${m.rc} ${m.tr?`<i class="org" style="font-style:normal">${m.tr} 划转</i>`:''}</div><div><span class="mut">提现</span> ${m.wd}</div><div><span class="mut">客损</span> ${m.loss}</div><div><span class="mut">打赏 / 消费</span> ${m.tip}</div></td>
+   <td class="l" style="white-space:normal;min-width:120px">${esc(m.remark)}</td><td><span class="grn">● ${m.st}</span></td>
+   <td class="l">${m.lip}<div class="mut">登录 ${m.lt}</div><div class="mut">活跃 ${m.act}</div></td>
+   <td class="l">${m.rip}<div class="mut">注册 ${m.rt}</div><div class="mut" style="max-width:160px;overflow:hidden;text-overflow:ellipsis">${m.dev}</div></td>
+   <td><div class="ops" style="flex-wrap:nowrap"><button class="btn p sm" data-detail="${m.id}">详情</button><span class="drop" data-drop><button class="btn sm" style="background:#4e5969;color:#fff;border-color:#4e5969">更多 ▾</button><div class="menu mg">
+     <div class="b1" data-same>编辑备注</div><div class="b1" data-same>改手机</div><div class="b1" data-same>改密码</div><div class="b1" data-same>更新用户</div><div class="b2" data-same>游戏场馆</div><div class="b2" data-same>解锁IM</div>
+     <div class="b2 new ${top?'':'dis'}" data-acc="${top?m.id:''}" title="${top?'':'仅顶级代理可开通'}">代理后台</div><div class="b3 new ${top?'':'dis'}" data-sp="${top?m.id:''}" title="${top?'':'仅顶级代理可设置'}">${S.mlSpecial[m.id]?'取消特殊代理':'设为特殊代理'}</div>
+     <div class="b3" data-same>对冲查询</div><div class="b4" data-same>风控查询</div><div class="b5" data-same>更新日志</div></div></span></div></td></tr>`}).join('')}
+  <tr style="background:#fffaf0;font-weight:700"><td colspan="5" style="text-align:right">小计</td><td style="text-align:right">11,355.81</td><td class="l kv"><div><span class="mut">充值</span> 200,231 <i class="org" style="font-style:normal">+3,000 划转</i></div><div><span class="mut">提现</span> 54,400</div><div><span class="mut">客损</span> 145,831</div><div><span class="mut">打赏 / 消费</span> 1,500 / 4,331</div></td><td colspan="5"></td></tr>
+  </tbody></table></div><div class="pg"><span>共 ${MEM.length} 条</span><span class="b">50 条/页</span><span class="b on">1</span></div>`;
+}
+function bindMembers(){
+  const all=$('mlAll');if(all)all.onchange=()=>{document.querySelectorAll('.mlc').forEach(c=>c.checked=all.checked);$('mlChk').textContent=document.querySelectorAll('.mlc:checked').length};
+  document.querySelectorAll('.mlc').forEach(c=>c.onchange=()=>$('mlChk').textContent=document.querySelectorAll('.mlc:checked').length);
+  document.querySelectorAll('#pbody [data-sp]').forEach(e=>e.onclick=()=>{const id=e.dataset.sp;if(!id)return;const on=S.mlSpecial[id];
+    $('mSpT').textContent=on?'取消特殊代理':'设为特殊代理';
+    $('mSpB').innerHTML=on?`确定取消会员 <b>${id}</b> 的特殊代理标签？取消后该代理不再默认出现在【顶级代理】列表中，仍可通过会员ID查询；已开通的代理后台不受影响。`:`确定将顶级代理 <b>${id}</b> 设为<b>特殊代理</b>？设置后该代理会默认出现在【顶级代理】列表中。<div class="fr" style="margin-top:12px"><span>备注 ${q('选填，方便后台人员识别，如：抖音推广团队')}</span><input class="in" placeholder="选填"></div>`;
+    $('mSpOk').onclick=()=>{S.mlSpecial[id]=on?0:1;$('mSp').classList.remove('on');toast(on?'已取消特殊代理':'已设为特殊代理');go()};openM('mSp')});
+  document.querySelectorAll('#pbody [data-detail]').forEach(e=>e.onclick=()=>{const m=MEM.find(x=>x.id===e.dataset.detail);const c=chainOf(m.id);
+    const it=(k,v,full)=>`<div class="dti${full?' full':''}"><span>${k}</span><div>${v}</div></div>`;
+    $('mDetailB').innerHTML=`<div class="dtg">${it('用户ID',m.id)}${it('用户昵称',esc(m.nick))}${it('真实姓名',m.real||'-')}${it('直属上级',c.length>1?c[c.length-2]:'无（顶级代理）')}${it('手机号',m.ph||'未绑定')}${it('用户层级',m.lv)}${it('余额',m.bal)}${it('账号状态','<span class="grn">● '+m.st+'</span>')}${it('充值等级',m.rcLv)}
+      <div class="dti full new"><span>代理线 <span class="mk">4</span></span><div>${chainHtml(c,true)}　<span class="mut">第${c.length}级 · 团队 ${f0(m.team)} 人${S.mlSpecial[c[0]]?' · 顶级为特殊代理':''}</span></div></div>
+      ${it('备注',esc(m.remark)||'-',1)}${it('注册设备码',m.dev,1)}</div>
+      <div class="ph" style="height:120px;margin-top:12px">今日 / 昨日 / 本月 / 上月 统计（同现网）</div>`;
+    openM('mDetail');bindCommon($('mDetailB'))});
+}
+
+/* ---------- 代理后台账号 dialog ---------- */
+function openAcc(id){
+  const a=S.acc[id]||{name:'',on:0,ip:'',st:1};S.acc[id]=a;
+  const src='agent-src.pfplay.net';
+  const draw=()=>{
+   $('mAccB').innerHTML=`<div class="fr"><span>会员ID</span><div>${id} <span class="tag t-blue">顶级代理</span></div></div>
+   <div class="fr"><span>商户编码 ${q('平台为每个商户生成的唯一编码，代理登录代理后台时需要填写。')}</span><div><b>A7K9Q2</b> <button class="btn txt" data-copy>复制</button></div></div>
+   <div class="fr"><span>是否开通</span><div><span class="sw ${a.on?'on':''}" id="aSw"><b></b>${a.on?'已开通':'未开通'}</span></div></div>
+   ${a.on?`<div class="fr"><span><i>*</i>登录账号 ${q('代理登录代理后台的账号。本商户内不能重复，不同商户之间可以重复。开通后不可修改。')}</span><input class="in" id="aName" value="${esc(a.name)}" placeholder="4-16位字母或数字" ${a.saved?'disabled':''}></div>
+   <div class="fr"><span>账号状态</span><div><label><input type="radio" name="ast" ${a.st?'checked':''}> 启用</label>　<label><input type="radio" name="ast" ${a.st?'':'checked'}> 禁用</label></div></div>
+   <div class="fr"><span>IP白名单 ${q('开启后只有名单内的IP才能访问和登录该代理后台账号，多个IP用换行分隔。建议开启，降低账号被盗用的风险。')}</span><div><span class="sw ${a.ipOn!==0?'on':''}" id="aIpSw"><b></b>${a.ipOn!==0?'已开启':'未开启'}</span><textarea class="in" style="margin-top:6px" placeholder="每行一个IP">${esc(a.ip)}</textarea></div></div>
+   <div class="fr"><span>代理后台地址</span><div><b>https://${src}</b> <button class="btn txt" data-copy>复制</button></div></div>
+   <div class="warnbox" style="margin:-4px 0 14px 130px">为了您的风控安全，建议商户自行解析域名cname 至源站域名，使用自定义的域名提供给代理，起到与其他商户的风险隔离</div>
+   ${a.saved?'<div class="fr"><span>登录密码</span><div><button class="btn w sm" id="aReset">重置密码</button> <span class="mut" style="font-size:12px">重置后生成新密码，仅显示一次</span></div></div>':''}
+   <div class="fr"><span><i>*</i>谷歌验证码</span><input class="in" placeholder="请输入谷歌验证码"></div>`:''}`;
+   $('mAccF').innerHTML=`<button class="btn" data-close>取消</button><button class="btn p" id="aOk">${a.saved?'保存':'开通'}</button>`;
+   $('aSw').onclick=()=>{a.on=a.on?0:1;draw()};
+   if($('aIpSw'))$('aIpSw').onclick=()=>{a.ipOn=a.ipOn===0?1:0;draw()};
+   if($('aReset'))$('aReset').onclick=()=>toast('已重置，新密码：Kx82#mPq（仅显示一次）');
+   $('aOk').onclick=()=>{if(a.on&&$('aName')&&!$('aName').value.trim()){toast('请填写登录账号');return}
+     if(a.on&&!a.saved){a.name=$('aName').value.trim();a.saved=1;$('mAccB').innerHTML=`<div class="tip" style="display:block;line-height:2">开通成功<br>商户编码：<b>A7K9Q2</b><br>登录账号：<b>${esc(a.name)}</b><br>初始密码：<b>Tg#5820kq</b> <span class="red">请妥善保管，关闭后不可再次查看</span><br>代理后台地址：<b>https://${src}</b></div>`;$('mAccF').innerHTML='<button class="btn p" data-close>我知道了</button>';bindClose();go2()}else{$('mAcc').classList.remove('on');toast('保存成功');go()}};
+   bindClose();bindCopy();
+  };
+  const go2=()=>{};
+  a.saved=a.saved??(a.on?1:0);draw();openM('mAcc');
+}
+
+/* ================= 代理后台（新） ================= */
+function renderA(){
+  if(!S.agentLogged||PAGE==='login'){PAGE='login';
+    $('stage').innerHTML=`<div class="login"><div class="lbox new"><h2>代理后台</h2><div class="mut" style="margin-bottom:18px;font-size:13px">请输入商户提供的商户编码与账号登录</div>
+    <div class="fr"><span>商户编码 ${q('6位字母+数字，由你所在的商户提供')}</span><input class="in" id="lc" placeholder="6位商户编码" maxlength="6" value="A7K9Q2"></div>
+    <div class="fr"><span>账号</span><input class="in" id="lu" placeholder="请输入账号" value="tgw888"></div>
+    <div class="fr"><span>密码</span><input class="in" type="password" id="lp" placeholder="请输入密码" value="********"></div>
+    <div class="err" id="le"></div>
+    <button class="btn p" style="width:100%;justify-content:center;height:38px" id="lgo">登 录</button>
+    <div class="mut demo" style="font-size:12px;margin-top:12px;line-height:1.7">演示：商户编码改成其他值可看到错误提示；输入 <b>BADIP1</b> 可看到IP不在白名单的提示。</div></div></div>`;
+    $('lgo').onclick=()=>{const c=$('lc').value.trim().toUpperCase();
+      if(c==='BADIP1'){$('le').textContent='当前IP（203.0.113.9）不在白名单内，请联系商户添加';return}
+      if(c!=='A7K9Q2'){$('le').textContent='商户编码、账号或密码错误';return}
+      S.agentLogged=1;PAGE='dash';go()};
+    return;
+  }
+  let body='';
+  if(PAGE==='dash')body=agentDash();
+  if(PAGE==='team')body=treeHtml('100039429');
+  if(PAGE==='recharge')body=recPage();
+  if(PAGE==='game')body=gamePage();
+  if(PAGE==='daily')body=dailyPage('a');
+  if(PAGE==='src')body=srcPage('a');
+  if(PAGE==='sec')body=secPage();
+  if(PAGE==='withdraw')body=wdPage();
+  if(PAGE==='gamerep')body=gameRepPage();
+  if(PAGE==='promo')body=promoPage();
+  if(PAGE==='consume')body=consumePage();
+  $('stage').innerHTML=shell({dark:1,logo:'代理后台',groups:[{t:'数据',items:[['dash','首页·数据汇总'],['daily','每日数据'],['gamerep','游戏报表','新']]},{t:'团队',items:[['team','团队成员'],['recharge','充值记录'],['withdraw','提现记录','新'],['game','游戏记录'],['promo','优惠记录','新'],['consume','消费记录','新']]},{t:'佣金',items:[['src','佣金来源']]},{t:'设置',items:[['sec','账号安全']]}],
+    nav:'<span>☰</span><span>商户：test渠道</span><span class="mut">顶级代理 100039429（推广王）</span><span style="flex:1"></span><span>tgw888</span><button class="btn sm" id="logout">退出</button>',
+    crumb:`代理后台 / ${ENDS.a.pages[PAGE]}`,body}).replace('id="adm"','id="adm"');
+  $('logout').onclick=()=>{S.agentLogged=0;PAGE='login';go()};
+  if(PAGE==='team')bindTree();bindSrc();
+}
+function agentDash(){
+  const a=SPECIAL[0];
+  const blk=(t,d,w,m,tot)=>`<tr><td class="l"><b>${t}</b></td><td>${d}</td><td>${w}</td><td>${m}</td><td>${tot}</td></tr>`;
+  return `<div class="cards new">
+   <div class="card"><div class="k">团队人数</div><div class="v">${f0(a.team)}</div><div class="s">直属 ${f0(a.direct)} · 非直属 ${f0(a.team-a.direct)}</div></div>
+   <div class="card"><div class="k">今日新增</div><div class="v">${a.nw[0]}</div><div class="s">近7天 ${a.nw[1]} · 近30天 ${a.nw[2]}</div></div>
+   <div class="card"><div class="k">今日充值</div><div class="v">${f2(6880)}</div><div class="s">42 人 · 首充 6 人</div></div>
+   <div class="card"><div class="k">今日团队有效投注</div><div class="v">${f2(41200)}</div><div class="s">团队输赢 ${wl(1260)}</div></div>
+   <div class="card"><div class="k">我的佣金</div><div class="v">${f2(a.cm[0])}</div><div class="s">待发放 · 累计已发 ${f2(a.cm[1])}</div></div>
+  </div>
+  <div class="tbl new"><table><thead><tr><th>团队数据汇总</th><th>今日</th><th>近7天</th><th>近30天</th><th>累计</th></tr></thead><tbody>
+   ${blk('新增团队人数',a.nw[0],a.nw[1],a.nw[2],f0(a.team))}
+   ${blk('绑定手机人数',a.bd[0],a.bd[1],a.bd[2],f0(a.bd[3]))}
+   ${blk('充值人数 / 首充人数','42 / 6','236 / 41','642 / 96','1,830 / 1,120')}
+   ${blk('充值金额',f2(6880),f2(48200),f2(186520),f2(512600))}
+   ${blk('提现金额',f2(1800),f2(13900),f2(52300),f2(140200))}
+   ${blk('团队有效投注',f2(41200),f2(298000),f2(1286400),f2(3860000))}
+   ${blk('团队输赢',wl(1260),wl(9800),wl(35210),wl(80120))}
+   ${blk('优惠金额',f2(1320),f2(9860),f2(36820),f2(98400))}
+   ${blk('消费金额（打赏/短剧/订单等）',f2(2150),f2(14300),f2(58460),f2(162300))}
+   ${blk('活跃人数（当日有登录）','612','2,318','4,906','-')}
+   ${blk('我的佣金',f2(86.4),f2(612.9),f2(2620.3),f2(19490.9))}
+  </tbody></table></div>
+  <p class="mut" style="font-size:12px">数据范围：本代理整个团队（所有层级下级）。</p>`;
+}
+function recPage(){
+  const r=rnd(7);
+  return `<div class="bar">${timeBar()}<label>会员ID</label><input class="in" placeholder="团队内会员ID"><label>下级代理线 ${q('输入某个下级代理ID，只看他整条线下的记录')}</label><input class="in" placeholder="下级代理ID"><label>关系</label><select class="sel"><option>全部</option><option>直属</option><option>非直属</option></select><label>状态</label><select class="sel"><option>全部</option><option>成功</option><option>处理中</option><option>失败</option></select><button class="btn p">查询</button><button class="btn">导出</button></div>
+  <div class="tip new"><span>当前条件合计：充值成功 <b>186,520.00</b> · 642 人 · 首充 96 人</span></div>
+  <div class="tbl new"><table><thead><tr><th>订单时间</th><th>会员ID</th><th>代理线</th><th>关系</th><th>充值方式</th><th>充值金额</th><th>是否首充</th><th>状态</th></tr></thead><tbody>
+  ${[...Array(8)].map((_,i)=>`<tr><td>2026-11-30 ${String(20-i).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}:11</td><td>1107${String(80000+Math.floor(r()*9999))}</td><td class="l">${chainHtml(i<3?['100039429']:['100039429','100039500'],false)}</td><td>${i<3?'直属':'非直属'}</td><td>${['USDT','支付宝','微信','银行卡'][i%4]}</td><td>${f2(Math.round(r()*3000+100))}</td><td>${i%3===0?'<span class="tag t-run">首充</span>':'-'}</td><td><span class="tag ${i===5?'t-run':'t-ok'}">${i===5?'处理中':'成功'}</span></td></tr>`).join('')}
+  </tbody></table></div><div class="pg"><span>共 642 条</span><span class="b on">1</span><span class="b">2</span><span class="b">…</span></div>`;
+}
+function gamePage(){
+  const r=rnd(11);
+  return `<div class="bar">${timeBar()}<label>会员ID</label><input class="in" placeholder="团队内会员ID"><label>下级代理线</label><input class="in" placeholder="下级代理ID"><label>游戏平台</label><select class="sel"><option>全部</option>${PLAT.map(p=>`<option>${p.p}</option>`).join('')}</select><button class="btn p">查询</button><button class="btn">导出</button></div>
+  <div class="tip new"><span>当前条件合计：投注 <b>1,312,880.00</b> · 有效投注 <b>1,286,400.00</b> · 会员输赢 ${wl(35210)}</span></div>
+  <div class="tbl new"><table><thead><tr><th>投注时间</th><th>会员ID</th><th>代理线</th><th>游戏平台</th><th>游戏名称</th><th>注单号</th><th>投注金额</th><th>有效投注</th><th>会员输赢</th></tr></thead><tbody>
+  ${[...Array(8)].map((_,i)=>{const b=Math.round(r()*800+20);const w=Math.round((r()-.55)*b*1.6);return `<tr><td>2026-11-30 ${String(21-i).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}:42</td><td>1107${String(80000+Math.floor(r()*9999))}</td><td class="l">${chainHtml(i<4?['100039429']:['100039429','100039500','100039601'],false)}</td><td>${PLAT[i%4].p}</td><td>${['抢庄牛牛','麻将胡了','一分快三','足球滚球'][i%4]}</td><td>${'PG'+(2611300000+Math.floor(r()*99999))}</td><td>${f2(b)}</td><td>${f2(b)}</td><td>${wl(w)}</td></tr>`}).join('')}
+  </tbody></table></div><div class="pg"><span>共 18,620 条</span><span class="b on">1</span><span class="b">2</span><span class="b">…</span></div>`;
+}
+
+const filt=(extra='')=>`<div class="bar">${timeBar()}<label>会员ID</label><input class="in" placeholder="团队内会员ID"><label>下级代理线 ${q('输入某个下级代理ID，只看他整条线下的记录')}</label><input class="in" placeholder="下级代理ID">${extra}<button class="btn p">查询</button><button class="btn">导出</button></div>`;
+const rid=r=>'1107'+String(80000+Math.floor(r()*9999));
+const tm=(r,i)=>`2026-11-30 ${String(21-i).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}`;
+function wdPage(){const r=rnd(21);
+  return filt('<label>状态</label><select class="sel"><option>全部</option><option>已到账</option><option>审核中</option><option>已拒绝</option></select>')+`<div class="tip new"><span>当前条件合计：成功提现 <b>168,300.00</b> · 402 人 · 1,126 笔</span></div>
+  <div class="tbl new"><table><thead><tr><th>申请时间</th><th>会员ID</th><th>代理线</th><th>关系</th><th>提现方式</th><th>提现金额</th><th>手续费</th><th>实际到账</th><th>状态</th><th>完成时间</th></tr></thead><tbody>
+  ${[...Array(8)].map((_,i)=>{const a=Math.round(r()*2000+100);const st=i===2?'审核中':i===6?'已拒绝':'已到账';return `<tr><td>${tm(r,i)}</td><td>${rid(r)}</td><td class="l">${chainHtml(i<3?['100039429']:['100039429','100039500'],false)}</td><td>${i<3?'直属':'非直属'}</td><td>${['USDT','银行卡','支付宝'][i%3]}</td><td>${f2(a)}</td><td>${f2(a*.01)}</td><td>${st==='已到账'?f2(a*.99):'-'}</td><td><span class="tag ${st==='已到账'?'t-ok':st==='审核中'?'t-run':'t-sp'}">${st}</span></td><td>${st==='审核中'?'-':tm(r,i)}</td></tr>`}).join('')}
+  </tbody></table></div><div class="pg"><span>共 1,126 条</span><span class="b on">1</span><span class="b">2</span><span class="b">…</span></div>`}
+function gameRepPage(){
+  const rows=[['开元棋牌',312,1250000,1218400,-41200],['PG',528,1612000,1586300,-52800],['彩票',266,982000,982000,12600],['熊猫体育',141,640000,612500,-38400],['MG',97,410000,402200,-12300],['六合彩',58,25000,25000,-200]];
+  const sum=k=>rows.reduce((a,x)=>a+x[k],0);
+  return `<div class="bar">${timeBar()}<label>数据范围</label><select class="sel"><option>整个团队</option><option>直属下级</option><option>指定下级代理</option></select><input class="in" placeholder="下级代理ID（选填）"><button class="btn p">查询</button><button class="btn">导出</button></div>
+  <div class="tbl new"><table><thead><tr><th>游戏平台</th><th>投注人数</th><th>投注金额</th><th>有效投注</th><th>会员输赢</th><th>产生佣金 ${q('团队成员在该平台打码按佣金方案产生的佣金合计')}</th><th>我获得</th><th>操作</th></tr></thead><tbody>
+  <tr style="font-weight:700;background:#f5f7fa"><td>合计</td><td>${f0(sum(1))}</td><td>${f2(sum(2))}</td><td>${f2(sum(3))}</td><td>${wl(sum(4))}</td><td>${f2(sum(3)*.02)}</td><td>${f2(sum(3)*.02*.31)}</td><td></td></tr>
+  ${rows.map(x=>`<tr><td>${x[0]}</td><td>${f0(x[1])}</td><td>${f2(x[2])}</td><td>${f2(x[3])}</td><td>${wl(x[4])}</td><td>${f2(x[3]*.02)}</td><td>${f2(x[3]*.02*.31)}</td><td><button class="btn txt" data-pgo="game">游戏记录</button></td></tr>`).join('')}
+  </tbody></table></div>`}
+function promoPage(){const r=rnd(33);const T=['活动彩金','VIP彩金','签到奖励','红包','任务奖励','返水'];
+  return filt(`<label>优惠类型</label><select class="sel"><option>全部</option>${T.map(t=>`<option>${t}</option>`).join('')}</select>`)+`<div class="tip new"><span>当前条件合计：优惠 <b>36,820.00</b> · 1,208 人次</span><span class="mut">优惠金额会影响团队盈亏，便于代理核对团队实际收益</span></div>
+  <div class="tbl new"><table><thead><tr><th>领取时间</th><th>会员ID</th><th>代理线</th><th>优惠类型</th><th>活动名称</th><th>金额</th><th>需打码量</th><th>状态</th></tr></thead><tbody>
+  ${[...Array(8)].map((_,i)=>`<tr><td>${tm(r,i)}</td><td>${rid(r)}</td><td class="l">${chainHtml(i<4?['100039429']:['100039429','100039500'],false)}</td><td>${T[i%6]}</td><td>${['首充送20%','VIP3晋级彩金','每日签到','聊天室红包','每日任务','11月返水'][i%6]}</td><td>${f2(Math.round(r()*200+5))}</td><td>${f2(Math.round(r()*2000))}</td><td><span class="tag t-ok">已发放</span></td></tr>`).join('')}
+  </tbody></table></div><div class="pg"><span>共 1,208 条</span><span class="b on">1</span><span class="b">2</span></div>`}
+function consumePage(){const r=rnd(45);const T=['主播打赏','短剧购买','主播订单','VIP会员卡','聊天卡'];
+  return filt(`<label>消费类型</label><select class="sel"><option>全部</option>${T.map(t=>`<option>${t}</option>`).join('')}</select>`)+`<div class="tip new"><span>当前条件合计：消费 <b>58,460.00</b> · 932 笔</span></div>
+  <div class="tbl new"><table><thead><tr><th>消费时间</th><th>会员ID</th><th>代理线</th><th>消费类型</th><th>消费内容</th><th>金额</th></tr></thead><tbody>
+  ${[...Array(8)].map((_,i)=>`<tr><td>${tm(r,i)}</td><td>${rid(r)}</td><td class="l">${chainHtml(i<4?['100039429']:['100039429','100039500'],false)}</td><td>${T[i%5]}</td><td>${['打赏主播 青苔2TQ','《重生之我是首富》第12集','主播 凹凸曼 陪玩1小时','永久VIP','聊天卡×5'][i%5]}</td><td>${f2(Math.round(r()*300+10))}</td></tr>`).join('')}
+  </tbody></table></div><div class="pg"><span>共 932 条</span><span class="b on">1</span><span class="b">2</span></div>`}
+function secPage(){return `<div style="max-width:520px"><div class="fr"><span>登录账号</span><div>tgw888</div></div><div class="fr"><span>原密码</span><input class="in" type="password"></div><div class="fr"><span>新密码</span><input class="in" type="password" placeholder="8-20位，含字母和数字"></div><div class="fr"><span>确认新密码</span><input class="in" type="password"></div><div class="fr"><span></span><div><button class="btn p">保存</button></div></div><div class="fr"><span>登录记录</span><div class="mut" style="font-size:13px">2026-11-30 21:40:12 · 45.32.118.6<br>2026-11-29 10:02:55 · 45.32.118.6</div></div></div>`}
+
+/* ================= 总后台 ================= */
+const CHS=[['720123','ice','H3M8Z1','ice2026','0.00','正常','2026-11-18','test'],['123456','ben123','A7K9Q2','ben123','0.00','正常','2029-09-02',''],['19999','huzi999','Q5T2W9','huzi999','99,000.00','正常','2028-11-30','主商户：test渠道'],['18888','金沙娱乐','P4L7N8','jinsha01','10,000.00','正常','2029-09-30',''],['13333','威尼斯人','K2D7X5','wns888','10,000.00','正常','2027-08-31',''],['11001','皇冠体育','R8Y3C6','hgty01','99,500.00','关闭','-','']];
+function gDlg(title,body,foot,wide){$('mGT').textContent=title;$('mGB').innerHTML=body;$('mGF').innerHTML=foot||'<button class="btn" data-close>关闭</button>';$('mG').querySelector('.dlg').className='dlg'+(wide?' wide':'');openM('mG');bindClose();bindCommon($('mG'))}
+const frs=(rows)=>rows.map(([k,v,req,tip])=>`<div class="fr"><span>${req?'<i>*</i>':''}${k}${tip?' '+q(tip):''}</span><div>${v}</div></div>`).join('');
+const inp=(v='',ph='',dis)=>`<input class="in" value="${esc(v)}" placeholder="${ph}" ${dis?'disabled':''}>`;
+function chForm(c){
+  const add=!c;
+  return frs([
+   add?['渠道ID',inp('','请输入渠道ID'),1]:null,
+   [add?'登录账户':'代理后台账户',inp(c?c[3]:'','请输入'),1],
+   add?null:['银商后台账户',inp(c?'ya_'+c[3]:'','',1)],
+   ['别名',inp(c?c[1]:'','请输入别名'),1],
+   ['商户编码',add?'<span class="mut">提交后系统自动生成</span>':`<b>${c[2]}</b>`,0,'商户的唯一标识，6位大写字母+数字，新增商户时自动生成，不可修改。商户的代理登录代理后台时需要填写。'],
+   ['代理后台密码',inp('',add?'请输入':'不修改请留空'),add],['代理后台二级密码',inp('',add?'请输入':'不修改请留空'),add],['银商后台密码',inp('',add?'请输入':'不修改请留空'),add],
+   add?null:['银商后台白名单','<textarea class="in" placeholder="每行一个IP"></textarea>'],
+   ['apiKey',inp(c?'sk_****'+c[2].slice(-3):'','请输入')],['到期时间',inp(c?c[6]:'','请选择日期')],['备注',inp(c?c[7]:'','请输入')],
+   ['状态',`<label><input type="radio" name="cs" ${!c||c[5]==='正常'?'checked':''}> 启用</label>　<label><input type="radio" name="cs" ${c&&c[5]!=='正常'?'checked':''}> 禁用</label>`],
+   ['谷歌验证码',inp('','请输入谷歌验证码'),1]].filter(Boolean));
+}
+function renderP(){
+  let body='';
+  if(PAGE==='channel')body=`<div class="bar"><label>名称</label><input class="in" placeholder="别名 / 账户"><label class="new">商户编码</label><input class="in" placeholder="6位商户编码"><label>状态</label><select class="sel"><option>请选择</option><option>正常</option><option>关闭</option></select><button class="btn p">查询</button><button class="btn p" id="chAdd">新增</button><button class="btn p" data-same>批量更新离线包</button><button class="btn">重置</button></div>
+  <div class="tbl"><table><thead><tr><th>ID</th><th>别名</th><th class="new">商户编码 ${q('商户的唯一标识，新增商户时系统自动生成，不可修改。')}</th><th>账户</th><th>余额</th><th>状态</th><th>到期时间</th><th>备注</th><th>操作</th></tr></thead><tbody>
+  ${CHS.map((c,i)=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><b>${c[2]}</b> <button class="btn txt" data-copy>复制</button></td><td class="l">代理后台：${c[3]}<br>银商后台：ya_${c[3]}</td><td>${c[4]}</td><td>${c[5]==='正常'?'<span class="grn">正常</span>':'<span class="red">关闭</span>'}</td><td>${c[6]}</td><td>${c[7]}</td><td><div class="ops" style="flex-wrap:nowrap"><button class="btn p sm" data-chedit="${i}">编辑</button><button class="btn p sm" data-chcfg="${i}">配置</button><span class="drop" data-drop><button class="btn p sm">更多 ▾</button><div class="menu">${['跳转至后台','设置银商白名单','重置银商登录密码','重置银商谷歌密钥','重置代理登录密码','重置代理二级密码','重置代理谷歌密钥','下线全部后台账户'].map(t=>`<div data-same>${t}</div>`).join('')}</div></span></div></td></tr>`).join('')}
+  </tbody></table></div><div class="pg"><span>共 ${CHS.length} 条</span><span class="b on">1</span></div>`;
+  if(PAGE==='domain')body=`<div class="card new" style="display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap"><span><b>代理后台源站域名</b> ${q('平台为代理后台提供的统一入口域名。商户没有配置自己的代理后台域名时，开通代理后台账号时展示此域名；商户自定义域名需 CNAME 解析到此域名。')}</span><span id="srcDom" style="font-size:15px">agent-src.pfplay.net</span><button class="btn p sm" id="srcEdit">编辑</button></div>
+  <div class="bar"><label>渠道商</label>${merSel(1)}<label>域名类型</label><select class="sel" style="width:150px"><option>请选择</option><option>代理后台域名</option><option>IM视频域名</option></select><button class="btn p">查询</button><button class="btn p" data-domadd>新增</button><button class="btn p" data-same>更新缓存</button><button class="btn p" data-same>批量修改</button><button class="btn">重置</button></div>
+  <div class="tbl"><table><thead><tr><th>渠道ID</th><th>渠道名称</th><th>域名类型</th><th>域名</th><th>更新时间</th><th>操作</th></tr></thead><tbody>
+  ${[['1','test渠道','代理后台域名','https://dl.test-qd.com'],['18888','金沙娱乐','代理后台域名','https://agent.js-yl.net'],['1','test渠道','IM视频域名','https://im2video.86027a.xyz'],['194','huziA','IM视频域名','https://im2video.86027a.xyz']].map((d,i)=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]==='代理后台域名'?'<span class="tag t-sp">代理后台域名</span>':d[2]}</td><td>${d[3]}</td><td>2026-11-30 12:00:00</td><td><button class="btn p sm" data-domedit="${i}" data-v='${JSON.stringify(d)}'>编辑</button> <button class="btn d sm" data-domdel="${i}">删除</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+  $('stage').innerHTML=shell({logo:'播放器-总后台',groups:[{t:'渠道商管理',items:[['channel','渠道商列表','改']]},{t:'系统管理',items:[['domain','渠道域名配置','改']]}],nav:'<span>☰</span><span style="flex:1"></span><span>ben</span>',crumb:`首页 / ${ENDS.p.pages[PAGE]}`,body});
+  const sub='<button class="btn" data-close>关闭</button><button class="btn p" id="gOk">提交</button>';
+  const okBind=msg=>{$('gOk').onclick=()=>{$('mG').classList.remove('on');toast(msg)}};
+  if($('chAdd'))$('chAdd').onclick=()=>{gDlg('添加',chForm(null),sub);okBind('添加成功，商户编码已生成：W6N3J8')};
+  document.querySelectorAll('[data-chedit]').forEach(b=>b.onclick=()=>{gDlg('编辑',chForm(CHS[+b.dataset.chedit]),sub);okBind('保存成功')});
+  document.querySelectorAll('[data-chcfg]').forEach(b=>b.onclick=()=>gDlg('渠道配置','<div class="ph" style="height:160px">渠道配置（同现网，本期不改）</div>'));
+  const domForm=d=>frs([['渠道',`<select class="in">${MERS.map(m=>`<option ${d&&d[1]===m?'selected':''}>${m}</option>`).join('')}</select>`,1],['域名类型',`<select class="in"><option ${d&&d[2]==='代理后台域名'?'selected':''}>代理后台域名</option><option ${d&&d[2]==='IM视频域名'?'selected':''}>IM视频域名</option><option>其他（同现网）</option></select>`,1,'代理后台域名：该商户提供给代理登录代理后台的域名，需先 CNAME 解析到代理后台源站域名。每个商户只能配置一个。'],['域名地址',inp(d?d[3]:'','如 https://agent.xxx.com'),1]]);
+  document.querySelectorAll('[data-domadd]').forEach(b=>b.onclick=()=>{gDlg('新增',domForm(null),sub);okBind('新增成功，请点击【更新缓存】生效')});
+  document.querySelectorAll('[data-domedit]').forEach(b=>b.onclick=()=>{gDlg('编辑',domForm(JSON.parse(b.dataset.v)),sub);okBind('保存成功，请点击【更新缓存】生效')});
+  document.querySelectorAll('[data-domdel]').forEach(b=>b.onclick=()=>{gDlg('删除','确定删除该域名配置？删除代理后台域名后，该商户的代理后台地址将恢复为源站域名。','<button class="btn" data-close>取消</button><button class="btn d" id="gOk">确定删除</button>');okBind('删除成功')});
+  if($('srcEdit'))$('srcEdit').onclick=()=>{gDlg('编辑代理后台源站域名',frs([['源站域名',inp($('srcDom').textContent),1,'修改后，所有未配置自己代理后台域名的商户，代理后台地址都会变为新域名；已配置的商户需重新 CNAME 到新域名。'],['谷歌验证码',inp('','请输入谷歌验证码'),1]]),sub);okBind('保存成功')};
+}
+
+/* ================= 客户端 H5 ================= */
+const H5SETS=[{c:'6.20',nw:3,bd:1,rcn:2,rc:'1,200.00',wd:'300.00',bet:'8,600.00',win:'-150.00'},{c:'186.40',nw:41,bd:22,rcn:19,rc:'16,800.00',wd:'4,200.00',bet:'120,500.00',win:'-2,310.00'},{c:'220.10',nw:52,bd:30,rcn:23,rc:'21,300.00',wd:'6,100.00',bet:'146,900.00',win:'+1,020.00'}];
+const RPT={'昨日':['2026-11-29','2026-11-29'],'本周':['2026-11-30','2026-11-30'],'上周':['2026-11-23','2026-11-29'],'本月':['2026-11-01','2026-11-30'],'上月':['2026-10-01','2026-10-31']};
+function renderH5(){
+  const hd=(t,back)=>`<div class="ph-hd">${back?'<button class="bk" data-h="home">‹</button>':'<button class="bk">‹</button>'}${t}</div>`;
+  let inner='';const tab=S.htab||0;const st=H5SETS[tab];
+  if(PAGE==='home')inner=hd('我要赚钱')+`<div class="ph-bd"><div class="blk" style="height:96px;background:linear-gradient(120deg,#ff8fb1,#ff4f8b);display:grid;place-items:center;font-weight:700;color:#fff">活动横幅（同现网）</div>
+   <div class="blk mq"><span>📢</span><div class="mqw"><div class="mqt">推广赚钱活动火热进行中，邀请好友注册打码，佣金每日结算到账！　　　推广赚钱活动火热进行中，邀请好友注册打码，佣金每日结算到账！</div></div></div>
+   <div class="blk"><div class="menuGrid">${[['成员管理','team','👥'],['我的链接','','🔗'],['佣金报表','report','📈'],['绑定下级','','➕'],['佣金方案','','📋'],['上下级','','🧭']].map(([t,p,i])=>`<div data-h="${p}"><div class="ic">${i}</div>${t}</div>`).join('')}</div></div>
+   <div class="blk" style="font-size:12px;line-height:1.9;color:#cfcfd6"><div style="color:#fff;font-weight:700;margin-bottom:4px">📢 如何通过推广赚佣金？</div>1️⃣ 点击【我的链接】，复制专属邀请地址；<br>2️⃣ 分享给好友，让他们注册并开始打码；<br>3️⃣ 当好友投注或充值，你将获得对应比例的佣金奖励；<br>4️⃣ 在【佣金报表】中随时查看收益明细；<br>5️⃣ 团队越大，收入越稳！<div style="margin-top:4px;color:#ff8a9a">💎 邀请越多，收益越高，马上行动吧！</div></div>
+   <div class="blk new"><div class="htabs">${['本日','本月','上月'].map((t,i)=>`<span class="${i===tab?'on':''}" data-ht="${i}">${t}</span>`).join('')}</div>
+   <div class="sg">${[['我的佣金',st.c],['团队人数','118'],['直属人数','12'],['新增人数',st.nw],['绑定手机',st.bd],['充值人数',st.rcn],['团队充值',st.rc],['团队提现',st.wd],['团队投注',st.bet],['团队输赢',st.win]].map(([t,v])=>`<div class="sc"><div class="t">${t}</div><div class="v">${v}</div></div>`).join('')}</div>
+   <div style="text-align:center;font-size:11px;color:#777;margin-top:10px">------- 如数据未刷新，请稍后查看 -------</div></div></div>`;
+  if(PAGE==='team'){const dir=S.hdir??1;
+   const list=dir?[['南征北战H2m8','100039969','6.20','70%',12,'1,200.00'],['生命的起步h8','100039970','0.00','70%',0,'0.00'],['快乐每一天a1','100039971','12.50','65%',31,'3,600.00']]:[['星辰大海x9','100040101','35.00','下2级',['南征北战H2m8']],['一路向北v3','100040102','120.50','下3级',['南征北战H2m8','小鱼']],['追风筝的人k7','100040188','0.00','下6级',['南征北战H2m8','小鱼','阿明','大海','可乐']]];
+   inner=hd('团队列表',1)+`<div class="ph-bd"><div class="hsearch new"><input placeholder="输入下级ID搜索（含非直属）"><button>搜索</button></div>
+   <div class="htabs">${['直属','非直属'].map((t,i)=>`<span class="${(dir?0:1)===i?'on':''}" data-hd="${i?0:1}">${t} ${i?'106':'12'}</span>`).join('')}</div>
+   ${list.map(x=>dir?`<div class="hcard" data-hs="${x[1]}"><div class="hh"><b>${x[0]} <span style="color:#888;font-weight:400">ID ${x[1]}</span></b><button class="hset">设置</button></div><div class="hrow"><div><strong>${x[2]}</strong>TA的贡献</div><div><strong>${x[3]}</strong>分成比例</div><div><strong>${x[4]}</strong>团队人数</div><div><strong>${x[5]}</strong>团队充值</div></div></div>`:
+     `<div class="hcard" data-hs="${x[1]}"><div class="hh"><b>${x[0]} <span style="color:#888;font-weight:400">ID ${x[1]}</span></b><span style="font-size:12px;color:#aaa">${x[3]}</span></div><div class="hrow"><div><strong>${x[2]}</strong>TA的贡献</div></div><div class="hchain new">上级线：我 › ${x[4].join(' › ')} › ${x[0]}</div>${x[3]==='下6级'?'<div class="hchain" style="color:#ff8a8a">超出5级，TA打码不给你返佣</div>':''}</div>`).join('')}
+   <div style="text-align:center;color:#777;font-size:12px">上拉加载更多</div></div>`;}
+  if(PAGE==='report'){const q0=S.rq||'本月';const [a,b]=RPT[q0];
+   inner=hd('佣金报表',1)+`<div class="ph-bd"><div class="blk new" style="padding:10px"><div style="display:flex;gap:8px;align-items:center;font-size:13px"><span style="color:#aaa">起</span><input type="date" class="hdate" value="${a}"><span style="color:#aaa">止</span><input type="date" class="hdate" value="${b}"><button class="hset" style="padding:6px 12px">查询</button></div>
+   <div class="qchips">${Object.keys(RPT).map(k=>`<span class="${k===q0?'on':''}" data-rq="${k}">${k}</span>`).join('')}</div><div style="font-size:11px;color:#777;margin-top:6px">最长可查 3 个月内的数据</div></div>
+   <div class="blk"><div class="hl2"><span>${a} ~ ${b} 合计佣金</span><b style="color:#ff6b7a">84.64</b></div></div>
+   ${[[b,'100039701','15,500.00','380.50','下3级','30.44'],[b,'100039602','8,600.00','61.00','下2级','12.20'],[b,'100039500','3,500.00','42.00','直属','42.00']].map(x=>`<div class="hcard" data-hc='${JSON.stringify(x)}'><div class="hh"><b>来源 ${x[1]} <span style="color:#888;font-weight:400">${x[4]}</span></b><span style="color:#aaa;font-size:12px">${x[0]}</span></div><div class="hrow"><div><strong>${x[2]}</strong>有效投注</div><div><strong>${x[3]}</strong>产生佣金</div><div><strong style="color:#ff6b7a">${x[5]}</strong>我获得</div></div></div>`).join('')||'<div style="text-align:center;color:#777;padding:30px 0">暂无数据</div>'}
+   <div style="text-align:center;color:#777;font-size:12px">没有更多了</div></div>`}
+  $('stage').innerHTML=`<div class="phoneWrap"><div class="phone">${inner}<div class="shmask" id="shm"></div><div class="sheet" id="sheet"></div><div class="htoast" id="ht"></div></div></div>`;
+  document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{if(!e.dataset.h){ht('同现网');return}PAGE=e.dataset.h;go()});
+  document.querySelectorAll('[data-ht]').forEach(e=>e.onclick=()=>{S.htab=+e.dataset.ht;go()});
+  document.querySelectorAll('[data-hd]').forEach(e=>e.onclick=()=>{S.hdir=+e.dataset.hd;go()});
+  document.querySelectorAll('[data-rq]').forEach(e=>e.onclick=()=>{S.rq=e.dataset.rq;go()});
+  const subSheet=(id,t)=>{const v=[[['TA的贡献','6.20'],['分成比例','70%'],['TA产生总佣金','8.86'],['团队人数','12'],['新增人数','2'],['绑定手机','1'],['充值人数','3'],['团队充值','1,200.00'],['团队投注','8,600.00']],[['TA的贡献','96.40'],['分成比例','70%'],['TA产生总佣金','137.71'],['团队人数','12'],['新增人数','9'],['绑定手机','5'],['充值人数','8'],['团队充值','9,800.00'],['团队投注','86,300.00']],[['TA的贡献','120.30'],['分成比例','70%'],['TA产生总佣金','171.86'],['团队人数','10'],['新增人数','6'],['绑定手机','4'],['充值人数','7'],['团队充值','12,100.00'],['团队投注','103,500.00']]][t];
+    sheet(`<b>下级 ${id}</b><div class="htabs" style="margin-top:10px">${['本日','本月','上月'].map((x,i)=>`<span class="${i===t?'on':''}" data-st="${i}">${x}</span>`).join('')}</div><div class="sg">${v.map(([a,b])=>`<div class="sc"><div class="t">${a}</div><div class="v">${b}</div></div>`).join('')}</div>`);
+    document.querySelectorAll('[data-st]').forEach(s=>s.onclick=()=>subSheet(id,+s.dataset.st))};
+  document.querySelectorAll('[data-hs]').forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains('hset')){sheet(`<b>下级分成</b><div class="hl2"><span>游戏佣金分成(%)</span><span>70</span></div><div class="hl2"><span class="s">可设置 30%–100%。该比例决定 TA 从其下级打码佣金中先拿走多少，剩余的才归你</span></div><button class="hset" style="width:100%;margin-top:12px;padding:8px">确认</button>`);return}subSheet(e.dataset.hs,0)});
+  document.querySelectorAll('[data-hc]').forEach(e=>e.onclick=()=>{const x=JSON.parse(e.dataset.hc);sheet(`<b>佣金来源 ${x[1]} · ${x[0]}</b>${[['开元棋牌','2,000.00','3.50%','70.00'],['PG','1,500.00','1.50%','22.50'],['彩票','12,000.00','2.40%','288.00']].map(r=>`<div class="hl2"><span>${r[0]}<br><span class="s">有效投注 ${r[1]} × ${r[2]}</span></span><span>${r[3]}</span></div>`).join('')}<div class="hl2"><span>产生总佣金</span><b>380.50</b></div><div class="hl2"><span>① 100039601（TA的直属上级）拿 60%</span><span>228.30</span></div><div class="hl2"><span>② 100039500 拿剩余 152.20 × 80%</span><span>121.76</span></div><div class="hl2"><span>③ 我（顶级代理）拿剩余全部</span><b style="color:#ff6b7a">30.44</b></div><div style="font-size:11px;color:#888;margin-top:8px">只有下1–5级会员打码才会给你返佣。<span class="demo">示例按第一条数据展示。</span></div>`)});
+  const sh=$('shm');sh.onclick=()=>{sh.classList.remove('on');$('sheet').classList.remove('on')};
+}
+function sheet(h){$('sheet').innerHTML=h;$('sheet').classList.add('on');$('shm').classList.add('on')}
+function ht(t){const e=$('ht');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1200)}
+
+/* ================= common bindings ================= */
+function bindClose(){document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.mask').classList.remove('on'))}
+function bindCopy(){document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>toast('已复制'))}
+function bindCommon(root=document){
+  bindClose();bindCopy();
+  document.querySelectorAll('.side [data-pg]').forEach(e=>e.onclick=()=>{if(e.dataset.pg.startsWith('_')){toast('现网页面，本期不改');return}PAGE=e.dataset.pg;S.tree=0;go()});
+  root.querySelectorAll('[data-team]').forEach(e=>e.onclick=()=>openTeam(e.dataset.team));
+  root.querySelectorAll('[data-chain]').forEach(e=>{if(e.closest('#pbody .tip')&&PAGE==='query')return;e.onclick=ev=>{ev.stopPropagation();openChain(e.dataset.chain)}});
+  root.querySelectorAll('[data-calc]').forEach(e=>e.onclick=()=>openCalc(+e.dataset.calc));
+  root.querySelectorAll('[data-acc]').forEach(e=>e.onclick=()=>{if(e.dataset.acc)openAcc(e.dataset.acc)});
+  root.querySelectorAll('[data-tree]').forEach(e=>e.onclick=()=>{S.tree=1;S.treeRoot=e.dataset.tree;S.expanded={[e.dataset.tree]:{page:1}};S.hl=null;S.teamSearch='';go()});
+  root.querySelectorAll('[data-srcagent]').forEach(e=>e.onclick=()=>{S.srcAgent=e.dataset.srcagent==='100039601'?'100039601':'100039429';S.srcQ='';PAGE='src';S.tree=0;go()});
+  root.querySelectorAll('[data-srcgo]').forEach(e=>e.onclick=()=>{$('mTeam').classList.remove('on');S.srcQ='100039701';S.srcAgent='';PAGE='src';go()});
+  root.querySelectorAll('[data-same]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();document.querySelectorAll('.drop.on').forEach(x=>x.classList.remove('on'));toast('现网功能，本期不改')});
+  root.querySelectorAll('[data-pgo]').forEach(e=>e.onclick=()=>{PAGE=e.dataset.pgo;go()});
+  root.querySelectorAll('[data-srcday]').forEach(e=>e.onclick=()=>{S.srcQ='';S.srcAgent='100039429';PAGE='src';go()});
+  root.querySelectorAll('[data-drop]').forEach(d=>d.querySelector('button').onclick=ev=>{ev.stopPropagation();document.querySelectorAll('.drop.on').forEach(x=>x!==d&&x.classList.remove('on'));d.classList.toggle('on');document.querySelectorAll('td.zup').forEach(x=>{x.classList.remove('zup');x.style.zIndex=''});const td=d.closest('td');if(td&&d.classList.contains('on')){td.classList.add('zup');td.style.zIndex=10};const m=d.querySelector('.menu'),rc=d.getBoundingClientRect();m.style.top=rc.bottom+4+'px';m.style.left=Math.max(8,rc.right-m.offsetWidth)+'px'});
+  document.querySelectorAll('#stage table').forEach(t=>{const th=t.querySelector('thead tr:first-child th:last-child');if(th&&th.textContent.trim().startsWith('操作'))t.classList.add('op')});
+}
+document.addEventListener('click',()=>document.querySelectorAll('.drop.on').forEach(x=>x.classList.remove('on')));
+document.addEventListener('scroll',()=>document.querySelectorAll('.drop.on').forEach(x=>x.classList.remove('on')),true);
+
+/* ================= notes ================= */
+const N={
+ 'm:top':`<h4><span class="mk">1</span>顶级代理列表：默认只看特殊代理</h4><ul>
+  <li>系统里每个没有上级的会员都是顶级代理，数量巨大，因此列表<b>默认只展示被标记为「特殊代理」的顶级代理</b>（专门推广拉人的代理）。</li>
+  <li>普通顶级代理必须<b>输入会员ID</b>才能查出数据。输入的会员不是顶级代理时，提示其代理线并引导到【代理查询】。</li>
+  <li>特殊代理在【会员列表】中设置/取消（见会员列表 ④）。</li></ul>
+  <h4>数据要全：列表展示内容</h4><ul>
+  <li>团队人数：直属 / 非直属 / 团队总数。</li>
+  <li><b>新增团队人数：今日 / 近7天 / 近30天</b>（固定口径，不受时间筛选影响）。</li>
+  <li><b>绑定手机人数：今日 / 近7天 / 近30天 / 累计</b>。</li>
+  <li><b>团队充值：金额 / 充值人数 / 首充人数</b>；<b>团队提现：金额 / 人数</b>。</li>
+  <li>团队有效投注、团队输赢、代理佣金（待发 / 已发），按上方时间筛选统计。</li>
+  <li>代理后台开通状态。</li></ul>
+  <h4><span class="mk">3</span>团队成员：可展开列表代替树状图</h4><ul>
+  <li>原树状图在下级有几千人时无法展示，改为<b>列表逐级展开</b>：点 ▸ 展开该代理的直属下级，<b>每页 20 个，可上一页/下一页/跳页</b>（示例：推广王有 3,862 个直属下级、团队 12,480 人；其直属下级 100039500 自己也有 2,150 个直属下级）。</li>
+  <li>直属下级默认按<b>团队人数从多到少</b>排序，可改为按团队充值、团队投注、注册时间排序；可勾选「只看有下级的代理」，过滤掉没有发展下级的普通玩家。</li>
+  <li>层级列显示相对当前顶级代理的「下N级」；<b>下6级及以下灰色显示并标「超出5级」</b>，这些成员打码不给该顶级代理返佣。顶部提示该顶级代理返佣范围内的人数。</li>
+  <li>每一行展示该成员的分成比例、直属下级数、团队人数、新增、绑定手机、充值、投注、输赢、佣金，可继续往下展开。</li>
+  <li>支持<b>输入团队内会员ID定位</b>：显示其完整代理线，并自动逐级展开、高亮该会员。</li></ul>
+  <h4>团队数据详情</h4><ul>
+  <li>顶部汇总：人数、新增、绑定手机、充值（金额/人数/首充）、提现、有效投注（直属/非直属）、输赢、佣金。</li>
+  <li>成员明细<b>支持搜索会员ID</b>，可按直属/非直属、是否充值、是否绑定手机筛选，可导出；每个成员可查看代理线和佣金来源。</li>
+  <li>每个成员展示「产生总佣金」和「该代理获得」，对上佣金来源。</li></ul>`,
+ 'm:query':`<h4><span class="mk">2</span>代理查询：追溯上级代理线</h4><ul>
+  <li>输入任意会员ID，顶部展示<b>完整代理线</b>，如搜索 C1 显示「A1 › B1 › C1」，方便定位整条线。</li>
+  <li>代理线上的每个上级都可点击，直接切换为查询该代理。</li>
+  <li>查询结果展示内容与【顶级代理】一致（人数、新增、绑定手机、充值、提现、投注、输赢、佣金），另加上级ID、层级、分成比例。</li>
+  <li>可进入「团队数据」「团队成员」「佣金来源」。</li>
+  <li>代理线追溯同时出现在：会员列表、会员详情、顶级代理/代理查询/团队数据/佣金来源/代理后台各列表。</li></ul>`,
+ 'm:members':`<h4>会员列表</h4><ul><li>筛选、列表、批量操作、详情、更多操作等现网功能全部保留，本期只改动下面标红的部分。</li></ul>
+  <h4><span class="mk">4</span>团队 / 代理信息列</h4><ul>
+  <li><b>顶级代理</b>（没有上级的会员）：显示「顶级代理」标签，被设为特殊代理的另显示「特殊代理」标签；下面展示团队人数、邀请码。</li>
+  <li><b>非顶级代理</b>：固定展示四项——<b>直属上级</b>（上一级代理ID）、<b>顶级代理</b>（代理线最上面的会员ID）、<b>层级</b>（从顶级代理算起第几级，顶级为第1级）、团队人数与邀请码。不在列表里展示中间各级。</li>
+  <li>点「查看完整代理线」或直属上级ID，弹窗展示从顶级代理到该会员的每一级。</li>
+  <li>会员详情新增「代理线」一行，展示完整代理线、所在层级、团队人数。</li></ul>
+  <h4>新增筛选</h4><ul><li><b>代理线</b>：输入任意代理的会员ID，查出他整条线下所有层级的会员。</li><li><b>代理标签</b>：全部 / 顶级代理 / 特殊代理 / 非顶级代理。</li></ul>
+  <h4>更多操作</h4><ul>
+  <li><b>设为特殊代理 / 取消特殊代理</b>：只有顶级代理可以设置，非顶级代理按钮置灰；设置时可填备注；取消后不影响已开通的代理后台。</li>
+  <li>原「返佣后台」改名为<b>代理后台</b>：只有顶级代理可操作，非顶级代理置灰。</li>
+  <li>设为/取消特殊代理、开通代理后台、重置代理后台密码都写入该会员的更新日志。</li></ul>
+  <h4><span class="mk">5</span>代理后台账号管理</h4><ul>
+  <li>只有顶级代理可以开通。弹窗展示商户编码、开通开关、登录账号、账号状态、IP白名单、代理后台地址。</li>
+  <li>登录账号：<b>同一商户内不能重复，不同商户之间可以重复</b>；开通后不能修改。</li>
+  <li>开通成功后展示商户编码、账号、初始密码、后台地址，密码只显示一次；之后可「重置密码」，新密码同样只显示一次。</li>
+  <li><b>IP白名单</b>：开启后只有名单内的IP能访问和登录该账号，默认开启。</li>
+  <li>后台地址：商户在总后台配置了自己的代理后台域名时展示该域名，否则展示平台源站域名；下方固定展示风控提示「为了您的风控安全，建议商户自行解析域名cname 至源站域名，使用自定义的域名提供给代理，起到与其他商户的风险隔离」。</li>
+  <li>开通、禁用、重置密码、修改白名单都需要谷歌验证码。</li></ul>`,
+ 'm:daily':`<h4>每日数据</h4><ul>
+  <li>改为<b>必须输入代理ID</b>查询，按天展示该代理团队的汇总，首行为合计。</li>
+  <li>每天展示：新增团队人数、绑定手机人数、充值人数、首充人数、充值金额、提现金额、充提差、团队有效投注、团队输赢、团队产生总佣金、该代理获得佣金。</li>
+  <li>每天可跳转「佣金来源」，查看当天该代理的佣金都来自哪些会员。</li></ul>`,
+ 'm:src':`<h4>佣金来源（替换原佣金明细）</h4><ul>
+  <li>原页面按棋牌/电子/捕鱼等游戏大类展示比例，与实际佣金方案（按<b>游戏平台</b>设置、按<b>投注档位</b>取返点比例）不一致，改为按「打码会员 + 日期」一条记录。</li>
+  <li>列表：日期、佣金来源（打码会员）、代理线、当日有效投注、涉及平台、产生总佣金、参与分配层级（超出5级的标注）、状态。</li>
+  <li>可按<b>佣金来源ID</b>查（这个会员的佣金分给了谁），也可按<b>获佣代理ID</b>查（这个代理的佣金来自谁），后者额外展示「该代理实得」。</li>
+  <li>「计算明细」分两步展示，让商户能讲清楚每一分钱：<br>① 按平台列出：当日有效投注 × 命中档位返点比例 × 顶级代理调整比例 = 产生佣金，合计为总佣金；<br>② 从直属上级开始逐级往上，列出每级的分成比例、本级可分佣金、本级实得、分后剩余；超出5级的上级灰色显示「不参与分配」；参与分配的最上面一级拿剩余全部。</li>
+  <li>计算规则见下方「返佣计算规则」。</li></ul>`,
+ 'a:login':`<h4>代理后台（原"返佣后台"，改名）</h4><ul>
+  <li>独立的 PC 端后台，给顶级代理查看自己整条代理线的数据。只能由商户在会员列表为<b>顶级代理</b>开通。</li>
+  <li><b>登录需要填写：商户编码 + 账号 + 密码</b>。商户编码用于区分代理属于哪个商户，因此不同商户可以有相同账号。</li>
+  <li>商户编码、账号或密码错误时统一提示「商户编码、账号或密码错误」，不提示具体哪项错误。</li>
+  <li>账号开启IP白名单时，不在白名单内的IP无法登录，提示当前IP并引导联系商户添加。</li>
+  <li>连续输错 5 次锁定 30 分钟；账号被商户禁用时提示「账号已被禁用，请联系商户」。</li></ul>`,
+ 'a:dash':`<h4>首页 · 数据汇总</h4><ul>
+  <li>数据范围为本代理整个团队（所有层级）。</li>
+  <li>顶部卡片：团队人数、今日新增、今日充值、今日团队有效投注与输赢、我的佣金。</li>
+  <li>汇总表按<b>今日 / 近7天 / 近30天 / 累计</b>展示：新增团队人数、绑定手机人数、充值人数/首充人数、充值金额、提现金额、团队有效投注、团队输赢、优惠金额、消费金额、活跃人数、我的佣金。</li></ul>`,
+ 'a:team':`<h4>团队成员</h4><ul><li>与商户后台【顶级代理-团队成员】一致：可展开列表、加载更多、输入会员ID定位并显示代理线。</li><li>只能看到自己团队内的会员；看不到会员手机号、真实姓名等隐私信息。</li></ul>`,
+ 'a:recharge':`<h4>充值记录</h4><ul><li>展示团队内会员的充值订单：时间、会员ID、代理线、直属/非直属、充值方式、金额、是否首充、状态。</li><li>可按会员ID、<b>下级代理线</b>（只看某个下级代理整条线）、关系、状态、时间筛选；顶部显示当前条件合计；支持导出。</li></ul>`,
+ 'a:game':`<h4>游戏记录</h4><ul><li>展示团队内会员的注单：投注时间、会员ID、代理线、游戏平台、游戏名称、注单号、投注金额、有效投注、会员输赢。</li><li>可按会员ID、下级代理线、游戏平台、时间筛选；顶部显示合计；支持导出。</li></ul>`,
+ 'a:daily':`<h4>每日数据</h4><ul><li>内容与商户后台【每日数据】一致；数据范围可选整个团队、直属下级或指定某个下级代理。</li></ul>`,
+ 'a:src':`<h4>佣金来源</h4><ul><li>与商户后台【佣金来源】一致，默认只展示与本代理相关的记录；「计算明细」同样分平台计算和级差分配两步展示。</li></ul>`,
+ 'a:withdraw':`<h4>提现记录</h4><ul><li>展示团队内会员的提现申请：申请时间、会员ID、代理线、直属/非直属、提现方式、提现金额、手续费、实际到账、状态、完成时间。</li><li>可按会员ID、下级代理线、状态、时间筛选，顶部显示当前条件合计，可导出。</li><li>不展示收款账号、银行卡号等隐私信息。</li></ul>`,
+ 'a:gamerep':`<h4>游戏报表</h4><ul><li>按游戏平台汇总团队的投注人数、投注金额、有效投注、会员输赢、产生佣金、我获得的佣金，首行合计。</li><li>数据范围可选整个团队、直属下级或指定下级代理；可跳转游戏记录查看明细。</li></ul>`,
+ 'a:promo':`<h4>优惠记录</h4><ul><li>展示团队成员领取的优惠：活动彩金、VIP彩金、签到奖励、红包、任务奖励、返水等，含金额和需打码量。</li><li>用于代理核对团队实际盈亏（输赢 − 优惠）。可按会员ID、下级代理线、优惠类型、时间筛选并导出。</li></ul>`,
+ 'a:consume':`<h4>消费记录</h4><ul><li>展示团队成员在站内的消费：主播打赏、短剧购买、主播订单、VIP会员卡、聊天卡等，便于代理了解团队的消费贡献。</li><li>可按会员ID、下级代理线、消费类型、时间筛选并导出。</li></ul>`,
+ 'a:sec':`<h4>账号安全</h4><ul><li>代理可自行修改密码；展示最近登录时间与IP。</li><li>忘记密码需联系商户在会员列表中重置。</li></ul>`,
+ 'p:channel':`<h4>渠道商列表</h4><ul>
+  <li>新增「商户编码」列（可复制）和「商户编码」筛选，其余同现网。</li>
+  <li><b>新增</b>：表单同现网，新增一行「商户编码」显示「提交后系统自动生成」；提交成功后提示生成的编码。</li>
+  <li><b>编辑</b>：表单同现网，「商户编码」只读展示，不可修改。</li>
+  <li><b>配置</b>、<b>更多</b>（跳转至后台、设置银商白名单、重置各类密码和谷歌密钥、下线全部后台账户）同现网，本期不改。</li></ul>
+  <h4>商户编码规则</h4><ul>
+  <li>6位，由大写字母和数字组成，去掉易混淆的 0、O、1、I；全平台唯一，重复时重新生成。</li>
+  <li>生成后不可修改、不可删除；商户关闭后编码保留，不再分配给其他商户。</li>
+  <li>已有商户：上线时系统统一补生成。</li>
+  <li>用途：商户的代理登录代理后台时填写，用来区分代理属于哪个商户，因此不同商户的代理后台账号可以重名。商户后台开通代理后台账号的弹窗中展示该编码。</li></ul>`,
+ 'p:domain':`<h4>代理后台源站域名</h4><ul>
+  <li>页面顶部新增「代理后台源站域名」，平台统一配置一个，点【编辑】修改，需谷歌验证码。</li>
+  <li>商户没有配置自己的代理后台域名时，商户后台开通代理后台账号的弹窗中展示源站域名。</li>
+  <li>修改源站域名后，已配置自定义域名的商户需重新 CNAME 到新源站域名，修改弹窗内需提示。</li></ul>
+  <h4>代理后台域名</h4><ul>
+  <li>【新增】/【编辑】的「域名类型」新增「代理后台域名」，其余类型同现网。</li>
+  <li>每个商户只能配置一个代理后台域名，重复新增时提示「该商户已配置代理后台域名，请编辑原记录」。</li>
+  <li>域名需以 https:// 开头；保存前需由商户先将该域名 CNAME 解析到源站域名，未解析成功时提示「域名未解析到源站，请先完成CNAME解析」。</li>
+  <li>【删除】需二次确认，删除后该商户的代理后台地址恢复为源站域名。</li>
+  <li>新增、编辑、删除后需点【更新缓存】生效（同现网）。</li></ul>`,
+ 'h:home':`<h4>推广赚钱首页</h4><ul>
+  <li>横幅、跑马灯公告、功能入口、「如何通过推广赚佣金？」说明同现网。</li>
+  <li>数据区可切换本日 / 本月 / 上月，展示：我的佣金、团队人数、直属人数、新增人数、绑定手机、充值人数、团队充值、团队提现、团队投注、团队输赢。</li>
+  <li>数据每 10 分钟更新一次，底部提示「如数据未刷新，请稍后查看」。</li></ul>`,
+ 'h:team':`<h4>成员管理</h4><ul><li>支持输入下级ID搜索，直属和非直属都能搜到。</li><li>直属卡片展示 TA的贡献、分成比例、团队人数、团队充值；可「设置」分成比例。</li><li>非直属卡片展示层级和<b>上级线</b>（我 › … › 该会员），方便代理知道这个人是哪条线带来的；下6级及以下标注「超出5级，TA打码不给你返佣」。</li><li>点卡片查看该下级的数据：TA的贡献、分成比例、TA产生总佣金、团队人数、新增、绑定手机、充值人数、团队充值、团队投注。</li></ul>`,
+ 'h:report':`<h4>佣金报表</h4><ul>
+  <li>顶部时间筛选：起止日期选择 + 快捷选项（昨日、本周、上周、本月、上月），默认本月；最长可查 3 个月内的数据。</li>
+  <li>展示所选时间的合计佣金，下面按每条佣金来源列出：来源会员、相对我的层级、日期、有效投注、产生佣金、我获得。</li>
+  <li>点开展示计算过程：各平台有效投注 × 返点比例 → 产生总佣金 → 从TA的直属上级起逐级分配 → 我获得的金额。</li>
+  <li>只有下1–5级会员的佣金会出现在报表中。</li></ul>`
+};
+const RULES=`<details id="rulesBox"><summary>返佣计算规则（含5级限制）</summary>
+ <h4>一、什么时候产生佣金</h4><ul>
+ <li>只有<b>下级</b>（代理或玩家）打码才产生佣金，佣金分给其上级。自己打码，自己不拿佣金。</li>
+ <li>佣金按打码会员 + 日期 + 游戏平台汇总计算，每日结算。</li></ul>
+ <h4>二、总佣金怎么算</h4><ul>
+ <li>总佣金 = 各游戏平台当日有效投注 × 该平台命中档位的返点比例 × 顶级代理调整比例，各平台相加。</li>
+ <li>返点比例来自【代理费率配置】：按平台设置，可设多个投注档位，当日有效投注达到哪个档位就用哪个比例。</li>
+ <li>顶级代理调整比例来自【代理佣金设置】：可为某个顶级代理按游戏类型单独设置倍率（如 120% 即按原比例的 1.2 倍），没设置按 100%。</li></ul>
+ <h4>三、分成比例</h4><ul>
+ <li>分成比例由<b>直属上级</b>在前台「成员管理-设置」中为下级设置，范围 30%–100%。</li>
+ <li>它决定这个代理从<b>自己下级打码的佣金</b>中能先拿走多少，对他自己的打码不起作用。</li>
+ <li>顶级代理没有上级，拿分配后剩下的全部。</li></ul>
+ <h4>四、怎么分</h4><ul>
+ <li>从打码会员的<b>直属上级</b>开始，逐级往上分：直属上级拿「总佣金 × 自己的分成比例」，剩下的交给再上一级。</li>
+ <li>再上一级拿「剩余佣金 × 自己的分成比例」，剩下的继续往上交，依此类推。</li>
+ <li>分到最上面一级（顶级代理，或5级限制下往上第5个代理）时，拿剩余全部。</li>
+ <li>金额四舍五入保留两位小数。顶级代理拿剩余，保证各级合计等于总佣金。</li></ul>
+ <h4>五、5级返佣限制</h4><ul>
+ <li>每个代理只拿<b>下1–5级</b>会员打码产生的佣金。换个角度看，一笔佣金最多分给打码会员往上数的<b>5个上级</b>。</li>
+ <li>例：顶级代理只拿下1–5级会员的佣金；7级代理只拿第8–12级会员的佣金，依此类推。</li>
+ <li>例：会员在第18级，他打码后只有第17、16、15、14、13级这5个代理能拿佣金，第12级及以上都不拿。</li>
+ <li>参与分配的最上面一级拿剩余全部：打码会员离顶级代理不超过5级时，是顶级代理拿剩余；超过5级时，是往上第5个代理（如上例的第13级）拿剩余。总佣金全部分完，不会有剩余。</li></ul>
+ <h4>六、举例（平台佣金 10 元）</h4>
+ <table><tbody><tr><th>情况</th><th>分配结果</th></tr>
+ <tr><td>B 自己打码（B 的上级是顶级 A）</td><td>A 拿 10（B 自己不拿）</td></tr>
+ <tr><td>C 打码（上级 B 比例 70%，再上级顶级 A）</td><td>B 拿 10×70%=7；A 拿剩余 3</td></tr>
+ <tr><td>D 打码（上级 C 60%、B 70%、顶级 A）</td><td>C 拿 6；B 拿剩余 4×70%=2.8；A 拿剩余 1.2</td></tr>
+ <tr><td>第8级会员打码（往上依次是 7级50%、6级60%、5级65%、4级70%、3级75%、2级、顶级）</td><td>7级 5.00；6级 3.00；5级 1.30；4级 0.49；3级是往上第5级，拿剩余全部 0.21；2级和顶级超出5级不拿</td></tr>
+ </tbody></table>
+ <p class="mut">现网数据核对：佣金明细中 110783944 的佣金由直属上级 110783943 与上级 100039767 按 70/30、50/50 等比例拆分，与以上规则一致。</p>
+</details>`;
+const DEF={
+ 团队人数:'该代理所有层级下级的人数，不含自己。直属＝上级是该代理的会员；非直属＝团队人数−直属人数。取当前实时数据，不受时间筛选影响。',
+ 新增团队人数:'团队成员中注册时间在统计区间内的人数。今日＝今天0点至今；近7天＝含今天往前7个自然日；近30天＝含今天往前30个自然日。',
+ 绑定手机人数:'今日/近7天/近30天＝团队成员中首次绑定手机时间在该区间内的人数；累计＝当前已绑定手机的团队人数。解绑后不再计入累计。',
+ 团队充值:'金额＝所选时间内团队成员充值成功的金额合计（线上入款到账＋人工存款），不含优惠、彩金、划转；人数＝充值成功的去重人数；首充人数＝首次充值成功时间在所选时间内的人数。',
+ 团队提现:'金额＝所选时间内团队成员提现已出款的金额合计（按申请金额，含手续费）；人数＝提现成功的去重人数。审核中、已拒绝不计入。',
+ 团队有效投注:'团队成员在所选时间内已结算注单的有效投注合计，按游戏平台返回的有效投注金额统计；未结算、撤单不计入。',
+ 团队输赢:'会员视角：团队成员所选时间内已结算注单的派彩金额−投注金额。正数为会员赢（平台亏），负数为会员输。',
+ 代理佣金:'该代理作为获佣人，所选时间内的佣金：待发＝已计算未发放；已发＝已发放到账。发放失败的不计入。',
+ 产生总佣金:'打码会员当日在各平台的有效投注 × 命中档位返点比例 × 顶级代理调整比例，各平台相加。见「返佣计算规则」。',
+ 该代理获得:'产生总佣金按逐级分配规则分给当前代理的金额。超出5级的会员，当前代理获得 0。',
+ 返佣范围内人数:'团队中位于该代理下1–5级的人数；下6级及以下的成员打码不给该代理返佣。',
+ 分成比例:'直属上级在前台为该代理设置的游戏佣金分成比例（30%–100%）。顶级代理拿剩余全部，显示为100%。',
+ 直属下级数:'上级是该会员的会员人数。',
+ 层级:'相对当前查看的顶级代理：顶级为第1级，直属下级为下1级，依此类推。',
+ 充提差:'充值金额 − 提现金额。',
+ 活跃人数:'统计区间内有登录记录的团队成员去重人数。',
+ 优惠金额:'团队成员在统计区间内发放成功的活动彩金、VIP彩金、签到奖励、红包领取、任务奖励、返水金额合计。',
+ 消费金额:'团队成员在统计区间内支付成功的主播打赏、短剧购买、主播订单、VIP会员卡、聊天卡金额合计。',
+ 提现手续费:'按会员提现时的手续费规则计算，实际到账＝提现金额−手续费（同现网）。',
+ 投注人数:'所选时间内在该平台有已结算注单的团队成员去重人数。',
+ 我的佣金H5:'我作为获佣人，在本日/本月/上月获得的佣金（待发放＋已发放）。',
+ 团队人数H5:'我所有层级下级的人数，取当前实时数据，不随本日/本月/上月切换。直属人数同理。',
+ 新增人数H5:'所选时间段内注册的团队成员人数。',
+ 绑定手机H5:'所选时间段内首次绑定手机的团队成员人数。',
+ 充值人数H5:'所选时间段内充值成功的团队成员去重人数。',
+ 团队充值H5:'所选时间段内团队成员充值成功的金额合计（线上入款＋人工存款）。',
+ 团队提现H5:'所选时间段内团队成员提现已出款的金额合计。',
+ 团队投注H5:'所选时间段内团队成员已结算注单的有效投注合计。',
+ 团队输赢H5:'所选时间段内团队成员的派彩−投注，正数为团队赢，负数为团队输。',
+ TA的贡献:'所选时间段内，该下级及其团队打码产生的佣金中，分给我的金额。',
+ TA产生总佣金:'所选时间段内，该下级及其团队打码产生的总佣金（分配前）。',
+ 时间段:'本日＝今天0点至今；本月＝本月1日至今；上月＝上个自然月。',
+ 会员金流:'同现网：充值（含人工存款，划转单独标注）、提现（已出款）、客损＝充值−提现、打赏 / 消费金额。',
+ 直属上级:'该会员的上一级代理。',
+ 顶级代理:'代理线最上面的会员，即没有上级的会员。',
+ 商户编码:'新增商户时系统自动生成，6位，由大写字母和数字组成（不含易混淆的 0、O、1、I），全平台唯一，生成后不可修改。'
+};
+const PDEF={
+ 'm:top':['团队人数','新增团队人数','绑定手机人数','团队充值','团队提现','团队有效投注','团队输赢','代理佣金','返佣范围内人数','分成比例','直属下级数','层级','产生总佣金','该代理获得'],
+ 'm:query':['团队人数','新增团队人数','绑定手机人数','团队充值','团队提现','团队有效投注','团队输赢','代理佣金','分成比例','层级'],
+ 'm:members':['直属上级','顶级代理','层级','会员金流'],
+ 'm:daily':['新增团队人数','绑定手机人数','团队充值','团队提现','充提差','团队有效投注','团队输赢','产生总佣金','该代理获得'],
+ 'm:src':['产生总佣金','该代理获得','分成比例'],
+ 'a:dash':['团队人数','新增团队人数','绑定手机人数','团队充值','团队提现','团队有效投注','团队输赢','优惠金额','消费金额','活跃人数','代理佣金'],
+ 'a:team':['团队人数','新增团队人数','绑定手机人数','团队充值','团队有效投注','团队输赢','代理佣金','返佣范围内人数','分成比例','层级'],
+ 'a:daily':['新增团队人数','绑定手机人数','团队充值','团队提现','充提差','团队有效投注','团队输赢','产生总佣金','该代理获得'],
+ 'a:gamerep':['投注人数','团队有效投注','团队输赢','产生总佣金','该代理获得'],
+ 'a:recharge':['团队充值'],'a:withdraw':['团队提现','提现手续费'],'a:game':['团队有效投注','团队输赢'],'a:promo':['优惠金额'],'a:consume':['消费金额'],
+ 'a:src':['产生总佣金','该代理获得','分成比例'],
+ 'p:channel':['商户编码'],
+ 'h:home':['时间段','我的佣金H5','团队人数H5','新增人数H5','绑定手机H5','充值人数H5','团队充值H5','团队提现H5','团队投注H5','团队输赢H5'],
+ 'h:team':['时间段','TA的贡献','分成比例','团队人数H5','团队充值H5','TA产生总佣金','新增人数H5','绑定手机H5','充值人数H5','团队投注H5'],
+ 'h:report':['产生总佣金','我的佣金H5']
+};
+const defsHtml=k=>{const ks=PDEF[k];if(!ks)return'';return `<details open><summary>本页数据口径</summary><ul>${ks.map(x=>`<li><b>${x.replace('H5','')}</b>：${DEF[x]}</li>`).join('')}</ul></details>`};
+function renderNotes(){
+  const k=END+':'+PAGE;
+  $('notes').innerHTML=`<h2>需求说明 · ${esc(ENDS[END].name)} / ${esc(ENDS[END].pages[PAGE])}</h2><div class="meta">左侧原型可点击操作；切换页面后说明同步切换。</div>
+  ${N[k]||'<p class="mut">本页同现网。</p>'}
+  ${defsHtml(k)}
+  ${RULES.replace('<details id="rulesBox">',PAGE==='src'||PAGE==='report'?'<details id="rulesBox" open>':'<details id="rulesBox">')}
+  <details ${END==='m'&&PAGE==='top'?'open':''}><summary>本期重要需求点</summary>
+  <table><tbody>
+  <tr><th style="width:42%">需求点</th><th>做法</th></tr>
+  <tr><td>1. 下级成千上万时也能查看团队</td><td>团队成员改为可逐级展开的列表，每页 20 个，可翻页、跳页、排序，可输入会员ID定位</td></tr>
+  <tr><td>2. 团队数据要全</td><td>人数、新增团队人数（今日/近7天/近30天）、绑定手机人数（今日/近7天/近30天/累计）、充值（金额/人数/首充）、提现、有效投注、输赢、佣金，各代理报表统一口径</td></tr>
+  <tr><td>3. 顶级代理太多，列表要能聚焦</td><td>会员列表可把顶级代理设为特殊代理；顶级代理列表默认只列特殊代理，普通顶级代理输入会员ID查询</td></tr>
+  <tr><td>4. 能追溯会员的整条代理线</td><td>会员列表、会员详情、代理查询、团队数据、佣金来源、代理后台各列表都展示「A › B › C」代理线，可点击跳转</td></tr>
+  <tr><td>5. 团队明细支持搜索</td><td>团队数据详情支持搜会员ID，可按直属/非直属、是否充值、是否绑定手机筛选并导出</td></tr>
+  <tr><td>6. 佣金怎么来的要讲得清</td><td>佣金明细改为佣金来源，按打码会员 + 日期展示，计算明细分「按平台算总佣金」和「逐级分配」两步</td></tr>
+  <tr><td>7. 计算口径与佣金方案一致</td><td>按游戏平台 + 投注档位 + 顶级代理调整比例计算；分配从直属上级逐级往上，最多 5 级，最上面一级拿剩余</td></tr>
+  <tr><td>8. 给代理一个看自己团队的后台</td><td>返佣后台改名代理后台：数据汇总、每日数据、游戏报表、团队成员、充值/提现/游戏/优惠/消费记录、佣金来源</td></tr>
+  <tr><td>9. 代理后台只给顶级代理</td><td>只有顶级代理可开通；账号商户内唯一、不同商户可重复</td></tr>
+  <tr><td>10. 代理后台登录安全与风险隔离</td><td>登录需商户编码 + 账号 + 密码；账号支持IP白名单；后台地址展示CNAME风控提示；总后台新增商户时自动生成商户编码，并可配置代理后台域名</td></tr>
+  </tbody></table></details>
+  `;
+}
+
+$('annoSw').onclick=()=>{const on=$('annoSw').classList.toggle('on');document.body.classList.toggle('clean',!on);$('annoSw').querySelector('span').textContent=on?'标注与需求说明':'标注已隐藏（上线效果）'};
+go();
+}
+</script>
+</body>
+</html>
