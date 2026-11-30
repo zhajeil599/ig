@@ -280,6 +280,7 @@ const PAGES=[
  {g:'代理后台'},
  {id:'a-member',n:'会员列表'},
  {id:'a-withdraw',n:'提现列表'},
+ {id:'a-direct',n:'免提直充'},
  {id:'a-record',n:'划转记录'},
  {id:'a-config',n:'划转配置'},
  {id:'a-fund',n:'资金明细'},
@@ -302,7 +303,7 @@ function go(id,opt){closeModal();cur=id;if(opt)Object.assign(S,opt);renderMap();
 /* ============ 后台外壳 ============ */
 const MENU=[
  ['会员管理',[['会员列表','a-member']]],
- ['财务管理',[['提现列表','a-withdraw'],['划转记录','a-record'],['划转配置','a-config']]],
+ ['财务管理',[['提现列表','a-withdraw'],['免提直充','a-direct'],['划转记录','a-record'],['划转配置','a-config']]],
  ['报表查询',[['资金明细','a-fund']]],
  ['系统管理',[['渠道配置','']]]
 ];
@@ -324,6 +325,7 @@ V.log=()=>{
   ['代理后台','报表查询-资金明细','增加划转收入、划转支出账变。'],
   ['代理后台','会员列表','金流统计划转金额；会员详情增加划转次数/金额及明细入口。'],
   ['代理后台','提现列表','金流统计划转金额。'],
+  ['代理后台','财务管理-免提直充','「总充值/总取款」列改为「金流」，展示内容与会员列表、提现列表一致，统计划转金额。'],
   ['客户端','我的','余额区在充值与提现之间增加「划转」按钮。'],
   ['客户端','划转','支持输入用户ID或选择通讯录好友划转，收款人非好友且已开通IM权限时可直接添加好友，好友有备注时优先展示备注并附昵称、ID；需输入支付密码确认；右上角为划转记录入口。'],
   ['客户端','划转记录 / 划转详情','展示会员的划转历史订单（全部/转出/转入）及单笔详情。'],
@@ -357,6 +359,26 @@ function memberDlg(id){
 
 V['a-withdraw']=()=>adm('a-withdraw','财务管理 / 提现列表',`<div class="card"><table class="t"><tr><th>订单号</th><th>用户ID</th><th>提现金额</th><th>金流</th><th>状态</th></tr>
  ${[['W2026112010001','100039991',300],['W2026112010002','100012345',1000]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:left">充值:1858<span style="color:#e6a23c">+${sumIn(r[1]).a}(划转)</span> | 提现:0<br>客损:1858<br>总打赏:500 | 总消费:1000</td><td>待审核</td></tr>`).join('')}</table></div>`);
+
+const flow=id=>`充值:1858<span style="color:#e6a23c">+${sumIn(id).a}(划转)</span> | 提现:0<br>客损:1858<br>总打赏:500 | 总消费:1000`;
+V['a-direct']=()=>{
+ const rows=[
+  ['官方渠道','U20261129214527188777','100039991',50,0,'0/4','否','成功','2026-11-29 21:45:27','2026-11-29 21:48:04','showmaay','直接成功'],
+  ['官方渠道','U20261129212523490407','100012345',100,0,'0/4','否','失败','2026-11-29 21:25:23','2026-11-29 21:25:23','showmaay','我觉得不行'],
+  ['huziabc','U20261129010958013597','100020001',100,0,'0/0','否','失败','2026-11-29 01:09:58','2026-11-29 01:09:58','huzi','免提直充拒绝'],
+  ['官方渠道','U20261128174839023361','100020003',50,5,'0/1','否','成功','2026-11-28 17:48:39','2026-11-28 17:49:21','showmaay','eqeqw'],
+  ['huziabc','U20261127205332536707','100041118',99,5,'0/1','是','成功','2026-11-27 20:53:32','2026-11-27 20:53:57','huzi','11']
+ ];
+ const st=v=>`<span style="color:${v==='成功'?'#67c23a':v==='失败'?'#f56c6c':'#e6a23c'}">${v}</span>`;
+ return adm('a-direct','财务管理 / 免提直充',`<div class="card"><div class="filters">
+ <span><label>商户</label><select class="ipt"><option>请选择</option></select></span><span><label>渠道商</label><input class="ipt" placeholder="请选择"></span><span><label>用户ID</label><input class="ipt" placeholder="输入用户ID"></span><span><label>订单号</label><input class="ipt" placeholder="输入订单号"></span><span><label>操作人</label><input class="ipt" placeholder="输入操作人"></span><span><label>状态</label><select class="ipt"><option>请选择</option></select></span>
+ <span><label>首提</label><select class="ipt"><option>请选择</option></select></span><span><label>金额</label><input class="ipt" style="width:100px" placeholder="最低金额"> - <input class="ipt" style="width:100px" placeholder="最高金额"></span><span><label>申请时间</label><input class="ipt" style="width:300px" value="2026-11-01 00:00:00 - 2026-11-30 23:59:59"></span>
+ <button class="btn p">查询</button><button class="btn">重置</button></div></div>
+ <div class="card" style="overflow:auto"><div style="margin-bottom:10px">成功金额：2609　失败金额：200　拒绝金额：200　待审核金额：100</div>
+ <table class="t"><tr><th>商户</th><th>渠道商</th><th>订单号</th><th>用户ID</th><th>会员层级</th><th>金流</th><th>当日取款次数<br>总次数</th><th>首提</th><th>取款金额</th><th>手续费</th><th>到账金额</th><th>状态</th><th>申请时间/结算时间</th><th>操作人</th><th>备注</th><th>操作</th></tr>
+ ${rows.map(r=>{const m=MEMBERS[r[2]];return `<tr><td>${mchOf(m.mch).n}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${m.lv}</td><td style="text-align:left;white-space:nowrap">${flow(r[2])}</td><td>${r[5].replace('/','<br>')}</td><td>${r[6]==='是'?'<span style="color:#67c23a">是</span>':'否'}</td><td>${r[3]}</td><td>${r[4]}</td><td>${(r[3]-r[4]).toFixed(2)}</td><td>${st(r[7])}</td><td style="white-space:nowrap">${r[8]}<br>${r[9]}</td><td>${r[10]}</td><td>${r[11]}</td><td style="white-space:nowrap"><button class="btn p" style="padding:4px 8px">详情</button> <button class="btn p" style="padding:4px 8px" onclick="memberDlg('${r[2]}')">会员详情</button></td></tr>`}).join('')}
+ </table><div class="pager">共 ${rows.length} 条 <select class="ipt" style="width:90px"><option>50条/页</option></select> ‹ 1 ›</div></div>`);
+};
 
 V['a-record']=()=>{
  const f=S.adminRecFilter||{};
@@ -554,6 +576,7 @@ log:`<h3>需求背景</h3>会员之间可互相划转余额。仅后台配置过
 <h4>原型说明</h4>左侧点击切换页面。原型内数据联动：在客户端发起划转后，后台划转记录、资金明细、会员详情统计同步更新。`,
 'a-member':`<h3>会员列表</h3><ol><li>金流-充值：展示为「充值金额 + 划转金额(划转)」，划转金额为该会员收到的划转（转入）累计金额；小计行同样统计。</li><li>会员详情-概况：增加「划转」行，展示所选时间范围内收到划转的次数/金额。</li><li>点击划转行的「明细」跳转至划转记录，自动带入转入用户ID筛选该会员。</li></ol>`,
 'a-withdraw':`<h3>提现列表</h3><ol><li>金流列与会员列表一致：充值金额后追加「+划转金额(划转)」，统计该会员收到的划转累计金额，便于审核提现时识别资金来源。</li></ol>`,
+'a-direct':`<h3>免提直充</h3><ol><li>菜单位置：财务管理-免提直充（现有页面），仅调整一列，其余筛选项、统计、列和操作不变。</li><li>原「总充值/总取款」列改为「金流」，展示内容与会员列表、提现列表一致：<br>第一行：充值金额 + 划转金额(划转) ｜ 提现金额<br>第二行：客损<br>第三行：总打赏 ｜ 总消费</li><li>划转金额统计该会员收到的划转累计金额，便于审核时识别资金来源。</li><li>点击「会员详情」打开会员概况弹窗，其中包含划转次数/金额及明细入口。</li></ol>`,
 'a-record':`<h3>划转记录</h3><ol><li>菜单位置：财务管理-划转记录。</li><li>每笔划转生成一条记录，按转账时间倒序。</li><li>展示渠道商、订单号、转出用户ID、转出用户昵称、转出会员层级、转账金额、转入用户ID、转入会员昵称、转入会员层级、转账时间、备注。</li><li>渠道商：展示转出会员所属渠道。</li><li>昵称、层级展示会员当前信息；会员之间设置的好友备注不在后台展示。</li><li>查询条件：转账时间、订单号、转出用户ID、转入用户ID；支持导出。</li><li>备注：预留，无内容时展示「-」。</li></ol>`,
 'a-config':`<h3>划转配置</h3><ol><li>菜单位置：财务管理-划转配置，独立菜单。</li><li>商户选择：当前登录商户为主商户时，查询区展示「商户」下拉，选项为本商户及其全部子商户，默认选中本商户；切换后列表展示所选商户的会员配置，新增、编辑、删除均作用于所选商户。子商户或普通商户登录时不展示该下拉，只能配置本商户。</li><li>主商户为子商户保存的配置即为该子商户的配置，子商户登录后可看到并修改，以最后一次保存为准。</li><li>新增弹窗顶部展示「所属商户」（即当前所选商户，不可修改）；输入的会员ID须属于该商户，否则提示「会员ID不存在」。</li><li>划转功能按会员单独配置，未添加配置或开关关闭的会员不可发起划转，客户端不展示划转按钮；接收划转不受此限制。</li><li>新增：输入会员ID后搜索，会员不存在提示「会员ID不存在」，已配置过的会员提示直接编辑，同一会员只能有一条配置。</li><li>单次转账限额区间：下限≥0，上限>0，下限不能大于上限；客户端划转金额须在此区间内。</li><li>转账收款稽核倍数：只能是正整数（1、2、3…），不支持小数，不能为0；收款方到账后增加「到账金额×倍数」的打码量，打码完成后才可提现。</li><li>编辑：会员ID不可修改，其余可改，保存后即时生效。</li><li>删除：二次确认，删除后该会员不可再发起划转。</li><li>列表支持按会员ID查询。</li></ol>`,
 'a-fund':`<h3>资金明细</h3><ol><li>账变类型增加「划转收入」「划转支出」，可按类型筛选。</li><li>一笔划转产生两条账变：转出方「划转支出」（减少），收款方「划转收入」（增加），两条订单号与划转记录一致。</li><li>备注展示对方用户ID。</li></ol>`,
