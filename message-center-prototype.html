@@ -321,8 +321,8 @@ mark{background:none;color:var(--cy);font-weight:700}
   <h3>三、消息列表</h3>
   <ul>
     <li>按最后一条消息时间倒序排列。时间显示规则：1 分钟内「刚刚」，1 小时内「N 分钟前」，当天「HH:MM」，昨天「昨天」，更早「M-D」。</li>
-    <li>会话类型标签：<code>群发</code>（群发窗口）、<code>群</code>（群聊）、<code>官方</code>（系统/客服通知）。</li>
-    <li>官方/系统会话只读，底部提示「暂不支持回复」。</li>
+    <li>会话类型标签：<code>群发</code>（群发窗口）、<code>群</code>（群聊）、<code>官方</code>（官方账号/客服）。</li>
+    <li>官方会话由真人运营/客服负责，和普通单聊一样可以直接回复、正常沟通，对方回复后同样计入未读红点。</li>
   </ul>
 
   <h3>四、未读页</h3>
@@ -566,7 +566,8 @@ PAGES.chat=p=>{
   if(c.type==='single'){const f=fr(c.fid);sub=f?(f.online?'在线':'离线')+' · ID '+f.uid:'';right=f?`<button class="act" onclick="friendSheet('${f.id}',true)">${I('more',20,2.5)}</button>`:''}
   if(c.type==='group'){const g=S.chats.find(x=>x.id===c.gid);sub=g?g.count+'人':''}
   if(c.type==='bc'){sub=c.ids.slice(0,3).map(id=>{const f=fr(id);return f?fname(f):'已删除'}).join('、')+(c.ids.length>3?` 等${c.ids.length}人`:'');right=`<button class="act" onclick="showRecipients('${c.id}')">${I('users',20)}</button>`}
-  const canSend=c.type!=='sys';
+  if(c.type==='sys')sub='官方账号';
+  const canSend=true;
   p.el.innerHTML=hdr(esc(convName(c)),esc(sub),right)+`<div class="msgs" id="msgs_${c.id}">${msgsHTML(c)}</div>`+
    (canSend?`<div class="ibar"><input id="in_${c.id}" placeholder="${c.type==='bc'?`补发给这 ${c.ids.length} 人…`:'说点什么…'}" maxlength="500" onkeydown="if(event.key==='Enter')sendMsg('${c.id}')"><button class="send" onclick="sendMsg('${c.id}')">${c.type==='bc'?'补发':'发送'}</button></div>`:`<div class="ronly">官方/系统消息，暂不支持回复</div>`);
   const box=p.el.querySelector('.msgs');box.scrollTop=box.scrollHeight;
