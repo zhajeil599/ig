@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>语音聊天室收费原型</title>
+<style>
+/* VOICE: 产品交互原型，清晰克制，便于评审
+   IDEA: 多端联动的演示台——一处操作，各端记录同步变化
+   PICTURE: 房主/用户双手机语音房 + 后台列表
+   COLOUR/TYPE: 白底蓝主色后台；深紫语音房，金色收费提示，红色付费按钮
+   LAYOUT: 左侧页面导航 / 中间原型画布 / 右侧需求说明 */
+:root{color-scheme:light;--bg:#f2f4f7;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--pri:#1677ff;--red:#e5484d;--grn:#16a34a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:50;background:#0f1b2d;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:600}
+.clock{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.clock b{font-variant-numeric:tabular-nums;background:#1e2d45;padding:4px 10px;border-radius:6px;font-size:13px}
+.hb{background:#22365a;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12.5px}
+.hb:hover{background:#2d4775}
+.wrap{display:grid;grid-template-columns:180px minmax(0,1fr) 330px;min-height:calc(100vh - 52px)}
+nav{background:#fff;border-right:1px solid var(--line);padding:8px 0}
+nav .g{font-size:12px;color:var(--mut);padding:12px 16px 4px}
+nav a{display:block;padding:8px 16px 8px 24px;color:var(--ink);cursor:pointer;font-size:13.5px}
+nav a:hover{background:#f5f7fb}
+nav a.on{background:#e8f1ff;color:var(--pri);border-right:3px solid var(--pri)}
+main{padding:16px;overflow:auto}
+aside{background:#fffdf5;border-left:1px solid var(--line);padding:16px;font-size:13px;overflow:auto;max-height:calc(100vh - 52px);position:sticky;top:52px}
+aside h3{margin:0 0 6px;font-size:15px}
+aside h4{margin:14px 0 4px;font-size:13px;color:#92400e}
+aside ol,aside ul{padding-left:18px;margin:4px 0}
+aside li{margin:4px 0}
+@media(max-width:1180px){.wrap{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:1/-1;position:static;max-height:none;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:720px){.wrap{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;padding:0}nav .g{display:none}nav a{flex:none;padding:10px 12px}nav a.on{border-right:0;border-bottom:3px solid var(--pri)}}
+.crumb{color:var(--mut);font-size:12px;margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.filters label{display:flex;align-items:center;gap:6px;font-size:13px;color:#374151}
+.inp{height:32px;border:1px solid #d1d5db;border-radius:4px;padding:0 8px;font:inherit;font-size:13px;background:#fff;min-width:120px}
+textarea.inp{height:70px;padding:6px 8px;width:100%}
+.btn{height:32px;padding:0 14px;border-radius:4px;border:1px solid #d1d5db;background:#fff;cursor:pointer;font-size:13px}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{height:26px;padding:0 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ops{display:flex;gap:6px;flex-wrap:wrap}td .ops{flex-wrap:nowrap}
+.right{margin-left:auto}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th{background:#f7f8fa;font-weight:600;color:#374151;text-align:left}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.new td{background:#fff8e1}
+.pos{color:var(--grn)}.neg{color:var(--red)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#eef2ff;color:#4338ca}
+.tag.g{background:#e7f7ec;color:#15803d}.tag.o{background:#fff4e5;color:#c2410c}.tag.r{background:#fdecec;color:#b91c1c}.tag.x{background:#f3f4f6;color:#6b7280}
+.av{display:inline-flex;width:28px;height:28px;border-radius:6px;color:#fff;align-items:center;justify-content:center;font-size:12px}
+.sum{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;margin:2px 0 10px}
+.sum b{font-variant-numeric:tabular-nums}
+.q{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#9ca3af;color:#fff;font-size:11px;cursor:help;position:relative;margin-left:3px;font-weight:600;vertical-align:middle}
+.q:hover::after{content:attr(data-t);position:absolute;left:50%;top:20px;transform:translateX(-50%);width:270px;background:#1f2937;color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.55;font-weight:400;white-space:normal;z-index:99;text-align:left}
+.sw{width:40px;height:22px;border-radius:11px;background:#d1d5db;position:relative;cursor:pointer;display:inline-block;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+.sw.on{background:var(--pri)}.sw.on::after{left:20px}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:#fff;border-radius:8px;width:min(540px,100%);max-height:90vh;overflow:auto}
+.mh{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between}
+.mh span{cursor:pointer;color:var(--mut)}
+.mb{padding:18px}
+.mf{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+.fr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:14px}
+.fr>span:first-child{text-align:right;color:#374151}
+.req::before{content:"*";color:var(--red);margin-right:2px}
+.unit{display:flex;align-items:center;gap:6px}
+.err{color:var(--red);font-size:12px}
+.radio{display:flex;gap:16px}.radio label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.toastbox{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.toast{background:rgba(17,24,39,.92);color:#fff;padding:8px 14px;border-radius:6px;font-size:13px}
+/* phones */
+.stage{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.pcol{display:flex;flex-direction:column;gap:8px;align-items:center}
+.plabel{font-size:13px;font-weight:600}
+.phone{width:330px;height:680px;border-radius:30px;background:#111;padding:9px;box-shadow:0 10px 30px rgba(0,0,0,.18);flex:none}
+.scr{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.vroom{background:radial-gradient(120% 60% at 50% 70%,#4a2fb0 0%,#24186a 45%,#120c2e 100%);color:#fff}
+.body{display:flex;flex-direction:column;height:100%}
+.tb{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+.tb .t{flex:1;text-align:center;line-height:1.2}
+.tb .t b{font-size:15px;display:block}.tb .t small{font-size:11px;opacity:.75}
+.ico{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.85);color:#333;display:flex;align-items:center;justify-content:center;font-size:12px}
+.bk{font-size:20px;width:20px}
+.bn{margin:4px 12px 0;border-radius:6px;padding:6px 10px;font-size:12.5px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;min-height:32px}
+.bn.gold{background:rgba(70,48,0,.8);color:#ffd666}
+.bn.grn{background:rgba(6,78,59,.85);color:#b7f5cf}
+.bn .sp{flex:1}
+.pbtn{background:var(--red);color:#fff;border:0;border-radius:4px;padding:3px 10px;font-size:12px;cursor:pointer}
+.ustat{align-self:flex-end;margin:6px 12px 0;font-size:11px;padding:1px 8px;border-radius:10px}
+.ustat.w{background:#fff4e5;color:#c2410c}.ustat.y{background:#dcfce7;color:#15803d}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:12px 16px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;opacity:.85}
+.seat i{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px}
+.seat.h i{background:#f0abfc;color:#581c87;font-size:12px;border-radius:50%}
+.chips{display:flex;gap:6px;padding:0 14px}
+.chips span{font-size:11px;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.15)}
+.chips span:first-child{background:#ec4899}
+.msgs{flex:1;padding:8px 14px;font-size:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.msgs p{margin:0;background:rgba(0,0,0,.28);padding:3px 8px;border-radius:10px;align-self:flex-start}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(0,0,0,.28)}
+.bar .in{flex:1;background:rgba(255,255,255,.12);border-radius:16px;padding:6px 12px;font-size:12px;opacity:.7}
+.plus{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex:none}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px;background:#1b1442}
+.more div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.more div i{width:44px;height:44px;border-radius:10px;background:#2c2366;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
+.more div.hot{cursor:pointer}.more div.hot i{background:#6d28d9;box-shadow:0 0 0 2px #fbbf24}
+.blur .body{filter:blur(6px);pointer-events:none}
+.wall{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,6,30,.55);text-align:center;padding:20px;z-index:4}
+.wall h4{margin:0;color:#ffd666;font-size:17px}
+.wall .amt{font-size:32px;font-weight:700;color:#ffd666;font-variant-numeric:tabular-nums}
+.bigbtn{background:var(--red);color:#fff;border:0;border-radius:20px;padding:9px 40px;font-size:15px;cursor:pointer}
+.wall small{opacity:.85;font-size:11.5px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#26262b;color:#fff;border-radius:14px 14px 0 0;padding:12px 14px 16px;z-index:6}
+.sheet.lt{background:#fff;color:#111}
+.sh{text-align:center;font-weight:600;margin-bottom:10px;position:relative}
+.sh .x{position:absolute;right:0;top:-3px;cursor:pointer;font-size:18px;opacity:.7}
+.sh .bk2{position:absolute;left:0;top:-2px;cursor:pointer;opacity:.8}
+.row{display:flex;align-items:center;justify-content:space-between;background:#3a3a40;border-radius:6px;padding:9px 10px;margin-bottom:8px;font-size:13px;gap:8px;min-height:40px}
+.row.dis{opacity:.5}
+.row .v{opacity:.9;cursor:pointer}
+.row input{background:transparent;border:0;color:#fff;text-align:right;font:inherit;width:100px;outline:none}
+.row.opt{cursor:pointer}.row.opt.sel{box-shadow:inset 0 0 0 1px #f87171}
+.row select{background:#26262b;color:#fff;border:1px solid #555;border-radius:4px;font:inherit;padding:2px 4px}
+.row input[type=time]{width:110px;color-scheme:dark}
+.hint{font-size:11px;opacity:.75;text-align:center;margin:4px 0 10px}
+.hint.e{color:#fca5a5;opacity:1}
+.ok{width:100%;background:#e11d2e;color:#fff;border:0;border-radius:6px;padding:10px;font-size:14px;cursor:pointer}
+.dlg{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9}
+.dlg>div{background:#fff;color:#111;border-radius:10px;width:250px;padding:18px;text-align:center}
+.dlg p{font-size:12.5px;color:#666;margin:8px 0 14px}
+.dlg .ops{justify-content:center}
+.closed{position:absolute;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;z-index:8;color:#fff}
+.ptoast{position:absolute;top:96px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;font-size:12px;padding:7px 12px;border-radius:6px;z-index:20;width:max-content;max-width:88%;text-align:center}
+.paybox{text-align:center}
+.paybox .amt{font-size:30px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.paybox .m{color:#666;font-size:12px}
+.paybox .bal{display:flex;justify-content:space-between;font-size:12.5px;background:#f6f6f8;border-radius:6px;padding:8px 10px;margin:12px 0 8px}
+.sim{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;width:250px;font-size:12.5px;display:flex;flex-direction:column;gap:8px;flex:none}
+.sim h4{margin:2px 0 0;font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:8px}.kv span:first-child{color:var(--mut)}
+.plist{border-top:1px dashed var(--line);padding-top:6px;display:flex;flex-direction:column;gap:4px;max-height:170px;overflow:auto}
+.plist div{display:flex;justify-content:space-between;gap:6px;font-size:12px}
+.plist em{font-style:normal;color:var(--mut)}
+/* light phone pages */
+.ph{background:#fff;color:#111}
+.ph .tb{border-bottom:1px solid #eee;padding-bottom:10px}
+.tabs{display:flex;border-bottom:1px solid #eee;font-size:13px}
+.tabs span{flex:1;text-align:center;padding:9px 0;cursor:pointer;color:#666}
+.tabs span.on{color:#e11d2e;border-bottom:2px solid #e11d2e;font-weight:600}
+.list{flex:1;overflow:auto;background:#f6f6f8}
+.it{background:#fff;margin:8px 10px;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#666}
+.it b{font-size:13.5px;display:block;margin-bottom:2px;color:#111;font-weight:600}
+.it .r{text-align:right;white-space:nowrap}
+.it .r b{font-size:15px;font-variant-numeric:tabular-nums}
+.it.new{box-shadow:inset 3px 0 0 #f59e0b}
+.empty{text-align:center;color:#999;padding:40px 0;font-size:12.5px}
+.ac{margin:10px;border-radius:10px;padding:12px 14px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:12px}
+.ac b{font-size:20px;display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.chipf{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:#fff}
+.chipf span{flex:none;font-size:11.5px;padding:3px 10px;border-radius:12px;background:#f1f1f4;cursor:pointer}
+.chipf span.on{background:#fde2e4;color:#e11d2e}
+.ph2{display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;flex:1}
+.sheet.pk{background:#f2f2f2;color:#111}
+.pk .sh{font-weight:500}
+.pk .now{position:absolute;left:0;top:-1px;font-size:12px;color:#e11d2e;border:1px solid #e11d2e;border-radius:12px;padding:0 9px;cursor:pointer;background:#fff}
+.mon{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:6px 2px 8px}
+.mon b{display:inline-block;width:26px;text-align:center;cursor:pointer;color:#666;font-size:20px;font-weight:400;line-height:1}
+.mon b.off{opacity:.25;pointer-events:none}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;row-gap:8px}
+.dd i{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-weight:700;cursor:pointer}
+.dd.past i{color:#bbb;font-weight:400;cursor:default}
+.dd.on i{background:#555;color:#fff}
+.wheels{display:flex;position:relative;margin:12px 0 14px}
+.wheels::before{content:"";position:absolute;left:8px;right:8px;top:32px;height:32px;border-top:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;pointer-events:none}
+.wh{flex:1;height:96px;overflow:hidden;text-align:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.wh.drag{cursor:grabbing}
+.wh::-webkit-scrollbar{display:none}
+.wi{height:32px;line-height:32px;color:#999;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.wi.on{color:#111;font-weight:700;font-size:16px}
+.whp{height:32px}
+.ok.dk{background:#5a5a5a;border-radius:20px}
+.fl{display:flex;flex-direction:column;gap:2px}.fl .mt{color:#9ca3af;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+  <h1>语音聊天室收费功能 · 交互原型</h1>
+  <div class="clock">模拟时间 <b data-k="clk">--</b>
+    <button class="hb" data-a="pause" id="pauseBtn">暂停</button>
+    <button class="hb" data-a="ff" data-s="30">+30秒</button>
+    <button class="hb" data-a="ff" data-s="60">+1分钟</button>
+    <button class="hb" data-a="ff" data-s="300">+5分钟</button>
+    <button class="hb" data-a="reset">重置演示</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <aside id="notes"></aside>
+</div>
+<div id="modalRoot"></div>
+<div class="toastbox" id="toasts"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=t=>{const d=new Date(t);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
+const hm=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
+const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};
+const mss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return `${pad(Math.floor(s/60))}:${pad(s%60)}`};
+const r2=v=>Math.round(v*100)/100;
+const m2=v=>r2(v).toFixed(2);
+const sg=v=>(v>0?'+':'')+m2(v);
+const cl=v=>v>0?'pos':v<0?'neg':'';
+const T0=new Date(2026,11,1,20,0,0).getTime();
+const PAGES=[['总后台','admin-rooms','聊天室列表'],['总后台','admin-tips','打赏记录'],['总后台','admin-af','主播资金明细'],['代理后台','agent-members','会员列表'],['代理后台','agent-tips','打赏记录'],['代理后台','agent-uf','资金明细'],['客户端','client-room','语音聊天室'],['客户端','client-tx','交易记录'],['客户端','client-ac','主播中心-资金明细']];
+const TIPTYPES=['打赏主播','付费语音','付费语音退款'];
+let S;
+
+function room(){return S.rooms.find(r=>r.id===S.rid)}
+function allUsers(){return [S.me,...S.bots,...S.others]}
+function findUser(id){return allUsers().find(u=>u.id===id)}
+
+/* ---------- 记账 ---------- */
+function recTip(t,uid,type,amt){
+  const a=r2(amt*S.split.a),f=r2(amt*S.split.f),p=r2(amt-a-f);
+  S.tips.unshift({t,merchant:'test渠道',family:'自来也家族',uid,anchor:`${S.anchor.id}/${S.anchor.name}`,type,amt,a,f,p,n:S.live});
+  return {a,f};
+}
+function recAF(t,role,acc,type,amt,remark){
+  const b=acc.bal;acc.bal=r2(b+amt);
+  S.af.unshift({t,merchant:'test渠道',who:`${acc.id}/${acc.name}`,role,io:amt>=0?'入款':'出款',type,b,amt,after:acc.bal,remark,n:S.live});
+}
+function recUF(t,u,type,amt,no,remark){
+  const b=u.bal;u.bal=r2(b+amt);
+  S.uf.unshift({id:++S.seq,no,uid:u.id,type,b,amt,after:u.bal,t,remark,n:S.live});
+}
+function orderNo(t){return String(t).slice(0,10)+String(Math.floor(Math.random()*9e6+1e6))}
+
+function pay(u){
+  const amt=S.ch.amt,t=S.now;
+  if(u.bal<amt) return false;
+  const no=orderNo(t),rm=room().name;
+  recUF(t,u,'付费语音',-amt,no,`语音聊天室【${rm}】付费收听`);
+  const {a,f}=recTip(t,u.id,'付费语音',amt);
+  recAF(t,'主播',S.anchor,'付费语音收入',a,`【${rm}】用户${u.id}付费`);
+  recAF(t,'家族长',S.family,'付费语音收入',f,`【${rm}】用户${u.id}付费`);
+  if(u===S.me) S.ux.unshift({title:'付费语音-'+S.anchor.name,no,t,amt:-amt,n:true});
+  S.payers.push({uid:u.id,name:u.name,amt,at:t,session:S.ch.session,refunded:false});
+  return true;
+}
+function refund(p){
+  const u=findUser(p.uid),t=S.now,no=orderNo(t),rm=room().name;
+  recUF(t,u,'付费语音退款',p.amt,no,`语音聊天室【${rm}】自动退款`);
+  const {a,f}=recTip(t,u.id,'付费语音退款',-p.amt);
+  recAF(t,'主播',S.anchor,'付费语音退款',a,`【${rm}】用户${u.id}退款`);
+  recAF(t,'家族长',S.family,'付费语音退款',f,`【${rm}】用户${u.id}退款`);
+  if(u===S.me) S.ux.unshift({title:'付费语音退款-'+S.anchor.name,no,t,amt:p.amt,n:true});
+  p.refunded=true;
+}
+
+/* ---------- 收费状态 ---------- */
+const st=()=>!S.ch.on?'off':S.now<S.ch.startAt?'pending':'active';
+const myPaid=()=>S.ch.on&&S.payers.find(p=>p.uid===S.me.id&&p.session===S.ch.session&&!p.refunded);
+function trialEnd(){
+  if(S.trialSess!==S.ch.session){S.trialSess=S.ch.session;S.trialEnd=Math.max(S.ch.startAt,S.entered)+S.ch.trial*1000}
+  return S.trialEnd;
+}
+function uState(){if(!room().on)return 'closed';const s=st();if(s==='off')return 'free';if(myPaid())return 'paid';if(s==='pending')return 'pend';return S.now<trialEnd()?'trial':'wall'}
+function hState(){return room().on?st():'closed'}
+const key=()=>uState()+'|'+hState()+'|'+S.ch.session;
+
+function closeCharge(by){
+  if(!S.ch.on) return 0;
+  const before=S.now<S.ch.startAt, win=S.cfg.refundMin*60000;
+  let n=0,mine=0;
+  S.payers.filter(p=>p.session===S.ch.session&&!p.refunded).forEach(p=>{
+    if(before||S.now-p.at<win){refund(p);n++;if(p.uid===S.me.id)mine=p.amt}
+  });
+  const wasMe=S.payers.some(p=>p.session===S.ch.session&&p.uid===S.me.id);
+  S.ch.on=false;S.ui.sheet=null;S.ui.dlg=null;S.ui.pay=false;
+  S.pending=[['h',`${by==='host'?'已关闭收费':'聊天室已被后台关闭，收费自动结束'}，${n}位用户自动退款`],
+    ...(mine?[['u',`收费已关闭，付费 ¥${m2(mine)} 已自动退回余额`]]:by==='host'?[['u',wasMe?'房主已关闭收费，本场付费语音已结束':'房主已关闭收费，现可免费收听']]:[])];
+  return n;
+}
+
+/* ---------- 初始化 ---------- */
+function init(){
+  S={now:T0,paused:false,page:'client-room',live:false,seq:18840,
+    cfg:{refundMin:5,maxAmt:1000,admins:'100037144,100036543,100036611,100036686,100040073'},
+    split:{a:.6,f:.1},
+    rooms:[
+      {id:'86520011',name:'小鹿的语音房',owner:'100040055',col:'语音交友',type:'语音聊天室',paid:'收费',on:true,online:1324,c:'#7c3aed'},
+      {id:'86520035',name:'深夜电台',owner:'100039579',col:'语音交友',type:'语音聊天室',paid:'免费',on:true,online:236,c:'#0891b2'},
+      {id:'85646170',name:'一分快三聊天室',owner:'100039429',col:'游戏狂欢',type:'游戏聊天室',paid:'',on:true,online:500,c:'#2563eb'},
+      {id:'839499125',name:'唔知乜嗨',owner:'100037063',col:'游戏狂欢',type:'普通聊天室',paid:'',on:true,online:111,c:'#475569'},
+      {id:'845475137',name:'周末球赛',owner:'100039767',col:'体育赛事',type:'体育聊天室',paid:'',on:true,online:1000,c:'#16a34a'}],
+    rid:'86520011',
+    anchor:{id:'100040055',name:'主播小鹿',bal:1650},
+    family:{id:'100037043',name:'自来也家族长',bal:4000},
+    me:{id:'100041888',name:'用户1234567',bal:5066},
+    bots:[1,2,3,4,5].map(i=>({id:'10004190'+i,name:'用户190'+i,bal:3000})),
+    others:[],
+    ch:{on:false,session:0,startAt:0,trial:60,amt:88.88},
+    payers:[],entered:T0,trialSess:-1,trialEnd:0,
+    tips:[],af:[],uf:[],ux:[],
+    ui:{more:false,sheet:null,d:null,dlg:null,pay:false,modal:null,txTab:'主播',acChip:'全部'},
+    f:{},pending:null};
+  // 历史数据
+  const ev=[
+    [-3000,'100037063','tip',50],[-2900,'100039815','tip',11],[-1500,'100039815','voice',66.6],[-1497,'100039815','vref',66.6],
+    [-1460,'100041888','voice',88.88],[-1457,'100041888','vref',88.88],[-600,'100041438','tip',123],[-240,'100041888','tip',66],[-90,'100041423','tip',33],[-30,'','order',31.2]];
+  ev.forEach(([m,uid,k,amt])=>{
+    const t=T0+m*60000;
+    let u=uid&&findUser(uid); if(uid&&!u){u={id:uid,name:'用户'+uid,bal:2000};S.others.push(u)}
+    if(k==='order'){recAF(t,'主播',S.anchor,'订单收入',31.2,'[聊天卡名称]');return}
+    const type=k==='tip'?'打赏主播':k==='voice'?'付费语音':'付费语音退款';
+    const v=k==='vref'?-amt:amt;
+    const {a,f}=recTip(t,uid,type,v);
+    const at=k==='tip'?'打赏收入':k==='voice'?'付费语音收入':'付费语音退款';
+    recAF(t,'主播',S.anchor,at,a,k==='tip'?`用户${uid}打赏`:`【小鹿的语音房】用户${uid}${k==='vref'?'退款':'付费'}`);
+    recAF(t,'家族长',S.family,at,f,k==='tip'?`用户${uid}打赏`:`【小鹿的语音房】用户${uid}${k==='vref'?'退款':'付费'}`);
+    const ut=k==='tip'?'主播打赏':type;
+    recUF(t,u,ut,k==='vref'?amt:-amt,orderNo(t),k==='tip'?'打赏主播':'语音聊天室【小鹿的语音房】'+(k==='vref'?'自动退款':'付费收听'));
+    if(u===S.me) S.ux.unshift({title:(k==='tip'?'打赏主播-':k==='voice'?'付费语音-':'付费语音退款-')+S.anchor.name,no:orderNo(t),t,amt:k==='vref'?amt:-amt});
+  });
+  S.ux.push({title:'心愿下单',no:orderNo(T0-5000*60000),t:T0-5000*60000,amt:-123.45});
+  S.live=true;
+}
+
+/* ---------- 通用 ---------- */
+function toast(msg){const e=document.createElement('div');e.className='toast';e.textContent=msg;$('#toasts').appendChild(e);setTimeout(()=>e.remove(),2800)}
+function ptoast(w,msg){const box=document.querySelector(`#ph-${w} .scr`);if(!box){toast(msg);return}const e=document.createElement('div');e.className='ptoast';e.textContent=msg;box.appendChild(e);setTimeout(()=>e.remove(),2800)}
+function flush(){if(!S.pending)return;const p=S.pending;S.pending=null;p.forEach(([w,m])=>ptoast(w,m))}
+const q=t=>`<span class="q" data-t="${t}">?</span>`;
+const sel=(k,opts,v)=>`<select class="inp" data-f="${k}">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+const F=()=>S.f[S.page]||(S.f[S.page]={});
+const dateRange=`<label>时间 <input class="inp" placeholder="开始日期" style="width:110px"> 至 <input class="inp" placeholder="结束日期" style="width:110px"></label>`;
+
+/* ---------- 总后台：聊天室列表 ---------- */
+function pgRooms(){
+  const f=F();
+  const rows=S.rooms.filter(r=>(!f.type||f.type==='全部'||r.type===f.type)&&(!f.paid||f.paid==='全部'||r.paid+'聊天室'===f.paid)&&(!f.name||r.name.includes(f.name))&&(!f.stat||f.stat==='全部'||(f.stat==='开启')===r.on));
+  return `<div class="crumb">总后台 / 聊天室管理 / 聊天室列表</div>
+  <div class="card"><div class="filters">
+    <label>名称 <input class="inp" data-f="name" value="${f.name||''}" placeholder="输入名称"></label>
+    <label>栏目 ${sel('col',['全部','语音交友','游戏狂欢','体育赛事'],f.col)}</label>
+    <label>类型 ${sel('type',['全部','普通聊天室','游戏聊天室','语音聊天室','体育聊天室','跟单聊天室'],f.type)}</label>
+    <label>是否收费 ${sel('paid',['全部','收费聊天室','免费聊天室'],f.paid)}</label>
+    <label>状态 ${sel('stat',['全部','开启','关闭'],f.stat)}</label>
+    <div class="ops right"><button class="btn p" data-a="rerender">查询</button><button class="btn p" data-a="roomAdd">新增</button><button class="btn p" data-a="roomSet">设置</button></div>
+  </div></div>
+  <div class="card tw"><table><thead><tr><th>群ID</th><th>群名称</th><th>群头像</th><th>房主ID</th><th>栏目</th><th>类型</th><th>是否收费聊天室</th><th class="n">虚拟在线人数</th><th>状态</th><th>操作</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>${r.id}</td><td>${r.name}</td><td><span class="av" style="background:${r.c}">${r.name[0]}</span></td><td>${r.owner}</td><td>${r.col}</td><td>${r.type}</td>
+   <td>${r.type==='语音聊天室'?`<span class="tag ${r.paid==='收费'?'o':'x'}">${r.paid}聊天室</span>`:'-'}</td><td class="n">${r.online}</td>
+   <td><span class="sw ${r.on?'on':''}" data-a="roomSw" data-id="${r.id}"></span></td>
+   <td><div class="ops"><button class="btn s p" data-a="roomEdit" data-id="${r.id}">修改</button><button class="btn s">禁言列表</button><button class="btn s d">删除</button></div></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+const TIP_PAID='收费聊天室：房主可在客户端随时开启、关闭语音收费，用户付费后才可收听。免费聊天室：房主无收费功能。仅语音聊天室可设置。';
+const TIP_REF='用户付费后，若在该时长内房主关闭收费或聊天室被关闭，该用户的付费将自动全额退回余额。按每个用户各自的付费时间计算。填 0 表示不退费。';
+const TIP_MAX='房主在客户端设置的语音收费金额不能超过该值。修改后对之后新开启的收费生效，正在进行的收费不受影响。';
+function modalHtml(){
+  const m=S.ui.modal;if(!m)return '';
+  if(m.kind==='set') return `<div class="mask"><div class="modal"><div class="mh">设置<span data-a="mX">✕</span></div><div class="mb">
+    <div class="fr"><span>管理员ID</span><textarea class="inp" data-m="admins">${m.d.admins}</textarea></div>
+    <div class="fr"><span class="req">触发语音退费时长${q(TIP_REF)}</span><div class="unit"><input class="inp" data-m="refundMin" value="${m.d.refundMin}" style="width:120px"> 分钟</div></div>
+    <div class="fr"><span class="req">语音收费金额上限${q(TIP_MAX)}</span><div class="unit"><input class="inp" data-m="maxAmt" value="${m.d.maxAmt}" style="width:120px"> 元</div></div>
+    ${m.err?`<div class="fr"><span></span><span class="err">${m.err}</span></div>`:''}
+    </div><div class="mf"><button class="btn" data-a="mX">关闭</button><button class="btn p" data-a="setSave">保存</button></div></div></div>`;
+  if(m.kind==='closeRoom'){const r=S.rooms.find(x=>x.id===m.id);
+    return `<div class="mask"><div class="modal" style="width:min(420px,100%)"><div class="mh">关闭聊天室<span data-a="mX">✕</span></div><div class="mb">确认关闭「${r.name}」？关闭后用户无法进入该聊天室。${r.type==='语音聊天室'&&r.paid==='收费'?'<br><br>若该聊天室正在收费，将自动结束本场收费，并按「触发语音退费时长」为已付费用户自动退款。':''}</div><div class="mf"><button class="btn" data-a="mX">取消</button><button class="btn d" data-a="closeRoomOk">确认关闭</button></div></div></div>`}
+  const d=m.d;
+  return `<div class="mask"><div class="modal"><div class="mh">${m.kind==='add'?'新增':'修改'}聊天室<span data-a="mX">✕</span></div><div class="mb">
+    <div class="fr"><span class="req">群名称</span><input class="inp" data-m="name" value="${d.name}"></div>
+    <div class="fr"><span class="req">栏目</span><select class="inp" data-m="col">${['语音交友','游戏狂欢','体育赛事'].map(o=>`<option ${o===d.col?'selected':''}>${o}</option>`).join('')}</select></div>
+    <div class="fr"><span class="req">类型</span><select class="inp" data-m="type" data-re="1">${['普通聊天室','游戏聊天室','语音聊天室','体育聊天室','跟单聊天室'].map(o=>`<option ${o===d.type?'selected':''}>${o}</option>`).join('')}</select></div>
+    ${d.type==='语音聊天室'?`<div class="fr"><span class="req">是否收费聊天室${q(TIP_PAID)}</span><div class="radio">${['免费','收费'].map(o=>`<label><input type="radio" name="pd" data-m="paid" value="${o}" ${d.paid===o?'checked':''}>${o}聊天室</label>`).join('')}</div></div>`:''}
+    <div class="fr"><span>虚拟在线人数</span><input class="inp" data-m="online" value="${d.online}"></div>
+    ${m.err?`<div class="fr"><span></span><span class="err">${m.err}</span></div>`:''}
+    </div><div class="mf"><button class="btn" data-a="mX">取消</button><button class="btn p" data-a="roomSave">保存</button></div></div></div>`;
+}
+
+/* ---------- 代理后台：会员列表 ---------- */
+const TIP_CONS='总消费：会员在平台内的消费合计，包含在付费语音聊天室付费收听的金额；付费语音自动退款后，退款金额从总消费中扣除。付费语音不计入总打赏。';
+const BASE={'100041888':{cz:5098,tx:111,xf:123.45},'100041423':{cz:800,tx:0,xf:0},'100041438':{cz:1500,tx:200,xf:30},'100039815':{cz:3000,tx:500,xf:12},'100037063':{cz:600,tx:0,xf:0}};
+function pgMembers(){
+  const f=F();
+  const rows=[S.me,...S.bots,...S.others].filter(u=>!f.mid||u.id.includes(f.mid)).map(u=>{
+    const rs=S.uf.filter(r=>r.uid===u.id),b=BASE[u.id]||{cz:3000,tx:0,xf:0};
+    const ds=-rs.filter(r=>r.type==='主播打赏').reduce((x,r)=>x+r.amt,0);
+    const vo=-rs.filter(r=>r.type.startsWith('付费语音')).reduce((x,r)=>x+r.amt,0);
+    return {u,b,ds,xf:b.xf+vo,n:rs.some(r=>r.n&&r.type.startsWith('付费语音'))}});
+  return `<div class="crumb">代理后台（商户后台） / 会员管理 / 会员列表</div>
+  <div class="card"><div class="filters"><label>商户 ${sel('mer',['test渠道'],'test渠道')}</label><label>用户ID <input class="inp" data-f="mid" value="${f.mid||''}" placeholder="输入用户ID"></label><span style="color:var(--mut);font-size:12px">其他现有筛选项</span>
+  <div class="ops right"><button class="btn p" data-a="rerender">查询</button><button class="btn" data-a="clearF">重置</button></div></div></div>
+  <div class="card tw"><table><thead><tr><th>商户</th><th>昵称/ID/层级</th><th>资产/VIP等级</th><th>金流${q(TIP_CONS)}</th><th>其他现有字段</th></tr></thead><tbody>
+  ${rows.map(x=>`<tr class="${x.n?'new':''}"><td>test渠道</td><td>${x.u.name}<br>${x.u.id}</td><td>余额:${m2(x.u.bal)}</td>
+   <td><div class="fl"><span class="mt">充值:${x.b.cz} + 0(划转) | 提现:${x.b.tx}</span><span class="mt">客损:${r2(x.b.cz-x.b.tx)}</span><span><span class="mt">总打赏:${r2(x.ds)} | </span>总消费:<b>${r2(x.xf)}</b></span></div></td><td style="color:#9ca3af">—</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+/* ---------- 打赏记录（总后台/代理后台） ---------- */
+function pgTips(agent){
+  const f=F(),ty=f.type||'全部';
+  const rows=S.tips.filter(r=>(ty==='全部'||r.type===ty)&&(!f.user||r.uid.includes(f.user)));
+  const s=k=>m2(rows.reduce((x,r)=>x+r[k],0));
+  const tg=t=>t==='打赏主播'?'':t==='付费语音'?'o':'r';
+  return `<div class="crumb">${agent?'代理后台 / 主播管理 / 打赏记录':'总后台 / 主播管理 / 打赏记录'}</div>
+  <div class="card"><div class="filters">
+    <label>所属家族 ${sel('fam',['全部','自来也家族'],f.fam)}</label>
+    ${agent?'':`<label>打赏商户 ${sel('mer',['全部','test渠道'],f.mer)}</label>`}
+    <label>打赏用户 <input class="inp" data-f="user" value="${f.user||''}" placeholder="请输入用户ID"></label>
+    <label>打赏主播 <input class="inp" placeholder="请输入"></label>
+    ${dateRange}
+    <label>类型 ${sel('type',['全部',...TIPTYPES],ty)}</label>
+    <div class="ops right"><button class="btn p" data-a="rerender">查询</button><button class="btn" data-a="clearF">重置</button></div>
+  </div></div>
+  <div class="card"><div class="sum"><span>打赏金额：<b>${s('amt')}</b> 元</span>${agent?'':`<span>平台利润：<b>${s('p')}</b> 元</span>`}<span>家族长分成金额：<b>${s('f')}</b> 元</span><span>主播分成金额：<b>${s('a')}</b> 元</span></div>
+  <div class="tw"><table><thead><tr><th>所属家族</th>${agent?'':'<th>打赏商户</th>'}<th>打赏用户</th><th>主播ID/主播昵称</th><th>类型</th><th class="n">打赏金额</th><th class="n">主播分成金额</th><th class="n">家族长分成金额</th>${agent?'':'<th class="n">平台利润</th>'}<th>操作时间</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="${r.n?'new':''}"><td>${r.family}</td>${agent?'':`<td>${r.merchant}</td>`}<td>${r.uid}</td><td>${r.anchor}</td><td><span class="tag ${tg(r.type)}">${r.type}</span></td>
+    <td class="n ${cl(r.amt)}">${m2(r.amt)}</td><td class="n">${m2(r.a)}</td><td class="n">${m2(r.f)}</td>${agent?'':`<td class="n">${m2(r.p)}</td>`}<td>${fmt(r.t)}</td></tr>`).join('')||'<tr><td colspan="10" style="text-align:center;color:#999">暂无数据</td></tr>'}
+  </tbody></table></div><div style="font-size:12px;color:var(--mut);margin-top:8px">共 ${rows.length} 条 · 黄色底色为本次演示中新产生的记录</div></div>`;
+}
+
+/* ---------- 总后台：主播资金明细 ---------- */
+function pgAF(){
+  const f=F(),ty=f.ftype||'全部',role=f.role||'全部',io=f.io||'全部';
+  const rows=S.af.filter(r=>(ty==='全部'||r.type===ty)&&(role==='全部'||r.role===role)&&(io==='全部'||r.io===io));
+  return `<div class="crumb">总后台 / 主播管理 / 主播资金明细</div>
+  <div class="card"><div class="filters">
+    <label>主播ID <input class="inp" placeholder="请输入"></label>
+    <label>角色 ${sel('role',['全部','主播','家族长'],role)}</label>
+    <label>出入款类型 ${sel('io',['全部','出款','入款'],io)}</label>
+    <label>资金类型 ${sel('ftype',['全部','聊天卡分成','订单收入','游戏收入','工资收入','后台人工操作','打赏收入','提现','提现失败退款','付费语音收入','付费语音退款'],ty)}</label>
+    ${dateRange}
+    <div class="ops right"><button class="btn p" data-a="rerender">查询</button><button class="btn" data-a="clearF">重置</button></div>
+  </div></div>
+  <div class="card tw"><table><thead><tr><th>所属商户</th><th>主播ID/主播昵称</th><th>角色</th><th>出款类型</th><th>资金类型</th><th class="n">操作前余额</th><th class="n">金额</th><th class="n">操作后余额</th><th>备注</th><th>创建时间</th><th>操作人</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="${r.n?'new':''}"><td>${r.merchant}</td><td>${r.who}</td><td>${r.role}</td><td>${r.io}</td><td>${r.type.startsWith('付费语音')?`<span class="tag ${r.amt<0?'r':'o'}">${r.type}</span>`:r.type}</td>
+   <td class="n">${m2(r.b)}</td><td class="n ${cl(r.amt)}">${sg(r.amt)}</td><td class="n">${m2(r.after)}</td><td>${r.remark}</td><td>${fmt(r.t)}</td><td>系统</td></tr>`).join('')||'<tr><td colspan="11" style="text-align:center;color:#999">暂无数据</td></tr>'}
+  </tbody></table></div>`;
+}
+
+/* ---------- 代理后台：资金明细 ---------- */
+const TIP_UF='付费语音：用户在语音聊天室付费收听扣除的余额（减少）。付费语音退款：付费后在退费时长内房主关闭收费或聊天室被关闭，自动退回的余额（增加）。';
+function pgUF(){
+  const f=F(),ty=f.utype||'全部';
+  const rows=S.uf.filter(r=>(ty==='全部'||r.type===ty)&&(!f.uid||r.uid.includes(f.uid)));
+  return `<div class="crumb">代理后台 / 报表查询 / 资金明细</div>
+  <div class="card"><div class="filters">
+    <label>用户ID <input class="inp" data-f="uid" value="${f.uid||''}" placeholder="请输入"></label>
+    <label>账变类型 ${sel('utype',['全部','人工存款','用户充值','用户提现','提现退款','活动优惠','彩票下注','彩票派彩','主播打赏','心愿下单','心愿退单','付费语音','付费语音退款'],ty)}</label>
+    ${dateRange}
+    <div class="ops right"><button class="btn p" data-a="rerender">查询</button><button class="btn" data-a="clearF">重置</button><button class="btn">导出</button></div>
+  </div></div>
+  <div class="card tw"><table><thead><tr><th>ID</th><th>订单号</th><th>用户ID</th><th>账变类型${q(TIP_UF)}</th><th class="n">账变前金额</th><th class="n">账变金额</th><th class="n">账变后金额</th><th>账变时间</th><th>备注</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="${r.n?'new':''}"><td>${r.id}</td><td>${r.no}</td><td>${r.uid}</td><td>${r.type.startsWith('付费语音')?`<span class="tag ${r.amt>0?'g':'o'}">${r.type}</span>`:r.type}</td><td class="n">${m2(r.b)}</td><td class="n ${cl(r.amt)}">${sg(r.amt)}</td><td class="n">${m2(r.after)}</td><td>${fmt(r.t)}</td><td>${r.remark}</td></tr>`).join('')||'<tr><td colspan="9" style="text-align:center;color:#999">暂无数据</td></tr>'}
+  </tbody></table></div>`;
+}
+
+/* ---------- 客户端：语音聊天室 ---------- */
+const seats=()=>`<div class="seats"><div class="seat h"><i>小鹿</i>房主</div>${Array.from({length:11},()=>'<div class="seat"><i>+</i>加入连线</div>').join('')}</div>`;
+const roomTop=r=>`<div class="tb"><span class="bk">‹</span><div class="t"><b>${r.name}</b><small>${r.online}人在线</small></div><span class="ico">榜</span><span class="ico">我</span></div>`;
+const msgs=`<div class="msgs"><p>欢迎来到语音房～</p><p>用户1902：主播晚上好</p></div><div class="chips"><span>聊天</span><span>投注</span></div>`;
+function hostPhone(){
+  const r=room(),hs=hState(),u=S.ui,cnt=S.payers.filter(p=>p.session===S.ch.session&&!p.refunded&&S.ch.on).length;
+  let bn='';
+  if(hs==='pending') bn=`<div class="bn gold">即将开启收费 <b data-k="cd"></b><span class="sp"></span>已付费 ${cnt} 人</div>`;
+  if(hs==='active') bn=`<div class="bn gold">已开启收费 <b data-k="el"></b><span class="sp"></span>已付费 ${cnt} 人</div>`;
+  const canCharge=r.type==='语音聊天室'&&r.paid==='收费';
+  const tiles=['图片','晒单','红包','体育报表','连麦'].map(x=>`<div><i>${x.slice(0,2)}</i>${x}</div>`).join('')+(canCharge?`<div class="hot" data-a="openCharge"><i>收费</i>收费</div>`:'');
+  return `<div class="phone" id="ph-h"><div class="scr vroom"><div class="body">${roomTop(r)}${bn}${seats()}${msgs}
+    <div class="bar"><span class="plus" data-a="more">${u.more?'−':'+'}</span><span class="in">来说点什么~</span></div>
+    ${u.more?`<div class="more">${tiles}</div>`:''}</div>
+    ${hostSheet()}${u.dlg==='close'?`<div class="dlg"><div><b>确认关闭收费？</b><p>付费语音时长低于${S.cfg.refundMin}分钟将自动退款。关闭后本场收费结束，再次开启需用户重新付费。</p><div class="ops"><button class="btn" data-a="dlgX">取消</button><button class="btn p" data-a="doClose">立即关闭</button></div></div></div>`:''}
+    ${hs==='closed'?'<div class="closed"><b>聊天室已关闭</b><small>该聊天室已被后台关闭</small></div>':''}
+  </div></div>`;
+}
+const DAY=86400000;
+function dayStart(t){const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()}
+function weekStart(t){const d=dayStart(t);return d-((new Date(d).getDay()+6)%7)*DAY}
+function tLabel(t){const x=new Date(t);return dayStart(t)===dayStart(S.now)?hm(t):`${pad(x.getMonth()+1)}-${pad(x.getDate())} ${hm(t)}`}
+function startLabel(d){return d.mode==='now'?'立即开始':tLabel(d.at)}
+function trialLabel(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return h?`${h}小时${pad(m)}分${pad(x)}秒`:`${pad(m)}分${pad(x)}秒`}
+const wtxt=(i,on,u,p)=>(p?pad(i):i)+(on&&u?u:'');
+function wheel(k,max,v,u,p){return `<div class="wh" data-w="${k}" data-v="${v}" data-u="${u}" data-p="${p?1:''}"><div class="whp"></div>${Array.from({length:max+1},(_,i)=>`<div class="wi ${i==v?'on':''}" data-i="${i}">${wtxt(i,i==v,u,p)}</div>`).join('')}<div class="whp"></div></div>`}
+function hostSheet(){
+  const u=S.ui,d=u.d;if(!u.sheet)return '';
+  if(u.sheet==='start'){const k=d.pk,today=dayStart(S.now),days=Array.from({length:7},(_,i)=>k.ws+i*DAY),md=new Date(days.includes(k.day)?k.day:k.ws);
+    return `<div class="sheet pk"><div class="sh"><span class="now" data-a="startNow">立即开始</span>开始收费时间<span class="x" data-a="toCharge">×</span></div>
+    <div class="mon"><span>${md.getFullYear()}年${md.getMonth()+1}月</span><span><b data-a="wk" data-v="-1" class="${k.ws<=weekStart(today)?'off':''}">‹</b><b data-a="wk" data-v="1">›</b></span></div>
+    <div class="week">${['周一','周二','周三','周四','周五','周六','周日'].map(w=>`<span>${w}</span>`).join('')}${days.map(t=>`<span class="dd ${t<today?'past':''} ${t===k.day?'on':''}" ${t<today?'':`data-a="pickDay" data-t="${t}"`}><i>${new Date(t).getDate()}</i></span>`).join('')}</div>
+    <div class="wheels">${wheel('h',23,k.h,'',1)}${wheel('m',59,k.m,'',1)}${wheel('s',59,k.s,'',1)}</div>
+    ${d.err?`<div class="hint e" style="color:#dc2626">${d.err}</div>`:''}<button class="ok dk" data-a="startOk">确定</button></div>`}
+  if(u.sheet==='trial'){const t=d.tp;
+    return `<div class="sheet pk"><div class="sh">免费试听时长<span class="x" data-a="toCharge">×</span></div>
+    <div class="wheels">${wheel('h',23,t.h,'小时')}${wheel('m',59,t.m,'分钟')}${wheel('s',59,t.s,'秒')}</div>
+    <div class="hint" style="color:#666">全部为 0 表示不提供试听，开始收费后需付费才能收听</div><button class="ok dk" data-a="trialOk">确定</button></div>`}
+  const lock=S.ch.on;
+  return `<div class="sheet"><div class="sh">收费设置<span class="x" data-a="sheetX">×</span></div>
+    <div class="row"><span>收费开关</span><span class="sw ${d.sw?'on':''}" data-a="hsw"></span></div>
+    <div class="row ${lock?'dis':''}"><span>开始收费时间</span><span class="v" data-a="${lock?'':'openStart'}">${lock?tLabel(S.ch.startAt):startLabel(d)} ›</span></div>
+    <div class="row ${lock?'dis':''}"><span>免费试听时长</span><span class="v" data-a="${lock?'':'openTrial'}">${trialLabel(lock?S.ch.trial:(+d.th)*3600+(+d.tm)*60+(+d.ts))} ›</span></div>
+    <div class="row ${lock?'dis':''}"><span>收费金额</span><span>¥ <input data-d="amt" value="${d.amt}" ${lock?'disabled':''} inputmode="decimal" placeholder="0.00"></span></div>
+    <div class="hint">金额上限 ¥${m2(S.cfg.maxAmt)}，付费语音时长低于${S.cfg.refundMin}分钟将自动退款</div>
+    ${lock?'<div class="hint" style="color:#fbbf24;opacity:1">收费进行中，不可修改时间、试听时长和金额</div>':''}
+    ${d.err?`<div class="hint e">${d.err}</div>`:''}
+    <button class="ok" data-a="hok">确认</button></div>`;
+}
+function userPhone(){
+  const r=room(),us=uState(),u=S.ui;
+  let bn='';
+  if(us==='pend') bn=`<div class="bn gold">即将开启收费 <b data-k="cd"></b><span class="sp"></span><button class="pbtn" data-a="uPay">立即付费</button></div>`;
+  if(us==='trial') bn=`<div class="bn gold">免费试听剩余 <b data-k="tr"></b><span class="sp"></span><button class="pbtn" data-a="uPay">立即付费</button></div>`;
+  if(us==='paid') bn=`<div class="bn grn">付费收听中</div>`;
+  const tag=us==='paid'?'<span class="ustat y">已付费</span>':['pend','trial','wall'].includes(us)?'<span class="ustat w">待付费</span>':'';
+  return `<div class="phone" id="ph-u"><div class="scr vroom ${us==='wall'?'blur':''}"><div class="body">${roomTop(r)}${bn}${tag}${seats()}${msgs}
+    <div class="bar"><span class="plus">+</span><span class="in">来说点什么~</span></div></div>
+    ${us==='wall'?`<div class="wall"><h4>该聊天室需要付费收听</h4><div class="amt">¥${m2(S.ch.amt)}</div><button class="bigbtn" data-a="uPay">立即付费</button><small>付费语音时长低于${S.cfg.refundMin}分钟将自动退款</small></div>`:''}
+    ${u.pay&&['pend','trial','wall'].includes(us)?`<div class="sheet lt"><div class="sh">付费语音聊天<span class="x" data-a="payX">×</span></div><div class="paybox">
+      <div class="amt">¥${m2(S.ch.amt)}</div><div class="m">房主：${S.anchor.name}</div>
+      <div class="bal"><span>当前余额</span><b>¥${m2(S.me.bal)}</b></div>
+      <div class="m" style="margin-bottom:12px">付费后本场收费内可持续收听；付费语音时长低于${S.cfg.refundMin}分钟将自动退款</div>
+      <button class="ok" data-a="payGo">立即支付</button></div></div>`:''}
+    ${us==='closed'?'<div class="closed"><b>聊天室已关闭</b><small>请稍后再来</small></div>':''}
+  </div></div>`;
+}
+function simPanel(){
+  const r=room(),hs=hState(),stName={off:'未开启',pending:'待开始',active:'收费中',closed:'聊天室已关闭'}[hs];
+  const sess=S.payers.filter(p=>p.session===S.ch.session&&S.ch.session>0);
+  return `<div class="sim"><h4>演示控制台</h4>
+    <div class="kv"><span>聊天室</span><span>${r.name}</span></div>
+    <div class="kv"><span>后台类型</span><span>${r.paid}聊天室</span></div>
+    <div class="kv"><span>收费状态</span><span>${stName}</span></div>
+    <div class="kv"><span>收费金额</span><span>${S.ch.on?'¥'+m2(S.ch.amt):'-'}</span></div>
+    <div class="kv"><span>退费时长（后台）</span><span>${S.cfg.refundMin} 分钟</span></div>
+    <div class="kv"><span>金额上限（后台）</span><span>¥${m2(S.cfg.maxAmt)}</span></div>
+    <div class="kv"><span>当前用户余额</span><span>¥${m2(S.me.bal)}</span></div>
+    <button class="btn s" data-a="botPay" ${S.ch.on&&room().on?'':'disabled'}>模拟其他用户付费</button>
+    <button class="btn s" data-a="reenter">当前用户退出后重新进入</button>
+    <button class="btn s ${r.on?'d':'p'}" data-a="simRoom">${r.on?'模拟总后台关闭该聊天室':'模拟总后台重新开启聊天室'}</button>
+    <h4>本场付费用户（${sess.length}）</h4>
+    <div class="plist">${sess.map(p=>`<div><span>${p.name}<br><em>${hm(p.at)} 付 ¥${m2(p.amt)}</em></span><em data-k="w" data-i="${S.payers.indexOf(p)}"></em></div>`).join('')||'<em>暂无</em>'}</div>
+    <div style="color:var(--mut);font-size:11.5px">用顶部「+30秒 / +1分钟 / +5分钟」快进时间，可演示倒计时、试听结束和退费窗口。</div></div>`;
+}
+function pgRoom(){
+  return `<div class="crumb">客户端 / 聊天 / 语音聊天室（房主与用户同时在同一个房间）</div>
+  <div class="stage"><div class="pcol"><div class="plabel">房主视角（${S.anchor.name}）</div>${hostPhone()}</div>
+  <div class="pcol"><div class="plabel">用户视角（${S.me.name}）</div>${userPhone()}</div>${simPanel()}</div>`;
+}
+
+/* ---------- 客户端：交易记录 ---------- */
+function pgTx(){
+  const tab=S.ui.txTab;
+  const list=tab==='主播'?S.ux.slice().sort((a,b)=>b.t-a.t).map(x=>`<div class="it ${x.n?'new':''}"><div><b>${x.title}</b>订单号：${x.no}<br>时间：${fmt(x.t)}</div><div class="r"><span style="color:#16a34a">成功</span><br><b class="${cl(x.amt)}">${sg(x.amt)}</b></div></div>`).join('')
+    :`<div class="ph2">${tab}记录（现有页面）</div>`;
+  return `<div class="crumb">客户端 / 我的 / 交易记录</div><div class="stage"><div class="phone"><div class="scr ph">
+    <div class="tb"><span class="bk">‹</span><div class="t"><b>交易记录</b></div></div>
+    <div class="tabs">${['充值','提现','消费','场馆','活动','主播'].map(t=>`<span class="${t===tab?'on':''}" data-a="txTab" data-v="${t}">${t}</span>`).join('')}</div>
+    <div class="list" style="display:flex;flex-direction:column">${list||'<div class="empty">暂无记录</div>'}</div></div></div></div>`;
+}
+
+/* ---------- 客户端：主播中心-资金明细 ---------- */
+function pgAC(){
+  const chip=S.ui.acChip;
+  const map={'打赏收入':'打赏','付费语音收入':'付费语音收入','付费语音退款':'付费语音退款','订单收入':'订单收入'};
+  const rows=S.af.filter(r=>r.role==='主播'&&map[r.type]&&(chip==='全部'||map[r.type]===chip));
+  const item=r=>{const t=map[r.type];const sub=r.type==='订单收入'?r.remark:'用户'+(r.remark.match(/用户(\d+)/)||[])[1]+(t==='打赏'?'打赏':'');
+    return `<div class="it ${r.n?'new':''}"><div><b>${t}</b>${sub}<br>${fmt(r.t)}</div><div class="r"><b class="${cl(r.amt)}">${sg(r.amt)}</b></div></div>`};
+  return `<div class="crumb">客户端 / 我的 / 主播中心 / 资金明细（主播${S.anchor.name}登录）</div><div class="stage"><div class="phone"><div class="scr ph">
+    <div class="tb"><span class="bk">‹</span><div class="t"><b>主播中心</b></div></div>
+    <div class="ac">角色：主播　用户ID：${S.anchor.id}<br>我的收益<b>¥${m2(S.anchor.bal)}</b></div>
+    <div class="tabs"><span>我的资料</span><span>我的订单</span><span>游戏分析</span><span class="on">资金明细</span></div>
+    <div class="chipf">${['全部','打赏','付费语音收入','付费语音退款','订单收入'].map(c=>`<span class="${c===chip?'on':''}" data-a="acChip" data-v="${c}">${c}</span>`).join('')}</div>
+    <div class="list">${rows.map(item).join('')||'<div class="empty">暂无数据</div>'}${rows.length?'<div class="empty" style="padding:14px">没有更多数据了</div>':''}</div></div></div></div>`;
+}
+
+/* ---------- 需求说明 ---------- */
+const NOTES={
+'admin-rooms':`<h3>总后台 · 聊天室列表</h3>
+<h4>变更点</h4><ul><li>新增/修改聊天室：类型为「语音聊天室」时，增加必填项「是否收费聊天室」（免费聊天室 / 收费聊天室），默认免费；其他类型不展示该项。</li>
+<li>列表增加「是否收费聊天室」列和筛选项，非语音聊天室显示「-」。</li>
+<li>「设置」弹窗增加两项全局配置：触发语音退费时长（分钟）、语音收费金额上限（元）。</li></ul>
+<h4>规则</h4><ul><li>只有「收费聊天室」的房主在客户端能看到【收费】入口；免费聊天室不能开启收费。</li>
+<li>退费：按每个用户各自的付费时间计算。用户付费后不满「触发语音退费时长」时，房主关闭收费或后台关闭聊天室，该用户付费全额自动退回余额；已满该时长的不退。填 0 表示不触发退费。</li>
+<li>后台关闭正在收费的语音聊天室，或把它改为免费聊天室：本场收费自动结束，并按退费规则处理已付费用户。</li>
+<li>金额上限修改后，对之后新开启的收费生效，进行中的收费不受影响。</li></ul>
+<h4>演示</h4><ul><li>关闭「小鹿的语音房」的状态开关，再到【客户端 · 语音聊天室】查看关闭和自动退款效果。</li><li>修改「设置」中的退费时长或金额上限，客户端提示文案和金额校验同步变化。</li></ul>`,
+'admin-tips':`<h3>总后台 · 打赏记录</h3>
+<ul><li>列表增加「类型」列，筛选项增加「类型」：打赏主播 / 付费语音 / 付费语音退款。</li>
+<li>付费语音：用户每付费一次生成一条记录，打赏金额 = 付费金额；主播分成、家族长分成、平台利润按现有「打赏分成配置」计算（原型示例：主播 60%、家族长 10%、平台 30%）。</li>
+<li>付费语音退款：自动退款时生成一条记录，各项金额为对应付费记录的负数，冲减主播分成、家族长分成和平台利润。</li>
+<li>顶部汇总按当前筛选结果统计，包含退款负数。</li></ul>`,
+'admin-af':`<h3>总后台 · 主播资金明细</h3>
+<ul><li>资金类型增加：付费语音收入、付费语音退款，筛选项同步增加。</li>
+<li>付费语音收入（入款）：用户付费时，主播和家族长按分成比例各自入账，各生成一条记录。</li>
+<li>付费语音退款（出款）：自动退款时，扣回主播和家族长已入账的分成，金额为负数。</li>
+<li>备注展示聊天室名称和付费用户ID。</li></ul>
+<h4>与原稿差异</h4><ul><li>Axure 原稿中「付费语音退款」为入款正数，原型按「出款、负数扣回」处理，需确认。</li></ul>`,
+'agent-members':`<h3>代理后台（商户后台）· 会员列表</h3>
+<h4>变更点</h4><ul><li>「金流」中的「总消费」统计口径增加付费语音；充值、提现、客损、总打赏不变。</li></ul>
+<h4>统计规则</h4><ul><li>会员在付费语音聊天室付费成功，付费金额计入该会员的总消费。</li>
+<li>发生付费语音自动退款时，退款金额从总消费中扣除，即付费语音按「付费 − 退款」的净额计入。</li>
+<li>付费语音只计入总消费，不计入总打赏，避免重复统计（打赏记录中付费语音虽以打赏类型展示，但会员金流按消费口径统计）。</li>
+<li>按账变发生时间统计：付费按付费时间、退款按退款时间计入，与列表现有时间筛选口径一致。</li>
+<li>「金流」表头增加「?」提示，说明总消费包含付费语音。</li></ul>
+<h4>演示</h4><ul><li>在【客户端 · 语音聊天室】付费或触发退款后，回到本页看对应会员的总消费变化（黄色底色）。充值、提现、客损为示例数据。</li></ul>`,
+'agent-tips':`<h3>代理后台 · 打赏记录</h3>
+<ul><li>与总后台一致：列表增加「类型」列，筛选项增加「类型」：打赏主播 / 付费语音 / 付费语音退款。</li>
+<li>只展示本商户的数据；分成金额口径与总后台相同。</li></ul>`,
+'agent-uf':`<h3>代理后台 · 资金明细</h3>
+<ul><li>账变类型增加：付费语音（余额减少）、付费语音退款（余额增加），筛选项同步增加。</li>
+<li>付费语音：用户在语音聊天室付费收听时扣除余额。</li>
+<li>付费语音退款：满足退费条件时自动退回余额。</li>
+<li>备注展示语音聊天室名称。</li></ul>`,
+'client-room':`<h3>客户端 · 语音聊天室</h3>
+<h4>房主</h4><ul><li>收费聊天室的房主在底部「+」面板中新增【收费】入口；免费聊天室不展示。</li>
+<li>收费设置：收费开关、开始收费时间、免费试听时长、收费金额（必填，大于 0，最多两位小数，不超过后台金额上限）。</li><li>开始收费时间：默认立即开始；也可选择日期（周历，可前后翻周，今天之前不可选）和时、分、秒，必须晚于当前时间。选择面板左上角有「立即开始」，点击直接切回立即开始。</li><li>免费试听时长：按小时、分钟、秒滚动选择，全部为 0 表示不提供试听。</li>
+<li>开启后：未到开始时间，顶部显示「即将开启收费」倒计时；到点后显示「已开启收费」及已进行时长、已付费人数。</li>
+<li>收费进行中不能修改时间、试听时长和金额；房主可随时关闭收费，关闭前二次确认。关闭后本场收费结束，再次开启算新一场，用户需重新付费。</li></ul>
+<h4>用户</h4><ul><li>未开启收费：免费收听，无状态标识。</li>
+<li>即将开启收费：顶部倒计时 + 立即付费，可提前付费；状态「待付费」。</li>
+<li>收费中未付费：先按房主设置免费试听，顶部显示试听倒计时；试听结束后房间内容模糊遮挡，无声音、所有功能不可用，只能付费；状态「待付费」。</li>
+<li>已付费：显示「付费收听中」，状态「已付费」，本场内不再收费。</li>
+<li>付费弹窗展示金额、房主、当前余额和退款提示；余额不足时提示先充值。</li>
+<li>同一场收费内退出后重新进入，试听时长不重新计算。</li></ul>
+<h4>自动退款</h4><ul><li>按每个用户的付费时间计算：付费后不满后台「触发语音退费时长」，房主关闭收费或后台关闭聊天室，自动全额退回余额，并在房间内提示用户。</li>
+<li>付费时长已满的不退款。</li>
+<li>收费还没到开始时间就被关闭的，所有已付费用户全额退款。</li></ul>
+<h4>待确认</h4><ol><li>收费未开始就关闭时全额退款（原型已按此处理）。</li><li>退款扣回主播/家族长分成时，若其余额不足，是否允许扣成负数。</li><li>付费用户在本场内是否可重复进出房间不再付费（原型按可以处理）。</li></ol>`,
+'client-tx':`<h3>客户端 · 交易记录</h3>
+<ul><li>「主播」页签增加两类记录：付费语音-房主昵称（支出，负数）、付费语音退款-房主昵称（收入，正数）。</li>
+<li>与其他主播类记录一样展示订单号、时间、状态和金额。</li>
+<li>先在【语音聊天室】完成付费或触发退款，这里会出现新记录（左侧黄色标记）。</li></ul>`,
+'client-ac':`<h3>客户端 · 主播中心 · 资金明细</h3>
+<ul><li>资金明细增加两类：付费语音收入（展示付费用户、时间、主播分成金额，正数）、付费语音退款（扣回的分成金额，负数）。</li>
+<li>筛选标签同步增加「付费语音收入」「付费语音退款」。</li>
+<li>「我的收益」随入账和扣回实时变化。</li></ul>`};
+
+/* ---------- 渲染 ---------- */
+const R={'admin-rooms':pgRooms,'admin-tips':()=>pgTips(false),'admin-af':pgAF,'agent-members':pgMembers,'agent-tips':()=>pgTips(true),'agent-uf':pgUF,'client-room':pgRoom,'client-tx':pgTx,'client-ac':pgAC};
+function renderNav(){let g='',h='';PAGES.forEach(([grp,id,name])=>{if(grp!==g){h+=`<div class="g">${grp}</div>`;g=grp}h+=`<a class="${S.page===id?'on':''}" data-a="nav" data-p="${id}">${name}</a>`});$('#nav').innerHTML=h}
+function render(){renderNav();$('#main').innerHTML=R[S.page]();$('#notes').innerHTML=NOTES[S.page];$('#modalRoot').innerHTML=modalHtml();document.querySelectorAll('.wh').forEach(w=>w.scrollTop=(+w.dataset.v)*32);S.key=key();timers();flush()}
+function timers(){
+  document.querySelectorAll('[data-k]').forEach(e=>{
+    const k=e.dataset.k;
+    if(k==='clk')e.textContent=fmt(S.now);
+    else if(k==='cd')e.textContent=hms(S.ch.startAt-S.now);
+    else if(k==='el')e.textContent=hms(S.now-S.ch.startAt);
+    else if(k==='tr')e.textContent=mss(trialEnd()-S.now);
+    else if(k==='w'){const p=S.payers[+e.dataset.i];const rem=S.cfg.refundMin*60000-(S.now-p.at);
+      e.textContent=p.refunded?'已退款':!S.ch.on||p.session!==S.ch.session?'本场已结束':rem>0?`退费窗口 ${mss(rem)}`:'已过退费窗口';}
+  });
+}
+function afterTime(){if(S.page==='client-room'&&key()!==S.key)render();else{S.key=key();timers()}}
+setInterval(()=>{if(!S.paused){S.now+=1000;afterTime()}},1000);
+
+/* ---------- 交互 ---------- */
+const A={
+  nav:e=>{S.page=e.dataset.p;S.ui.sheet=null;S.ui.pay=false;S.ui.dlg=null},
+  ff:e=>{S.now+=+e.dataset.s*1000},
+  pause:()=>{S.paused=!S.paused;$('#pauseBtn').textContent=S.paused?'继续':'暂停'},
+  reset:()=>{const p=S.page;init();S.page=p;$('#pauseBtn').textContent='暂停';toast('演示数据已重置')},
+  rerender:()=>{},
+  clearF:()=>{S.f[S.page]={}},
+  more:()=>{S.ui.more=!S.ui.more},
+  openCharge:()=>{const t=S.ch.trial;S.ui.d={sw:S.ch.on,mode:'now',at:null,th:Math.floor(t/3600),tm:Math.floor(t%3600/60),ts:t%60,amt:m2(S.ch.amt),err:''};S.ui.sheet='charge'},
+  sheetX:()=>{S.ui.sheet=null},
+  openStart:()=>{const d=S.ui.d,base=d.mode==='custom'&&d.at?d.at:S.now+60000,x=new Date(base);d.pk={day:dayStart(base),ws:weekStart(base),h:x.getHours(),m:x.getMinutes(),s:x.getSeconds()};d.err='';S.ui.sheet='start'},
+  pickDay:e=>{S.ui.d.pk.day=+e.dataset.t},
+  wk:e=>{const k=S.ui.d.pk;if(+e.dataset.v<0&&k.ws<=weekStart(S.now))return;k.ws+=(+e.dataset.v)*7*DAY},
+  startNow:()=>{const d=S.ui.d;d.mode='now';d.at=null;d.err='';S.ui.sheet='charge'},
+  startOk:()=>{const d=S.ui.d,k=d.pk,at=k.day+k.h*3600000+k.m*60000+k.s*1000;if(at<=S.now){d.err='开始收费时间需晚于当前时间';return}d.mode='custom';d.at=at;d.err='';S.ui.sheet='charge'},
+  openTrial:()=>{const d=S.ui.d;d.tp={h:+d.th,m:+d.tm,s:+d.ts};d.err='';S.ui.sheet='trial'},
+  trialOk:()=>{const d=S.ui.d;d.th=d.tp.h;d.tm=d.tp.m;d.ts=d.tp.s;S.ui.sheet='charge'},
+  toCharge:()=>{S.ui.d.err='';S.ui.sheet='charge'},
+  hsw:()=>{if(S.ch.on){S.ui.dlg='close';return}S.ui.d.sw=!S.ui.d.sw},
+  dlgX:()=>{S.ui.dlg=null},
+  doClose:()=>{closeCharge('host')},
+  hok:()=>{
+    const d=S.ui.d;if(S.ch.on||!d.sw){S.ui.sheet=null;return}
+    const v=String(d.amt).trim();
+    if(!/^\d+(\.\d{1,2})?$/.test(v)||+v<=0){d.err='请输入正确的收费金额（大于0，最多两位小数）';return}
+    if(+v>S.cfg.maxAmt){d.err=`收费金额不能超过 ¥${m2(S.cfg.maxAmt)}`;return}
+    let st=S.now;
+    if(d.mode==='custom'){if(!d.at||d.at<=S.now){d.err='开始收费时间已过，请重新选择';return}st=d.at}
+    S.ch={on:true,session:S.ch.session+1,startAt:st,trial:(+d.th)*3600+(+d.tm)*60+(+d.ts),amt:r2(+v)};
+    S.ui.sheet=null;S.ui.more=false;
+    S.pending=[['h',st===S.now?'收费已开启':`已设置，将于 ${tLabel(st)} 开始收费`]];
+  },
+  uPay:()=>{S.ui.pay=true},
+  payX:()=>{S.ui.pay=false},
+  payGo:()=>{if(!pay(S.me)){S.pending=[['u','余额不足，请先充值']];return}S.ui.pay=false;S.pending=[['u','支付成功，付费收听中'],['h',`${S.me.name} 已付费 ¥${m2(S.ch.amt)}`]]},
+  botPay:()=>{const b=S.bots.find(x=>!S.payers.some(p=>p.uid===x.id&&p.session===S.ch.session&&!p.refunded));
+    if(!b){toast('演示用户已全部付费');return}pay(b);S.pending=[['h',`${b.name} 已付费 ¥${m2(S.ch.amt)}`]]},
+  reenter:()=>{S.entered=S.now;S.ui.pay=false;S.pending=[['u','已重新进入房间']]},
+  simRoom:()=>{const r=room();if(r.on){closeCharge('admin');r.on=false;toast('总后台已关闭该聊天室')}else{r.on=true;toast('聊天室已重新开启')}},
+  txTab:e=>{S.ui.txTab=e.dataset.v},
+  acChip:e=>{S.ui.acChip=e.dataset.v},
+  roomSw:e=>{const r=S.rooms.find(x=>x.id===e.dataset.id);if(r.on)S.ui.modal={kind:'closeRoom',id:r.id};else{r.on=true;toast(`「${r.name}」已开启`)}},
+  closeRoomOk:()=>{const r=S.rooms.find(x=>x.id===S.ui.modal.id);let n=0;if(r.id===S.rid&&S.ch.on){n=closeCharge('admin');S.pending=null}r.on=false;S.ui.modal=null;toast(`「${r.name}」已关闭${n?`，收费已结束，${n}位用户自动退款`:''}`)},
+  roomAdd:()=>{S.ui.modal={kind:'add',d:{name:'',col:'语音交友',type:'语音聊天室',paid:'免费',online:'0'}}},
+  roomEdit:e=>{const r=S.rooms.find(x=>x.id===e.dataset.id);S.ui.modal={kind:'edit',id:r.id,d:{name:r.name,col:r.col,type:r.type,paid:r.paid||'免费',online:String(r.online)}}},
+  roomSet:()=>{S.ui.modal={kind:'set',d:{admins:S.cfg.admins,refundMin:String(S.cfg.refundMin),maxAmt:String(S.cfg.maxAmt)}}},
+  mX:()=>{S.ui.modal=null},
+  setSave:()=>{const m=S.ui.modal,d=m.d;
+    if(!/^\d+$/.test(d.refundMin.trim())){m.err='触发语音退费时长请输入 0 或正整数';return}
+    if(!/^\d+(\.\d{1,2})?$/.test(d.maxAmt.trim())||+d.maxAmt<=0){m.err='语音收费金额上限请输入大于 0 的金额，最多两位小数';return}
+    S.cfg={admins:d.admins,refundMin:+d.refundMin,maxAmt:+d.maxAmt};S.ui.modal=null;toast('设置已保存')},
+  roomSave:()=>{const m=S.ui.modal,d=m.d;if(!d.name.trim()){m.err='请输入群名称';return}
+    const paid=d.type==='语音聊天室'?d.paid:'';
+    if(m.kind==='add'){S.rooms.push({id:String(86520100+S.rooms.length),name:d.name.trim(),owner:'100040111',col:d.col,type:d.type,paid,on:true,online:+d.online||0,c:'#db2777'})}
+    else{const r=S.rooms.find(x=>x.id===m.id);let n=0;
+      if(r.id===S.rid&&r.paid==='收费'&&paid!=='收费'&&S.ch.on){n=closeCharge('admin');S.pending=null}
+      Object.assign(r,{name:d.name.trim(),col:d.col,type:d.type,paid,online:+d.online||0});
+      toast(n?`已改为免费聊天室，本场收费已结束，${n}位用户自动退款`:'已保存')}
+    S.ui.modal=null}
+};
+document.addEventListener('click',e=>{if(e.target.closest('.wh'))return;if(['INPUT','SELECT','OPTION','TEXTAREA'].includes(e.target.tagName))return;const el=e.target.closest('[data-a]');if(!el||!el.dataset.a||el.disabled)return;
+  const f=A[el.dataset.a];if(!f)return;f(el);render()});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.d&&S.ui.d)S.ui.d[t.dataset.d]=t.value;
+  if(t.dataset.m&&S.ui.modal&&t.type!=='radio')S.ui.modal.d[t.dataset.m]=t.value;
+  if(t.dataset.f&&t.tagName==='INPUT')F()[t.dataset.f]=t.value});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.f&&t.tagName==='SELECT'){F()[t.dataset.f]=t.value;render()}
+  if(t.dataset.d&&S.ui.d)S.ui.d[t.dataset.d]=t.value;
+  if(t.dataset.m&&S.ui.modal){S.ui.modal.d[t.dataset.m]=t.value;if(t.dataset.re||t.type==='radio')$('#modalRoot').innerHTML=modalHtml()}});
+/* 滚轮选择器：拖动 / 鼠标滚轮 / 点击 */
+const IH=32;
+function wmax(w){return w.querySelectorAll('.wi').length-1}
+function wmark(w,i){w.querySelectorAll('.wi').forEach(x=>{const j=+x.dataset.i;x.classList.toggle('on',j===i);x.textContent=wtxt(j,j===i,w.dataset.u,w.dataset.p)})}
+function wset(w,i,smooth){i=Math.max(0,Math.min(wmax(w),i));w.dataset.v=i;w.scrollTo({top:i*IH,behavior:smooth?'smooth':'auto'});wmark(w,i);
+  const tg=S.ui.d&&(S.ui.sheet==='start'?S.ui.d.pk:S.ui.d.tp);if(tg)tg[w.dataset.w]=i}
+let drag=null;
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('.wh');if(!w)return;e.preventDefault();
+  drag={w,y:e.clientY,top:w.scrollTop,moved:false,item:e.target.closest('.wi')};w.classList.add('drag');try{w.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y;if(Math.abs(dy)>3)drag.moved=true;
+  const w=drag.w;w.scrollTop=Math.max(0,Math.min(wmax(w)*IH,drag.top-dy));wmark(w,Math.round(w.scrollTop/IH))});
+const endDrag=()=>{if(!drag)return;const {w,moved,item}=drag;drag=null;w.classList.remove('drag');
+  wset(w,moved||!item?Math.round(w.scrollTop/IH):+item.dataset.i,true)};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+document.addEventListener('wheel',e=>{const w=e.target.closest('.wh');if(!w)return;e.preventDefault();
+  const now=Date.now();if(w._wt&&now-w._wt<70)return;w._wt=now;wset(w,(+w.dataset.v)+(e.deltaY>0?1:-1),true)},{passive:false});
+init();render();
+}
+</script>
+</body></html>
