@@ -347,10 +347,22 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li>快捷入口：新的联系人 / 我的群聊 / 黑名单 / 分组管理。</li>
     <li>好友按分组折叠展示（类似 QQ），分组右侧显示「在线人数 / 总人数」，组内在线好友排在前面。</li>
     <li>好友行「⋯」：发消息、移动到分组、设置备注、加入黑名单、删除好友（危险操作二次确认）。</li>
-    <li>黑名单好友不出现在分组列表和群发选择列表中，可在黑名单页移出。</li>
+    <li>加入黑名单后的规则见「七、黑名单」。</li>
   </ul>
 
-  <h3>七、分组管理</h3>
+  <h3>七、黑名单</h3>
+  <ul>
+    <li><b>加入入口</b>：通讯录好友行「⋯」、单聊页右上角「⋯」→「加入黑名单」，二次确认后生效。</li>
+    <li><b>不能拉黑平台和系统账号</b>：官方账号、客服、系统通知等平台账号不支持加入黑名单，这类会话和资料页不提供「加入黑名单」入口。</li>
+    <li><b>拉黑后接收</b>：不再接收对方的单聊消息，也不产生未读和红点；对方不会收到被拉黑的通知。对方发来的好友申请不再展示。</li>
+    <li><b>拉黑后展示</b>：对方从通讯录分组列表中隐藏，分组人数不再统计；搜索结果、群发选择列表、分组「添加成员」列表中也不显示。</li>
+    <li><b>历史会话</b>：与对方的会话和聊天记录保留，可以查看；会话底部提示「已将对方加入黑名单」，不能发消息，可在此直接「移出黑名单」。</li>
+    <li><b>好友关系</b>：拉黑不删除好友，原分组和备注保留；移出黑名单后回到原分组，恢复正常收发消息。</li>
+    <li><b>群聊不受影响</b>：同在一个群里时，仍能看到对方在群里的发言。</li>
+    <li><b>黑名单页</b>：通讯录快捷入口「黑名单」，显示已拉黑人数，列出昵称和用户ID，每人可单独「移出黑名单」；为空时显示空状态。</li>
+  </ul>
+
+  <h3>八、分组管理</h3>
   <ul>
     <li><b>添加分组</b>：名称不能为空，最多 10 个字，不能重名，最多 30 个分组。</li>
     <li><b>重命名 / 删除分组</b>：默认分组「我的好友」不可重命名、不可删除。删除分组需二次确认，组内好友自动移到「我的好友」。</li>
@@ -359,7 +371,7 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li><b>删除成员</b>：进入分组成员页，可搜索、单选、全选。「移出分组」后好友不会被删除，而是归入「我的好友」（二次确认）；也可以「移动到…」其他分组。默认分组没有「移出分组」，只能移动到其他分组。</li>
   </ul>
 
-  <h3>八、群发</h3>
+  <h3>九、群发</h3>
   <ul>
     <li><b>选择对象</b>：好友按分组展示，头部显示「已选 N / 500」。</li>
     <li><b>全选全部</b>：一次选中所有可选好友。超过 500 人时只选前 500 人，并提示有多少人未选中；已选满时再点即取消全选。</li>
@@ -368,7 +380,7 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li><b>编辑内容</b>：显示接收人（前 10 位 + 「等 N 人」），可点「修改」返回重选。文案必填，最多 500 字，带字数统计。点「确定群发」二次确认后发送。</li>
   </ul>
 
-  <h3>九、群发聊天窗</h3>
+  <h3>十、群发聊天窗</h3>
   <ul>
     <li>群发成功后自动回到「消息」列表，顶部新增「群发 · N人」会话（青色喇叭头像 + <code>群发</code> 标签），并高亮闪烁提示。</li>
     <li>进入后，标题下方显示部分接收人名字；聊天区顶部说明「对方以单聊形式收到，互相看不到其他接收人」。</li>
@@ -567,9 +579,10 @@ PAGES.chat=p=>{
   if(c.type==='group'){const g=S.chats.find(x=>x.id===c.gid);sub=g?g.count+'人':''}
   if(c.type==='bc'){sub=c.ids.slice(0,3).map(id=>{const f=fr(id);return f?fname(f):'已删除'}).join('、')+(c.ids.length>3?` 等${c.ids.length}人`:'');right=`<button class="act" onclick="showRecipients('${c.id}')">${I('users',20)}</button>`}
   if(c.type==='sys')sub='官方账号';
-  const canSend=true;
+  const blk=c.type==='single'&&fr(c.fid)&&fr(c.fid).black;
+  const canSend=!blk;
   p.el.innerHTML=hdr(esc(convName(c)),esc(sub),right)+`<div class="msgs" id="msgs_${c.id}">${msgsHTML(c)}</div>`+
-   (canSend?`<div class="ibar"><input id="in_${c.id}" placeholder="${c.type==='bc'?`补发给这 ${c.ids.length} 人…`:'说点什么…'}" maxlength="500" onkeydown="if(event.key==='Enter')sendMsg('${c.id}')"><button class="send" onclick="sendMsg('${c.id}')">${c.type==='bc'?'补发':'发送'}</button></div>`:`<div class="ronly">官方/系统消息，暂不支持回复</div>`);
+   (canSend?`<div class="ibar"><input id="in_${c.id}" placeholder="${c.type==='bc'?`补发给这 ${c.ids.length} 人…`:'说点什么…'}" maxlength="500" onkeydown="if(event.key==='Enter')sendMsg('${c.id}')"><button class="send" onclick="sendMsg('${c.id}')">${c.type==='bc'?'补发':'发送'}</button></div>`:`<div class="ronly">已将对方加入黑名单，不能发送消息 <button style="color:var(--cy);margin-left:6px" onclick="unblackChat('${c.fid}')">移出黑名单</button></div>`);
   const box=p.el.querySelector('.msgs');box.scrollTop=box.scrollHeight;
 };
 function msgsHTML(c){
@@ -638,8 +651,9 @@ PAGES.requests=p=>{
 function reqAct(id,st){const r=S.requests.find(x=>x.id===id);r.st=st;if(st===1){S.friends.unshift({id:'u_'+id,uid:r.uid,name:r.name,remark:'',group:'g0',online:true,vip:0,sign:'',black:false});toast('已添加，好友进入「我的好友」')}else toast('已拒绝');PAGES.requests(STACK[STACK.length-1]);renderMain()}
 PAGES.black=p=>{
   const bl=S.friends.filter(f=>f.black);
-  p.el.innerHTML=hdr('黑名单',bl.length+'人')+`<div class="scroll">${bl.map(f=>`<div class="li">${av(fname(f),44)}<div class="bd"><div class="t1">${esc(fname(f))}</div><div class="t2">ID ${f.uid}</div></div><button class="btn gho" onclick="unblack('${f.id}')">移出黑名单</button></div>`).join('')||emptyH('ban','黑名单为空')}<div class="tip">加入黑名单后，你将不再收到对方的消息，且不会出现在群发选择列表中。</div></div>`;
+  p.el.innerHTML=hdr('黑名单',bl.length+'人')+`<div class="scroll">${bl.map(f=>`<div class="li">${av(fname(f),44)}<div class="bd"><div class="t1">${esc(fname(f))}</div><div class="t2">ID ${f.uid}</div></div><button class="btn gho" onclick="unblack('${f.id}')">移出黑名单</button></div>`).join('')||emptyH('ban','黑名单为空')}<div class="tip">加入黑名单后，你将不再收到对方的消息，对方也不会出现在通讯录分组、搜索和群发选择列表中。移出后恢复到原分组。官方/客服/系统账号不支持拉黑。</div></div>`;
 };
+function unblackChat(id){fr(id).black=false;toast('已移出黑名单');renderMain();refreshTopPage()}
 function unblack(id){fr(id).black=false;toast('已移出黑名单');PAGES.black(STACK[STACK.length-1])}
 PAGES.mygroups=p=>{
   p.el.innerHTML=hdr('我的群聊')+`<div class="scroll">${S.chats.map(g=>`<div class="li" style="cursor:pointer" onclick="openGroupChat('${g.id}')">${avIcon('users',44,'grp')}<div class="bd"><div class="t1">${esc(g.name)}</div><div class="t2">群ID ${g.gid} · ${g.count}人</div></div>${I('chev',16)}</div>`).join('')}</div>`;
@@ -695,7 +709,7 @@ function friendSheet(id,inChat){
     ...(inChat?[]:[{t:'发消息',fn:()=>openFriendChat(id)}]),
     {t:'移动到分组',fn:()=>moveSheet(id)},
     {t:'设置备注',fn:()=>showDialog({title:'设置备注',input:{value:f.remark,ph:'请输入备注名',max:12},onOk(v){f.remark=v;toast(v?'备注已保存':'已清除备注');renderMain();refreshTopPage()}})},
-    {t:'加入黑名单',danger:true,fn:()=>showDialog({title:'加入黑名单？',text:'加入后将不再接收对方消息',danger:true,okText:'确定',onOk(){f.black=true;toast('已加入黑名单');renderMain();refreshTopPage()}})},
+    f.black?{t:'移出黑名单',fn:()=>unblackChat(id)}:{t:'加入黑名单',danger:true,fn:()=>showDialog({title:'加入黑名单？',text:'加入后将不再接收对方的消息，对方不会收到通知；好友关系和分组保留',danger:true,okText:'确定',onOk(){f.black=true;toast('已加入黑名单');renderMain();refreshTopPage()}})},
     {t:'删除好友',danger:true,fn:()=>showDialog({title:`删除好友「${esc(fname(f))}」？`,text:'将同时删除与该好友的聊天记录',danger:true,okText:'删除',onOk(){S.friends=S.friends.filter(x=>x.id!==id);S.convs=S.convs.filter(c=>!(c.type==='single'&&c.fid===id));if(inChat)popPage();renderMain();renderBottom();toast('已删除')}})}
   ]);
 }
