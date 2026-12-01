@@ -195,8 +195,8 @@ td.empty{height:200px;color:#73767a}
     <h4><span class="mk">5</span>会话删除记录</h4>
     <ul>
       <li>单个删除和一键删除都会生成记录。可以按用户ID、删除类型、状态、操作时间筛选。</li>
-      <li>列表展示：记录编号、用户ID、删除类型（单个会话 / 全部会话）、对方ID（一键删除显示「-」）、删除会话数、状态、说明、操作时间、完成时间、操作人。</li>
-      <li>状态分为处理中、已完成、部分失败、失败。部分失败或失败时，在「说明」里写明原因；商户后台一键删除跳过的会话数也写在这里，运营可以针对剩下的会话再删一次。</li>
+      <li>列表展示：记录编号、用户ID、删除类型（单个会话 / 全部会话）、对方ID（一键删除显示「-」）、删除会话数、状态、操作时间、完成时间、操作人。</li>
+      <li>状态分为处理中、已完成、部分失败、失败。部分失败或失败时，运营可以针对剩下的会话再删一次。</li>
       <li>总后台能看到全部记录，并多一列「操作来源」（总后台 / 某商户后台）。商户后台只能看到本商户的记录。</li>
     </ul>
 
@@ -212,7 +212,7 @@ td.empty{height:200px;color:#73767a}
     <ul>
       <li>只能查询和删除本商户的用户。</li>
       <li>对方属于其他商户时，「删除会话」置灰，悬停提示「对方为其他商户用户，如需删除请联系平台在总后台处理」。</li>
-      <li>一键删除时只删除该用户与本商户用户之间的会话，与其他商户用户的会话会跳过。确认框和删除记录里都会注明跳过的数量。</li>
+      <li>一键删除时只删除该用户与本商户用户之间的会话，与其他商户用户的会话会跳过。确认框里会注明跳过的数量。</li>
     </ul>
 
     <h4>权限与日志</h4>
@@ -309,7 +309,7 @@ $('allOk').onclick=()=>{
   const s=side,n=delCount(),skip=list().length-n,t=now();
   const rec={no:++no,uid:queried,type:'全部会话',peer:'-',n:0,st:'处理中',why:'',at:t,end:'-',op:'ben',src:s==='M'?'总后台':SELF+' 商户后台',mer:SELF};
   logs.unshift(rec);busy[s]=true;shut('mAll');toast('删除任务已提交，可在「会话删除记录」查看进度');render();
-  setTimeout(()=>{rec.n=n;rec.st='已完成';rec.end=now();if(skip)rec.why=`已跳过 ${skip} 个其他商户会话`;
+  setTimeout(()=>{rec.n=n;rec.st='已完成';rec.end=now();
     data[s]=s==='A'?data.A.filter(r=>r.mer!==SELF):[];busy[s]=false;
     if(s===side)render();if($('mLog').classList.contains('on'))drawLog()},3000);
 };
@@ -324,12 +324,12 @@ function openLog(){
 }
 function drawLog(){
   const m=side==='M',u=$('fUid').value.trim(),ty=$('fType').value,st=$('fSt').value;
-  const H=['记录编号','用户ID','删除类型','对方ID','删除会话数','状态','说明','操作时间','完成时间','操作人'].concat(m?['操作来源']:[]);
-  $('logHead').innerHTML='<tr>'+H.map(h=>`<th>${h}${h==='删除类型'?'<span class="q" data-t="单个会话：删除该用户与某一个对方的会话；全部会话：一键删除该用户的所有会话">?</span>':''}${h==='状态'?'<span class="q" data-t="部分失败或失败时可在「说明」查看原因，对剩余会话重新删除即可">?</span>':''}</th>`).join('')+'</tr>';
-  $('logTable').style.minWidth=m?'1100px':'1000px';
+  const H=['记录编号','用户ID','删除类型','对方ID','删除会话数','状态','操作时间','完成时间','操作人'].concat(m?['操作来源']:[]);
+  $('logHead').innerHTML='<tr>'+H.map(h=>`<th>${h}${h==='删除类型'?'<span class="q" data-t="单个会话：删除该用户与某一个对方的会话；全部会话：一键删除该用户的所有会话">?</span>':''}${h==='状态'?'<span class="q" data-t="部分失败或失败时，对剩余会话重新删除即可">?</span>':''}</th>`).join('')+'</tr>';
+  $('logTable').style.minWidth=m?'1000px':'900px';
   const L=logs.filter(r=>(m||r.mer===SELF)&&(!u||r.uid===u)&&(ty==='全部'||r.type===ty)&&(st==='全部'||r.st===st));
   const cls={'已完成':'b-ok','处理中':'b-run','部分失败':'b-err','失败':'b-err'};
-  $('logRows').innerHTML=L.length?L.map(r=>`<tr><td>${r.no}</td><td>${esc(r.uid)}</td><td><span class="badge ${r.type==='全部会话'?'b-blue':'b-gray'}">${r.type}</span></td><td>${esc(r.peer)}</td><td>${r.n}</td><td><span class="badge ${cls[r.st]}">${r.st}</span></td><td>${esc(r.why||'-')}</td><td>${r.at}</td><td>${r.end}</td><td>${esc(r.op)}</td>${m?`<td>${esc(r.src)}</td>`:''}</tr>`).join('')
+  $('logRows').innerHTML=L.length?L.map(r=>`<tr><td>${r.no}</td><td>${esc(r.uid)}</td><td><span class="badge ${r.type==='全部会话'?'b-blue':'b-gray'}">${r.type}</span></td><td>${esc(r.peer)}</td><td>${r.n}</td><td><span class="badge ${cls[r.st]}">${r.st}</span></td><td>${r.at}</td><td>${r.end}</td><td>${esc(r.op)}</td>${m?`<td>${esc(r.src)}</td>`:''}</tr>`).join('')
     :`<tr><td class="empty" colspan="${H.length}">暂无数据</td></tr>`;
   $('logCnt').textContent=`共 ${L.length} 条`;
 }
