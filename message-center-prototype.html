@@ -397,8 +397,8 @@ mark{background:none;color:var(--cy);font-weight:700}
   <h3>六、用户与群资料页</h3>
   <ul>
     <li><b>入口</b>：搜索结果、通讯录「添加好友/群聊」、通讯录点击好友、单聊页右上角「⋯」进入用户资料页；群聊页右上角「⋯」进入群资料页。</li>
-    <li><b>页面结构</b>：顶部头图，下方卡片显示头像、名称、ID（可一键复制），再往下是个性签名或群介绍；未填写时显示「这家伙很懒，什么也没有留下…」。左上角返回。</li>
-    <li><b>非好友资料页</b>：显示昵称、用户ID、个性签名，可填写<b>验证信息</b>（选填，最多 30 字）和<b>备注名</b>（选填，最多 12 字，对方同意后生效）。点「添加好友」发出申请，按钮变为「已发送申请，等待对方验证」，不能重复申请；对方同意后成为好友，进入「我的好友」分组。</li>
+    <li><b>页面结构</b>：顶部头图，下方卡片显示头像、名称、ID（可一键复制），群资料页再往下是群介绍，未填写时显示「这家伙很懒，什么也没有留下…」。用户资料页不展示个性签名。左上角返回。</li>
+    <li><b>非好友资料页</b>：显示昵称、用户ID，可填写<b>验证信息</b>（选填，最多 30 字）和<b>备注名</b>（选填，最多 12 字，对方同意后生效）。点「添加好友」发出申请，按钮变为「已发送申请，等待对方验证」，不能重复申请；对方同意后成为好友，进入「我的好友」分组。</li>
     <li><b>好友资料页</b>：有备注时标题显示备注名，下方显示「昵称：xxx」和 ID；没有备注只显示昵称。被拉黑的好友显示「已拉黑」标签。底部「发消息」进入单聊（从单聊页进来的直接返回原会话）。</li>
     <li><b>好友设置</b>：好友资料页右上角设置图标进入设置页，包含备注名、分组（移动到其他分组）、加入黑名单开关、删除好友。开启黑名单需二次确认，关闭直接生效；删除好友二次确认，并同时删除聊天记录，完成后返回通讯录。官方/客服账号的设置页不显示「加入黑名单」。</li>
     <li><b>未加入的群资料页</b>：显示群名、群号、人数、群介绍，可填写<b>验证信息</b>（选填，最多 30 字）。点「申请加群」发出申请，按钮变为「已申请，等待群管理员审核」，不能重复申请。</li>
@@ -508,24 +508,23 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 const S={top:'msg',sub:'msg',open:new Set(['g0','g1']),history:['小鹿','VIP交流群','8888'],hl:null,groups:[],friends:[],convs:[],requests:[],chats:[]};
 const NICK=['小鹿乱撞','阿杰','夜猫子','奶茶不加糖','风一样的男子','追梦人','柠檬精','大白','晴天','橘子汽水','老K','月半弯','星辰大海','飞鱼','七七','木子','可乐加冰','南风','阿狸','北极熊','暴走萝莉','一只猫','路人甲','锦鲤本鲤','咸鱼翻身','半糖','山海','阿宝','十一','小确幸'];
 const CH='子轩浩宇欣怡思雨梓涵俊杰雅婷佳琪航晨曦嘉安然一诺沐阳若溪辰逸可馨';
-const SIGN=['今天也要元气满满','忙，勿扰','佛系玩家','只聊有趣的','周末约起','签名还没想好','','',''];
 S.groups=[{id:'g0',name:'我的好友',fixed:true},{id:'g1',name:'VIP客户'},{id:'g2',name:'活跃玩家'},{id:'g3',name:'新注册用户'},{id:'g4',name:'沉睡用户'}];
 const SIZES={g0:14,g1:38,g2:176,g3:262,g4:138};
 let fi=0;
 for(const g of S.groups)for(let k=0;k<SIZES[g.id];k++){const i=fi++;
   const name=i<NICK.length?NICK[i]:CH[Math.floor(rnd()*CH.length)]+CH[Math.floor(rnd()*CH.length)]+(rnd()<.45?'_'+Math.floor(rnd()*999):'');
-  S.friends.push({id:'u'+i,uid:String(10000000+Math.floor(rnd()*89999999)),name,remark:'',group:g.id,online:rnd()<.3,vip:Math.floor(rnd()*10),sign:SIGN[Math.floor(rnd()*SIGN.length)],black:false});}
+  S.friends.push({id:'u'+i,uid:String(10000000+Math.floor(rnd()*89999999)),name,remark:'',group:g.id,online:rnd()<.3,vip:Math.floor(rnd()*10),black:false});}
 S.friends[0].uid='10086888';S.friends[0].online=true;S.friends[1].online=true;
 S.friends[40].black=true;S.friends[73].black=true;
 S.requests=[{id:'r1',name:'甜甜圈',uid:'52013140',msg:'我是在活动群里看到你的',st:0},{id:'r2',name:'大漠孤烟',uid:'66889911',msg:'加个好友一起玩',st:0},{id:'r3',name:'Momo',uid:'30217788',msg:'你好',st:1}];
 S.chats=[{id:'grp1',name:'VIP交流群',gid:'80012345',count:128,intro:'VIP专属福利群，活动、抽奖第一时间通知'},{id:'grp2',name:'周末开黑群',gid:'80023456',count:46,intro:''},{id:'grp3',name:'新人互助群',gid:'80034567',count:312,intro:'新人有问题可以在群里提问，老玩家会帮忙解答'}];
 /* not-yet-friends / not-yet-joined, reachable via search */
 S.strangers=[
- {id:'s1',name:'熊猫VIP专属接待',uid:'10036600',sign:'VIP专属服务，有问题随时找我',official:true},
- {id:'s2',name:'熊猫VIP专属接待2',uid:'10036601',sign:'',official:true},
- {id:'s3',name:'不大大哥好多年',uid:'10036611',sign:''},
- {id:'s4',name:'甜心小饼干',uid:'20231314',sign:'今天也是元气满满的一天'},
- {id:'s5',name:'夜空中最亮的星',uid:'30995566',sign:''}];
+ {id:'s1',name:'熊猫VIP专属接待',uid:'10036600',official:true},
+ {id:'s2',name:'熊猫VIP专属接待2',uid:'10036601',official:true},
+ {id:'s3',name:'不大大哥好多年',uid:'10036611'},
+ {id:'s4',name:'甜心小饼干',uid:'20231314'},
+ {id:'s5',name:'夜空中最亮的星',uid:'30995566'}];
 S.pubGroups=[
  {id:'pg1',name:'全国男女交流群',gid:'82983381',count:2856,intro:''},
  {id:'pg2',name:'熊猫TV官方粉丝群',gid:'82990012',count:1204,intro:'官方粉丝群，福利活动不定期发放'},
@@ -630,7 +629,7 @@ function tabContacts(){
 function friendRow(f){
   return `<div class="fr" onclick="openProfile('${f.id}')">${av(fname(f),40,f.online)}<div class="bd">
    <div class="nm"><span>${esc(fname(f))}</span>${f.vip?`<span class="vip">V${f.vip}</span>`:''}${f.remark?`<span style="font-size:11px;color:var(--sub)">(${esc(f.name)})</span>`:''}</div>
-   <div class="sg"><i class="${f.online?'':'off'}">[${f.online?'在线':'离线'}]</i>${esc(f.sign||'ID '+f.uid)}</div></div>
+   <div class="sg"><i class="${f.online?'':'off'}">[${f.online?'在线':'离线'}]</i>ID ${f.uid}</div></div>
    <button class="morebtn" onclick="event.stopPropagation();friendSheet('${f.id}')">${I('more',18,2.5)}</button></div>`;
 }
 function toggleOpen(id){S.open.has(id)?S.open.delete(id):S.open.add(id);renderMain()}
@@ -710,14 +709,12 @@ PAGES.profile=p=>{
       <div class="pf-head">${pfAv(fname(f))}<div><div class="pf-nm">${esc(fname(f))}${f.vip?`<span class="vip">V${f.vip}</span>`:''}${f.black?'<span class="tag red">已拉黑</span>':''}</div>
        ${f.remark?`<div class="pf-sub">昵称：${esc(f.name)}</div>`:''}
        <div class="pf-sub">ID：${f.uid}<button onclick="copyId('${f.uid}')">${I('copy',13,2)}</button></div></div></div>
-      <div class="pf-lb">个性签名</div><div class="pf-tx ${f.sign?'has':''}">${esc(f.sign||EMPTY_SIGN)}</div>
      </div><div class="pf-foot"><button class="bigbtn full" onclick="pfChat('${f.id}')">${I('send',17,2.2)}发消息</button></div></div>`;
     return;
   }
   p.el.innerHTML=`<div class="pf">${cover(x.name)}<div class="pf-body">
     <div class="pf-head">${pfAv(x.name)}<div><div class="pf-nm">${esc(x.name)}${x.official?'<span class="tag gold">官方</span>':''}</div>
      <div class="pf-sub">ID：${x.uid}<button onclick="copyId('${x.uid}')">${I('copy',13,2)}</button></div></div></div>
-    <div class="pf-lb">个性签名</div><div class="pf-tx ${x.sign?'has':''}">${esc(x.sign||EMPTY_SIGN)}</div>
     ${x.applied?`<div class="pf-lb">验证信息</div><div class="pf-tx has">${esc(x.applyMsg||'（未填写）')}</div>${x.remark?`<div class="pf-lb">备注名</div><div class="pf-tx has">${esc(x.remark)}</div>`:''}`:`
     <div class="pf-lb">验证信息</div><input class="pf-in" id="pfMsg" maxlength="30" placeholder="请填写验证信息">
     <div class="pf-lb">备注名</div><input class="pf-in" id="pfRemark" maxlength="12" placeholder="请填写备注名">`}
@@ -791,7 +788,7 @@ function renderSearch(){
 PAGES.requests=p=>{
   p.el.innerHTML=hdr('新的联系人')+`<div class="scroll">${S.requests.map(r=>`<div class="li">${av(r.name,44)}<div class="bd"><div class="t1">${esc(r.name)}</div><div class="t2">${esc(r.msg)}</div></div>${r.st===0?`<button class="btn gho" onclick="reqAct('${r.id}',2)">拒绝</button><button class="btn pri" onclick="reqAct('${r.id}',1)">同意</button>`:`<span class="done">${r.st===1?'已添加':'已拒绝'}</span>`}</div>`).join('')}</div>`;
 };
-function reqAct(id,st){const r=S.requests.find(x=>x.id===id);r.st=st;if(st===1){S.friends.unshift({id:'u_'+id,uid:r.uid,name:r.name,remark:'',group:'g0',online:true,vip:0,sign:'',black:false});toast('已添加，好友进入「我的好友」')}else toast('已拒绝');PAGES.requests(STACK[STACK.length-1]);renderMain()}
+function reqAct(id,st){const r=S.requests.find(x=>x.id===id);r.st=st;if(st===1){S.friends.unshift({id:'u_'+id,uid:r.uid,name:r.name,remark:'',group:'g0',online:true,vip:0,black:false});toast('已添加，好友进入「我的好友」')}else toast('已拒绝');PAGES.requests(STACK[STACK.length-1]);renderMain()}
 PAGES.black=p=>{
   const bl=S.friends.filter(f=>f.black);
   p.el.innerHTML=hdr('黑名单',bl.length+'人')+`<div class="scroll">${bl.map(f=>`<div class="li">${av(fname(f),44)}<div class="bd"><div class="t1">${esc(fname(f))}</div><div class="t2">ID ${f.uid}</div></div><button class="btn gho" onclick="unblack('${f.id}')">移出黑名单</button></div>`).join('')||emptyH('ban','黑名单为空')}<div class="tip">加入黑名单后，你将不再收到对方的消息，对方也不会出现在通讯录分组、搜索和群发选择列表中。移出后恢复到原分组。官方/客服/系统账号不支持拉黑。</div></div>`;
