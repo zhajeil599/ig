@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【商户后台】提现审核页快捷查询优化 · 交互原型</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:#303133;background:#f0f2f5}
+button{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#1f2d3d;color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;height:52px}
+.topbar h1{font-size:15px;font-weight:600;white-space:nowrap}
+.tabs{display:flex;gap:4px;height:100%}
+.tab{padding:0 10px;font-size:12.5px;display:flex;align-items:center;cursor:pointer;color:#bfcbd9;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:#fff;border-bottom-color:#409EFF}
+.tab small{font-size:11px;color:#8a9bb0;margin-left:4px}
+.scen{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.scen span{color:#bfcbd9;font-size:12px}
+.seg{display:flex;background:#2b3a4d;border-radius:4px;overflow:hidden}
+.seg b{font-weight:400;padding:6px 9px;cursor:pointer;color:#bfcbd9;font-size:12px}
+.seg b.on{background:#409EFF;color:#fff}
+.page{display:none}
+.page.on{display:block}
+/* admin shell */
+.shell{display:flex;min-height:calc(100vh - 52px)}
+.side{width:190px;background:#304156;color:#bfcbd9;flex-shrink:0}
+.side .logo{height:46px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;background:#2b3a4d}
+.side .m{padding:12px 20px;font-size:13px}
+.side .m.sub{padding-left:36px;font-size:12.5px}
+.side .m.on{color:#409EFF;background:#263445}
+.side .grp{color:#fff}
+.main{flex:1;min-width:0}
+.header{height:46px;background:#fff;display:flex;align-items:center;padding:0 16px;gap:16px;border-bottom:1px solid #e6e6e6}
+.header .bal{color:#f56c6c}
+.header .pill{margin-left:auto;display:flex;gap:8px}
+.pillbtn{background:#409EFF;color:#fff;border-radius:14px;padding:4px 12px;font-size:12px}
+.banner-mode{display:inline-block;padding:2px 10px;border-radius:3px;font-size:12px;background:#fdf6ec;color:#e6a23c;border:1px solid #f5dab1}
+.content{padding:12px 16px}
+.req{background:#fffbe6;border:1px solid #ffe58f;border-left:4px solid #faad14;padding:10px 14px;margin-bottom:12px;line-height:1.75;font-size:12.5px;color:#5c4b00}
+.req b{color:#ad6800}
+.req ol,.req ul{padding-left:18px}
+.card{background:#fff;border-radius:4px;padding:14px;margin-bottom:12px;overflow-x:auto}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.f{display:flex;align-items:center;gap:6px}
+.f label{color:#606266;white-space:nowrap}
+.inp{height:28px;border:1px solid #dcdfe6;border-radius:3px;padding:0 8px;min-width:130px;color:#606266;background:#fff;font-size:12px;display:flex;align-items:center}
+.inp.ph{color:#c0c4cc}
+.inp.lock{background:#f5f7fa;color:#303133}
+select.inp,input.inp{outline:none}
+.btn{height:28px;padding:0 12px;border-radius:3px;border:1px solid #dcdfe6;background:#fff;color:#606266;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.btn.p{background:#409EFF;border-color:#409EFF;color:#fff}
+.btn.w{background:#e6a23c;border-color:#e6a23c;color:#fff}
+.btn.d{background:#f56c6c;border-color:#f56c6c;color:#fff}
+.btn.s{background:#67c23a;border-color:#67c23a;color:#fff}
+.btn.sm{height:24px;padding:0 8px;font-size:12px}
+.btn.lg{height:34px;padding:0 18px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.sum{margin:10px 0;color:#606266}
+.sum b{font-weight:500;color:#303133;margin-right:14px}
+table.t{width:100%;border-collapse:collapse;background:#fff;font-size:12px}
+table.t th{background:#f5f7fa;color:#909399;font-weight:500;padding:9px 6px;border-bottom:1px solid #ebeef5;text-align:center;white-space:nowrap}
+table.t td{padding:8px 6px;border-bottom:1px solid #ebeef5;text-align:center;vertical-align:middle}
+table.t tr:hover td{background:#f5f7fa}
+.tag{display:inline-block;padding:0 6px;line-height:18px;border-radius:3px;font-size:11px;border:1px solid}
+.tag.r{color:#f56c6c;border-color:#fbc4c4;background:#fef0f0}
+.tag.o{color:#e6a23c;border-color:#f5dab1;background:#fdf6ec}
+.tag.g{color:#67c23a;border-color:#c2e7b0;background:#f0f9eb}
+.tag.b{color:#409EFF;border-color:#b3d8ff;background:#ecf5ff}
+.tag.gr{color:#909399;border-color:#d3d4d6;background:#f4f4f5}
+.st1{color:#606266}.st2{color:#1ab394}.st3{color:#1ab394}.st10{color:#1ab394}.st4{color:#ed5565}.st11{color:#ed5565}
+.ops{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:190px;margin:auto}
+.flow{font-size:11.5px;color:#606266;text-align:left;line-height:1.6}
+.super{display:inline-block;background:#409EFF;color:#fff;font-size:10px;padding:0 3px;border-radius:2px;margin-left:2px}
+.new{position:relative;background:#ecf5ff !important;outline:1px dashed #79bbff}
+.newmark{display:inline-block;background:#409EFF;color:#fff;font-size:10px;line-height:15px;padding:0 4px;border-radius:2px;margin-left:4px;vertical-align:1px;font-weight:400}
+.q{display:inline-flex;width:14px;height:14px;border-radius:50%;background:#c0c4cc;color:#fff;font-size:10px;align-items:center;justify-content:center;margin-left:3px;cursor:help;position:relative;font-style:normal;vertical-align:1px;flex-shrink:0}
+.q:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#303133;color:#fff;padding:7px 10px;border-radius:4px;width:max-content;max-width:300px;white-space:normal;line-height:1.6;font-size:12px;z-index:999;text-align:left;font-weight:400}
+.muted{color:#909399}
+/* dialogs */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding-top:4vh;z-index:100;overflow:auto}
+.mask.on{display:flex}
+.dlg{background:#fff;border-radius:4px;box-shadow:0 6px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;max-height:92vh;margin-bottom:4vh}
+.dlg-h{padding:14px 18px;border-bottom:1px solid #ebeef5;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+.dlg-h .x{margin-left:auto;cursor:pointer;color:#909399;font-size:18px;font-weight:300}
+.dlg-b{padding:14px 18px;overflow:auto}
+.dlg-f{padding:10px 18px;border-top:1px solid #ebeef5;display:flex;align-items:center;gap:8px}
+.back{color:#409EFF;cursor:pointer;font-size:13px;font-weight:400;display:inline-flex;align-items:center;gap:2px;border:1px solid #b3d8ff;background:#ecf5ff;padding:3px 10px;border-radius:3px}
+/* review panel */
+.rv-grid{display:grid;grid-template-columns:110px 1fr 110px 1fr;border:1px solid #ebeef5;border-bottom:none;border-right:none;margin-bottom:12px}
+.rv-grid>div{border-bottom:1px solid #ebeef5;border-right:1px solid #ebeef5;padding:8px 10px;min-height:34px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rv-grid .k{background:#fafafa;color:#909399;justify-content:flex-end;text-align:right}
+.rv-grid .full{grid-column:span 3}
+.sec-t{font-weight:600;margin:4px 0 8px;font-size:13px;display:flex;align-items:center;gap:8px}
+.sec-t::before{content:"";width:3px;height:13px;background:#409EFF;border-radius:2px}
+.periods{display:flex;border:1px solid #ebeef5}
+.periods .pt{width:70px;border-right:1px solid #ebeef5}
+.periods .pt div{padding:9px 0;text-align:center;cursor:pointer;color:#606266}
+.periods .pt div.on{color:#409EFF;background:#ecf5ff}
+.periods table{flex:1}
+.periods td{padding:7px 10px;border-bottom:1px solid #f2f2f2}
+.periods td.k{color:#909399;width:110px;text-align:right}
+.qbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qbar .lbl{color:#606266;font-weight:500}
+.qbtn{height:32px;padding:0 14px;border-radius:3px;border:1px solid #409EFF;color:#409EFF;background:#ecf5ff;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.qbtn:hover{background:#409EFF;color:#fff}
+.qbtn[disabled]{border-color:#dcdfe6;color:#c0c4cc;background:#f5f7fa;cursor:not-allowed}
+.ico{width:14px;height:14px;display:inline-block}
+.form-row{display:flex;align-items:center;margin-bottom:14px}
+.form-row>label{width:130px;text-align:right;padding-right:12px;color:#606266;flex-shrink:0}
+.form-row>label i.req-star{color:#f56c6c;font-style:normal;margin-right:3px}
+.form-row .ctl{flex:1}
+.form-row select,.form-row input{width:100%;height:32px;border:1px solid #dcdfe6;border-radius:3px;padding:0 8px;font-size:13px;color:#303133;outline:none}
+.form-row select:disabled,.form-row input:disabled{background:#f5f7fa;color:#909399}
+.err{color:#f56c6c;font-size:12px;margin-top:3px}
+.sim{border:1px dashed #c0c4cc;background:#fafafa;padding:8px 10px;border-radius:3px;font-size:12px;color:#909399;margin-top:4px}
+.sim label{margin-right:12px;cursor:pointer}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);padding:9px 18px;border-radius:4px;z-index:300;font-size:13px;display:none;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.toast.ok{background:#f0f9eb;color:#67c23a;border:1px solid #e1f3d8}
+.toast.er{background:#fef0f0;color:#f56c6c;border:1px solid #fde2e2}
+.toast.in{background:#edf2fc;color:#909399;border:1px solid #ebeef5}
+.loading{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:400;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;gap:14px;font-size:14px}
+.loading.on{display:flex}
+.spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* doc */
+.doc{max-width:1060px;margin:18px auto;background:#fff;padding:28px 36px;border-radius:4px;line-height:1.85;font-size:14px}
+.doc h2{font-size:20px;margin-bottom:6px}
+.doc h3{font-size:16px;margin:24px 0 8px;padding-bottom:4px;border-bottom:1px solid #ebeef5}
+.doc h4{font-size:14px;margin:14px 0 4px}
+.doc p{margin:4px 0}
+.doc ul,.doc ol{padding-left:22px;margin:4px 0}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+.doc th,.doc td{border:1px solid #e4e7ed;padding:7px 9px;text-align:left;vertical-align:top;line-height:1.6}
+.doc th{background:#f5f7fa;font-weight:500}
+.doc .meta{color:#909399;font-size:12.5px}
+.doc .hl{background:#ecf5ff;padding:10px 14px;border-radius:4px;border-left:3px solid #409EFF;margin:8px 0}
+/* flow diagram */
+.fd{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.fd-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.node{border:1px solid #dcdfe6;border-radius:4px;padding:6px 10px;background:#fff;font-size:12.5px;text-align:center}
+.node.s{border-color:#b3d8ff;background:#ecf5ff}
+.node.g{border-color:#c2e7b0;background:#f0f9eb}
+.node.r{border-color:#fbc4c4;background:#fef0f0}
+.node.o{border-color:#f5dab1;background:#fdf6ec}
+.arr{color:#909399;font-size:12px}
+.chk{color:#67c23a}
+.lockpic{font-size:11px;color:#909399}
+.anno{}
+.tgl{display:flex;align-items:center;gap:6px;color:#bfcbd9;font-size:12px;cursor:pointer;margin-left:14px;white-space:nowrap}
+.tgl .sw{width:34px;height:18px;border-radius:9px;background:#409EFF;position:relative;transition:.2s}
+.tgl .sw::after{content:"";position:absolute;top:2px;left:18px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+body.clean .tgl .sw{background:#4c5a6b}
+body.clean .tgl .sw::after{left:2px}
+body.clean .req,body.clean .anno,body.clean .newmark,body.clean .sim,body.clean .tab.docOnly{display:none !important}
+body.clean .new{background:inherit !important;outline:none !important}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>提现审核快捷查询</h1>
+  <div class="tabs">
+    <div class="tab on docOnly" data-p="doc">需求说明</div>
+    <div class="tab" data-p="list">商户后台 · 提现列表</div>
+    <div class="tab" data-p="aesc">商户后台 · 托管代付订单</div>
+    <div class="tab" data-p="esc">总后台 · 托管代付订单</div>
+    <div class="tab docOnly" data-p="flow">审核场景与状态流转</div>
+  </div>
+  <div class="scen">
+    <span>商户场景</span>
+    <div class="seg" id="seg">
+      <b data-s="plain" class="on">非托管商户</b>
+      <b data-s="hosted">托管商户</b>
+      <b data-s="master">跟随·主商户</b>
+      <b data-s="child">跟随·子商户</b>
+    </div>
+    <div class="tgl" id="tgl" title="打开：显示需求说明与原型标注；关闭：只看上线后的真实页面"><span class="sw"></span><span id="tglTxt">需求标注：开</span></div>
+  </div>
+</div>
+
+<!-- ============ 需求说明 ============ -->
+<div class="page on" id="p-doc">
+<div class="doc">
+  <h2>【商户后台】提现审核页快捷查询优化 · 需求说明</h2>
+  <p class="meta">项目：播放器（视频站） · 涉及端：商户后台（财务管理-提现管理-提现列表）、总后台（支付托管-托管代付订单，仅联动说明） · 需求来源：运营小艳反馈，自来也确认</p>
+  <p class="meta">原型使用：顶部切换四种商户场景；右上角「需求标注」开关打开时显示需求说明与原型标注，关闭后只显示上线后的真实页面。</p>
+
+  <h3>一、背景与目标</h3>
+  <p>审核人员审核会员提现时，需要核查资金来源、投注记录和异常行为。现在要在提现列表、会员列表、资金明细、游戏记录、对冲查询之间来回切换，每次都重新输入用户ID，效率低，也容易漏查。</p>
+  <p>本次把审核改成一个「提现审核」弹窗：订单信息、会员概况、审核操作放在同一处，底部统一放「资金明细、游戏记录、风控查询、对冲查询」四个快捷入口。点开自动带入当前会员ID，查完点「返回审核」回到原订单继续审核。</p>
+  <div class="hl">一句话：<b>把现有的会员详情 + 风控查询 + 对冲查询 + 资金明细 + 游戏记录搬进审核弹窗</b>，审核逻辑（锁单、出款方式、出款来源、二次验证）保持现状不变。</div>
+
+  <h3>二、范围</h3>
+  <table>
+    <tr><th style="width:170px">端 / 页面</th><th>改动</th></tr>
+    <tr><td>商户后台 · 提现列表</td><td>操作列的「审核」「拒绝」两个按钮合并为「审核」，点击打开新的「提现审核」弹窗；弹窗内完成通过 / 拒绝。其余列表字段、筛选、锁单、手动回调不变。</td></tr>
+    <tr><td>商户后台 · 提现审核弹窗<span class="newmark">新</span></td><td>订单信息 + 会员概况 + 快捷查询栏 + 拒绝 / 通过。</td></tr>
+    <tr><td>商户后台 · 快捷查询弹窗<span class="newmark">新</span></td><td>资金明细、游戏记录：在弹窗内展示现有页面的查询能力，用户ID自动带入且不可改。风控查询、对冲查询：直接复用会员列表里现有的两个弹窗。</td></tr>
+    <tr><td>商户后台 · 托管代付订单</td><td>不改页面。说明托管订单选「托管平台」出款后在本页的展示（只能查看详情，不能手动回调）。</td></tr>
+    <tr><td>总后台 · 托管代付订单</td><td>不改页面。说明托管代付订单的展示与手动回调规则（沿用现有规则）。</td></tr>
+  </table>
+  <p class="muted">说明：总后台「主播管理-提现管理-提现列表」是主播提现，会员提现不在总后台审核，不在本次范围。</p>
+
+  <h3>三、提现审核弹窗</h3>
+  <h4>1. 打开方式</h4>
+  <ul>
+    <li>沿用现有锁单规则：订单需由当前账号锁单后，操作列才出现「审核」；他人锁定的订单只显示「管理员解锁单」。</li>
+    <li>可审核的订单：「申请中」的订单，以及「代付失败」的订单（重新发起出款或拒绝）。</li>
+    <li>弹窗打开时按当前订单加载数据；同一时间只打开一个审核弹窗。</li>
+  </ul>
+  <h4>2. 内容</h4>
+  <table>
+    <tr><th style="width:120px">区域</th><th>内容</th></tr>
+    <tr><td>标题栏</td><td>提现审核 · 订单号（可复制）· 订单状态 ·「托管订单」标记（托管订单才有）· 商户名（主商户后台审核子商户订单时显示，便于区分）</td></tr>
+    <tr><td>订单信息</td><td>商户、渠道商、用户ID、首提、申请时间、出款类型、收款方式、收款信息（收款人 / 银行 / 卡号 / 支行或钱包地址 / 提现钱包，卡号与地址可复制）、取款金额、用户手续费、到账金额、币种到账金额、用户备注、提现备注</td></tr>
+    <tr><td>会员概况</td><td>复用「会员基础信息」：用户ID / 昵称、真实姓名、用户层级、余额、账号状态、总充值、总提现、提充客损、累计有效投注、历史游戏盈亏、累计彩金、划转（收到的划转）、注册设备码（同设备账户数）、会员备注；下方按 今日 / 昨日 / 本月 / 上月 切换：有效投注、游戏盈亏、人工提款、充值、划转、提现、提充客损、总打赏、总消费下单、优惠赠送</td></tr>
+    <tr><td>底部操作栏</td><td>左侧「快捷查询」：资金明细、游戏记录、风控查询、对冲查询；右侧：拒绝、通过</td></tr>
+  </table>
+
+  <h3>四、快捷查询</h3>
+  <table>
+    <tr><th style="width:96px">入口</th><th>打开后</th><th style="width:230px">默认条件</th></tr>
+    <tr><td>资金明细</td><td>同「报表查询-资金明细」：类型（入款 / 出款）、账变类型、备注、起止时间可筛选；显示入款汇总、出款汇总和账变列表（订单号、账变类型、账变前 / 账变金额 / 账变后、账变时间、备注）</td><td>用户ID=当前会员；时间=近30天</td></tr>
+    <tr><td>游戏记录</td><td>同「报表查询-游戏记录」的用户投注详情：游戏类型、游戏平台、结算时间可筛选；显示下注金额、有效下注、盈亏合计和注单列表</td><td>用户ID=当前会员；结算时间=近7天</td></tr>
+    <tr><td>风控查询</td><td>直接打开会员列表现有「风控查询」弹窗：同手机账户数、同银行卡账户数、相同实名账户数、同手机 / 同银行卡被拉黑数；近7日游戏损益 / 充值 / 有效下注 / 提现、充提百分比、累计佣金 / 彩金、团队人数、注册天数、领取活动次数</td><td>当前会员</td></tr>
+    <tr><td>对冲查询</td><td>直接打开会员列表现有「对冲查询」弹窗：选择彩种、当前期数、追溯历史期数（≤300）、命中对冲期数，提交后台任务；任务完成后查看疑似对冲列表</td><td>目标用户ID=当前会员</td></tr>
+  </table>
+  <ul>
+    <li><b>用户ID自动带入且不可修改</b>，避免查错人；其他条件可以改。</li>
+    <li>快捷查询以弹窗打开，盖在审核弹窗之上；左上角「返回审核」或关闭，都回到原审核弹窗，订单与已切换的周期保持不变，不刷新列表。</li>
+    <li>数据范围与原页面一致：主商户后台审核子商户订单时，可查该子商户会员的数据（主商户可查子商户数据）；对冲结果中本商户（含子商户）会员显示完整账号，其他商户会员账号打码。</li>
+    <li>权限：沿用原页面 / 原按钮权限。没有对应权限的入口置灰，悬停提示「暂无权限」。</li>
+    <li>快捷查询只查看，不在里面做修改类操作（如修改打码量、改备注）。</li>
+  </ul>
+
+  <h3>五、审核操作（四种商户场景）</h3>
+  <p>点「通过」弹出通过表单，点「拒绝」弹出拒绝表单，两者都叠在审核弹窗上。提交成功后关闭审核弹窗并刷新列表。</p>
+  <h4>1. 通过表单</h4>
+  <table>
+    <tr><th style="width:120px">字段</th><th>规则</th></tr>
+    <tr><td>方式</td><td>必填。人工操作 / 代付操作。人工操作=线下已出款，提交后订单直接「成功」；代付操作=调用三方代付出款。</td></tr>
+    <tr><td>代付商户类型</td><td>选「代付操作」时按商户场景出现，见下表。</td></tr>
+    <tr><td>名称</td><td>必填。可选的三方代付按「代付商户类型」和订单收款方式过滤；选「托管平台」时不用选，显示「托管代付商」，由平台按代付类型、金额区间、权重自动匹配通道。</td></tr>
+    <tr><td>银行卡代付方式</td><td>仅托管订单 + 托管平台 + 银行卡提现时出现，必填：普通代付 / 备付金 / 银联，按所选方式的权重匹配托管代付通道。</td></tr>
+    <tr><td>二级密码、谷歌验证码</td><td>提现金额达到商户设置的二次验证金额时出现，必填。</td></tr>
+    <tr><td>备注</td><td>选填，即审核备注。</td></tr>
+  </table>
+  <h4>2. 代付商户类型（出款来源）</h4>
+  <table>
+    <tr><th style="width:150px">商户场景</th><th style="width:200px">订单</th><th>代付商户类型</th></tr>
+    <tr><td>非托管商户（无跟随）</td><td>本商户订单</td><td>不显示，默认自有配置（本商户自己配置的三方代付）</td></tr>
+    <tr><td>托管商户</td><td>托管订单</td><td>自有配置 / 托管平台。选自有配置出款时不算托管代付，不扣托管服务费，订单不再显示「托管订单」标记</td></tr>
+    <tr><td>跟随 · 主商户后台</td><td>主商户自己的订单</td><td>不显示，默认自有配置</td></tr>
+    <tr><td></td><td>子商户订单（子商户未托管）</td><td>自有配置（该子商户自己的三方代付）/ 主商户（主商户的三方代付）</td></tr>
+    <tr><td></td><td>子商户订单（子商户已托管）</td><td>托管优先：自有配置 / 托管平台</td></tr>
+  </table>
+  <p>子商户跟随后，提现订单全部由主商户后台审核；子商户后台的提现列表只能查看（详情、会员详情），没有锁单、审核、手动回调，沿用现有逻辑。</p>
+  <p>用主商户的三方代付出款成功后，列表状态下方的三方代付名称后显示「主」标记。</p>
+  <h4>3. 拒绝表单</h4>
+  <p>备注必填；提现金额达到二次验证金额时需二级密码 + 谷歌验证码。提交后订单「失败」，提现金额退回会员余额（资金明细记一条「提现退款」）。</p>
+
+  <h3>六、代付结果与重新发起</h3>
+  <ol>
+    <li>提交代付后，若三方需要异步确认，页面全屏提示「请勿关闭当前页面，系统即将自动查询…」，几秒后自动查询一次结果。</li>
+    <li>查询成功：订单状态显示「成功」（橙色）。这里的口径是<b>审核通过、已提交代付、待出款</b>，页面沿用「成功」字样不改；三方处理中可能显示「代付中」，回调成功 →「代付成功」。</li>
+    <li>真正出款成功只有两种：人工操作出款的「成功」（绿色）和「代付成功」。</li>
+    <li>查询失败或回调失败：订单变「代付失败」，提示「代付失败，请到代付后台确认是否代付成功」。</li>
+    <li><b>代付失败的订单重新出现「审核」</b>（需当前账号锁单）。审核人员可在审核弹窗内再次核查后：换一个三方代付 / 换出款来源（例如托管平台失败后改用自有配置）重新发起代付；或改人工操作；或拒绝退款。</li>
+    <li>托管平台代付失败、改用自有配置出款成功时，允许出现「提现订单成功、托管代付订单失败」，托管代付订单列表保留失败记录。</li>
+    <li>手动回调：非托管订单在商户后台提现列表操作（已提交代付待出款的「成功」订单，以及代付失败的订单）；走托管平台的订单只能在总后台「托管代付订单」手动回调。</li>
+  </ol>
+
+  <h3>七、托管代付订单联动（托管商户）</h3>
+  <ul>
+    <li>托管订单选「托管平台」出款后生成一条托管代付订单，商户后台与总后台的「托管代付订单」是同一批数据：商户、订单号、用户ID、代付通道（总后台可见）、托管代付类型、用户提现金额、用户手续费、代付到账金额、币种代付到账金额、托管费率与手续费、USDT汇率下浮与下浮扣款、状态等。</li>
+    <li><b>商户后台</b>：只看本商户的记录（主商户可看已托管子商户的记录），只能看详情，不能手动回调。托管代付失败时，到提现列表重新审核出款（可改用自有配置）；结果需要人工确认的，联系平台在总后台处理。</li>
+    <li><b>总后台</b>：可对已提交待出款（「成功」）和「代付失败」的托管代付订单手动回调，结果同步回商户后台提现列表。若该提现订单已在商户后台改用自有配置出款，再点手动回调时提示「当前订单不允许操作」，刷新后入口不可用。</li>
+    <li>选自有配置出款的托管订单不进入托管代付订单，不扣托管余额与服务费；两边都保留之前托管平台失败的记录。</li>
+    <li>托管服务费与 USDT 下浮扣款从商户的托管余额中扣除，商户可在「报表查询-支付托管余额明细」核对。</li>
+  </ul>
+
+  <h3>八、不变的规则</h3>
+  <ul>
+    <li>锁单 / 解锁单 / 管理员解锁单、手动回调、修改提现备注、详情、会员详情按钮及规则不变。</li>
+    <li>列表字段、统计（成功 / 到账 / 失败 / 拒绝 / 待审核金额）、导出不变。</li>
+    <li>免提直充出款列表本次不改。</li>
+  </ul>
+</div>
+</div>
+
+<!-- ============ 商户后台 提现列表 ============ -->
+<div class="page" id="p-list">
+<div class="shell">
+  <div class="side">
+    <div class="logo" id="sideMerchant">test渠道</div>
+    <div class="m">首页</div>
+    <div class="m">会员管理</div>
+    <div class="m grp">财务管理</div>
+    <div class="m sub">人工存提</div>
+    <div class="m sub">支付管理</div>
+    <div class="m sub">出入款模板</div>
+    <div class="m sub">充值管理</div>
+    <div class="m sub grp">提现管理</div>
+    <div class="m sub on" style="padding-left:48px">提现列表</div>
+    <div class="m sub" style="padding-left:48px">免提直充</div>
+    <div class="m sub" style="padding-left:48px">托管代付订单</div>
+    <div class="m sub" style="padding-left:48px">代付错误日志</div>
+    <div class="m sub">即时稽核查询</div>
+    <div class="m">报表查询</div>
+    <div class="m">数据统计</div>
+  </div>
+  <div class="main">
+    <div class="header">
+      <span>☰</span><span>余额 <span class="bal">298797.58</span></span>
+      <span id="modeBanner"></span>
+      <div class="pill"><span class="pillbtn">人工存款</span><span class="pillbtn">会员出款</span><span class="pillbtn">免提直充</span></div>
+      <span style="color:#f56c6c;font-size:12px">ben</span>
+    </div>
+    <div class="content">
+      <div class="req" id="listReq"></div>
+      <div class="card">
+        <div class="filters">
+          <div class="f"><label>商户</label><div class="inp ph">请选择</div></div>
+          <div class="f"><label>渠道商</label><div class="inp ph">请选择</div></div>
+          <div class="f"><label>用户ID</label><div class="inp ph">输入用户ID</div></div>
+          <div class="f"><label>订单号</label><div class="inp ph">输入订单号</div></div>
+          <div class="f"><label>状态</label><div class="inp ph">请选择</div></div>
+          <div class="f"><label>出款类型</label><div class="inp ph">出款类型</div></div>
+          <div class="f"><label>收款方式</label><div class="inp ph">收款方式</div></div>
+          <div class="f"><label>申请时间</label><div class="inp" style="min-width:300px">2026-12-01 00:00:00 - 2026-12-02 23:59:59</div></div>
+          <button class="btn p">查询</button><button class="btn">重置</button>
+        </div>
+        <div class="sum" id="sumLine"></div>
+        <table class="t" id="tbl"></table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 商户后台 托管代付订单 ============ -->
+<div class="page" id="p-aesc">
+<div class="shell">
+  <div class="side">
+    <div class="logo" id="sideMerchant2">test渠道</div>
+    <div class="m">首页</div>
+    <div class="m">会员管理</div>
+    <div class="m grp">财务管理</div>
+    <div class="m sub">支付管理</div>
+    <div class="m sub">充值管理</div>
+    <div class="m sub grp">提现管理</div>
+    <div class="m sub" style="padding-left:48px">提现列表</div>
+    <div class="m sub" style="padding-left:48px">免提直充</div>
+    <div class="m sub on" style="padding-left:48px">托管代付订单</div>
+    <div class="m sub" style="padding-left:48px">代付错误日志</div>
+    <div class="m">报表查询</div>
+  </div>
+  <div class="main">
+    <div class="header"><span>☰</span><span>余额 <span class="bal">298797.58</span></span><span id="modeBanner2"></span><span style="margin-left:auto;color:#f56c6c;font-size:12px">ben</span></div>
+    <div class="content">
+      <div class="req" id="aescReq"></div>
+      <div class="card">
+        <div class="filters">
+          <div class="f"><label>商户</label><div class="inp ph">请选择</div></div>
+          <div class="f"><label>用户ID</label><div class="inp ph">输入用户ID</div></div>
+          <div class="f"><label>订单号</label><div class="inp ph">输入订单号</div></div>
+          <div class="f"><label>状态</label><div class="inp ph">请选择</div></div>
+          <div class="f"><label>收款方式</label><div class="inp ph">收款方式</div></div>
+          <button class="btn p">查询</button><button class="btn">重置</button><button class="btn">导出托管代付订单</button>
+        </div>
+        <div class="sum" id="aescSum"></div>
+        <table class="t" id="aescTbl"></table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 总后台 托管代付订单 ============ -->
+<div class="page" id="p-esc">
+<div class="shell">
+  <div class="side">
+    <div class="logo">播放器 · 总后台</div>
+    <div class="m">首页</div>
+    <div class="m">用户管理</div>
+    <div class="m">财务管理</div>
+    <div class="m">渠道商管理</div>
+    <div class="m grp">支付托管</div>
+    <div class="m sub">支付栏目</div>
+    <div class="m sub">三方代付配置</div>
+    <div class="m sub">代付错误日志</div>
+    <div class="m sub">托管渠道商列表</div>
+    <div class="m sub">托管支付订单</div>
+    <div class="m sub on">托管代付订单</div>
+    <div class="m sub">总看板</div>
+    <div class="m sub">托管提现报表</div>
+  </div>
+  <div class="main">
+    <div class="header"><span>☰</span><span class="muted">总后台</span><span style="margin-left:auto;color:#606266">ben</span></div>
+    <div class="content">
+      <div class="req">
+        <b>需求说明（本页不改，仅说明联动）</b>
+        <ol>
+          <li>会员提现在商户后台审核，总后台不审核。托管商户审核时选「代付操作 → 托管平台」出款，才会在本页生成托管代付订单；选「自有配置」不进本页。</li>
+          <li>本页可对已提交待出款（显示「成功」）和「代付失败」的托管代付订单「手动回调」；商户后台的托管代付订单只能看、不能回调。</li>
+          <li>托管平台代付失败后，商户可在提现列表改用自有配置重新出款。此时本页保留失败记录；若页面未刷新仍点「手动回调」，提示「当前订单不允许操作」（状态下方标注「商户已改用自有配置出款」的那一行可体验）。</li>
+          <li>在「商户后台 · 提现列表」切到「托管商户」场景，用托管平台通过一笔订单，本页会同步新增一条记录。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="filters">
+          <div class="f"><label>渠道名称(渠道ID)</label><div class="inp ph">请选择</div></div>
+          <div class="f"><label>用户ID</label><div class="inp ph">输入用户ID</div></div>
+          <div class="f"><label>订单号</label><div class="inp ph">输入订单号</div></div>
+          <div class="f"><label>代付类型</label><div class="inp ph">请选择</div></div>
+          <div class="f"><label>状态</label><div class="inp ph">选择状态</div></div>
+          <button class="btn p">查询</button><button class="btn">重置</button>
+        </div>
+        <div class="sum" id="escSum"></div>
+        <table class="t" id="escTbl"></table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 场景与状态 ============ -->
+<div class="page" id="p-flow">
+<div class="doc">
+  <h2>审核场景与状态流转</h2>
+  <h3>一、提现订单状态</h3>
+  <div class="fd">
+    <div class="fd-row">
+      <div class="node">会员前端提交提现<br><span class="muted">扣余额、生成订单</span></div><span class="arr">→</span>
+      <div class="node s">申请中</div><span class="arr">→ 锁单 → 打开提现审核弹窗（快捷查询核查）→</span>
+    </div>
+    <div class="fd-row" style="padding-left:40px">
+      <span class="arr">① 拒绝 →</span><div class="node r">失败</div><span class="arr">（金额退回余额，记「提现退款」）</span>
+    </div>
+    <div class="fd-row" style="padding-left:40px">
+      <span class="arr">② 通过 · 人工操作 →</span><div class="node g">成功</div><span class="arr">（线下已出款）</span>
+    </div>
+    <div class="fd-row" style="padding-left:40px">
+      <span class="arr">③ 通过 · 代付操作 →</span><div class="node o">成功（口径：待出款）</div><span class="arr">→ 三方处理（可能显示代付中）→ 回调成功 →</span><div class="node g">代付成功</div>
+    </div>
+    <div class="fd-row" style="padding-left:200px">
+      <span class="arr">发起失败 / 回调失败 →</span><div class="node r">代付失败</div><span class="arr">→ 重新出现「审核」→ 回到 ①②③（可换通道 / 换出款来源）</span>
+    </div>
+  </div>
+  <p class="muted">真正出款成功只有两种：人工出款「成功」与「代付成功」。提交代付后的「成功」是审核通过待出款，页面沿用不改。待出款与代付失败的非托管订单可在商户后台手动回调；走托管平台的订单在总后台托管代付订单手动回调。</p>
+
+  <h3>二、四种商户场景的审核差异</h3>
+  <table>
+    <tr><th style="width:130px">场景</th><th style="width:150px">在哪审核</th><th>列表特征</th><th>通过 · 代付操作</th><th style="width:210px">失败后</th></tr>
+    <tr><td>非托管商户</td><td>本商户后台</td><td>只有本商户订单</td><td>无「代付商户类型」，选本商户的三方代付</td><td>换通道重新发起 / 人工 / 拒绝；本商户后台手动回调</td></tr>
+    <tr><td>托管商户</td><td>本商户后台</td><td>订单号上方「托管订单」；顶部「支付托管中」</td><td>自有配置 / 托管平台；托管平台无需选名称，银行卡需选普通代付 / 备付金 / 银联</td><td>托管平台失败可改自有配置；托管单的手动回调在总后台</td></tr>
+    <tr><td>跟随 · 主商户</td><td>主商户后台（自己的订单 + 全部子商户订单）</td><td>「商户」列区分主 / 子商户；顶部「商户跟随中」</td><td>自己的订单：无类型；子商户订单：自有配置 / 主商户（子商户已托管则自有配置 / 托管平台）</td><td>同左，按订单所属商户规则</td></tr>
+    <tr><td>跟随 · 子商户</td><td>不审核，由主商户后台审核</td><td>只有本商户订单，只能看详情 / 会员详情；顶部「商户跟随中」</td><td>—（在主商户后台按上一行规则出款）</td><td>用主商户代付出款的订单显示「主」</td></tr>
+  </table>
+  <h3>三、优先级</h3>
+  <ul>
+    <li>托管优先于跟随：商户一旦托管，出款来源选项是「自有配置 / 托管平台」，不再出现「主商户」。</li>
+    <li>主商户已托管时，子商户必须先托管才能跟随；所以主商户托管场景下子商户订单都是托管订单。</li>
+    <li>内嵌钱包、银商不参与托管和跟随。</li>
+  </ul>
+</div>
+</div>
+
+<!-- ============ 提现审核弹窗 ============ -->
+<div class="mask" id="mReview">
+  <div class="dlg" style="width:1080px">
+    <div class="dlg-h"><span>提现审核</span><span class="newmark">新</span><span id="rvHead" style="font-size:13px;font-weight:400;display:flex;gap:8px;align-items:center"></span><span class="x" onclick="closeM('mReview')">×</span></div>
+    <div class="dlg-b" id="rvBody"></div>
+    <div class="dlg-f new" style="justify-content:space-between">
+      <div class="qbar">
+        <span class="lbl">快捷查询<i class="q" data-tip="自动带入当前会员ID，查看后点「返回审核」回到本订单，不会刷新列表。">?</i></span>
+        <button class="qbtn" onclick="openQ('fund')"><svg class="ico" viewBox="0 0 16 16"><path d="M2 3h12v10H2zM2 6h12M5 9h3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>资金明细</button>
+        <button class="qbtn" onclick="openQ('game')"><svg class="ico" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7v2M4 8h2M10.5 7.5h.01M12 9h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>游戏记录</button>
+        <button class="qbtn" onclick="openQ('risk')"><svg class="ico" viewBox="0 0 16 16"><path d="M8 1.8 13.5 4v4c0 3.2-2.4 5.4-5.5 6.2C4.9 13.4 2.5 11.2 2.5 8V4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.6 8l1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>风控查询</button>
+        <button class="qbtn" id="qHedge" onclick="openQ('hedge')"><svg class="ico" viewBox="0 0 16 16"><path d="M3 5h8l-2-2M13 11H5l2 2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>对冲查询</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn lg" onclick="closeM('mReview')">关闭</button>
+        <button class="btn lg w" onclick="openReject()">拒绝</button>
+        <button class="btn lg p" onclick="openPass()">通过</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 快捷查询弹窗 -->
+<div class="mask" id="mQ" style="z-index:120;background:rgba(0,0,0,.25)">
+  <div class="dlg" style="width:1080px">
+    <div class="dlg-h"><span class="back" onclick="closeM('mQ')">‹ 返回审核</span><span id="qTitle"></span><span id="qUid" style="font-size:12px;font-weight:400" class="muted"></span><span class="x" onclick="closeM('mQ')">×</span></div>
+    <div class="dlg-b" id="qBody" style="min-height:420px"></div>
+  </div>
+</div>
+
+<!-- 通过 -->
+<div class="mask" id="mPass" style="z-index:130">
+  <div class="dlg" style="width:560px;margin-top:8vh">
+    <div class="dlg-h">确定通过吗？<span id="passNo" class="muted" style="font-size:12px;font-weight:400"></span><span class="x" onclick="closeM('mPass')">×</span></div>
+    <div class="dlg-b" id="passBody"></div>
+    <div class="dlg-f" style="justify-content:flex-end"><button class="btn" onclick="closeM('mPass')">取 消</button><button class="btn p" onclick="submitPass()">通过</button></div>
+  </div>
+</div>
+
+<!-- 拒绝 -->
+<div class="mask" id="mReject" style="z-index:130">
+  <div class="dlg" style="width:520px;margin-top:10vh">
+    <div class="dlg-h">确定拒绝吗？<span class="x" onclick="closeM('mReject')">×</span></div>
+    <div class="dlg-b" id="rejBody"></div>
+    <div class="dlg-f" style="justify-content:flex-end"><button class="btn" onclick="closeM('mReject')">取 消</button><button class="btn w" onclick="submitReject()">拒绝</button></div>
+  </div>
+</div>
+
+<!-- 通用小弹窗 -->
+<div class="mask" id="mMini" style="z-index:140">
+  <div class="dlg" style="width:640px;margin-top:10vh">
+    <div class="dlg-h"><span id="miniT"></span><span class="x" onclick="closeM('mMini')">×</span></div>
+    <div class="dlg-b" id="miniB"></div>
+    <div class="dlg-f" style="justify-content:flex-end" id="miniF"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="loading" id="loading"><div class="spin"></div><div id="loadingTxt">请勿关闭当前页面，系统即将自动查询…</div></div>
+
+<script>
+// ---------------- 数据 ----------------
+const ME='ben';
+const TWO_PASS_AMOUNT=500; // 二次验证金额（演示值）
+const STATUS={1:'申请中',2:'代付中',3:'成功',10:'代付成功',4:'失败',11:'代付失败'};
+const PAYOUT={
+  'test渠道':{'银行卡':['testpay1(银行卡)','银行卡代付(小蜜蜂)'],'支付宝':['testpay2-支付宝渠道1(支付宝)','支付宝V2(支付宝)','小黄鸭代付(支付宝)'],'USDT':['testpay2-usdt渠道1(USDT)','西瓜代付1(USDT)'],'钱包':['vipay1(钱包)','vippay66(钱包)']},
+  'test2渠道':{'银行卡':['t2-万顺代付(银行卡)'],'支付宝':['t2-testpay111(支付宝)'],'USDT':['t2-币圣(USDT)'],'钱包':['t2-OKpay(钱包)']},
+  'mengduo69':{'银行卡':['md-Venus代付(银行卡)'],'支付宝':['md-容易付(支付宝)'],'USDT':['md-西瓜(USDT)'],'钱包':['md-ABpay(钱包)']},
+  'huzi999':{'银行卡':['hz-FY代付(银行卡)'],'支付宝':['hz-天狼代付(支付宝)'],'USDT':['hz-赤兔代付(USDT)'],'钱包':['hz-F1代付(钱包)']}
+};
+const SCEN={
+  plain:{name:'非托管商户',merchant:'test渠道',banner:'',master:null},
+  hosted:{name:'托管商户',merchant:'huzi999',banner:'支付托管中',master:null},
+  master:{name:'跟随·主商户',merchant:'test渠道',banner:'商户跟随中（主商户）',master:'test渠道'},
+  child:{name:'跟随·子商户',merchant:'test2渠道',banner:'商户跟随中',master:'test渠道'}
+};
+// 订单所属商户是否托管
+const HOSTED_MERCHANT={'huzi999':true};
+const USERS={
+  110795713:{nick:'爱死九月77',real:'盖牛',grade:'渠道1 20000以上',bal:'36020.50',state:'启用',rech:'26150',draw:'1300',loss:'24850',bet:'29799.20',hist:'11100.35',bonus:'8680.01',trans:'1782',dev:'5a964d69-…-fb36589afcd5',devN:5,note:'支付密码错误5次锁定',need:0,
+    per:{今日:[0,0,'0笔/0','0次/0','0次/0','0次/0',0,0,0,'70.10'],昨日:[1520,-80.3,'0笔/0','1次/50','0次/0','2次/400',-350,120,60,'5.00'],本月:[8820,-2310,'0笔/0','6次/3200','2次/1782','9次/1300',1900,6155,6080.11,'480.00'],上月:[20979.2,-8790,'1笔/500','14次/22950','0次/0','6次/0',22950,0,0,'1200.00']},
+    risk:{phone:2,card:1,real:1,phoneBlack:0,cardBlack:0,consume:'12,235.11',g7:'- ¥ 80.30',r7:'1次/¥ 50',b7:'¥ 250',w7:'15次/¥ 1,300',pct:'4.97%',comm:'¥ 0',bon:'¥ 8,680.01',team:0,days:46,act:137}},
+  110801891:{nick:'小鱼干',real:'李明',grade:'渠道1 5000以上',bal:'2210.40',state:'启用',rech:'15595',draw:'1622',loss:'13973',bet:'40120.00',hist:'-9830.20',bonus:'320.00',trans:'0',dev:'b71c22e0-…-9f0ac13d',devN:1,note:'',need:1250,
+    per:{今日:[300,-120,'0笔/0','0次/0','0次/0','3次/355',0,0,0,'0'],昨日:[2400,600,'0笔/0','2次/1000','0次/0','2次/300',700,0,0,'20'],本月:[18800,-4300,'0笔/0','8次/9500','0次/0','11次/1622',7878,9000,0,'210'],上月:[21320,-5530,'0笔/0','5次/6095','0次/0','0次/0',6095,0,0,'110']},
+    risk:{phone:1,card:3,real:3,phoneBlack:0,cardBlack:1,consume:'9,000.00',g7:'- ¥ 2,130.00',r7:'6次/¥ 7,500',b7:'¥ 16,800',w7:'9次/¥ 1,300',pct:'17.3%',comm:'¥ 0',bon:'¥ 320.00',team:2,days:31,act:12}},
+  110805701:{nick:'huzi_a1',real:'胡一',grade:'默认层级',bal:'510.00',state:'启用',rech:'8443.6',draw:'1265',loss:'7178.6',bet:'9020.00',hist:'-6100.00',bonus:'0',trans:'199',dev:'0c88f1aa-…-77d2e010',devN:2,note:'',need:0,
+    per:{今日:[0,0,'0笔/0','0次/0','0次/0','1次/100',0,0,0,'0'],昨日:[800,-200,'0笔/0','1次/500','0次/0','0次/0',500,0,0,'0'],本月:[6200,-4100,'0笔/0','4次/6000','1次/199','3次/1265',4735,0,17,'0'],上月:[2820,-2000,'0笔/0','2次/2443.6','0次/0','0次/0',2443.6,0,0,'0']},
+    risk:{phone:1,card:1,real:1,phoneBlack:0,cardBlack:0,consume:'17.00',g7:'- ¥ 200.00',r7:'1次/¥ 500',b7:'¥ 800',w7:'1次/¥ 100',pct:'14.98%',comm:'¥ 0',bon:'¥ 0',team:0,days:12,act:3}},
+  110812266:{nick:'夜行者',real:'王强',grade:'默认层级',bal:'88.00',state:'启用',rech:'3000',draw:'0',loss:'3000',bet:'3300.00',hist:'-2412.00',bonus:'60.00',trans:'0',dev:'4e10ab9c-…-a1b2c3d4',devN:7,note:'同设备多账号',need:300,
+    per:{今日:[0,0,'0笔/0','0次/0','0次/0','1次/800',0,0,0,'0'],昨日:[3300,-2412,'0笔/0','1次/3000','0次/0','0次/0',3000,0,0,'60'],本月:[3300,-2412,'0笔/0','1次/3000','0次/0','1次/800',2200,0,0,'60'],上月:[0,0,'0笔/0','0次/0','0次/0','0次/0',0,0,0,'0']},
+    risk:{phone:1,card:4,real:4,phoneBlack:1,cardBlack:2,consume:'0.00',g7:'- ¥ 2,412.00',r7:'1次/¥ 3,000',b7:'¥ 3,300',w7:'1次/¥ 800',pct:'26.7%',comm:'¥ 0',bon:'¥ 60.00',team:0,days:2,act:1}}
+};
+const PERK=['有效投注','游戏盈亏','人工提款','充值','划转','提现','提充客损','总打赏金额','总消费下单金额','优惠赠送'];
+
+let SC='plain';
+let orders=[];
+let esc=[];
+let cur=null; // 当前审核订单
+let period='今日';
+
+function mk(o){return Object.assign({ptype:1,lockedBy:'',daifu:'',superDaifu:false,hosted:false,ownPaidAfterHostFail:false,agent:'官方渠道',remark:'',auditNote:''},o)}
+function seed(){
+  const s=SCEN[SC];
+  const m=s.merchant;
+  const base=[
+    mk({no:'U20261202102349726223',merchant:m,uid:110795713,first:'否',amount:200,fee:3,method:'支付宝',acct:'97@outlookmail.com',status:1,time:'2026-12-02 10:23:49'}),
+    mk({no:'U20261202093022815235',merchant:m,uid:110801891,first:'否',amount:1000,fee:4,method:'银行卡',acct:'6214 8323 6521 4951',bank:'招商银行',status:1,time:'2026-12-02 09:30:22',lockedBy:ME}),
+    mk({no:'U20261202081131511234',merchant:m,uid:110812266,first:'是',amount:800,fee:5,method:'USDT',acct:'TQx9…8sRm',status:11,ptype:2,daifu:'',time:'2026-12-02 08:11:31',lockedBy:ME}),
+    mk({no:'U20261201235257971200',merchant:m,uid:110801891,first:'否',amount:100,fee:4,method:'USDT',acct:'TQx9…8sRm',status:10,ptype:2,daifu:'testpay2-usdt渠道1',time:'2026-12-01 23:52:57'}),
+    mk({no:'U20261201223315567148',merchant:m,uid:110805701,first:'否',amount:80,fee:2,method:'支付宝',acct:'hz***@qq.com',status:2,ptype:2,daifu:'testpay2-支付宝渠道1',time:'2026-12-01 22:33:15'}),
+    mk({no:'U20261201211022410019',merchant:m,uid:110795713,first:'否',amount:300,fee:3,method:'银行卡',acct:'6214 8323 6521 4951',bank:'招商银行',status:1,time:'2026-12-01 21:10:22',lockedBy:'showmaay'}),
+    mk({no:'U20261201190008826635',merchant:m,uid:110805701,first:'否',amount:150,fee:3,method:'支付宝',acct:'hz***@qq.com',status:4,ptype:1,time:'2026-12-01 19:00:08',auditNote:'流水异常'}),
+  ];
+  if(SC==='hosted'){
+    base.forEach(o=>{o.hosted=true;o.agent='谷歌投放'});
+    base[3].daifu='托管代付商-币圣';base[4].daifu='托管代付商-天狼';
+    base[2].daifu='';base[2].hostFailOnce=true;
+    base.forEach(o=>{if(o.daifu&&o.daifu.startsWith('testpay'))o.daifu=o.daifu.replace('testpay2','hz-代付')});
+    base.push(mk({no:'U20261201170544120087',merchant:m,uid:110795713,first:'否',amount:500,fee:4,method:'银行卡',acct:'6214 8323 6521 4951',bank:'招商银行',status:10,ptype:2,daifu:'hz-FY代付',time:'2026-12-01 17:05:44',hosted:true,ownPaid:true,viaHost:false,agent:'谷歌投放'}));
+  }
+  if(SC==='master'){
+    // 主商户后台：同时看到子商户订单
+    base[0].merchant='test2渠道';base[0].agent='官方渠道';
+    base[2].merchant='mengduo69';
+    base[4].merchant='test2渠道';base[4].superDaifu=true;
+    base.splice(2,0,mk({no:'U20261202075510223344',merchant:'huzi999',uid:110805701,first:'否',amount:600,fee:3,method:'银行卡',acct:'6222 0210 0011 2233',bank:'工商银行',status:1,time:'2026-12-02 07:55:10',hosted:true,agent:'谷歌投放',lockedBy:ME}));
+  }
+  if(SC==='child'){
+    base[3].superDaifu=true;base[3].daifu='testpay2-usdt渠道1';
+    base[4].daifu='t2-testpay111';
+    base.forEach(o=>{o.lockedBy=''});
+  }
+  // 审核通过、已提交代付、待出款的订单（页面显示「成功」）
+  if(SC!=='hosted'){base.splice(4,0,mk({no:'U20261201231805339120',merchant:SC==='child'?'test2渠道':'test渠道',uid:110805701,first:'否',amount:120,fee:2,method:'支付宝',acct:'hz***@qq.com',status:3,ptype:2,daifu:SC==='child'?'testpay2-支付宝渠道1':'testpay2-支付宝渠道1',superDaifu:SC==='child',time:'2026-12-01 23:18:05'}))}
+  orders=base;
+  if(!esc.length) esc=[
+    {ch:'huzi999',chId:19999,no:'U20261201235257971200',uid:110801891,via:'托管代付商-币圣',type:'USDT代付',amt:100,fee:4,recv:96,coin:'19.20 USDT',rate:'1%',sfee:'1.00',fx:'6.88',fxd:'0.07',fxk:'0.98',status:'代付成功',kind:'三方代付',rcv:'USDT',time:'2026-12-01 23:52:57',op:'admin',locked:false},
+    {ch:'huzi999',chId:19999,no:'U20261202081131511234',uid:110812266,via:'托管代付商-西瓜',type:'USDT代付',amt:800,fee:5,recv:795,coin:'159.00 USDT',rate:'1%',sfee:'8.00',fx:'6.88',fxd:'0.07',fxk:'8.09',status:'代付失败',kind:'三方代付',rcv:'USDT',time:'2026-12-02 08:11:31',op:'admin',locked:false},
+    {ch:'huzi999',chId:19999,no:'U20261201170544120087',uid:110795713,via:'托管代付商-FY',type:'银行卡代付',amt:500,fee:4,recv:496,coin:'496 CNY',rate:'1%',sfee:'5.00',fx:'-',fxd:'-',fxk:'-',status:'代付失败',kind:'三方代付',rcv:'银行卡',time:'2026-12-01 17:05:44',op:'admin',locked:true},
+    {ch:'huzi999',chId:19999,no:'U20261201223315567148',uid:110805701,via:'托管代付商-天狼',type:'支付宝代付',amt:80,fee:2,recv:78,coin:'78 CNY',rate:'2%',sfee:'1.60',fx:'-',fxd:'-',fxk:'-',status:'代付中',kind:'三方代付',rcv:'支付宝',time:'2026-12-01 22:33:15',op:'admin',locked:false}
+  ];
+}
+function recvOf(o){return o.amount-o.fee}
+function coinOf(o){return o.method==='USDT'?(recvOf(o)/5).toFixed(2)+' USDT':recvOf(o)+' CNY'}
+function isMasterOrder(o){return SC==='master'&&o.merchant==='test渠道'}
+function orderHosted(o){return o.hosted||HOSTED_MERCHANT[o.merchant]}
+// 代付商户类型选项
+function typeOptions(o){
+  if(orderHosted(o)) return ['自有配置','托管平台'];
+  if(SC==='master'&&!isMasterOrder(o)) return ['自有配置','主商户'];
+  return null;
+}
+function payoutList(o,type){
+  let src=o.merchant;
+  if(type==='主商户') src='test渠道';
+  return (PAYOUT[src]||PAYOUT['test渠道'])[o.method]||[];
+}
+
+// ---------------- 通用 ----------------
+function $(id){return document.getElementById(id)}
+function openM(id){$(id).classList.add('on')}
+function closeM(id){$(id).classList.remove('on')}
+function toast(msg,type='ok',ms=2200){const t=$('toast');t.className='toast '+type;t.textContent=msg;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',ms)}
+function q(tip){return `<i class="q" data-tip="${tip}">?</i>`}
+function copyBtn(){return `<span class="btn sm" style="height:20px;font-size:11px" onclick="toast('已复制','ok',1000)">复制</span>`}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('p-'+t.dataset.p).classList.add('on');
+  if(t.dataset.p==='esc')renderEsc();
+  if(t.dataset.p==='aesc')renderAesc();
+});
+document.querySelectorAll('#seg b').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#seg b').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  SC=b.dataset.s;seed();renderList();renderAesc();
+  const tab=document.querySelector('.tab.on').dataset.p; if(tab==='doc'||tab==='flow'||tab==='esc'){document.querySelector('.tab[data-p=list]').click()}
+});
+
+// ---------------- 列表 ----------------
+function listReq(){
+  const s=SCEN[SC];
+  const common=`<li>操作列原「审核」「拒绝」两个按钮合并为一个<b>「审核」</b>（需当前账号锁单后出现），点击打开<b>「提现审核」弹窗</b>，在弹窗里查看订单与会员概况、使用快捷查询，再点拒绝 / 通过。</li>
+  <li>可审核的订单：申请中；以及<b>代付失败</b>的订单（重新发起出款或拒绝）。</li>
+  <li>审核通过并提交代付后，状态沿用「成功」显示（橙色），口径是<b>审核通过、待出款</b>；三方结果回来后变为代付成功 / 代付失败。真正的成功只有两种：人工出款成功（绿色「成功」）和代付成功。</li>`;
+  const map={
+    plain:`<li>当前场景：<b>非托管商户（无跟随）</b>。列表只有本商户订单；通过选「代付操作」时<b>不显示「代付商户类型」</b>，名称只列本商户配置的三方代付（按收款方式过滤）。</li><li>已提交代付待出款（显示「成功」）和代付失败的订单可在本页「手动回调」。</li>`,
+    hosted:`<li>当前场景：<b>托管商户</b>（顶部显示「支付托管中」）。订单号上方显示「托管订单」。通过选「代付操作」时，<b>代付商户类型 = 自有配置 / 托管平台</b>；托管平台无需选名称；银行卡订单还要选<b>银行卡代付方式</b>（普通代付 / 备付金 / 银联）。</li><li>选托管平台出款的订单，手动回调在总后台「托管代付订单」，本页不显示手动回调。第 3 行是托管平台代付失败的订单，可改用自有配置重新出款。</li>`,
+    master:`<li>当前场景：<b>跟随 · 主商户后台</b>。可看到并审核子商户订单（「商户」列区分）。主商户自己的订单：不显示代付商户类型；<b>子商户订单：自有配置（该子商户的三方代付）/ 主商户</b>；已托管的子商户（huzi999）托管优先：自有配置 / 托管平台。</li><li>子商户跟随后不能自己审核，其提现订单都在这里审核。快捷查询查的是订单所属子商户会员的数据。用主商户三方代付出款的订单，状态下方显示「主」。</li>`,
+    child:`<li>当前场景：<b>跟随 · 子商户后台</b>（test2渠道 跟随 test渠道）。<b>子商户跟随后，提现全部由主商户后台审核</b>，子商户后台只能查看：没有锁单、审核、手动回调，仅保留详情、会员详情（现有逻辑，本次不改）。</li><li>本商户订单若用主商户三方代付出款，状态下方显示「主」。</li>`
+  };
+  return `<b>需求说明</b><ol>${common}${map[SC]}<li>浅蓝底虚线框 / 「新」标记为本次改动；其余为现有功能。</li></ol>`;
+}
+function renderList(){
+  const s=SCEN[SC];
+  $('sideMerchant').textContent=s.merchant;
+  $('modeBanner').innerHTML=s.banner?`<span class="banner-mode">${s.banner}</span>`:'';
+  $('listReq').innerHTML=listReq();
+  const sum=(f)=>orders.filter(f).reduce((a,o)=>a+o.amount,0);
+  $('sumLine').innerHTML=`<b>成功金额:${sum(o=>[3,10].includes(o.status))}</b><b>到账金额:${orders.filter(o=>[3,10].includes(o.status)).reduce((a,o)=>a+recvOf(o),0)}</b><b>失败金额:${sum(o=>o.status===11)}</b><b>拒绝金额:${sum(o=>o.status===4)}</b><b>待审核金额:${sum(o=>o.status===1)}</b>`;
+  let h=`<tr><th>商户</th><th>渠道商</th><th>订单号</th><th>用户ID</th><th>首提</th><th>取款金额</th><th>用户手续费</th><th>到账金额</th><th>币种到账金额</th><th>金流</th><th>状态</th><th>申请时间</th><th>操作人</th><th style="width:200px">操作</th></tr>`;
+  orders.forEach((o,i)=>{
+    const u=USERS[o.uid];
+    const hostedTag=orderHosted(o)&&!o.ownPaid?`<div><span class="tag r">托管订单</span></div>`:'';
+    const st=`<div class="st${o.status}" ${o.status===3&&o.ptype===2?'style="color:#f8ac59"':''}>${STATUS[o.status]}${o.status===3&&o.ptype===2?'<i class="q anno" data-tip="口径：审核通过、已提交代付、待出款。页面沿用「成功」字样不改；三方结果回来后变为代付成功或代付失败。">?</i>':''}</div>${o.daifu?`<div class="muted" style="font-size:11px">三方代付：${o.daifu}${o.superDaifu?'<span class="super">主</span>':''}</div>`:''}`;
+    h+=`<tr><td>${o.merchant}${SC==='master'&&o.merchant!=='test渠道'?'<div class="muted anno" style="font-size:11px">子商户</div>':''}</td><td>${o.agent}</td><td>${hostedTag}${o.no}</td><td>${o.uid}</td><td style="color:${o.first==='是'?'#1ab394':''}">${o.first}</td><td>${o.amount}</td><td>${o.fee}</td><td>${recvOf(o)}</td><td>${coinOf(o)}</td>
+    <td><div class="flow">充值:${u.rech} | 提现:${u.draw}<br>客损:${u.loss}</div></td><td>${st}</td><td style="font-size:11.5px">${o.time}</td><td>${o.lockedBy||(o.status===1?'':'ben')}</td><td>${opsHtml(o,i)}</td></tr>`;
+  });
+  $('tbl').innerHTML=h;
+}
+function opsHtml(o,i){
+  let a=`<button class="btn p sm" onclick="showDetail(${i})">详情</button><button class="btn p sm" onclick="showMember(${i})">会员详情</button>`;
+  if(SC==='child') return `<div class="ops">${a}</div>`;
+  const lockable=![4,10].includes(o.status)&&!(o.status===3&&o.ptype===1);
+  if(lockable){
+    if(!o.lockedBy)a+=`<button class="btn p sm" onclick="lock(${i},1)">锁单</button>`;
+    else if(o.lockedBy===ME)a+=`<button class="btn p sm" onclick="lock(${i},0)">解锁单</button>`;
+    if(o.lockedBy&&o.lockedBy!==ME)a+=`<button class="btn p sm" onclick="lock(${i},0,1)">管理员解锁单</button><span class="lockpic anno">（${o.lockedBy} 锁定）</span>`;
+  }
+  const canReview=(( ![3,4,10,11,2].includes(o.status)&&o.ptype===1)||(o.status===11&&o.ptype===2))&&o.lockedBy===ME;
+  if(canReview)a+=`<button class="btn s sm" onclick="openReview(${i})">审核<span class="newmark" style="background:#fff;color:#67c23a;margin-left:3px">新</span></button>`;
+  const canCb=o.ptype===2&&[3,11].includes(o.status)&&!(orderHosted(o)&&!o.ownPaid&&o.viaHost!==false);
+  if(canCb)a+=`<button class="btn sm" style="border-color:#409EFF;color:#409EFF" onclick="manualCb(${i})">手动回调</button>`;
+  return `<div class="ops">${a}</div>`;
+}
+function lock(i,on,admin){
+  const o=orders[i];
+  if(on){o.lockedBy=ME;toast('锁单成功')}else{o.lockedBy='';toast(admin?'已管理员解锁':'已解除锁定')}
+  renderList();
+}
+
+// ---------------- 详情 / 会员详情（现有） ----------------
+function showDetail(i){
+  const o=orders[i],u=USERS[o.uid];
+  $('miniT').textContent='出款详情';
+  $('miniB').innerHTML=`<div class="rv-grid" style="grid-template-columns:100px 1fr 100px 1fr">
+  <div class="k">会员ID</div><div>${o.uid}</div><div class="k">订单号</div><div>${o.no}</div>
+  <div class="k">会员层级</div><div>${u.grade}</div><div class="k">申请日期</div><div>${o.time}</div>
+  <div class="k">收款信息</div><div>${o.bank?o.bank+' ':''}${o.acct}</div><div class="k">提现钱包</div><div>${o.method}</div>
+  <div class="k">取款金额</div><div>${o.amount}</div><div class="k">手续费</div><div>${o.fee}</div>
+  <div class="k">到账金额</div><div>${coinOf(o)}</div><div class="k">状态</div><div>${STATUS[o.status]}</div>
+  <div class="k">用户备注</div><div>${u.note||'-'}</div><div class="k">审核备注</div><div>${o.auditNote||'-'}</div></div><p class="muted anno">现有功能，不改。</p>`;
+  $('miniF').innerHTML=`<button class="btn" onclick="closeM('mMini')">关闭</button>`;
+  openM('mMini');
+}
+function showMember(i){
+  const o=orders[i];
+  $('miniT').textContent='会员基础信息';
+  $('miniB').innerHTML=memberBlock(o.uid,false)+`<p class="muted anno" style="margin-top:8px">现有功能，不改（含「对冲查询」「风控查询」按钮）。</p>`;
+  $('miniF').innerHTML=`<button class="btn w" onclick="closeM('mMini');cur=orders[${i}];openQ('hedge',true)">对冲查询</button><button class="btn d" onclick="closeM('mMini');cur=orders[${i}];openQ('risk',true)">风控查询</button><button class="btn" onclick="closeM('mMini')">关 闭</button>`;
+  openM('mMini');
+}
+
+// ---------------- 提现审核弹窗 ----------------
+function openReview(i){
+  cur=orders[i];period='今日';
+  renderReview();openM('mReview');
+}
+function renderReview(){
+  const o=cur,u=USERS[o.uid];
+  $('rvHead').innerHTML=`<span class="muted">订单号</span> ${o.no} ${copyBtn()} <span class="tag ${o.status===11?'r':'b'}">${STATUS[o.status]}</span>${orderHosted(o)&&!o.ownPaid?'<span class="tag r">托管订单</span>':''}${SC==='master'&&o.merchant!=='test渠道'?`<span class="tag o">子商户：${o.merchant}</span>`:''}`;
+  let failNote='';
+  if(o.status===11){
+    failNote=`<div class="req" style="margin-bottom:10px;background:#fef0f0;border-color:#fbc4c4;border-left-color:#f56c6c;color:#c45656"><b style="color:#c45656">上次代付失败</b>：${o.lastFail||'三方代付返回失败（通道余额不足）'}。可再次核查后重新发起代付（可换三方代付${typeOptions(o)?' / 换出款来源':''}）、改人工操作，或拒绝退款。</div>`;
+  }
+  const recvInfo=o.method==='银行卡'?`收款人：${u.real}　银行：${o.bank}　卡号：${o.acct} ${copyBtn()}`:o.method==='支付宝'?`收款人：${u.real}　支付宝账号：${o.acct} ${copyBtn()}`:`收款人：${u.real}　地址：${o.acct} ${copyBtn()}　提现钱包：${o.method==='USDT'?'TRC20':'ViPay'}`;
+  $('rvBody').innerHTML=failNote+`
+  <div class="sec-t">订单信息</div>
+  <div class="rv-grid">
+    <div class="k">商户</div><div>${o.merchant}</div><div class="k">渠道商</div><div>${o.agent}</div>
+    <div class="k">用户ID</div><div>${o.uid}（${u.nick}）</div><div class="k">申请时间</div><div>${o.time}</div>
+    <div class="k">首提</div><div style="color:${o.first==='是'?'#1ab394':''}">${o.first}</div><div class="k">出款类型</div><div>${o.ptype===2?'三方代付':'人工审核'}</div>
+    <div class="k">收款方式</div><div>${o.method}</div><div class="k">收款信息</div><div>${recvInfo}</div>
+    <div class="k">取款金额</div><div><b>${o.amount}</b> ${copyBtn()}</div><div class="k">用户手续费</div><div>${o.fee}</div>
+    <div class="k">到账金额</div><div><b style="color:#e6a23c">${recvOf(o)}</b> ${copyBtn()}</div><div class="k">币种到账金额</div><div>${coinOf(o)}</div>
+    <div class="k">用户备注</div><div>${u.note||'-'}</div><div class="k">提现备注</div><div>-</div>
+  </div>
+  <div class="sec-t">会员概况 <span class="muted anno" style="font-weight:400;font-size:12px">（复用「会员基础信息」）</span></div>
+  ${memberBlock(o.uid,true)}`;
+}
+function memberBlock(uid,inReview){
+  const u=USERS[uid];
+  const p=u.per[period];
+  const tabs=['今日','昨日','本月','上月'].map(k=>`<div class="${k===period?'on':''}" onclick="period='${k}';${inReview?'renderReview()':'showMemberRefresh('+uid+')'}">${k}</div>`).join('');
+  const rows=PERK.map((k,i)=>`<tr><td class="k">${k}</td><td>${p[i]}</td><td style="text-align:right;width:60px">${['人工提款','充值','划转','提现'].includes(k)?'<span style="color:#409EFF;cursor:pointer" onclick="toast(\'展开明细（现有功能）\',\'in\')">明细</span>':''}</td></tr>`).join('');
+  return `<div class="rv-grid">
+    <div class="k">真实姓名</div><div>${u.real}</div><div class="k">用户层级</div><div>${u.grade}</div>
+    <div class="k">余额</div><div>${u.bal}</div><div class="k">账号状态</div><div>${u.state}</div>
+    <div class="k">总充值</div><div>${u.rech} <span class="muted">+${u.trans}（划转）</span></div><div class="k">总提现</div><div>${u.draw}</div>
+    <div class="k">提充客损</div><div>${u.loss}</div><div class="k">累计有效投注</div><div>${u.bet}</div>
+    <div class="k">历史游戏盈亏</div><div style="color:${String(u.hist).startsWith('-')?'#67c23a':'#f56c6c'}">${u.hist}</div><div class="k">累计彩金</div><div>${u.bonus}</div>
+    <div class="k">剩余打码量${q('当前还需完成的打码量，未完成时提现需扣除对应费用（来自即时稽核）。')}</div><div style="color:${u.need>0?'#f56c6c':''}">${u.need}</div><div class="k">注册设备码</div><div>${u.dev}（共${u.devN}个账户）${u.devN>2?'<span class="tag r">多账户</span>':''}</div>
+    <div class="k">会员备注</div><div class="full">${u.note||'-'}</div>
+  </div>
+  <div class="periods"><div class="pt">${tabs}</div><table>${rows}</table></div>`;
+}
+function showMemberRefresh(uid){ $('miniB').innerHTML=memberBlock(uid,false) }
+
+// ---------------- 快捷查询 ----------------
+let qFrom='review';
+function openQ(type,fromMember){
+  qFrom=fromMember?'member':'review';
+  const o=cur,u=USERS[o.uid];
+  const titles={fund:'资金明细',game:'游戏记录',risk:'风控查询',hedge:'对冲查询'};
+  $('qTitle').textContent=titles[type];
+  $('qUid').innerHTML=`用户ID：<b style="color:#303133">${o.uid}</b>（${u.nick}）· 已自动带入`;
+  document.querySelector('#mQ .back').style.display=fromMember?'none':'';
+  $('qBody').innerHTML=({fund:qFund,game:qGame,risk:qRisk,hedge:qHedge})[type](o,u);
+  openM('mQ');
+}
+function lockedUid(o,label='用户ID'){return `<div class="f"><label>${label}</label><div class="inp lock">🔒 ${o.uid}</div>${q('从审核订单自动带入，不可修改，避免查错会员。')}</div>`}
+function qFund(o,u){
+  const rows=[
+    [o.no,'用户提现','出款',+u.bal+o.amount,-o.amount,u.bal,o.time,'-'],
+    ['20261201213900545082965','划转收入','入款',2010.5,123,+2133.5,'2026-12-01 21:39:00','来自 110805701'],
+    ['202612011106477133673075','彩票派彩','入款',1173.05,950,2123.05,'2026-12-01 11:07:04','彩票派彩'],
+    ['202612011105114122091001','彩票下注','出款',2173.05,-1000,1173.05,'2026-12-01 11:05:11','一分快三 第1201066期'],
+    ['20261130133802722021702','活动优惠','入款',2050.05,123,2173.05,'2026-11-30 13:38:02','用户绑定手机号'],
+    ['20261130120000000008891','线上充值','入款',50.05,2000,2050.05,'2026-11-30 12:00:00','支付宝100-500'],
+    ['20261130120000000008891','充值优惠','入款',0.05,50,50.05,'2026-11-30 12:00:00','真实优惠 2.5%'],
+  ];
+  return `<div class="filters" style="margin-bottom:10px">${lockedUid(o)}
+    <div class="f"><label>类型</label><select class="inp"><option>全部</option><option>入款</option><option>出款</option></select></div>
+    <div class="f"><label>账变类型</label><select class="inp"><option>全部</option><option>线上充值</option><option>用户提现</option><option>提现退款</option><option>活动优惠</option><option>彩票下注</option><option>彩票派彩</option><option>划转收入</option><option>划转支出</option></select></div>
+    <div class="f"><label>起止时间</label><div class="inp" style="min-width:270px">2026-11-03 00:00:00 - 2026-12-02 23:59:59</div>${q('默认近30天，可修改。')}</div>
+    <button class="btn p" onclick="toast('已查询','in',900)">查询</button></div>
+    <div class="sum"><b>入款汇总资金：3,246.00 元</b><b>出款汇总资金：${1000+o.amount}.00 元</b></div>
+    <table class="t"><tr><th>订单号</th><th>账变类型</th><th>类型</th><th>账变前金额</th><th>账变金额</th><th>账变后金额</th><th>账变时间</th><th>备注</th></tr>
+    ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${(+r[3]).toFixed(2)}</td><td style="color:${r[4]<0?'#67c23a':'#f56c6c'}">${r[4]>0?'+':''}${r[4]}</td><td>${(+r[5]).toFixed(2)}</td><td>${r[6]}</td><td>${r[7]}</td></tr>`).join('')}</table>
+    <p class="muted anno" style="margin-top:8px">与「报表查询-资金明细」一致，仅查看。导出请到原页面。</p>`;
+}
+function qGame(o,u){
+  const rows=[
+    ['202612011106477133673075','2026-12-01 11:05:11','自营彩票','一分快三','已结算',1000,1000,950-1000],
+    ['202612011102119900213344','2026-12-01 11:02:11','自营彩票','一分快三','已结算',500,500,475],
+    ['202611302214550011223344','2026-11-30 22:14:55','PG电子','麻将胡了2','已结算',200,200,-200],
+    ['202611302130102233445566','2026-11-30 21:30:10','百人牛牛','百人牛牛','已结算',300,300,-300],
+    ['202611301925339988776655','2026-11-30 19:25:33','自营彩票','香港六合彩','未结算',100,0,0]
+  ];
+  return `<div class="filters" style="margin-bottom:10px">${lockedUid(o)}
+    <div class="f"><label>游戏类型</label><select class="inp"><option>全部</option><option>彩票</option><option>电子</option><option>棋牌</option><option>真人</option></select></div>
+    <div class="f"><label>游戏平台</label><select class="inp"><option>全部</option><option>自营彩票</option><option>PG电子</option></select></div>
+    <div class="f"><label>结算时间</label><div class="inp" style="min-width:270px">2026-11-26 00:00:00 - 2026-12-02 23:59:59</div>${q('默认近7天，可修改。')}</div>
+    <button class="btn p" onclick="toast('已查询','in',900)">查询</button></div>
+    <div class="sum"><b>单量：5</b><b>下注金额：2,100</b><b>有效下注：2,000</b><b>盈亏：-75</b></div>
+    <table class="t"><tr><th>订单号</th><th>投注时间</th><th>游戏平台</th><th>游戏名称</th><th>结算状态</th><th>下注金额</th><th>有效下注</th><th>盈亏</th></tr>
+    ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td style="color:${r[7]<0?'#67c23a':'#f56c6c'}">${r[7]}</td></tr>`).join('')}</table>
+    <p class="muted anno" style="margin-top:8px">与「报表查询-游戏记录 · 用户投注详情」一致，仅查看。</p>`;
+}
+function qRisk(o,u){
+  const r=u.risk;
+  const flag=n=>n>1?`<span class="tag r">${n}</span>`:n;
+  return `<div style="display:flex;gap:30px;margin-bottom:10px"><span>用户ID：${o.uid}</span><span>姓名：${u.real}</span><span>用户状态 <span class="tag g">正常</span></span></div>
+  <div class="sec-t">基础信息</div>
+  <table class="t" style="margin-bottom:12px"><tr><th style="text-align:left">扫描项</th><th>说明</th></tr>
+  <tr><td style="text-align:left">用户绑定的手机号注册多少账户</td><td>同手机 ${flag(r.phone)}</td></tr>
+  <tr><td style="text-align:left">用户绑定的银行卡多少账户</td><td>${flag(r.card)}</td></tr>
+  <tr><td style="text-align:left">相同实名账户</td><td>${flag(r.real)}</td></tr>
+  <tr><td style="text-align:left">绑定此手机号的其他账号被拉黑数量</td><td>${r.phoneBlack?`<span class="tag r">${r.phoneBlack}</span>`:0}</td></tr>
+  <tr><td style="text-align:left">绑定此银行卡的其他账号被拉黑数量</td><td>${r.cardBlack?`<span class="tag r">${r.cardBlack}</span>`:0}</td></tr></table>
+  <div class="sec-t">概况信息</div>
+  <div class="rv-grid">
+   <div class="k">累计消费+打赏</div><div>¥ ${r.consume}</div><div class="k">近7日游戏损益</div><div>${r.g7}</div>
+   <div class="k">近7日充值次数/金额</div><div>${r.r7}</div><div class="k">近7日有效下注金额</div><div>${r.b7}</div>
+   <div class="k">近7日提现次数/金额</div><div>${r.w7}</div><div class="k">充提百分比</div><div>${r.pct}</div>
+   <div class="k">累计领取佣金</div><div>${r.comm}</div><div class="k">累计领取彩金</div><div>${r.bon}</div>
+   <div class="k">团队总人数</div><div>${r.team}</div><div class="k">已注册天数</div><div>${r.days} 天</div>
+   <div class="k">领取活动次数</div><div>${r.act} 次</div><div class="k"></div><div></div></div>
+  <p class="muted anno" style="margin-top:8px">直接复用会员列表现有「风控查询」弹窗，内容不变。</p>`;
+}
+let hedgeTasks=[];
+function qHedge(o,u){
+  return `<div class="req" style="margin-bottom:10px">直接复用会员列表现有「对冲查询」弹窗；目标用户ID自动带入。查询在后台处理，可先返回审核，稍后再打开查看结果。</div>
+  <div class="filters" style="margin-bottom:12px">
+    <div class="f"><label>彩种名称</label><select class="inp" id="hgLot"><option>一分快三</option><option>香港六合彩</option><option>极速赛车</option><option>百人牛牛</option></select></div>
+    <div class="f"><label>当前期数</label><input class="inp" id="hgCur" value="20261202066"></div>
+    ${lockedUid(o,'目标用户ID')}
+    <div class="f"><label>追溯历史期数</label><input class="inp" id="hgBack" value="100" style="min-width:70px;width:80px">${q('从当前期数往前倒推检索的总期数，最多300。')}</div>
+    <div class="f"><label>命中对冲期数</label><input class="inp" id="hgHit" value="3" style="min-width:60px;width:70px">${q('追溯范围内，反向互斥且金额匹配的关系累计命中期数达到此值才展示。')}</div>
+    <button class="btn p" onclick="hedgeSubmit()">提交查询</button>
+  </div>
+  <div class="sec-t">查询任务</div>
+  <table class="t" id="hgTbl"></table>
+  <div id="hgRes" style="margin-top:12px"></div>`+'';
+}
+function hedgeRender(){
+  const t=$('hgTbl');if(!t)return;
+  const rows=hedgeTasks.filter(x=>x.uid===cur.uid);
+  t.innerHTML=`<tr><th>任务编号</th><th>查询条件</th><th>提交人</th><th>提交</th><th>状态</th><th>结果</th><th>操作</th></tr>`+(rows.length?rows.map(x=>`<tr><td>${x.id}</td><td>${x.lot} · 第${x.cur}期 · 追溯${x.back}期 · 命中≥${x.hit}</td><td>ben</td><td>${x.time}</td><td>${x.done?'<span class="tag g">已完成</span>':'<span class="tag o">处理中</span>'}</td><td>${x.done?'疑似对冲关系 2 个，涉及 3 人':'-'}</td><td>${x.done?`<button class="btn p sm" onclick="hedgeShow()">查看结果</button>`:'-'}</td></tr>`).join(''):`<tr><td colspan="7" class="muted">暂无任务</td></tr>`);
+}
+function hedgeSubmit(){
+  const back=+$('hgBack').value;
+  if(back>300){toast('追溯历史期数不能超过300','er');return}
+  const x={id:'HQ'+Date.now().toString().slice(-8),uid:cur.uid,lot:$('hgLot').value,cur:$('hgCur').value,back,hit:$('hgHit').value,time:'2026-12-02 10:4'+hedgeTasks.length,done:false};
+  hedgeTasks.unshift(x);hedgeRender();toast('已提交，后台处理中，可先返回审核');
+  setTimeout(()=>{x.done=true;hedgeRender()},2500);
+}
+function hedgeShow(){
+  $('hgRes').innerHTML=`<div class="sec-t">疑似对冲列表（本商户含子商户：红色完整账号；其他商户：账号打码）</div>
+  <table class="t"><tr><th>期数</th><th>会员账户</th><th>疑似对冲投注</th><th>其他投注</th><th>本期投注总额</th><th>操作</th></tr>
+  <tr><td rowspan="2">第088期</td><td style="color:#f56c6c">目标 ${cur.uid}</td><td>和值 大 1000</td><td>0</td><td>1000</td><td><span style="color:#409EFF">详情</span></td></tr>
+  <tr><td style="color:#f56c6c">110805701（${SCEN[SC].merchant}）</td><td>和值 小 <b style="background:#fff3c4">1000</b></td><td>200</td><td>1200</td><td><span style="color:#409EFF">详情</span></td></tr>
+  <tr><td rowspan="3">第091期 <span class="tag o">疑似组合对冲1</span></td><td style="color:#f56c6c">目标 ${cur.uid}</td><td>和值 单 500</td><td>0</td><td>500</td><td><span style="color:#409EFF">详情</span></td></tr>
+  <tr><td style="color:#e6a23c">11****2266（其他商户）</td><td>和值 双 <b style="background:#fff3c4">300</b></td><td>0</td><td>300</td><td><span style="color:#409EFF">详情</span></td></tr>
+  <tr><td style="color:#f56c6c">110805701（${SCEN[SC].merchant}）</td><td>和值 双 <b style="background:#fff3c4">200</b></td><td>0</td><td>200</td><td><span style="color:#409EFF">详情</span></td></tr></table>
+  <p class="muted" style="margin-top:6px">查询结果只是按下注规律筛出的疑似对冲，是否刷流水由审核人员结合实际判断。</p>`;
+}
+const _openQ=openQ;
+openQ=function(type,fm){_openQ(type,fm);if(type==='hedge')hedgeRender()};
+
+// ---------------- 通过 ----------------
+let pf={};
+function openPass(){
+  pf={ptype:'',mtype:'',name:'',rmb:'',pwd:'',gcode:'',remark:'',sim:'ok'};
+  $('passNo').textContent=cur.no;
+  renderPass();openM('mPass');
+}
+function renderPass(err){
+  const o=cur;err=err||{};
+  const types=typeOptions(o);
+  let h=`<div class="form-row"><label><i class="req-star">*</i>方式:</label><div class="ctl"><select onchange="pf.ptype=this.value;pf.mtype='';pf.name='';pf.rmb='';renderPass()"><option value="">请选择方式</option><option ${pf.ptype==='人工操作'?'selected':''}>人工操作</option><option ${pf.ptype==='代付操作'?'selected':''}>代付操作</option></select>${err.ptype?'<div class="err">请选择方式</div>':''}</div></div>`;
+  if(pf.ptype==='代付操作'){
+    if(types){
+      const tip=orderHosted(o)?'自有配置：用本商户自己配置的三方代付出款，不算托管代付、不扣托管服务费。托管平台：用总后台统一配置的托管代付通道出款，按托管费率扣服务费。':(SC==='master'?'自有配置：用该订单所属子商户自己配置的三方代付。主商户：用主商户配置的三方代付出款。':'自有配置：用本商户自己配置的三方代付。主商户：用所跟随主商户配置的三方代付出款。');
+      h+=`<div class="form-row"><label><i class="req-star">*</i>代付商户类型${q(tip)}</label><div class="ctl"><select onchange="pf.mtype=this.value;pf.name='';pf.rmb='';renderPass()"><option value="">请选择代付商户类型</option>${types.map(t=>`<option ${pf.mtype===t?'selected':''}>${t}</option>`).join('')}</select>${err.mtype?'<div class="err">请选择代付商户类型</div>':''}</div></div>`;
+    }
+    if(pf.mtype==='托管平台'){
+      h+=`<div class="form-row"><label>名称：</label><div class="ctl"><input disabled value="托管代付商（系统按代付类型、金额区间、权重自动匹配）"></div></div>`;
+      if(o.method==='银行卡')h+=`<div class="form-row"><label><i class="req-star">*</i>银行卡代付方式${q('托管订单用托管平台出款银行卡时必选，按所选方式的权重匹配托管代付通道。')}</label><div class="ctl"><select onchange="pf.rmb=this.value"><option value="">请选择银行卡代付方式</option>${['普通代付','备付金','银联'].map(x=>`<option ${pf.rmb===x?'selected':''}>${x}</option>`).join('')}</select>${err.rmb?'<div class="err">请选择银行卡代付方式</div>':''}</div></div>`;
+    }else if(!types||pf.mtype){
+      const list=payoutList(o,pf.mtype);
+      h+=`<div class="form-row"><label><i class="req-star">*</i>名称：</label><div class="ctl"><select onchange="pf.name=this.value"><option value="">请选择</option>${list.map(x=>`<option ${pf.name===x?'selected':''}>${x}</option>`).join('')}</select>${err.name?'<div class="err">请选择三方代付渠道商</div>':''}<div class="muted" style="font-size:12px;margin-top:3px">按订单收款方式（${o.method}）过滤${pf.mtype==='主商户'?'，列出主商户 test渠道 的三方代付':(SC==='master'&&!isMasterOrder(o)?`，列出子商户 ${o.merchant} 的三方代付`:'')}</div></div></div>`;
+    }
+  }
+  if(o.amount>=TWO_PASS_AMOUNT){
+    h+=`<div class="form-row"><label><i class="req-star">*</i>二级密码:${q('提现金额达到商户设置的二次验证金额（演示值 '+TWO_PASS_AMOUNT+'）时需要填写。')}</label><div class="ctl"><input type="password" placeholder="请输入二级密码" oninput="pf.pwd=this.value" value="${pf.pwd}">${err.pwd?'<div class="err">请输入二级密码</div>':''}</div></div>
+    <div class="form-row"><label><i class="req-star">*</i>谷歌验证码：</label><div class="ctl"><input placeholder="请输入谷歌验证码" oninput="pf.gcode=this.value" value="${pf.gcode}">${err.gcode?'<div class="err">请输入谷歌验证码</div>':''}</div></div>`;
+  }
+  h+=`<div class="form-row"><label>备注:</label><div class="ctl"><input placeholder="请输入备注" oninput="pf.remark=this.value" value="${pf.remark}"></div></div>`;
+  if(pf.ptype==='代付操作')h+=`<div class="sim">原型模拟（实际由三方返回）：<label><input type="radio" name="sim" ${pf.sim==='ok'?'checked':''} onclick="pf.sim='ok'"> 代付受理成功</label><label><input type="radio" name="sim" ${pf.sim==='fail'?'checked':''} onclick="pf.sim='fail'"> 代付失败</label></div>`;
+  $('passBody').innerHTML=h;
+}
+function submitPass(){
+  const o=cur,types=typeOptions(o),e={};
+  if(!pf.ptype)e.ptype=1;
+  if(pf.ptype==='代付操作'){
+    if(types&&!pf.mtype)e.mtype=1;
+    if(pf.mtype==='托管平台'){if(o.method==='银行卡'&&!pf.rmb)e.rmb=1}
+    else if((!types||pf.mtype)&&!pf.name)e.name=1;
+  }
+  if(o.amount>=TWO_PASS_AMOUNT){if(!pf.pwd)e.pwd=1;if(!pf.gcode)e.gcode=1}
+  if(Object.keys(e).length){renderPass(e);return}
+  closeM('mPass');
+  if(pf.ptype==='人工操作'){
+    o.status=3;o.ptype=1;o.lockedBy='';o.auditNote=pf.remark;closeM('mReview');renderList();toast('操作成功');return;
+  }
+  // 代付
+  $('loading').classList.add('on');$('loadingTxt').textContent='请勿关闭当前页面，系统即将自动查询…';
+  setTimeout(()=>{
+    $('loading').classList.remove('on');
+    const viaHost=pf.mtype==='托管平台';
+    o.ptype=2;
+    o.daifu=viaHost?'托管代付商-'+(o.method==='银行卡'?pf.rmb:'自动匹配'):pf.name.replace(/\(.*\)/,'');
+    o.superDaifu=pf.mtype==='主商户';
+    if(orderHosted(o)){o.viaHost=viaHost;o.ownPaid=!viaHost;}
+    if(pf.sim==='ok'){
+      o.status=3;o.lockedBy='';
+      toast(viaHost?'操作成功，已提交托管平台代付（托管代付订单可查看）':'操作成功，已提交代付');
+    }else{
+      o.status=11;o.lastFail=viaHost?'托管平台代付失败（托管代付通道余额不足）':'三方代付返回失败（'+o.daifu+'：通道维护）';
+      toast('代付失败，请到代付后台确认是否代付成功','er',3200);
+    }
+    if(viaHost){
+      const ex=esc.find(x=>x.no===o.no);
+      const rec={ch:o.merchant,chId:19999,no:o.no,uid:o.uid,via:o.daifu,type:o.method+'代付',amt:o.amount,fee:o.fee,recv:recvOf(o),coin:coinOf(o),rate:'1%',sfee:(o.amount*0.01).toFixed(2),fx:o.method==='USDT'?'6.88':'-',fxd:o.method==='USDT'?'0.07':'-',fxk:o.method==='USDT'?(recvOf(o)*0.07/6.88).toFixed(2):'-',status:pf.sim==='ok'?'成功':'代付失败',kind:'三方代付',rcv:o.method,time:'2026-12-02 10:5'+esc.length,op:'ben',locked:false};
+      if(ex)Object.assign(ex,rec);else esc.unshift(rec);
+    }else if(orderHosted(o)){
+      const ex=esc.find(x=>x.no===o.no); if(ex&&pf.sim==='ok'){ex.locked=true}
+    }
+    closeM('mReview');renderList();
+  },1800);
+}
+// ---------------- 拒绝 ----------------
+let rf={};
+function openReject(){rf={remark:'',pwd:'',gcode:''};renderReject();openM('mReject')}
+function renderReject(e){
+  e=e||{};
+  let h=`<div class="form-row"><label><i class="req-star">*</i>备注:</label><div class="ctl"><input placeholder="请输入备注（拒绝原因）" oninput="rf.remark=this.value" value="${rf.remark}">${e.remark?'<div class="err">请输入备注</div>':''}</div></div>`;
+  if(cur.amount>=TWO_PASS_AMOUNT)h+=`<div class="form-row"><label><i class="req-star">*</i>二级密码:</label><div class="ctl"><input type="password" oninput="rf.pwd=this.value" placeholder="请输入二级密码">${e.pwd?'<div class="err">请输入二级密码</div>':''}</div></div><div class="form-row"><label><i class="req-star">*</i>谷歌验证码：</label><div class="ctl"><input oninput="rf.gcode=this.value" placeholder="请输入谷歌验证码">${e.gcode?'<div class="err">请输入谷歌验证码</div>':''}</div></div>`;
+  h+=`<p class="muted">拒绝后订单为「失败」，${cur.amount} 元退回会员余额（资金明细记「提现退款」）。</p>`;
+  $('rejBody').innerHTML=h;
+}
+function submitReject(){
+  const e={};if(!rf.remark)e.remark=1;if(cur.amount>=TWO_PASS_AMOUNT){if(!rf.pwd)e.pwd=1;if(!rf.gcode)e.gcode=1}
+  if(Object.keys(e).length){renderReject(e);return}
+  cur.status=4;cur.lockedBy='';cur.auditNote=rf.remark;
+  closeM('mReject');closeM('mReview');renderList();toast('操作成功，已拒绝并退回余额');
+}
+// ---------------- 手动回调（商户后台，非托管单） ----------------
+function manualCb(i){
+  const o=orders[i];
+  $('miniT').textContent='手动回调';
+  $('miniB').innerHTML=`<p style="margin-bottom:12px">确定要手动回调吗？订单 ${o.no}</p><div class="form-row"><label>状态:</label><div class="ctl"><select id="cbSt"><option>同意（代付成功）</option><option>失败（代付失败）</option></select></div></div><p class="muted">现有功能，不改。适用于代付已发起、未收到最终回调，或代付失败需要人工确认结果的非托管订单。</p>`;
+  $('miniF').innerHTML=`<button class="btn" onclick="closeM('mMini')">取 消</button><button class="btn p" onclick="doCb(${i})">确定</button>`;
+  openM('mMini');
+}
+function doCb(i){const o=orders[i];o.status=$('cbSt').value.startsWith('同意')?10:11;if(o.status===11)o.lastFail='手动回调为失败';closeM('mMini');renderList();toast('操作成功')}
+
+// ---------------- 总后台 托管代付订单 ----------------
+function renderEsc(){
+  const s=esc;
+  $('escSum').innerHTML=`<b>成功金额：${s.filter(x=>x.status==='代付成功').reduce((a,x)=>a+x.amt,0)}.00</b><b>到账金额：${s.filter(x=>x.status==='代付成功').reduce((a,x)=>a+x.recv,0)}.00</b><b>失败金额：${s.filter(x=>x.status==='代付失败').reduce((a,x)=>a+x.amt,0)}.00</b>`;
+  let h=`<tr><th>渠道ID</th><th>渠道名称</th><th>订单号</th><th>用户ID</th><th>代付通道名称</th><th>托管代付类型</th><th>用户提现金额</th><th>用户手续费</th><th>代付到账金额</th><th>币种代付到账金额</th><th>支付托管费率</th><th>支付托管手续费</th><th>USDT实时汇率</th><th>USDT汇率下浮</th><th>下浮扣款</th><th>状态</th><th>收款方式</th><th>申请时间</th><th>操作</th></tr>`;
+  s.forEach((x,i)=>{
+    const col=x.status==='代付成功'?'#1ab394':x.status==='代付失败'?'#ed5565':x.status==='代付中'?'#1ab394':'#f8ac59';
+    h+=`<tr><td>${x.chId}</td><td>${x.ch}</td><td>${x.no}</td><td>${x.uid}</td><td>${x.via}</td><td>${x.type}</td><td>${x.amt}</td><td>${x.fee}</td><td>${x.recv}</td><td>${x.coin}</td><td>${x.rate}</td><td>${x.sfee}</td><td>${x.fx}</td><td>${x.fxd}</td><td>${x.fxk}</td><td style="color:${col}">${x.status}${x.locked?'<div class="muted anno" style="font-size:11px">商户已改用自有配置出款</div>':''}</td><td>${x.rcv}</td><td style="font-size:11px">${x.time}</td><td><div class="ops"><button class="btn p sm" onclick="toast('出款详情（现有功能）','in')">详情</button>${['成功','代付失败'].includes(x.status)?`<button class="btn sm" style="border-color:#409EFF;color:#409EFF" onclick="escCb(${i})">手动回调</button>`:''}</div></td></tr>`;
+  });
+  $('escTbl').innerHTML=h;
+}
+function escCb(i){
+  const x=esc[i];
+  if(x.locked){toast('当前订单不允许操作','er',2600);return}
+  $('miniT').textContent='手动回调';
+  $('miniB').innerHTML=`<p style="margin-bottom:12px">确定要手动回调吗？托管代付订单 ${x.no}</p><div class="form-row"><label>状态:</label><div class="ctl"><select id="ecSt"><option>同意（代付成功）</option><option>失败（代付失败）</option></select></div></div><p class="muted">回调结果同步到商户后台提现列表：成功 → 代付成功；失败 → 代付失败，商户可重新审核出款。</p>`;
+  $('miniF').innerHTML=`<button class="btn" onclick="closeM('mMini')">取 消</button><button class="btn p" onclick="doEscCb(${i})">确定</button>`;
+  openM('mMini');
+}
+function doEscCb(i){
+  const x=esc[i];const ok=$('ecSt').value.startsWith('同意');x.status=ok?'代付成功':'代付失败';
+  const o=orders.find(y=>y.no===x.no);if(o){o.status=ok?10:11;if(!ok)o.lastFail='总后台手动回调为失败'}
+  closeM('mMini');renderEsc();renderList();renderAesc();toast('操作成功');
+}
+
+// ---------------- 商户后台 托管代付订单 ----------------
+function aescRows(){
+  if(SC==='hosted') return esc.filter(x=>x.ch==='huzi999');
+  if(SC==='master') return esc.filter(x=>x.ch==='huzi999'); // 主商户可查已托管子商户的托管代付订单
+  return [];
+}
+function renderAesc(){
+  if(!$('aescTbl'))return;
+  const s=SCEN[SC];
+  $('sideMerchant2').textContent=s.merchant;
+  $('modeBanner2').innerHTML=s.banner?`<span class="banner-mode">${s.banner}</span>`:'';
+  const map={
+    plain:'当前场景：非托管商户，没有托管代付，列表为空。',
+    hosted:'当前场景：托管商户。本商户订单审核时选「代付操作 → 托管平台」出款，才会生成托管代付订单；选「自有配置」出款的不进本页。',
+    master:'当前场景：跟随 · 主商户。主商户可查看旗下已托管子商户（huzi999）的托管代付订单；主商户自己未托管，没有自己的托管代付订单。',
+    child:'当前场景：跟随 · 子商户（未托管），没有托管代付订单，列表为空。'
+  };
+  $('aescReq').innerHTML=`<b>需求说明（本页不改，仅说明联动）</b><ol>
+    <li>${map[SC]}</li>
+    <li>本页与总后台「托管代付订单」是同一批订单，商户只能查看本商户（主商户含已托管子商户）的记录，<b>只能看详情，不能手动回调</b>；托管代付结果需要人工确认时，联系平台在总后台手动回调。</li>
+    <li>状态与提现列表同步：提交代付后显示「成功」（口径：待出款）→ 三方回调后为代付成功 / 代付失败。代付失败时，到提现列表重新审核出款（可改用自有配置），本页保留这条失败记录。</li>
+    <li>费用说明：支付托管手续费按托管代付费率计算；USDT 出款另有下浮扣款；这些从商户的托管余额中扣除，可在「报表查询-支付托管余额明细」核对。</li></ol>`;
+  const rows=aescRows();
+  const sum=f=>rows.filter(f).reduce((a,x)=>a+x.amt,0);
+  $('aescSum').innerHTML=`<b>成功金额:${sum(x=>x.status==='代付成功')}</b><b>到账金额:${rows.filter(x=>x.status==='代付成功').reduce((a,x)=>a+x.recv,0)}</b><b>失败金额:${sum(x=>x.status==='代付失败')}</b>`;
+  let h=`<tr><th>商户</th><th>渠道商</th><th>订单号</th><th>用户ID</th><th>托管代付类型</th><th>用户提现金额</th><th>用户手续费</th><th>代付到账金额</th><th>币种代付到账金额</th><th>支付托管费率</th><th>支付托管手续费</th><th>状态</th><th>实时汇率</th><th>汇率下浮</th><th>下浮扣款</th><th>出款类型</th><th>收款方式</th><th>申请时间</th><th>操作人</th><th>操作</th></tr>`;
+  if(!rows.length) h+=`<tr><td colspan="20" class="muted" style="padding:40px">暂无数据</td></tr>`;
+  rows.forEach(x=>{
+    const col=x.status==='代付成功'||x.status==='代付中'?'#1ab394':x.status==='代付失败'?'#ed5565':'#f8ac59';
+    h+=`<tr><td>${x.ch}</td><td>谷歌投放</td><td>${x.no}</td><td>${x.uid}</td><td>${x.type}</td><td>${x.amt} CNY</td><td>${x.fee} CNY</td><td>${x.recv} CNY</td><td>${x.coin}</td><td>${x.rate}</td><td>${x.sfee}</td><td style="color:${col};min-width:70px">${x.status}${x.locked?'<div class="muted anno" style="font-size:11px">已改用自有配置出款</div>':''}</td><td>${x.fx}</td><td>${x.fxd}</td><td>${x.fxk}</td><td>${x.kind}</td><td>${x.rcv}</td><td style="font-size:11px">${x.time}</td><td>${x.op}</td><td><button class="btn p sm" onclick="toast('出款详情（现有功能）','in')">详情</button></td></tr>`;
+  });
+  $('aescTbl').innerHTML=h;
+}
+// ---------------- 需求标注开关 ----------------
+$('tgl').onclick=()=>{
+  document.body.classList.toggle('clean');
+  const clean=document.body.classList.contains('clean');
+  $('tglTxt').textContent='需求标注：'+(clean?'关':'开');
+  const on=document.querySelector('.tab.on');
+  if(clean&&on.classList.contains('docOnly'))document.querySelector('.tab[data-p=list]').click();
+};
+
+seed();renderList();renderAesc();
+</script>
+</body>
+</html>
