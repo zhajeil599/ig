@@ -118,7 +118,7 @@ input,textarea{font:inherit;color:var(--txt)}
 
 /* pages */
 #layers{position:absolute;inset:0;pointer-events:none;z-index:20}
-.page{position:absolute;top:44px;left:0;right:0;bottom:0;background:#18171f;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;pointer-events:auto}
+.page{z-index:1;position:absolute;top:44px;left:0;right:0;bottom:0;background:#18171f;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;pointer-events:auto}
 .page.in{transform:none}
 .hdr{flex:none;height:46px;display:flex;align-items:center;padding:0 6px;position:relative;border-bottom:1px solid var(--line)}
 .hdr .back,.hdr .act{width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--txt);z-index:1}
@@ -333,6 +333,26 @@ mark{background:none;color:var(--cy);font-weight:700}
 <aside class="notes">
   <h2>消息中心 · 交互说明</h2>
   <p class="s">高保真可交互原型，数据为前端模拟，刷新后重置</p>
+
+  <h3>演示数据（可直接搜索）</h3>
+  <ul>
+    <li><b>非好友用户</b>：
+      <code>10036611</code> 不大大哥好多年 ·
+      <code>20231314</code> 甜心小饼干 ·
+      <code>30995566</code> 夜空中最亮的星 ·
+      <code>10036600</code> 熊猫VIP专属接待（官方） ·
+      <code>10036601</code> 熊猫VIP专属接待2（官方）</li>
+    <li><b>未加入的群</b>：
+      <code>82983381</code> 全国男女交流群 ·
+      <code>82990012</code> 熊猫TV官方粉丝群 ·
+      <code>82977700</code> 深夜聊天交流群</li>
+    <li><b>已加入的群</b>：
+      <code>80012345</code> VIP交流群 ·
+      <code>80023456</code> 周末开黑群 ·
+      <code>80034567</code> 新人互助群</li>
+    <li><b>好友</b>：<code>10086888</code> 小鹿乱撞（也可搜昵称，如「阿杰」「七七」）</li>
+    <li>按名称搜也可以：搜「交流群」同时出现已加入和未加入的群；搜「熊猫」出现两个官方账号和粉丝群。</li>
+  </ul>
 
   <h3>一、页面结构</h3>
   <ul>
@@ -619,7 +639,8 @@ function readAll(){showDialog({title:'全部标为已读',text:`将清除 ${tota
 
 /* ---------- page stack ---------- */
 const STACK=[],PAGES={};
-function pushPage(type,data={}){const el=document.createElement('div');el.className='page';document.getElementById('layers').appendChild(el);const p={type,data,el};STACK.push(p);PAGES[type](p);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));return p}
+let pushLock=0;
+function pushPage(type,data={}){const top=STACK[STACK.length-1];if(Date.now()-pushLock<300||(top&&top.type===type&&JSON.stringify(top.data)===JSON.stringify(data)))return top;pushLock=Date.now();const el=document.createElement('div');el.className='page';document.getElementById('layers').appendChild(el);const p={type,data,el};STACK.push(p);PAGES[type](p);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));return p}
 function popPage(n=1){for(let i=0;i<n;i++){const p=STACK.pop();if(!p)break;p.el.classList.remove('in');setTimeout(()=>p.el.remove(),260)}
   renderMain();renderBottom();const t=STACK[STACK.length-1];if(t&&!['search','compose'].includes(t.type))PAGES[t.type](t);if(t&&t.type==='search'&&document.getElementById('sKw'))renderSearch()}
 function popAll(){popPage(STACK.length)}
