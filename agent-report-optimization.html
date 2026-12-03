@@ -176,6 +176,16 @@ td.kv>div{white-space:nowrap;line-height:1.75}td.kv .mut{display:inline-block;mi
 @media(prefers-reduced-motion:reduce){.mqt{animation:none}}
 .hdate{flex:1;min-width:0;background:#25252b;border:0;border-radius:6px;color:#fff;height:32px;padding:0 6px;font-size:12px;color-scheme:dark}
 .qchips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.qchips span{background:#2c2c34;color:#bbb;border-radius:12px;padding:3px 10px;font-size:12px;cursor:pointer}.qchips span.on{background:#ff4757;color:#fff}
+.rtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.rtabs::-webkit-scrollbar{display:none}
+.rtabs span{flex:none;background:#25252b;color:#bbb;border-radius:16px;padding:6px 14px;font-size:13px;cursor:pointer}.rtabs span.on{background:#ff4757;color:#fff;font-weight:700}
+.rrange{display:flex;justify-content:space-between;align-items:center;background:#1f1f26;border-radius:10px;padding:12px;font-size:14px;cursor:pointer;color:#eee}
+.dsel{display:flex;align-items:center;gap:8px;margin-bottom:10px}.dbox{flex:1;background:#2c2c34;border-radius:8px;padding:8px 10px;text-align:center;font-size:15px;color:#ddd;cursor:pointer;border:1px solid transparent}
+.dbox small{display:block;font-size:11px;color:#888;margin-bottom:2px}.dbox.on{border-color:#ff4757;color:#fff}
+.wheel{position:relative;display:flex;height:180px;background:#25252b;border-radius:8px;overflow:hidden}
+.wmask{position:absolute;left:0;right:0;top:72px;height:36px;border-top:1px solid #3a3a44;border-bottom:1px solid #3a3a44;pointer-events:none}
+.wcol{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;text-align:center}.wcol::-webkit-scrollbar{display:none}
+.wi{height:36px;line-height:36px;font-size:15px;color:#777;scroll-snap-align:center;cursor:pointer}.wi.on{color:#fff;font-weight:700}
+.htoast2{display:none;color:#ff6b7a;font-size:12px;text-align:center;margin-top:8px}
 /* ===== clean mode ===== */
 body.clean .notes,body.clean .anno,body.clean .mk,body.clean .demo,body.clean .it .nw{display:none!important}
 body.clean .wrap{grid-template-columns:minmax(0,1fr)}
@@ -262,11 +272,28 @@ const chainOf=id=>{if(!id)return[];if(TOPS().includes(id))return[id];const di=DE
 const chainHtml=(ids,target)=>`<span class="chain">${ids.map((x,i)=>i===ids.length-1&&target?`<em>${esc(x)}</em>`:`<b data-chain="${esc(x)}">${esc(x)}</b>`).join('<i>›</i>')}</span>`;
 const PLAT=[{p:'开元棋牌',s:'开元',tiers:[[1,.035]]},{p:'PG',s:'00000',tiers:[[10,.015]]},{p:'彩票',s:'1测试中误删/修改 / 2测试中误删/修改',tiers:[[1,.01],[10000,.02]]},{p:'熊猫体育',s:'体育',tiers:[[10,.005]]}];
 const SRC=[
- {d:'2026-11-29',src:'100039701',chain:['100039429','100039500','100039601'],shares:[100,80,60],bets:[['开元棋牌',2000],['PG',1500],['彩票',12000]],adj:{'彩票':120},st:'已发放'},
- {d:'2026-11-29',src:'100039602',chain:['100039429','100039500'],shares:[100,80],bets:[['熊猫体育',8000],['开元棋牌',600]],adj:{},st:'已发放'},
+ {d:'2026-11-29',src:'100039701',chain:['100039429','100039500','100039601'],shares:[100,80,60],bets:[['开元棋牌',2000],['PG',1500],['彩票',12000]],adj:{'彩票':120},st:'待发放'},
+ {d:'2026-11-29',src:'100039602',chain:['100039429','100039500'],shares:[100,80],bets:[['熊猫体育',8000],['开元棋牌',600]],adj:{},st:'待发放'},
  {d:'2026-11-29',src:'100039500',chain:['100039429'],shares:[100],bets:[['彩票',3500]],adj:{'彩票':120},st:'待发放'},
  {d:'2026-11-28',src:'100039733',chain:DEEP_PATH.slice(0,-1),shares:[100,80,75,70,65],bets:[['PG',4200],['开元棋牌',1800]],adj:{},st:'发放失败'}];
+(()=>{const r=rnd(77),PS=['开元棋牌','PG','彩票','熊猫体育'];const CH=[[['100039429'],[100]],[['100039429','100039500'],[100,80]],[['100039429','100039500','100039601'],[100,80,75]],[['100039429','100039500','100039601','100039655'],[100,80,75,70]]];
+  for(let k=1;k<10;k++){const d=new Date(2026,10,30-k);const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const n=2+Math.floor(r()*3);
+    for(let j=0;j<n;j++){const [chain,shares]=CH[Math.floor(r()*4)];const bets=[];const m=1+Math.floor(r()*2);
+      for(let t=0;t<m;t++){const pl=PS[Math.floor(r()*4)];if(!bets.find(b=>b[0]===pl))bets.push([pl,Math.round(r()*900+50)*10])}
+      SRC.push({d:ds,src:String(110700000+Math.floor(r()*99999)),chain,shares,bets,adj:{'彩票':120},st:k===1?'待发放':'已发放'})}}
+  SRC.sort((a,b)=>b.d.localeCompare(a.d));})();
 const LIMIT=5;
+/* ---- 我的佣金（以顶级代理 100039429 为"我"，客户端与代理后台共用同一份佣金来源数据） ---- */
+const ME='100039429';
+const OCT=(()=>{const r=rnd(91),PS=['开元棋牌','PG','彩票','熊猫体育'];const CH=[[['100039429'],[100]],[['100039429','100039500'],[100,80]],[['100039429','100039500','100039601'],[100,80,75]]];const a=[];
+  for(let d=31;d>=1;d-=2){const [chain,shares]=CH[Math.floor(r()*3)];a.push({d:`2026-10-${String(d).padStart(2,'0')}`,src:String(110600000+Math.floor(r()*99999)),chain,shares,bets:[[PS[Math.floor(r()*4)],Math.round(r()*900+80)*10]],adj:{'彩票':120},st:'已发放'})}return a})();
+const MYREC=[...SRC,...OCT].filter(r=>r.chain.includes(ME)).map(r=>{const c=calc(r);const m=c.dist.find(d=>d.id===ME);const n=r.chain.length;return{r,c,d:r.d,src:r.src,lv:n===1?'直属':`下${n}级`,bet:c.bet,total:c.total,mine:m?m.amt:0,st:r.st}}).sort((a,b)=>b.d.localeCompare(a.d)||b.mine-a.mine);
+const MY=(a,b)=>Math.round(MYREC.filter(x=>x.d>=a&&x.d<=b).reduce((s,x)=>s+x.mine,0)*100)/100;
+const MY_PEND=Math.round(MYREC.filter(x=>x.st==='待发放').reduce((s,x)=>s+x.mine,0)*100)/100;
+const MY_HIST=15000;/* 10月之前的历史佣金（示例） */
+const MY_CUM=Math.round((MY_HIST+MY('2000-01-01','2026-11-29'))*100)/100;
+SPECIAL[0].cm=[MY_PEND,Math.round((MY('2026-11-01','2026-11-29')-MY_PEND)*100)/100];
+
 function calc(r){
   const rows=r.bets.map(([p,b])=>{const pl=PLAT.find(x=>x.p===p);let rate=pl.tiers[0][1];pl.tiers.forEach(([m,v])=>{if(b>=m)rate=v});const adj=r.adj[p]||100;const real=rate*adj/100;return{p,s:pl.s,b,rate,adj,real,c:Math.round(b*real*100)/100}});
   const total=Math.round(rows.reduce((a,x)=>a+x.c,0)*100)/100;
@@ -403,26 +430,29 @@ function openCalc(i){
 }
 /* ---------- 佣金来源 page ---------- */
 function srcPage(scope){
-  const list=SRC.filter(r=>(!S.srcQ||r.src===S.srcQ)&&(!S.srcAgent||r.chain.includes(S.srcAgent)));
+  const list=SRC.filter(r=>(!S.srcQ||r.src===S.srcQ)&&(!S.srcAgent||r.chain.includes(S.srcAgent))&&(!S.srcDate||r.d===S.srcDate));
   return `<div class="bar">${timeBar()}${scope==='m'?'<label>商户</label>'+merSel():''}<label>佣金来源ID ${q('打码产生佣金的会员ID')}</label><input class="in" id="sQ" value="${esc(S.srcQ)}" placeholder="打码会员ID"><label>获佣代理ID ${q('查看某个代理获得的佣金分别来自哪些会员')}</label><input class="in" id="sA" value="${esc(S.srcAgent)}" placeholder="代理ID"><label>状态</label><select class="sel"><option>全部</option><option>待发放</option><option>已发放</option><option>发放失败</option></select><button class="btn p" id="sGo">查询</button><button class="btn" id="sRst">重置</button><button class="btn">导出</button></div>
+  ${S.srcDate?`<div class="tip">日期：<b>${S.srcDate}</b>　获佣代理：<b>${esc(S.srcAgent)}</b>　合计该代理实得 <b class="red">${f2(list.reduce((a,r)=>{const m=calc(r).dist.find(d=>d.id===S.srcAgent);return a+(m?m.amt:0)},0))}</b>，与每日数据当天的「该代理获得」一致</div>`:''}
   <div class="tbl new"><table><thead><tr><th>日期</th><th>佣金来源ID<small>打码会员</small></th><th>代理线</th><th>当日有效投注</th><th>涉及平台</th><th>产生总佣金</th><th>参与分配层级 ${q('最多分给打码会员往上5级的代理')}</th>${S.srcAgent?'<th>该代理实得</th>':''}<th>状态</th><th>操作</th></tr></thead><tbody>
-  ${list.length?list.map(r=>{const c=calc(r),i=SRC.indexOf(r);const mine=S.srcAgent?c.dist.find(d=>d.id===S.srcAgent):null;return `<tr><td>${r.d}</td><td>${r.src}</td><td class="l">${chainHtml([...r.chain,r.src],true)}</td><td>${f2(c.bet)}</td><td>${r.bets.map(b=>b[0]).join('、')}</td><td><b class="red">${f2(c.total)}</b></td><td>${c.dist.filter(d=>!d.out).length} 级${c.dist.some(d=>d.out)?' <span class="tag t-gray">超出5级</span>':''}</td>${S.srcAgent?`<td>${mine?(mine.out?'<span class="mut">0.00（超出5级）</span>':f2(mine.amt)):'-'}</td>`:''}<td><span class="tag ${r.st==='已发放'?'t-ok':r.st==='待发放'?'t-run':'t-sp'}">${r.st}</span></td><td><button class="btn p sm" data-calc="${i}">计算明细</button></td></tr>`}).join(''):'<tr><td class="empty" colspan="10">暂无数据</td></tr>'}
+  ${list.length?list.map(r=>{const c=calc(r),i=SRC.indexOf(r);const mine=S.srcAgent?c.dist.find(d=>d.id===S.srcAgent):null;return `<tr><td>${r.d}</td><td>${r.src}</td><td class="l" style="min-width:300px;white-space:normal">${chainHtml([...r.chain,r.src],true)}</td><td>${f2(c.bet)}</td><td>${r.bets.map(b=>b[0]).join('、')}</td><td><b class="red">${f2(c.total)}</b></td><td>${c.dist.filter(d=>!d.out).length} 级${c.dist.some(d=>d.out)?' <span class="tag t-gray">超出5级</span>':''}</td>${S.srcAgent?`<td>${mine?(mine.out?'<span class="mut">0.00（超出5级）</span>':f2(mine.amt)):'-'}</td>`:''}<td><span class="tag ${r.st==='已发放'?'t-ok':r.st==='待发放'?'t-run':'t-sp'}">${r.st}</span></td><td><button class="btn p sm" data-calc="${i}">计算明细</button></td></tr>`}).join(''):'<tr><td class="empty" colspan="10">暂无数据</td></tr>'}
   </tbody></table></div><div class="pg"><span>共 ${list.length} 条</span><span class="b on">1</span></div>`;
 }
 function bindSrc(){
   if(!$('sGo'))return;
   $('sGo').onclick=()=>{S.srcQ=$('sQ').value.trim();S.srcAgent=$('sA').value.trim();go()};
-  $('sRst').onclick=()=>{S.srcQ='';S.srcAgent='';go()};
+  $('sRst').onclick=()=>{S.srcQ='';S.srcAgent='';S.srcDate='';go()};
 }
 /* ---------- daily ---------- */
 function dailyPage(scope){
-  const r=rnd(42);const days=[...Array(10)].map((_,i)=>{const d=new Date(2026,10,30-i);return{d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,nw:Math.round(30+r()*40),bd:Math.round(15+r()*25),rcn:Math.round(15+r()*30),fc:Math.round(3+r()*8),rc:Math.round(4000+r()*9000),wd:Math.round(1000+r()*3000),bet:Math.round(30000+r()*50000),win:Math.round((r()-.6)*6000)}});
+  const r=rnd(42);const days=[...Array(10)].map((_,i)=>{const d=new Date(2026,10,30-i);return{d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,nw:Math.round(30+r()*40),bd:Math.round(15+r()*25),rcn:Math.round(15+r()*30),fc:Math.round(3+r()*8),rc:Math.round(4000+r()*9000),wd:Math.round(1000+r()*3000),bet:0,win:Math.round((r()-.6)*6000)}});
+  days.forEach(x=>{const L=SRC.filter(r=>r.d===x.d);x.bet=L.reduce((a,r)=>a+calc(r).bet,0);x.tc=Math.round(L.reduce((a,r)=>a+calc(r).total,0)*100)/100;x.mine=Math.round(L.reduce((a,r)=>{const m=calc(r).dist.find(d=>d.id==='100039429');return a+(m?m.amt:0)},0)*100)/100});
+  days.forEach(x=>{if(x.d==='2026-11-30'){x.today=1;x.bet=41200;x.tc=0;x.mine=0}});
   const sum=k=>days.reduce((a,x)=>a+x[k],0);
   return `<div class="bar">${timeBar()}${scope==='m'?'<label>商户</label>'+merSel()+'<label>代理ID</label><input class="in" value="100039429" placeholder="必填，输入代理ID">':'<label>数据范围</label><select class="sel"><option>整个团队</option><option>直属下级</option><option>指定下级代理</option></select><input class="in" placeholder="下级代理ID（选填）">'}<button class="btn p">查询</button><button class="btn">导出</button></div>
   <div class="tip new"><span>代理 <b>100039429</b>（推广王）团队每日汇总</span><span class="mut">代理线 ${chainHtml(['100039429'],true)}</span></div>
-  <div class="tbl new"><table><thead><tr><th>日期</th><th>新增团队人数</th><th>绑定手机人数</th><th>充值人数</th><th>首充人数</th><th>充值金额</th><th>提现金额</th><th>充提差 ${q('充值金额 − 提现金额')}</th><th>团队有效投注</th><th>团队输赢</th><th>团队产生总佣金 ${q('团队成员当日打码按佣金方案产生的佣金合计')}</th><th>该代理获得佣金</th><th>操作</th></tr></thead><tbody>
-  <tr style="font-weight:700;background:#f5f7fa"><td>合计</td><td>${sum('nw')}</td><td>${sum('bd')}</td><td>${sum('rcn')}</td><td>${sum('fc')}</td><td>${f2(sum('rc'))}</td><td>${f2(sum('wd'))}</td><td>${f2(sum('rc')-sum('wd'))}</td><td>${f2(sum('bet'))}</td><td>${wl(sum('win'))}</td><td>${f2(sum('bet')*.021)}</td><td>${f2(sum('bet')*.021*.2)}</td><td></td></tr>
-  ${days.map(x=>`<tr><td>${x.d}</td><td>${x.nw}</td><td>${x.bd}</td><td>${x.rcn}</td><td>${x.fc}</td><td>${f2(x.rc)}</td><td>${f2(x.wd)}</td><td>${f2(x.rc-x.wd)}</td><td>${f2(x.bet)}</td><td>${wl(x.win)}</td><td>${f2(x.bet*.021)}</td><td>${f2(x.bet*.021*.2)}</td><td><button class="btn txt" data-srcday="1">佣金来源</button></td></tr>`).join('')}
+  <div class="tbl new"><table><thead><tr><th>日期</th><th>新增团队人数</th><th>绑定手机人数</th><th>充值人数</th><th>首充人数</th><th>充值金额</th><th>提现金额</th><th>充提差 ${q('充值金额 − 提现金额')}</th><th>团队有效投注</th><th>团队输赢</th><th>团队产生总佣金 ${q('当天团队内每个打码会员单独计算出的佣金之和，明细见【佣金来源】。')}</th><th>该代理获得佣金</th><th>操作</th></tr></thead><tbody>
+  <tr style="font-weight:700;background:#f5f7fa"><td>合计</td><td>${sum('nw')}</td><td>${sum('bd')}</td><td>${sum('rcn')}</td><td>${sum('fc')}</td><td>${f2(sum('rc'))}</td><td>${f2(sum('wd'))}</td><td>${f2(sum('rc')-sum('wd'))}</td><td>${f2(sum('bet'))}</td><td>${wl(sum('win'))}</td><td>${f2(sum('tc'))}</td><td>${f2(sum('mine'))}</td><td></td></tr>
+  ${days.map(x=>`<tr><td>${x.d}</td><td>${x.nw}</td><td>${x.bd}</td><td>${x.rcn}</td><td>${x.fc}</td><td>${f2(x.rc)}</td><td>${f2(x.wd)}</td><td>${f2(x.rc-x.wd)}</td><td>${f2(x.bet)}</td><td>${wl(x.win)}</td>${x.today?`<td colspan="2"><span class="mut">次日结算</span> ${q('佣金每天凌晨统一结算前一天的数据，今日产生的佣金明日可查')}</td><td>-</td>`:`<td>${f2(x.tc)}</td><td>${f2(x.mine)}</td><td><button class="btn txt" data-srcday="${x.d}">佣金来源</button></td>`}</tr>`).join('')}
   </tbody></table></div>`;
 }
 
@@ -611,7 +641,7 @@ function agentDash(){
    <div class="card"><div class="k">今日新增</div><div class="v">${a.nw[0]}</div><div class="s">近7天 ${a.nw[1]} · 近30天 ${a.nw[2]}</div></div>
    <div class="card"><div class="k">今日充值</div><div class="v">${f2(6880)}</div><div class="s">42 人 · 首充 6 人</div></div>
    <div class="card"><div class="k">今日团队有效投注</div><div class="v">${f2(41200)}</div><div class="s">团队输赢 ${wl(1260)}</div></div>
-   <div class="card"><div class="k">我的佣金</div><div class="v">${f2(a.cm[0])}</div><div class="s">待发放 · 累计已发 ${f2(a.cm[1])}</div></div>
+   <div class="card new"><div class="k">累计获得佣金 ${q('历史至今所有已结算佣金之和（含待发放、已发放）。佣金每天凌晨统一结算前一天的数据，今日产生的佣金明日可查。')}</div><div class="v">${f2(MY_CUM)}</div><div class="s">昨日 ${f2(MY('2026-11-29','2026-11-29'))} · 其中待发放 ${f2(MY_PEND)}</div></div>
   </div>
   <div class="tbl new"><table><thead><tr><th>团队数据汇总</th><th>今日</th><th>近7天</th><th>近30天</th><th>累计</th></tr></thead><tbody>
    ${blk('新增团队人数',a.nw[0],a.nw[1],a.nw[2],f0(a.team))}
@@ -624,7 +654,7 @@ function agentDash(){
    ${blk('优惠金额',f2(1320),f2(9860),f2(36820),f2(98400))}
    ${blk('消费金额（打赏/短剧/订单等）',f2(2150),f2(14300),f2(58460),f2(162300))}
    ${blk('活跃人数（当日有登录）','612','2,318','4,906','-')}
-   ${blk('我的佣金',f2(86.4),f2(612.9),f2(2620.3),f2(19490.9))}
+   ${blk('我的佣金 '+q('佣金每天凌晨统一结算前一天的数据，今日产生的佣金明日可查；近7天、近30天统计到昨日为止。'),'<span class="mut">次日结算</span>',f2(MY('2026-11-23','2026-11-29')),f2(MY('2026-10-31','2026-11-29')),f2(MY_CUM))}
   </tbody></table></div>
   <p class="mut" style="font-size:12px">数据范围：本代理整个团队（所有层级下级）。</p>`;
 }
@@ -657,9 +687,9 @@ function gameRepPage(){
   const rows=[['开元棋牌',312,1250000,1218400,-41200],['PG',528,1612000,1586300,-52800],['彩票',266,982000,982000,12600],['熊猫体育',141,640000,612500,-38400],['MG',97,410000,402200,-12300],['六合彩',58,25000,25000,-200]];
   const sum=k=>rows.reduce((a,x)=>a+x[k],0);
   return `<div class="bar">${timeBar()}<label>数据范围</label><select class="sel"><option>整个团队</option><option>直属下级</option><option>指定下级代理</option></select><input class="in" placeholder="下级代理ID（选填）"><button class="btn p">查询</button><button class="btn">导出</button></div>
-  <div class="tbl new"><table><thead><tr><th>游戏平台</th><th>投注人数</th><th>投注金额</th><th>有效投注</th><th>会员输赢</th><th>产生佣金 ${q('团队成员在该平台打码按佣金方案产生的佣金合计')}</th><th>我获得</th><th>操作</th></tr></thead><tbody>
-  <tr style="font-weight:700;background:#f5f7fa"><td>合计</td><td>${f0(sum(1))}</td><td>${f2(sum(2))}</td><td>${f2(sum(3))}</td><td>${wl(sum(4))}</td><td>${f2(sum(3)*.02)}</td><td>${f2(sum(3)*.02*.31)}</td><td></td></tr>
-  ${rows.map(x=>`<tr><td>${x[0]}</td><td>${f0(x[1])}</td><td>${f2(x[2])}</td><td>${f2(x[3])}</td><td>${wl(x[4])}</td><td>${f2(x[3]*.02)}</td><td>${f2(x[3]*.02*.31)}</td><td><button class="btn txt" data-pgo="game">游戏记录</button></td></tr>`).join('')}
+  <div class="tbl new"><table><thead><tr><th>游戏平台</th><th>投注人数</th><th>投注金额</th><th>有效投注</th><th>会员输赢</th><th>操作</th></tr></thead><tbody>
+  <tr style="font-weight:700;background:#f5f7fa"><td>合计</td><td>${f0(sum(1))}</td><td>${f2(sum(2))}</td><td>${f2(sum(3))}</td><td>${wl(sum(4))}</td><td></td></tr>
+  ${rows.map(x=>`<tr><td>${x[0]}</td><td>${f0(x[1])}</td><td>${f2(x[2])}</td><td>${f2(x[3])}</td><td>${wl(x[4])}</td><td><button class="btn txt" data-pgo="game">游戏记录</button></td></tr>`).join('')}
   </tbody></table></div>`}
 function promoPage(){const r=rnd(33);const T=['活动彩金','VIP彩金','签到奖励','红包','任务奖励','返水'];
   return filt(`<label>优惠类型</label><select class="sel"><option>全部</option>${T.map(t=>`<option>${t}</option>`).join('')}</select>`)+`<div class="tip new"><span>当前条件合计：优惠 <b>36,820.00</b> · 1,208 人次</span><span class="mut">优惠金额会影响团队盈亏，便于代理核对团队实际收益</span></div>
@@ -717,8 +747,8 @@ function renderP(){
 }
 
 /* ================= 客户端 H5 ================= */
-const H5SETS=[{c:'6.20',nw:3,bd:1,rcn:2,rc:'1,200.00',wd:'300.00',bet:'8,600.00',win:'-150.00'},{c:'186.40',nw:41,bd:22,rcn:19,rc:'16,800.00',wd:'4,200.00',bet:'120,500.00',win:'-2,310.00'},{c:'220.10',nw:52,bd:30,rcn:23,rc:'21,300.00',wd:'6,100.00',bet:'146,900.00',win:'+1,020.00'}];
-const RPT={'昨日':['2026-11-29','2026-11-29'],'本周':['2026-11-30','2026-11-30'],'上周':['2026-11-23','2026-11-29'],'本月':['2026-11-01','2026-11-30'],'上月':['2026-10-01','2026-10-31']};
+const H5SETS=[{c:null,nw:126,bd:64,rcn:42,rc:'6,880.00',wd:'1,800.00',bet:'41,200.00',win:'+1,260.00'},{c:f2(MY('2026-11-29','2026-11-29')),nw:131,bd:70,rcn:47,rc:'7,420.00',wd:'2,050.00',bet:'57,700.00',win:'-888.00'},{c:f2(MY('2026-11-01','2026-11-29')),nw:4210,bd:2380,rcn:642,rc:'612,800.00',wd:'168,300.00',bet:'4,826,400.00',win:'-132,100.00'},{c:f2(MY('2026-10-01','2026-10-31')),nw:3866,bd:2104,rcn:598,rc:'553,100.00',wd:'149,800.00',bet:'4,210,500.00',win:'+21,300.00'}];
+const RPT={'昨日':['2026-11-29','2026-11-29'],'近7天':['2026-11-23','2026-11-29'],'本月':['2026-11-01','2026-11-29'],'上月':['2026-10-01','2026-10-31']};
 function renderH5(){
   const hd=(t,back)=>`<div class="ph-hd">${back?'<button class="bk" data-h="home">‹</button>':'<button class="bk">‹</button>'}${t}</div>`;
   let inner='';const tab=S.htab||0;const st=H5SETS[tab];
@@ -726,8 +756,11 @@ function renderH5(){
    <div class="blk mq"><span>📢</span><div class="mqw"><div class="mqt">推广赚钱活动火热进行中，邀请好友注册打码，佣金每日结算到账！　　　推广赚钱活动火热进行中，邀请好友注册打码，佣金每日结算到账！</div></div></div>
    <div class="blk"><div class="menuGrid">${[['成员管理','team','👥'],['我的链接','','🔗'],['佣金报表','report','📈'],['绑定下级','','➕'],['佣金方案','','📋'],['上下级','','🧭']].map(([t,p,i])=>`<div data-h="${p}"><div class="ic">${i}</div>${t}</div>`).join('')}</div></div>
    <div class="blk" style="font-size:12px;line-height:1.9;color:#cfcfd6"><div style="color:#fff;font-weight:700;margin-bottom:4px">📢 如何通过推广赚佣金？</div>1️⃣ 点击【我的链接】，复制专属邀请地址；<br>2️⃣ 分享给好友，让他们注册并开始打码；<br>3️⃣ 当好友投注或充值，你将获得对应比例的佣金奖励；<br>4️⃣ 在【佣金报表】中随时查看收益明细；<br>5️⃣ 团队越大，收入越稳！<div style="margin-top:4px;color:#ff8a9a">💎 邀请越多，收益越高，马上行动吧！</div></div>
-   <div class="blk new"><div class="htabs">${['本日','本月','上月'].map((t,i)=>`<span class="${i===tab?'on':''}" data-ht="${i}">${t}</span>`).join('')}</div>
-   <div class="sg">${[['我的佣金',st.c],['团队人数','118'],['直属人数','12'],['新增人数',st.nw],['绑定手机',st.bd],['充值人数',st.rcn],['团队充值',st.rc],['团队提现',st.wd],['团队投注',st.bet],['团队输赢',st.win]].map(([t,v])=>`<div class="sc"><div class="t">${t}</div><div class="v">${v}</div></div>`).join('')}</div>
+   <div class="blk new"><div style="text-align:center"><div style="font-size:12px;color:#aaa">累计获得佣金</div><div style="font-size:26px;font-weight:700;color:#ff6b7a;margin-top:2px">${f2(MY_CUM)}</div></div>
+   <div class="hrow" style="display:flex;justify-content:space-between;text-align:center;font-size:12px;color:#aaa;margin-top:10px;border-top:1px solid #2c2c34;padding-top:10px"><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY('2026-11-29','2026-11-29'))}</strong>昨日佣金</div><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY('2026-11-01','2026-11-29'))}</strong>本月佣金</div><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY_PEND)}</strong>待发放</div></div>
+   <div style="font-size:11px;color:#777;margin-top:8px;text-align:center">佣金每天凌晨统一结算前一天的数据，今日产生的佣金明日可查</div></div>
+   <div class="blk new"><div class="htabs">${['今日','昨日','本月','上月'].map((t,i)=>`<span class="${i===tab?'on':''}" data-ht="${i}">${t}</span>`).join('')}</div>
+   <div class="sg">${[...(st.c==null?[]:[['我的佣金',st.c]]),['团队人数','12,480'],['直属人数','3,862'],['新增人数',st.nw],['绑定手机',st.bd],['充值人数',st.rcn],['团队充值',st.rc],['团队提现',st.wd],['团队投注',st.bet],['团队输赢',st.win]].map(([t,v])=>`<div class="sc"><div class="t">${t}</div><div class="v">${v}</div></div>`).join('')}</div>
    <div style="text-align:center;font-size:11px;color:#777;margin-top:10px">------- 如数据未刷新，请稍后查看 -------</div></div></div>`;
   if(PAGE==='team'){const dir=S.hdir??1;
    const list=dir?[['南征北战H2m8','100039969','6.20','70%',12,'1,200.00'],['生命的起步h8','100039970','0.00','70%',0,'0.00'],['快乐每一天a1','100039971','12.50','65%',31,'3,600.00']]:[['星辰大海x9','100040101','35.00','下2级',['南征北战H2m8']],['一路向北v3','100040102','120.50','下3级',['南征北战H2m8','小鱼']],['追风筝的人k7','100040188','8.20','下4级',['南征北战H2m8','小鱼','阿明']]];
@@ -736,23 +769,49 @@ function renderH5(){
    ${list.map(x=>dir?`<div class="hcard" data-hs="${x[1]}"><div class="hh"><b>${x[0]} <span style="color:#888;font-weight:400">ID ${x[1]}</span></b><button class="hset">设置</button></div><div class="hrow"><div><strong>${x[2]}</strong>TA的贡献</div><div><strong>${x[3]}</strong>分成比例</div><div><strong>${x[4]}</strong>团队人数</div><div><strong>${x[5]}</strong>团队充值</div></div></div>`:
      `<div class="hcard" data-hs="${x[1]}"><div class="hh"><b>${x[0]} <span style="color:#888;font-weight:400">ID ${x[1]}</span></b><span style="font-size:12px;color:#aaa">${x[3]}</span></div><div class="hrow"><div><strong>${x[2]}</strong>TA的贡献</div></div><div class="hchain new">上级线：我 › ${x[4].join(' › ')} › ${x[0]}</div></div>`).join('')}
    <div style="text-align:center;color:#777;font-size:12px">上拉加载更多</div></div>`;}
-  if(PAGE==='report'){const q0=S.rq||'本月';const [a,b]=RPT[q0];
-   inner=hd('佣金报表',1)+`<div class="ph-bd"><div class="blk new" style="padding:10px"><div style="display:flex;gap:8px;align-items:center;font-size:13px"><span style="color:#aaa">起</span><input type="date" class="hdate" value="${a}"><span style="color:#aaa">止</span><input type="date" class="hdate" value="${b}"><button class="hset" style="padding:6px 12px">查询</button></div>
-   <div class="qchips">${Object.keys(RPT).map(k=>`<span class="${k===q0?'on':''}" data-rq="${k}">${k}</span>`).join('')}</div><div style="font-size:11px;color:#777;margin-top:6px">最长可查 3 个月内的数据</div></div>
-   <div class="blk"><div class="hl2"><span>${a} ~ ${b} 合计佣金</span><b style="color:#ff6b7a">84.64</b></div></div>
-   ${[[b,'100039701','15,500.00','380.50','下3级','30.44'],[b,'100039602','8,600.00','61.00','下2级','12.20'],[b,'100039500','3,500.00','42.00','直属','42.00']].map(x=>`<div class="hcard" data-hc='${JSON.stringify(x)}'><div class="hh"><b>来源 ${x[1]} <span style="color:#888;font-weight:400">${x[4]}</span></b><span style="color:#aaa;font-size:12px">${x[0]}</span></div><div class="hrow"><div><strong>${x[2]}</strong>有效投注</div><div><strong>${x[3]}</strong>产生佣金</div><div><strong style="color:#ff6b7a">${x[5]}</strong>我获得</div></div></div>`).join('')||'<div style="text-align:center;color:#777;padding:30px 0">暂无数据</div>'}
+  if(PAGE==='report'){const q0=S.rq||'本月';const [a,b]=q0==='自定义'?[S.rs,S.re]:RPT[q0];
+   inner=hd('佣金报表',1)+`<div class="ph-bd"><div class="new" style="margin-bottom:12px;border-radius:10px">
+   <div class="rtabs">${[...Object.keys(RPT),'自定义'].map(k=>`<span class="${k===q0?'on':''}" data-rq="${k}">${k}</span>`).join('')}</div>
+   <div class="rrange" data-pick><span>📅 ${a===b?a:a+' 至 '+b}</span><span style="color:#ff8a9a">修改 ›</span></div>
+   <div style="font-size:11px;color:#777;margin-top:6px;padding:0 2px">佣金每天凌晨结算前一天的数据，今日佣金明日可查</div></div>
+   <div class="blk"><div class="hl2"><span>合计佣金</span><b style="color:#ff6b7a">${f2(MY(a,b))}</b></div><div class="hl2" style="border:0"><span class="s">共 ${MYREC.filter(x=>x.d>=a&&x.d<=b).length} 条佣金来源</span><span class="s">累计获得佣金 ${f2(MY_CUM)}</span></div></div>
+   ${MYREC.filter(x=>x.d>=a&&x.d<=b).map(x=>`<div class="hcard" data-hc="${MYREC.indexOf(x)}"><div class="hh"><b>来源 ${x.src} <span style="color:#888;font-weight:400">${x.lv}</span></b><span style="color:#aaa;font-size:12px">${x.d}</span></div><div class="hrow"><div><strong>${f2(x.bet)}</strong>有效投注</div><div><strong>${f2(x.total)}</strong>产生佣金</div><div><strong style="color:#ff6b7a">${f2(x.mine)}</strong>我获得</div></div></div>`).join('')||'<div style="text-align:center;color:#777;padding:30px 0">暂无数据</div>'}
    <div style="text-align:center;color:#777;font-size:12px">没有更多了</div></div>`}
   $('stage').innerHTML=`<div class="phoneWrap"><div class="phone">${inner}<div class="shmask" id="shm"></div><div class="sheet" id="sheet"></div><div class="htoast" id="ht"></div></div></div>`;
   document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{if(!e.dataset.h){ht('同现网');return}PAGE=e.dataset.h;go()});
   document.querySelectorAll('[data-ht]').forEach(e=>e.onclick=()=>{S.htab=+e.dataset.ht;go()});
   document.querySelectorAll('[data-hd]').forEach(e=>e.onclick=()=>{S.hdir=+e.dataset.hd;go()});
-  document.querySelectorAll('[data-rq]').forEach(e=>e.onclick=()=>{S.rq=e.dataset.rq;go()});
-  const subSheet=(id,t)=>{const v=[[['TA的贡献','6.20'],['分成比例','70%'],['TA产生总佣金','8.86'],['团队人数','12'],['新增人数','2'],['绑定手机','1'],['充值人数','3'],['团队充值','1,200.00'],['团队投注','8,600.00']],[['TA的贡献','96.40'],['分成比例','70%'],['TA产生总佣金','137.71'],['团队人数','12'],['新增人数','9'],['绑定手机','5'],['充值人数','8'],['团队充值','9,800.00'],['团队投注','86,300.00']],[['TA的贡献','120.30'],['分成比例','70%'],['TA产生总佣金','171.86'],['团队人数','10'],['新增人数','6'],['绑定手机','4'],['充值人数','7'],['团队充值','12,100.00'],['团队投注','103,500.00']]][t];
-    sheet(`<b>下级 ${id}</b><div class="htabs" style="margin-top:10px">${['本日','本月','上月'].map((x,i)=>`<span class="${i===t?'on':''}" data-st="${i}">${x}</span>`).join('')}</div><div class="sg">${v.map(([a,b])=>`<div class="sc"><div class="t">${a}</div><div class="v">${b}</div></div>`).join('')}</div>`);
+  document.querySelectorAll('[data-rq]').forEach(e=>e.onclick=()=>{if(e.dataset.rq==='自定义'){openPicker();return}S.rq=e.dataset.rq;go()});
+  document.querySelectorAll('[data-pick]').forEach(e=>e.onclick=openPicker);
+  const subSheet=(id,t)=>{const v=[[['分成比例','70%'],['团队人数','12'],['新增人数','1'],['绑定手机','0'],['充值人数','1'],['团队充值','300.00'],['团队投注','2,100.00']],[['TA的贡献','6.20'],['分成比例','70%'],['TA产生总佣金','8.86'],['团队人数','12'],['新增人数','2'],['绑定手机','1'],['充值人数','3'],['团队充值','1,200.00'],['团队投注','8,600.00']],[['TA的贡献','96.40'],['分成比例','70%'],['TA产生总佣金','137.71'],['团队人数','12'],['新增人数','9'],['绑定手机','5'],['充值人数','8'],['团队充值','9,800.00'],['团队投注','86,300.00']],[['TA的贡献','120.30'],['分成比例','70%'],['TA产生总佣金','171.86'],['团队人数','10'],['新增人数','6'],['绑定手机','4'],['充值人数','7'],['团队充值','12,100.00'],['团队投注','103,500.00']]][t];
+    sheet(`<b>下级 ${id}</b><div class="htabs" style="margin-top:10px">${['今日','昨日','本月','上月'].map((x,i)=>`<span class="${i===t?'on':''}" data-st="${i}">${x}</span>`).join('')}</div><div class="sg">${v.map(([a,b])=>`<div class="sc"><div class="t">${a}</div><div class="v">${b}</div></div>`).join('')}</div>`);
     document.querySelectorAll('[data-st]').forEach(s=>s.onclick=()=>subSheet(id,+s.dataset.st))};
   document.querySelectorAll('[data-hs]').forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains('hset')){sheet(`<b>下级分成</b><div class="hl2"><span>游戏佣金分成(%)</span><span>70</span></div><div class="hl2"><span class="s">可设置 30%–100%。该比例决定 TA 从其下级打码佣金中先拿走多少，剩余的才归你</span></div><button class="hset" style="width:100%;margin-top:12px;padding:8px">确认</button>`);return}subSheet(e.dataset.hs,0)});
-  document.querySelectorAll('[data-hc]').forEach(e=>e.onclick=()=>{const x=JSON.parse(e.dataset.hc);sheet(`<b>佣金来源 ${x[1]} · ${x[0]}</b>${[['开元棋牌','2,000.00','3.50%','70.00'],['PG','1,500.00','1.50%','22.50'],['彩票','12,000.00','2.40%','288.00']].map(r=>`<div class="hl2"><span>${r[0]}<br><span class="s">有效投注 ${r[1]} × ${r[2]}</span></span><span>${r[3]}</span></div>`).join('')}<div class="hl2"><span>产生总佣金</span><b>380.50</b></div><div class="hl2"><span>① 100039601（TA的直属上级）拿 60%</span><span>228.30</span></div><div class="hl2"><span>② 100039500 拿剩余 152.20 × 80%</span><span>121.76</span></div><div class="hl2"><span>③ 我（顶级代理）拿剩余全部</span><b style="color:#ff6b7a">30.44</b></div><div style="font-size:11px;color:#888;margin-top:8px"><span class="demo">示例按第一条数据展示。</span></div>`)});
+  document.querySelectorAll('[data-hc]').forEach(e=>e.onclick=()=>{const x=MYREC[+e.dataset.hc],c=x.c;const ups=c.dist;
+    sheet(`<b>佣金来源 ${x.src} · ${x.d}</b>${c.rows.map(r=>`<div class="hl2"><span>${r.p}<br><span class="s">有效投注 ${f2(r.b)} × ${(r.real*100).toFixed(2)}%</span></span><span>${f2(r.c)}</span></div>`).join('')}<div class="hl2"><span>产生总佣金</span><b>${f2(c.total)}</b></div>${ups.map((d,i)=>`<div class="hl2"><span>${'①②③④⑤'[i]} ${d.id===ME?'我（顶级代理）':d.id}${i===0?'（TA的直属上级）':''} ${d.isTop?'拿剩余全部':`拿 ${f2(d.base)} × ${d.share}%`}</span>${d.id===ME?`<b style="color:#ff6b7a">${f2(d.amt)}</b>`:`<span>${f2(d.amt)}</span>`}</div>`).join('')}`)});
   const sh=$('shm');sh.onclick=()=>{sh.classList.remove('on');$('sheet').classList.remove('on')};
+}
+
+function openPicker(){
+  const cur=S.rq==='自定义'?[S.rs,S.re]:RPT[S.rq||'本月'];const P={s:cur[0],e:cur[1],w:'s'};
+  const ITEM=36,YS=['2026'],MS=['09','10','11'];
+  const days=(y,m)=>new Date(+y,+m,0).getDate();
+  const draw=()=>{const [y,m,d]=P[P.w].split('-');const ds=[...Array(days(y,m))].map((_,i)=>String(i+1).padStart(2,'0'));
+    const col=(arr,v,k)=>`<div class="wcol" data-k="${k}">${'<div class="wi"></div>'.repeat(2)}${arr.map(x=>`<div class="wi ${x===v?'on':''}" data-v="${x}">${x}${k==='y'?'年':k==='m'?'月':'日'}</div>`).join('')}${'<div class="wi"></div>'.repeat(2)}</div>`;
+    sheet(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="color:#aaa" id="pkC">取消</span><b>选择时间</b><span style="color:#ff6b7a" id="pkOk">确定</span></div>
+     <div class="dsel"><div class="dbox ${P.w==='s'?'on':''}" data-w="s"><small>开始日期</small>${P.s}</div><span style="color:#777">至</span><div class="dbox ${P.w==='e'?'on':''}" data-w="e"><small>结束日期</small>${P.e}</div></div>
+     <div class="wheel"><div class="wmask"></div>${col(YS,y,'y')}${col(MS,m,'m')}${col(ds,d,'d')}</div>
+     <div class="htoast2" id="pkErr"></div>
+     <div style="font-size:11px;color:#888;text-align:center;margin-top:8px">最长可选 3 个月，结束日期最晚为昨日</div>`);
+    document.querySelectorAll('.wcol').forEach(c=>{const on=c.querySelector('.wi.on');if(on)c.scrollTop=on.offsetTop-c.querySelector('.wi').offsetTop-ITEM*2;
+      c.querySelectorAll('.wi[data-v]').forEach(it=>it.onclick=()=>{const parts=P[P.w].split('-');const idx={y:0,m:1,d:2}[c.dataset.k];parts[idx]=it.dataset.v;if(+parts[2]>days(parts[0],parts[1]))parts[2]=String(days(parts[0],parts[1])).padStart(2,'0');P[P.w]=parts.join('-');draw()})});
+    document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{P.w=b.dataset.w;draw()});
+    $('pkC').onclick=()=>{$('sheet').classList.remove('on');$('shm').classList.remove('on')};
+    $('pkOk').onclick=()=>{const err=P.s>P.e?'开始日期不能晚于结束日期':P.e>'2026-11-29'?'结束日期最晚为昨日（2026-11-29）':(new Date(P.e)-new Date(P.s))/864e5>92?'最长只能选择 3 个月':'';
+      if(err){$('pkErr').textContent=err;$('pkErr').style.display='block';return}
+      S.rq='自定义';S.rs=P.s;S.re=P.e;go()};
+  };
+  draw();
 }
 function sheet(h){$('sheet').innerHTML=h;$('sheet').classList.add('on');$('shm').classList.add('on')}
 function ht(t){const e=$('ht');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1200)}
@@ -772,7 +831,7 @@ function bindCommon(root=document){
   root.querySelectorAll('[data-srcgo]').forEach(e=>e.onclick=()=>{$('mTeam').classList.remove('on');S.srcQ='100039701';S.srcAgent='';PAGE='src';go()});
   root.querySelectorAll('[data-same]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();document.querySelectorAll('.drop.on').forEach(x=>x.classList.remove('on'));toast('现网功能，本期不改')});
   root.querySelectorAll('[data-pgo]').forEach(e=>e.onclick=()=>{PAGE=e.dataset.pgo;go()});
-  root.querySelectorAll('[data-srcday]').forEach(e=>e.onclick=()=>{S.srcQ='';S.srcAgent='100039429';PAGE='src';go()});
+  root.querySelectorAll('[data-srcday]').forEach(e=>e.onclick=()=>{S.srcQ='';S.srcAgent='100039429';S.srcDate=e.dataset.srcday;PAGE='src';go()});
   root.querySelectorAll('[data-drop]').forEach(d=>d.querySelector('button').onclick=ev=>{ev.stopPropagation();document.querySelectorAll('.drop.on').forEach(x=>x!==d&&x.classList.remove('on'));d.classList.toggle('on');document.querySelectorAll('td.zup').forEach(x=>{x.classList.remove('zup');x.style.zIndex=''});const td=d.closest('td');if(td&&d.classList.contains('on')){td.classList.add('zup');td.style.zIndex=10};const m=d.querySelector('.menu'),rc=d.getBoundingClientRect();m.style.top=rc.bottom+4+'px';m.style.left=Math.max(8,rc.right-m.offsetWidth)+'px'});
   document.querySelectorAll('#stage table').forEach(t=>{const th=t.querySelector('thead tr:first-child th:last-child');if(th&&th.textContent.trim().startsWith('操作'))t.classList.add('op')});
 }
@@ -830,7 +889,7 @@ const N={
  'm:daily':`<h4>每日数据</h4><ul>
   <li>改为<b>必须输入代理ID</b>查询，按天展示该代理团队的汇总，首行为合计。</li>
   <li>每天展示：新增团队人数、绑定手机人数、充值人数、首充人数、充值金额、提现金额、充提差、团队有效投注、团队输赢、团队产生总佣金、该代理获得佣金。</li>
-  <li>每天可跳转「佣金来源」，查看当天该代理的佣金都来自哪些会员。</li></ul>`,
+  <li>每天可跳转「佣金来源」，查看当天该代理的佣金都来自哪些会员。</li><li>当天的「团队产生总佣金」「该代理获得」显示「次日结算」，次日凌晨结算后才有数据。</li></ul>`,
  'm:src':`<h4>佣金来源（替换原佣金明细）</h4><ul>
   <li>原页面按棋牌/电子/捕鱼等游戏大类展示比例，与实际佣金方案（按<b>游戏平台</b>设置、按<b>投注档位</b>取返点比例）不一致，改为按「打码会员 + 日期」一条记录。</li>
   <li>列表：日期、佣金来源（打码会员）、代理线、当日有效投注、涉及平台、产生总佣金、参与分配层级、状态。</li>
@@ -846,14 +905,14 @@ const N={
  'a:dash':`<h4>首页 · 数据汇总</h4><ul>
   <li>数据范围为本代理整个团队（所有层级）。</li>
   <li>顶部卡片：团队人数、今日新增、今日充值、今日团队有效投注与输赢、我的佣金。</li>
-  <li>汇总表按<b>今日 / 近7天 / 近30天 / 累计</b>展示：新增团队人数、绑定手机人数、充值人数/首充人数、充值金额、提现金额、团队有效投注、团队输赢、优惠金额、消费金额、活跃人数、我的佣金。</li></ul>`,
+  <li>汇总表按<b>今日 / 近7天 / 近30天 / 累计</b>展示：新增团队人数、绑定手机人数、充值人数/首充人数、充值金额、提现金额、团队有效投注、团队输赢、优惠金额、消费金额、活跃人数、我的佣金。</li><li>顶部新增<b>累计获得佣金</b>卡片（含昨日佣金、待发放）；汇总表「我的佣金」今日显示「次日结算」，近7天、近30天统计到昨日。</li></ul>`,
  'a:team':`<h4>团队成员</h4><ul><li>与商户后台【顶级代理-团队成员】一致：可展开列表、加载更多、输入会员ID定位并显示代理线。</li><li>只能看到自己团队内的会员；看不到会员手机号、真实姓名等隐私信息。</li></ul>`,
  'a:recharge':`<h4>充值记录</h4><ul><li>展示团队内会员的充值订单：时间、会员ID、代理线、直属/非直属、充值方式、金额、是否首充、状态。</li><li>可按会员ID、<b>下级代理线</b>（只看某个下级代理整条线）、关系、状态、时间筛选；顶部显示当前条件合计；支持导出。</li></ul>`,
  'a:game':`<h4>游戏记录</h4><ul><li>展示团队内会员的注单：投注时间、会员ID、代理线、游戏平台、游戏名称、注单号、投注金额、有效投注、会员输赢。</li><li>可按会员ID、下级代理线、游戏平台、时间筛选；顶部显示合计；支持导出。</li></ul>`,
  'a:daily':`<h4>每日数据</h4><ul><li>内容与商户后台【每日数据】一致；数据范围可选整个团队、直属下级或指定某个下级代理。</li></ul>`,
  'a:src':`<h4>佣金来源</h4><ul><li>与商户后台【佣金来源】一致，默认只展示与本代理相关的记录；「计算明细」同样分平台计算和级差分配两步展示。</li></ul>`,
  'a:withdraw':`<h4>提现记录</h4><ul><li>展示团队内会员的提现申请：申请时间、会员ID、代理线、直属/非直属、提现方式、提现金额、手续费、实际到账、状态、完成时间。</li><li>可按会员ID、下级代理线、状态、时间筛选，顶部显示当前条件合计，可导出。</li><li>不展示收款账号、银行卡号等隐私信息。</li></ul>`,
- 'a:gamerep':`<h4>游戏报表</h4><ul><li>按游戏平台汇总团队的投注人数、投注金额、有效投注、会员输赢、产生佣金、我获得的佣金，首行合计。</li><li>数据范围可选整个团队、直属下级或指定下级代理；可跳转游戏记录查看明细。</li></ul>`,
+ 'a:gamerep':`<h4>游戏报表</h4><ul><li>按游戏平台汇总团队的投注人数、投注金额、有效投注、会员输赢，首行合计。<b>不展示佣金</b>：佣金按每个打码会员、每天、每个平台单独计算（档位按个人当日投注判断、按各自代理线分配），不能按平台合计额计算，佣金请在【佣金来源】中查看。</li><li>数据范围可选整个团队、直属下级或指定下级代理；可跳转游戏记录查看明细。</li></ul>`,
  'a:promo':`<h4>优惠记录</h4><ul><li>展示团队成员领取的优惠：活动彩金、VIP彩金、签到奖励、红包、任务奖励、返水等，含金额和需打码量。</li><li>用于代理核对团队实际盈亏（输赢 − 优惠）。可按会员ID、下级代理线、优惠类型、时间筛选并导出。</li></ul>`,
  'a:consume':`<h4>消费记录</h4><ul><li>展示团队成员在站内的消费：主播打赏、短剧购买、主播订单、VIP会员卡、聊天卡等，便于代理了解团队的消费贡献。</li><li>可按会员ID、下级代理线、消费类型、时间筛选并导出。</li></ul>`,
  'a:sec':`<h4>账号安全</h4><ul><li>代理可自行修改密码；展示最近登录时间与IP。</li><li>忘记密码需联系商户在会员列表中重置。</li></ul>`,
@@ -879,19 +938,23 @@ const N={
   <li>新增、编辑、删除后需点【更新缓存】生效（同现网）。</li></ul>`,
  'h:home':`<h4>推广赚钱首页</h4><ul>
   <li>横幅、跑马灯公告、功能入口、「如何通过推广赚佣金？」说明同现网。</li>
-  <li>数据区可切换本日 / 本月 / 上月，展示：我的佣金、团队人数、直属人数、新增人数、绑定手机、充值人数、团队充值、团队提现、团队投注、团队输赢。</li>
-  <li>数据每 10 分钟更新一次，底部提示「如数据未刷新，请稍后查看」。</li></ul>`,
- 'h:team':`<h4>成员管理</h4><ul><li>支持输入下级ID搜索，直属和非直属都能搜到。</li><li>直属卡片展示 TA的贡献、分成比例、团队人数、团队充值；可「设置」分成比例。</li><li>非直属卡片展示层级和<b>上级线</b>（我 › … › 该会员），方便代理知道这个人是哪条线带来的；</li><li>点卡片查看该下级的数据：TA的贡献、分成比例、TA产生总佣金、团队人数、新增、绑定手机、充值人数、团队充值、团队投注。</li></ul>`,
+  <li><b>新增累计佣金区</b>：展示累计获得佣金，下方为昨日佣金、本月佣金（截至昨日）、待发放（佣金报表入口沿用上方功能菜单，不重复放）。底部提示「佣金每天凌晨统一结算前一天的数据，今日产生的佣金明日可查」。</li>
+  <li>数据区可切换<b>今日 / 昨日 / 本月 / 上月</b>，展示：我的佣金、团队人数、直属人数、新增人数、绑定手机、充值人数、团队充值、团队提现、团队投注、团队输赢。</li>
+  <li>佣金次日结算，选「今日」时<b>不展示「我的佣金」</b>；其余数据（新增、充值、提现、投注等）今日可实时查看。</li>
+  <li>非佣金数据每 10 分钟更新一次，底部提示「如数据未刷新，请稍后查看」。</li></ul>`,
+ 'h:team':`<h4>成员管理</h4><ul><li>支持输入下级ID搜索，直属和非直属都能搜到。</li><li>直属卡片展示 TA的贡献、分成比例、团队人数、团队充值；可「设置」分成比例。</li><li>非直属卡片展示层级和<b>上级线</b>（我 › … › 该会员），方便代理知道这个人是哪条线带来的；</li><li>点卡片查看该下级的数据（今日 / 昨日 / 本月 / 上月，今日不展示 TA的贡献、TA产生总佣金）：TA的贡献、分成比例、TA产生总佣金、团队人数、新增、绑定手机、充值人数、团队充值、团队投注。</li></ul>`,
  'h:report':`<h4>佣金报表</h4><ul>
-  <li>顶部时间筛选：起止日期选择 + 快捷选项（昨日、本周、上周、本月、上月），默认本月；最长可查 3 个月内的数据。</li>
+  <li>顶部时间快捷标签：<b>昨日、近7天、本月、上月、自定义</b>，默认本月，单手可点；当前时间范围显示在下方，点「修改 ›」或「自定义」从底部弹出日期选择。</li>
+  <li>日期选择：上方切换「开始日期 / 结束日期」，下方年/月/日滚轮选择，点「确定」生效。最长可选 3 个月；结束日期最晚为昨日（今日佣金次日结算）；开始晚于结束、超过 3 个月时在弹窗内提示，不关闭弹窗。</li>
+  <li>近7天、本月均统计到昨日为止。</li>
   <li>展示所选时间的合计佣金，下面按每条佣金来源列出：来源会员、相对我的层级、日期、有效投注、产生佣金、我获得。</li>
-  <li>点开展示计算过程：各平台有效投注 × 返点比例 → 产生总佣金 → 从TA的直属上级起逐级分配 → 我获得的金额。</li>
+  <li>点开展示计算过程：各平台有效投注 × 返点比例 → 产生总佣金 → 从TA的直属上级起逐级分配 → 我获得的金额。i>
   </ul>`
 };
 const RULES=`<details id="rulesBox"><summary>返佣计算规则（含5级限制）</summary>
  <h4>一、什么时候产生佣金</h4><ul>
  <li>只有<b>下级</b>（代理或玩家）打码才产生佣金，佣金分给其上级。自己打码，自己不拿佣金。</li>
- <li>佣金按打码会员 + 日期 + 游戏平台汇总计算，每日结算。</li></ul>
+ <li>佣金按打码会员 + 日期 + 游戏平台汇总计算。<b>每天凌晨统一结算前一天的佣金</b>（处理约需半小时），今日产生的佣金次日才能查看；后台页面的「今日」佣金显示「次日结算」，客户端选「今日」时不展示佣金。</li></ul>
  <h4>二、总佣金怎么算</h4><ul>
  <li>总佣金 = 各游戏平台当日有效投注 × 该平台命中档位的返点比例 × 顶级代理调整比例，各平台相加。</li>
  <li>返点比例来自【代理费率配置】：按平台设置，可设多个投注档位，当日有效投注达到哪个档位就用哪个比例。</li>
@@ -925,9 +988,9 @@ const DEF={
  团队提现:'金额＝所选时间内团队成员提现已出款的金额合计（按申请金额，含手续费）；人数＝提现成功的去重人数。审核中、已拒绝不计入。',
  团队有效投注:'团队成员在所选时间内已结算注单的有效投注合计，按游戏平台返回的有效投注金额统计；未结算、撤单不计入。',
  团队输赢:'会员视角：团队成员所选时间内已结算注单的派彩金额−投注金额。正数为会员赢（平台亏），负数为会员输。',
- 代理佣金:'该代理作为获佣人，所选时间内的佣金：待发＝已计算未发放；已发＝已发放到账。发放失败的不计入。',
- 产生总佣金:'打码会员当日在各平台的有效投注 × 命中档位返点比例 × 顶级代理调整比例，各平台相加。见「返佣计算规则」。',
- 该代理获得:'产生总佣金按逐级分配规则分给当前代理的金额。',
+ 代理佣金:'该代理作为获佣人，所选时间内的佣金：待发＝已计算未发放；已发＝已发放到账。发放失败的不计入。佣金每天凌晨统一结算前一天的数据（约需半小时），今日产生的佣金次日才能查到，时间筛选含今天时佣金统计到昨日为止。',
+ 产生总佣金:'按每个打码会员单独计算：该会员当日在各平台的有效投注 × 命中档位返点比例 × 顶级代理调整比例，各平台相加。每日数据中的「团队产生总佣金」＝当天团队内每个会员产生总佣金之和，不是用团队投注合计去算。见「返佣计算规则」。',
+ 该代理获得:'每个会员的产生总佣金按逐级分配规则分给当前代理的金额；每日数据中为当天所有佣金来源记录里该代理实得之和，与【佣金来源】按该日期、该代理筛选的合计一致。',
  个人充值:'该会员本人在所选时间内充值成功的金额（线上入款到账＋人工存款），不含团队成员。',
  个人提现:'该会员本人在所选时间内提现已出款的金额，不含团队成员。',
  分成比例:'直属上级在前台为该代理设置的游戏佣金分成比例（30%–100%）。顶级代理拿剩余全部，显示为100%。',
@@ -939,7 +1002,7 @@ const DEF={
  消费金额:'团队成员在统计区间内支付成功的主播打赏、短剧购买、主播订单、VIP会员卡、聊天卡金额合计。',
  提现手续费:'按会员提现时的手续费规则计算，实际到账＝提现金额−手续费（同现网）。',
  投注人数:'所选时间内在该平台有已结算注单的团队成员去重人数。',
- 我的佣金H5:'我作为获佣人，在本日/本月/上月获得的佣金（待发放＋已发放）。',
+ 我的佣金H5:'我作为获佣人，在所选时间段获得的佣金（待发放＋已发放）。佣金每天凌晨结算前一天的数据，今日不展示该项；本月统计到昨日为止。',
  团队人数H5:'我所有层级下级的人数，取当前实时数据，不随本日/本月/上月切换。直属人数同理。',
  新增人数H5:'所选时间段内注册的团队成员人数。',
  绑定手机H5:'所选时间段内首次绑定手机的团队成员人数。',
@@ -948,9 +1011,10 @@ const DEF={
  团队提现H5:'所选时间段内团队成员提现已出款的金额合计。',
  团队投注H5:'所选时间段内团队成员已结算注单的有效投注合计。',
  团队输赢H5:'所选时间段内团队成员的派彩−投注，正数为团队赢，负数为团队输。',
- TA的贡献:'所选时间段内，该下级及其团队打码产生的佣金中，分给我的金额。',
+ TA的贡献:'所选时间段内，该下级及其团队打码产生的佣金中，分给我的金额。今日不展示该项。',
  TA产生总佣金:'所选时间段内，该下级及其团队打码产生的总佣金（分配前）。',
- 时间段:'本日＝今天0点至今；本月＝本月1日至今；上月＝上个自然月。',
+ 时间段:'今日＝今天0点至今；昨日＝昨天整天；本月＝本月1日至今；上月＝上个自然月。佣金类数据统计到昨日为止（今日佣金次日结算）。',
+ 累计佣金:'历史至今我作为获佣人的全部佣金（待发放＋已发放），每天凌晨结算后更新。累计佣金＝佣金报表中全部佣金来源「我获得」之和；昨日佣金、本月佣金分别等于佣金报表选「昨日」「本月」时的合计佣金；待发放为其中状态为待发放的部分。',
  会员金流:'同现网：充值（含人工存款，划转单独标注）、提现（已出款）、客损＝充值−提现、打赏 / 消费金额。',
  直属上级:'该会员的上一级代理。',
  顶级代理:'代理线最上面的会员，即没有上级的会员。',
@@ -962,14 +1026,14 @@ const PDEF={
  'm:members':['直属上级','顶级代理','层级','会员金流'],
  'm:daily':['新增团队人数','绑定手机人数','团队充值','团队提现','充提差','团队有效投注','团队输赢','产生总佣金','该代理获得'],
  'm:src':['产生总佣金','该代理获得','分成比例'],
- 'a:dash':['团队人数','新增团队人数','绑定手机人数','团队充值','团队提现','团队有效投注','团队输赢','优惠金额','消费金额','活跃人数','代理佣金'],
+ 'a:dash':['累计佣金','团队人数','新增团队人数','绑定手机人数','团队充值','团队提现','团队有效投注','团队输赢','优惠金额','消费金额','活跃人数','代理佣金'],
  'a:team':['团队人数','新增团队人数','绑定手机人数','团队充值','团队有效投注','团队输赢','代理佣金','个人充值','个人提现','分成比例','层级'],
  'a:daily':['新增团队人数','绑定手机人数','团队充值','团队提现','充提差','团队有效投注','团队输赢','产生总佣金','该代理获得'],
- 'a:gamerep':['投注人数','团队有效投注','团队输赢','产生总佣金','该代理获得'],
+ 'a:gamerep':['投注人数','团队有效投注','团队输赢'],
  'a:recharge':['团队充值'],'a:withdraw':['团队提现','提现手续费'],'a:game':['团队有效投注','团队输赢'],'a:promo':['优惠金额'],'a:consume':['消费金额'],
  'a:src':['产生总佣金','该代理获得','分成比例'],
  'p:channel':['商户编码'],
- 'h:home':['时间段','我的佣金H5','团队人数H5','新增人数H5','绑定手机H5','充值人数H5','团队充值H5','团队提现H5','团队投注H5','团队输赢H5'],
+ 'h:home':['时间段','累计佣金','我的佣金H5','团队人数H5','新增人数H5','绑定手机H5','充值人数H5','团队充值H5','团队提现H5','团队投注H5','团队输赢H5'],
  'h:team':['时间段','TA的贡献','分成比例','团队人数H5','团队充值H5','TA产生总佣金','新增人数H5','绑定手机H5','充值人数H5','团队投注H5'],
  'h:report':['产生总佣金','我的佣金H5']
 };
@@ -995,6 +1059,7 @@ function renderNotes(){
   <tr><td>10. 给代理一个看自己团队的后台</td><td>返佣后台改名代理后台：数据汇总、每日数据、游戏报表、团队成员、充值/提现/游戏/优惠/消费记录、佣金来源</td></tr>
   <tr><td>11. 代理后台只给顶级代理</td><td>只有顶级代理可开通；账号商户内唯一、不同商户可重复</td></tr>
   <tr><td>12. 代理后台登录安全与风险隔离</td><td>登录需商户编码 + 账号 + 密码；账号支持IP白名单；后台地址展示CNAME风控提示；总后台新增商户时自动生成商户编码，并可配置代理后台域名</td></tr>
+  <tr><td>13. 佣金次日结算，并能看累计佣金</td><td>佣金每天凌晨结算前一天的数据，后台「今日」佣金显示「次日结算」，客户端选「今日」时不展示佣金；客户端推广赚钱新增累计佣金区（累计、昨日、本月、待发放），代理后台首页新增累计获得佣金</td></tr>
   </tbody></table></details>
   `;
 }
