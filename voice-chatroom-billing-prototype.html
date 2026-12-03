@@ -352,7 +352,7 @@ function pgRooms(){
     <label>类型 ${sel('type',['全部','普通聊天室','游戏聊天室','语音聊天室','体育聊天室','跟单聊天室'],f.type)}</label>
     <label>是否收费 ${sel('paid',['全部','收费聊天室','免费聊天室'],f.paid)}</label>
     <label>状态 ${sel('stat',['全部','开启','关闭'],f.stat)}</label>
-    <div class="ops right"><button class="btn p" data-a="rerender">查询</button><button class="btn p" data-a="roomAdd">新增</button><button class="btn p" data-a="roomSet">设置</button></div>
+    <div class="ops right"><button class="btn p" data-a="rerender">查询</button><button class="btn p" data-a="roomAdd">新增</button><button class="btn p" data-a="adminSet">管理员设置</button><button class="btn p" data-a="voiceSet">付费语音设置</button></div>
   </div></div>
   <div class="card tw"><table><thead><tr><th>群ID</th><th>群名称</th><th>群头像</th><th>房主ID</th><th>栏目</th><th>类型</th><th>是否收费聊天室</th><th class="n">虚拟在线人数</th><th>状态</th><th>操作</th></tr></thead><tbody>
   ${rows.map(r=>`<tr><td>${r.id}</td><td>${r.name}</td><td><span class="av" style="background:${r.c}">${r.name[0]}</span></td><td>${r.owner}</td><td>${r.col}</td><td>${r.type}</td>
@@ -366,12 +366,14 @@ const TIP_REF='用户付费后，若在该时长内房主关闭收费或聊天�
 const TIP_MAX='房主在客户端设置的语音收费金额不能超过该值。修改后对之后新开启的收费生效，正在进行的收费不受影响。';
 function modalHtml(){
   const m=S.ui.modal;if(!m)return '';
-  if(m.kind==='set') return `<div class="mask"><div class="modal"><div class="mh">设置<span data-a="mX">✕</span></div><div class="mb">
+  if(m.kind==='admin') return `<div class="mask"><div class="modal"><div class="mh">管理员设置<span data-a="mX">✕</span></div><div class="mb">
     <div class="fr"><span>管理员ID</span><textarea class="inp" data-m="admins">${m.d.admins}</textarea></div>
+    </div><div class="mf"><button class="btn" data-a="mX">关闭</button><button class="btn p" data-a="adminSave">保存</button></div></div></div>`;
+  if(m.kind==='voice') return `<div class="mask"><div class="modal"><div class="mh">付费语音设置<span data-a="mX">✕</span></div><div class="mb">
     <div class="fr"><span class="req">触发语音退费时长${q(TIP_REF)}</span><div class="unit"><input class="inp" data-m="refundMin" value="${m.d.refundMin}" style="width:120px"> 分钟</div></div>
     <div class="fr"><span class="req">语音收费金额上限${q(TIP_MAX)}</span><div class="unit"><input class="inp" data-m="maxAmt" value="${m.d.maxAmt}" style="width:120px"> 元</div></div>
     ${m.err?`<div class="fr"><span></span><span class="err">${m.err}</span></div>`:''}
-    </div><div class="mf"><button class="btn" data-a="mX">关闭</button><button class="btn p" data-a="setSave">保存</button></div></div></div>`;
+    </div><div class="mf"><button class="btn" data-a="mX">关闭</button><button class="btn p" data-a="voiceSave">保存</button></div></div></div>`;
   if(m.kind==='closeRoom'){const r=S.rooms.find(x=>x.id===m.id);
     return `<div class="mask"><div class="modal" style="width:min(420px,100%)"><div class="mh">关闭聊天室<span data-a="mX">✕</span></div><div class="mb">确认关闭「${r.name}」？关闭后用户无法进入该聊天室。${r.type==='语音聊天室'&&r.paid==='收费'?'<br><br>若该聊天室正在收费，将自动结束本场收费，并按「触发语音退费时长」为已付费用户自动退款。':''}</div><div class="mf"><button class="btn" data-a="mX">取消</button><button class="btn d" data-a="closeRoomOk">确认关闭</button></div></div></div>`}
   const d=m.d;
@@ -468,10 +470,10 @@ const seats=()=>`<div class="seats"><div class="seat h"><i>小鹿</i>房主</div
 const roomTop=r=>`<div class="tb"><span class="bk">‹</span><div class="t"><b>${r.name}</b><small>${r.online}人在线</small></div><span class="ico">榜</span><span class="ico">我</span></div>`;
 const msgs=`<div class="msgs"><p>欢迎来到语音房～</p><p>用户1902：主播晚上好</p></div><div class="chips"><span>聊天</span><span>投注</span></div>`;
 function hostPhone(){
-  const r=room(),hs=hState(),u=S.ui,cnt=S.payers.filter(p=>p.session===S.ch.session&&!p.refunded&&S.ch.on).length;
+  const r=room(),hs=hState(),u=S.ui;
   let bn='';
-  if(hs==='pending') bn=`<div class="bn gold">即将开启收费 <b data-k="cd"></b><span class="sp"></span>已付费 ${cnt} 人</div>`;
-  if(hs==='active') bn=`<div class="bn gold">已开启收费 <b data-k="el"></b><span class="sp"></span>已付费 ${cnt} 人</div>`;
+  if(hs==='pending') bn=`<div class="bn gold">即将开启收费 <b data-k="cd"></b></div>`;
+  if(hs==='active') bn=`<div class="bn gold">已开启收费 <b data-k="el"></b></div>`;
   const canCharge=r.type==='语音聊天室'&&r.paid==='收费';
   const tiles=['图片','晒单','红包','体育报表','连麦'].map(x=>`<div><i>${x.slice(0,2)}</i>${x}</div>`).join('')+(canCharge?`<div class="hot" data-a="openCharge"><i>收费</i>收费</div>`:'');
   return `<div class="phone" id="ph-h"><div class="scr vroom"><div class="body">${roomTop(r)}${bn}${seats()}${msgs}
@@ -507,6 +509,7 @@ function hostSheet(){
     <div class="row ${lock?'dis':''}"><span>开始收费时间</span><span class="v" data-a="${lock?'':'openStart'}">${lock?tLabel(S.ch.startAt):startLabel(d)} ›</span></div>
     <div class="row ${lock?'dis':''}"><span>免费试听时长</span><span class="v" data-a="${lock?'':'openTrial'}">${trialLabel(lock?S.ch.trial:(+d.th)*3600+(+d.tm)*60+(+d.ts))} ›</span></div>
     <div class="row ${lock?'dis':''}"><span>收费金额</span><span>¥ <input data-d="amt" value="${d.amt}" ${lock?'disabled':''} inputmode="decimal" placeholder="0.00"></span></div>
+    ${lock?`<div class="row"><span>本场已付费</span><span>${S.payers.filter(p=>p.session===S.ch.session&&!p.refunded).length} 人</span></div>`:''}
     <div class="hint">金额上限 ¥${m2(S.cfg.maxAmt)}，付费语音时长低于${S.cfg.refundMin}分钟将自动退款</div>
     ${lock?'<div class="hint" style="color:#fbbf24;opacity:1">收费进行中，不可修改时间、试听时长和金额</div>':''}
     ${d.err?`<div class="hint e">${d.err}</div>`:''}
@@ -585,12 +588,12 @@ const NOTES={
 'admin-rooms':`<h3>总后台 · 聊天室列表</h3>
 <h4>变更点</h4><ul><li>新增/修改聊天室：类型为「语音聊天室」时，增加必填项「是否收费聊天室」（免费聊天室 / 收费聊天室），默认免费；其他类型不展示该项。</li>
 <li>列表增加「是否收费聊天室」列和筛选项，非语音聊天室显示「-」。</li>
-<li>「设置」弹窗增加两项全局配置：触发语音退费时长（分钟）、语音收费金额上限（元）。</li></ul>
+<li>原「设置」按钮拆分为两个：【管理员设置】只配置管理员ID，功能不变；【付费语音设置】配置触发语音退费时长（分钟）和语音收费金额上限（元），两项必填。</li></ul>
 <h4>规则</h4><ul><li>只有「收费聊天室」的房主在客户端能看到【收费】入口；免费聊天室不能开启收费。</li>
 <li>退费：按每个用户各自的付费时间计算。用户付费后不满「触发语音退费时长」时，房主关闭收费或后台关闭聊天室，该用户付费全额自动退回余额；已满该时长的不退。填 0 表示不触发退费。</li>
 <li>后台关闭正在收费的语音聊天室，或把它改为免费聊天室：本场收费自动结束，并按退费规则处理已付费用户。</li>
 <li>收费还没到开始时间就被关闭的，所有已付费用户全额退款，不受退费时长限制。</li><li>退费时长修改后立即生效：是否在退费时长内，按关闭收费那一刻的配置判断。</li><li>金额上限修改后，对之后新开启的收费生效，进行中的收费不受影响。</li></ul>
-<h4>演示</h4><ul><li>关闭「小鹿的语音房」的状态开关，再到【客户端 · 语音聊天室】查看关闭和自动退款效果。</li><li>修改「设置」中的退费时长或金额上限，客户端提示文案和金额校验同步变化。</li></ul>`,
+<h4>演示</h4><ul><li>关闭「小鹿的语音房」的状态开关，再到【客户端 · 语音聊天室】查看关闭和自动退款效果。</li><li>修改【付费语音设置】中的退费时长或金额上限，客户端提示文案和金额校验同步变化。</li></ul>`,
 'admin-tips':`<h3>总后台 · 打赏记录</h3>
 <ul><li>列表增加「类型」列，筛选项增加「类型」：打赏主播 / 付费语音 / 付费语音退款。</li>
 <li>付费语音：用户每付费一次生成一条记录，打赏金额 = 付费金额。</li><li>分成方式：付费语音按打赏分成比例计算主播分成、家族长分成和平台利润，与打赏主播的分成规则完全一致，不单独配置（原型示例比例：主播 60%、家族长 10%、平台 30%）。</li>
@@ -620,7 +623,7 @@ const NOTES={
 'client-room':`<h3>客户端 · 语音聊天室</h3>
 <h4>房主</h4><ul><li>收费聊天室的房主在底部「+」面板中新增【收费】入口；免费聊天室不展示。</li>
 <li>收费设置：收费开关、开始收费时间、免费试听时长、收费金额（必填，大于 0，最多两位小数，不超过后台金额上限）。</li><li>开始收费时间：默认立即开始；也可选择日期（周历，可前后翻周，今天之前不可选）和时、分、秒，必须晚于当前时间。选择面板左上角有「立即开始」，点击直接切回立即开始。</li><li>免费试听时长：按小时、分钟、秒滚动选择，全部为 0 表示不提供试听。</li>
-<li>开启后：未到开始时间，顶部显示「即将开启收费」倒计时；到点后显示「已开启收费」及已进行时长、已付费人数。</li>
+<li>开启后：未到开始时间，顶部显示「即将开启收费」倒计时；到点后显示「已开启收费」及已进行时长。</li><li>收费开启后，房主打开收费设置弹窗可看到本场已付费人数（已退款的不计入），有新用户付费时实时更新。</li>
 <li>收费进行中不能修改时间、试听时长和金额；房主可随时关闭收费，关闭前二次确认。关闭后本场收费结束，再次开启算新一场，用户需重新付费。</li></ul>
 <h4>用户</h4><ul><li>未开启收费：免费收听，无状态标识。</li>
 <li>即将开启收费：顶部倒计时 + 立即付费，可提前付费；状态「待付费」。</li>
@@ -706,12 +709,14 @@ const A={
   closeRoomOk:()=>{const r=S.rooms.find(x=>x.id===S.ui.modal.id);let n=0;if(r.id===S.rid&&S.ch.on){n=closeCharge('admin');S.pending=null}r.on=false;S.ui.modal=null;toast(`「${r.name}」已关闭${n?`，收费已结束，${n}位用户自动退款`:''}`)},
   roomAdd:()=>{S.ui.modal={kind:'add',d:{name:'',col:'语音交友',type:'语音聊天室',paid:'免费',online:'0'}}},
   roomEdit:e=>{const r=S.rooms.find(x=>x.id===e.dataset.id);S.ui.modal={kind:'edit',id:r.id,d:{name:r.name,col:r.col,type:r.type,paid:r.paid||'免费',online:String(r.online)}}},
-  roomSet:()=>{S.ui.modal={kind:'set',d:{admins:S.cfg.admins,refundMin:String(S.cfg.refundMin),maxAmt:String(S.cfg.maxAmt)}}},
+  adminSet:()=>{S.ui.modal={kind:'admin',d:{admins:S.cfg.admins}}},
+  adminSave:()=>{S.cfg.admins=S.ui.modal.d.admins;S.ui.modal=null;toast('管理员设置已保存')},
+  voiceSet:()=>{S.ui.modal={kind:'voice',d:{refundMin:String(S.cfg.refundMin),maxAmt:String(S.cfg.maxAmt)}}},
   mX:()=>{S.ui.modal=null},
-  setSave:()=>{const m=S.ui.modal,d=m.d;
+  voiceSave:()=>{const m=S.ui.modal,d=m.d;
     if(!/^\d+$/.test(d.refundMin.trim())){m.err='触发语音退费时长请输入 0 或正整数';return}
     if(!/^\d+(\.\d{1,2})?$/.test(d.maxAmt.trim())||+d.maxAmt<=0){m.err='语音收费金额上限请输入大于 0 的金额，最多两位小数';return}
-    S.cfg={admins:d.admins,refundMin:+d.refundMin,maxAmt:+d.maxAmt};S.ui.modal=null;toast('设置已保存')},
+    S.cfg.refundMin=+d.refundMin;S.cfg.maxAmt=+d.maxAmt;S.ui.modal=null;toast('付费语音设置已保存')},
   roomSave:()=>{const m=S.ui.modal,d=m.d;if(!d.name.trim()){m.err='请输入群名称';return}
     const paid=d.type==='语音聊天室'?d.paid:'';
     if(m.kind==='add'){S.rooms.push({id:String(86520100+S.rooms.length),name:d.name.trim(),owner:'100040111',col:d.col,type:d.type,paid,on:true,online:+d.online||0,c:'#db2777'})}
