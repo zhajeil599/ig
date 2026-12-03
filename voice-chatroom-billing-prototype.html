@@ -282,8 +282,11 @@ function closeCharge(by){
     if(before||S.now-p.at<win){refund(p);n++;if(p.uid===S.me.id)mine=p.amt}
   });
   const wasMe=S.payers.some(p=>p.session===S.ch.session&&p.uid===S.me.id);
+  const ps=S.payers.filter(p=>p.session===S.ch.session),rf=ps.filter(p=>p.refunded),sh=a=>r2(a*S.split.a),sum=(l,f)=>r2(l.reduce((x,p)=>x+f(p),0));
+  const summary={dur:before?0:S.now-S.ch.startAt,before,payN:ps.length,payAmt:sum(ps,p=>p.amt),refN:rf.length,refAmt:sum(rf,p=>p.amt),refShare:sum(rf,p=>sh(p.amt)),net:r2(sum(ps,p=>sh(p.amt))-sum(rf,p=>sh(p.amt)))};
   S.ch.on=false;S.ui.sheet=null;S.ui.dlg=null;S.ui.pay=false;
-  S.pending=[['h',`${by==='host'?'已关闭收费':'聊天室已被后台关闭，收费自动结束'}，${n}位用户自动退款`],
+  if(by==='host'){S.ui.sum=summary;S.ui.dlg='summary'}
+  S.pending=[...(by==='host'?[]:[['h',`聊天室已被后台关闭，收费自动结束，${n}位用户自动退款`]]),
     ...(mine?[['u',`收费已关闭，付费 ¥${m2(mine)} 已自动退回余额`]]:by==='host'?[['u',wasMe?'房主已关闭收费，本场付费语音已结束':'房主已关闭收费，现可免费收听']]:[])];
   return n;
 }
@@ -479,7 +482,7 @@ function hostPhone(){
   return `<div class="phone" id="ph-h"><div class="scr vroom"><div class="body">${roomTop(r)}${bn}${seats()}${msgs}
     <div class="bar"><span class="plus" data-a="more">${u.more?'−':'+'}</span><span class="in">来说点什么~</span></div>
     ${u.more?`<div class="more">${tiles}</div>`:''}</div>
-    ${hostSheet()}${u.dlg==='close'?`<div class="dlg"><div><b>确认关闭收费？</b><p>${closeTip()}</p><div class="ops"><button class="btn" data-a="dlgX">取消</button><button class="btn p" data-a="doClose">立即关闭</button></div></div></div>`:''}
+    ${hostSheet()}${u.dlg==='summary'?sumDlg():''}${u.dlg==='close'?`<div class="dlg"><div><b>确认关闭收费？</b><p>${closeTip()}</p><div class="ops"><button class="btn" data-a="dlgX">取消</button><button class="btn p" data-a="doClose">立即关闭</button></div></div></div>`:''}
     ${hs==='closed'?'<div class="closed"><b>聊天室已关闭</b><small>该聊天室已被后台关闭</small></div>':''}
   </div></div>`;
 }
@@ -487,6 +490,13 @@ const DAY=86400000;
 function dayStart(t){const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()}
 function weekStart(t){const d=dayStart(t);return d-((new Date(d).getDay()+6)%7)*DAY}
 function tLabel(t){const x=new Date(t);return dayStart(t)===dayStart(S.now)?hm(t):`${pad(x.getMonth()+1)}-${pad(x.getDate())} ${hm(t)}`}
+function sumDlg(){const x=S.ui.sum,showRef=S.cfg.refundMin>0||x.refN>0;
+  const row=(k,v,c)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span style="color:#666">${k}</span><b class="${c||''}">${v}</b></div>`;
+  return `<div class="dlg"><div style="text-align:left"><b style="display:block;text-align:center;margin-bottom:10px">本场收费已结束</b>
+    ${row('收费时长',x.before?'未开始':hms(x.dur))}${row('付费人数',x.payN+' 人')}${row('付费总额','¥'+m2(x.payAmt))}
+    ${showRef?row('退款人数',x.refN+' 人')+row('退款金额','¥'+m2(x.refAmt))+row('扣回分成','-¥'+m2(x.refShare),'neg'):''}
+    <div style="border-top:1px solid #eee;margin-top:6px;padding-top:6px">${row('本场分成收入','¥'+m2(x.net),'pos')}</div>
+    <div class="ops" style="justify-content:center;margin-top:12px"><button class="btn p" data-a="dlgX" style="width:100%">知道了</button></div></div></div>`}
 function closeTip(){if(S.now<S.ch.startAt)return '收费尚未开始，关闭后已付费用户将全额退款。';
   return S.cfg.refundMin>0?`付费语音时长低于${S.cfg.refundMin}分钟的用户将自动退款。关闭后本场收费结束，再次开启需用户重新付费。`:'关闭后本场收费结束，已付费用户不退款，再次开启需用户重新付费。'}
 function startLabel(d){return d.mode==='now'?'立即开始':tLabel(d.at)}
@@ -625,7 +635,7 @@ const NOTES={
 'client-room':`<h3>客户端 · 语音聊天室</h3>
 <h4>房主</h4><ul><li>收费聊天室的房主在底部「+」面板中新增【收费】入口；免费聊天室不展示。</li>
 <li>收费设置：收费开关、开始收费时间、免费试听时长、收费金额（必填，大于 0，最多两位小数，不超过后台金额上限）。</li><li>开始收费时间：默认立即开始；也可选择日期（周历，可前后翻周，今天之前不可选）和时、分、秒，必须晚于当前时间。选择面板左上角有「立即开始」，点击直接切回立即开始。</li><li>免费试听时长：按小时、分钟、秒滚动选择，全部为 0 表示不提供试听。</li>
-<li>开启后：未到开始时间，顶部显示「即将开启收费」倒计时；到点后显示「已开启收费」及已进行时长。</li><li>收费开启后，房主打开收费设置弹窗可看到本场已付费人数（已退款的不计入），有新用户付费时实时更新。</li>
+<li>开启后：未到开始时间，顶部显示「即将开启收费」倒计时；到点后显示「已开启收费」及已进行时长。</li><li>房主关闭收费后弹出「本场收费已结束」小结：收费时长、付费人数、付费总额、退款人数、退款金额、扣回分成，以及本场分成收入（付费分成减去退款扣回的分成）。退费时长配置为 0 且本场没有退款时，不展示退款相关三项；收费未开始就关闭的，收费时长显示「未开始」。后台关闭聊天室导致收费结束时不弹小结，主播可在主播中心资金明细查看。</li><li>收费开启后，房主打开收费设置弹窗可看到本场已付费人数（已退款的不计入），有新用户付费时实时更新。</li>
 <li>收费进行中不能修改时间、试听时长和金额；房主可随时关闭收费，关闭前二次确认。关闭后本场收费结束，再次开启算新一场，用户需重新付费。如需调整收费金额，需先关闭收费，再按新金额重新开启。</li></ul>
 <h4>用户</h4><ul><li>未开启收费：免费收听，无状态标识。</li>
 <li>即将开启收费：顶部倒计时 + 立即付费，可提前付费；状态「待付费」。</li>
