@@ -479,7 +479,7 @@ function hostPhone(){
   return `<div class="phone" id="ph-h"><div class="scr vroom"><div class="body">${roomTop(r)}${bn}${seats()}${msgs}
     <div class="bar"><span class="plus" data-a="more">${u.more?'−':'+'}</span><span class="in">来说点什么~</span></div>
     ${u.more?`<div class="more">${tiles}</div>`:''}</div>
-    ${hostSheet()}${u.dlg==='close'?`<div class="dlg"><div><b>确认关闭收费？</b><p>付费语音时长低于${S.cfg.refundMin}分钟将自动退款。关闭后本场收费结束，再次开启需用户重新付费。</p><div class="ops"><button class="btn" data-a="dlgX">取消</button><button class="btn p" data-a="doClose">立即关闭</button></div></div></div>`:''}
+    ${hostSheet()}${u.dlg==='close'?`<div class="dlg"><div><b>确认关闭收费？</b><p>${closeTip()}</p><div class="ops"><button class="btn" data-a="dlgX">取消</button><button class="btn p" data-a="doClose">立即关闭</button></div></div></div>`:''}
     ${hs==='closed'?'<div class="closed"><b>聊天室已关闭</b><small>该聊天室已被后台关闭</small></div>':''}
   </div></div>`;
 }
@@ -487,6 +487,8 @@ const DAY=86400000;
 function dayStart(t){const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()}
 function weekStart(t){const d=dayStart(t);return d-((new Date(d).getDay()+6)%7)*DAY}
 function tLabel(t){const x=new Date(t);return dayStart(t)===dayStart(S.now)?hm(t):`${pad(x.getMonth()+1)}-${pad(x.getDate())} ${hm(t)}`}
+function closeTip(){if(S.now<S.ch.startAt)return '收费尚未开始，关闭后已付费用户将全额退款。';
+  return S.cfg.refundMin>0?`付费语音时长低于${S.cfg.refundMin}分钟的用户将自动退款。关闭后本场收费结束，再次开启需用户重新付费。`:'关闭后本场收费结束，已付费用户不退款，再次开启需用户重新付费。'}
 function startLabel(d){return d.mode==='now'?'立即开始':tLabel(d.at)}
 function trialLabel(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return h?`${h}小时${pad(m)}分${pad(x)}秒`:`${pad(m)}分${pad(x)}秒`}
 const wtxt=(i,on,u,p)=>(p?pad(i):i)+(on&&u?u:'');
@@ -510,7 +512,7 @@ function hostSheet(){
     <div class="row ${lock?'dis':''}"><span>免费试听时长</span><span class="v" data-a="${lock?'':'openTrial'}">${trialLabel(lock?S.ch.trial:(+d.th)*3600+(+d.tm)*60+(+d.ts))} ›</span></div>
     <div class="row ${lock?'dis':''}"><span>收费金额</span><span>¥ <input data-d="amt" value="${d.amt}" ${lock?'disabled':''} inputmode="decimal" placeholder="0.00"></span></div>
     ${lock?`<div class="row"><span>本场已付费</span><span>${S.payers.filter(p=>p.session===S.ch.session&&!p.refunded).length} 人</span></div>`:''}
-    <div class="hint">金额上限 ¥${m2(S.cfg.maxAmt)}，付费语音时长低于${S.cfg.refundMin}分钟将自动退款</div>
+    <div class="hint">金额上限 ¥${m2(S.cfg.maxAmt)}${S.cfg.refundMin>0?`，付费语音时长低于${S.cfg.refundMin}分钟将自动退款`:'，关闭收费后已付费用户不退款'}</div>
     ${lock?'<div class="hint" style="color:#fbbf24;opacity:1">收费进行中，不可修改时间、试听时长和金额</div>':''}
     ${d.err?`<div class="hint e">${d.err}</div>`:''}
     <button class="ok" data-a="hok">确认</button></div>`;
@@ -524,11 +526,11 @@ function userPhone(){
   const tag=us==='paid'?'<span class="ustat y">已付费</span>':['pend','trial','wall'].includes(us)?'<span class="ustat w">待付费</span>':'';
   return `<div class="phone" id="ph-u"><div class="scr vroom ${us==='wall'?'blur':''}"><div class="body">${roomTop(r)}${bn}${tag}${seats()}${msgs}
     <div class="bar"><span class="plus">+</span><span class="in">来说点什么~</span></div></div>
-    ${us==='wall'?`<div class="wall"><h4>该聊天室需要付费收听</h4><div class="amt">¥${m2(S.ch.amt)}</div><button class="bigbtn" data-a="uPay">立即付费</button><small>付费语音时长低于${S.cfg.refundMin}分钟将自动退款</small></div>`:''}
+    ${us==='wall'?`<div class="wall"><h4>该聊天室需要付费收听</h4><div class="amt">¥${m2(S.ch.amt)}</div><button class="bigbtn" data-a="uPay">立即付费</button>${S.cfg.refundMin>0?`<small>付费语音时长低于${S.cfg.refundMin}分钟将自动退款</small>`:''}</div>`:''}
     ${u.pay&&['pend','trial','wall'].includes(us)?`<div class="sheet lt"><div class="sh">付费语音聊天<span class="x" data-a="payX">×</span></div><div class="paybox">
       <div class="amt">¥${m2(S.ch.amt)}</div><div class="m">房主：${S.anchor.name}</div>
       <div class="bal"><span>当前余额</span><b>¥${m2(S.me.bal)}</b></div>
-      <div class="m" style="margin-bottom:12px">付费后本场收费内可持续收听；付费语音时长低于${S.cfg.refundMin}分钟将自动退款</div>
+      <div class="m" style="margin-bottom:12px">付费后本场收费内可持续收听${S.cfg.refundMin>0?`；付费语音时长低于${S.cfg.refundMin}分钟将自动退款`:''}</div>
       <button class="ok" data-a="payGo">立即支付</button></div></div>`:''}
     ${us==='closed'?'<div class="closed"><b>聊天室已关闭</b><small>请稍后再来</small></div>':''}
   </div></div>`;
@@ -624,14 +626,14 @@ const NOTES={
 <h4>房主</h4><ul><li>收费聊天室的房主在底部「+」面板中新增【收费】入口；免费聊天室不展示。</li>
 <li>收费设置：收费开关、开始收费时间、免费试听时长、收费金额（必填，大于 0，最多两位小数，不超过后台金额上限）。</li><li>开始收费时间：默认立即开始；也可选择日期（周历，可前后翻周，今天之前不可选）和时、分、秒，必须晚于当前时间。选择面板左上角有「立即开始」，点击直接切回立即开始。</li><li>免费试听时长：按小时、分钟、秒滚动选择，全部为 0 表示不提供试听。</li>
 <li>开启后：未到开始时间，顶部显示「即将开启收费」倒计时；到点后显示「已开启收费」及已进行时长。</li><li>收费开启后，房主打开收费设置弹窗可看到本场已付费人数（已退款的不计入），有新用户付费时实时更新。</li>
-<li>收费进行中不能修改时间、试听时长和金额；房主可随时关闭收费，关闭前二次确认。关闭后本场收费结束，再次开启算新一场，用户需重新付费。</li></ul>
+<li>收费进行中不能修改时间、试听时长和金额；房主可随时关闭收费，关闭前二次确认。关闭后本场收费结束，再次开启算新一场，用户需重新付费。如需调整收费金额，需先关闭收费，再按新金额重新开启。</li></ul>
 <h4>用户</h4><ul><li>未开启收费：免费收听，无状态标识。</li>
 <li>即将开启收费：顶部倒计时 + 立即付费，可提前付费；状态「待付费」。</li>
 <li>收费中未付费：先按房主设置免费试听，顶部显示试听倒计时；试听结束后房间内容模糊遮挡，无声音、所有功能不可用，只能付费；状态「待付费」。</li>
 <li>已付费：显示「付费收听中」，状态「已付费」；本场收费内退出后再进入不用重复付费。</li>
 <li>付费弹窗展示金额、房主、当前余额和退款提示；余额不足时提示先充值。</li>
 <li>同一场收费内退出后重新进入，试听时长不重新计算。</li></ul>
-<h4>自动退款</h4><ul><li>按每个用户的付费时间计算：付费后不满后台「触发语音退费时长」，房主关闭收费或后台关闭聊天室，自动全额退回余额，并在房间内提示用户。</li>
+<h4>自动退款</h4><ul><li>按每个用户的付费时间计算：付费后不满后台「触发语音退费时长」，房主关闭收费或后台关闭聊天室，自动全额退回余额，并在房间内提示用户。</li><li>后台退费时长配置为 0 时不触发退费：房主收费设置弹窗提示「关闭收费后已付费用户不退款」，关闭收费的二次确认也提示已付费用户不退款；用户端付费弹窗和付费遮挡页不展示退款提示。收费还没到开始时间就关闭的除外，仍全额退款，此时房主关闭确认提示「收费尚未开始，关闭后已付费用户将全额退款」。</li><li>试听期间或收费开始前付费的，同样从付费那一刻开始计算退费时长，不从试听结束或收费开始时计算。</li>
 <li>付费时长已满的不退款。</li>
 <li>收费还没到开始时间就被关闭的，所有已付费用户全额退款，不受退费时长限制。</li><li>是否在退费时长内，按关闭收费那一刻的后台配置判断。</li><li>后台把收费语音聊天室改为免费聊天室，视同关闭收费，按以上规则退款。</li></ul>
 <h4>分成</h4><ul><li>用户付费金额按打赏分成比例在主播、家族长和平台之间分成，与打赏主播的分成规则一致，付费成功即入账。</li><li>自动退款时，按该笔付费当时的分成金额原额扣回主播和家族长；对方余额不足时照常扣回，余额可为负数。</li></ul>
