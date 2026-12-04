@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>支付渠道-拉单限制配置 交互原型</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:#303133;background:#e9ecf1}
+/* ---------- 原型工具栏（非上线内容） ---------- */
+.ptbar{position:sticky;top:0;z-index:50;background:#1f2633;color:#cfd6e4;display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:13px}
+.ptbar b{color:#fff;margin-right:10px}
+.ptbar .tab{padding:5px 12px;border-radius:4px;cursor:pointer;border:1px solid #3a4558}
+.ptbar .tab.on{background:#409eff;border-color:#409eff;color:#fff}
+.ptbar .sp{flex:1}
+.ptbar .tgl{padding:5px 14px;border-radius:4px;cursor:pointer;background:#e6a23c;color:#fff;border:none;font-size:13px}
+.wrap{display:flex;align-items:flex-start;gap:14px;padding:14px}
+.proto{flex:1;min-width:0}
+.notes{width:400px;flex-shrink:0;background:#fffdf3;border:1px solid #f0dca0;border-radius:6px;padding:14px 16px;position:sticky;top:56px;max-height:calc(100vh - 70px);overflow:auto;line-height:1.75}
+body.hide-notes .notes,body.hide-notes .mk{display:none!important}
+.notes h3{font-size:15px;margin-bottom:6px;color:#b26a00}
+.notes h4{font-size:13px;margin:12px 0 4px;color:#303133;display:flex;align-items:center;gap:6px}
+.notes p,.notes li{font-size:12.5px;color:#4a4a4a}
+.notes ul{padding-left:18px}
+.notes .bg{background:#fff4d6;border-radius:4px;padding:8px 10px;margin:6px 0 10px}
+.notes table{border-collapse:collapse;width:100%;margin:4px 0;font-size:12px}
+.notes td,.notes th{border:1px solid #ead9a8;padding:3px 6px;text-align:left;vertical-align:top}
+.mk{position:absolute;z-index:5;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#f56c6c;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:bold;pointer-events:none}
+.notes .n{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#f56c6c;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:bold;padding:0 4px}
+.page{display:none}.page.on{display:block}
+/* ---------- 后台外壳 ---------- */
+.admin{display:flex;background:#f0f2f5;border-radius:4px;overflow:hidden;min-height:760px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.side{width:180px;background:#304156;color:#bfcbd9;flex-shrink:0}
+.side .logo{height:50px;line-height:50px;text-align:center;color:#fff;font-weight:bold;background:#2b3a4d}
+.side .mi{padding:0 20px;height:44px;line-height:44px}
+.side .sub{padding-left:40px;background:#1f2d3d}
+.side .act{color:#409eff}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.hd{height:50px;background:#fff;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #e6e6e6;color:#606266}
+.hd .sp{flex:1}
+.body{padding:14px;flex:1}
+.card{background:#fff;border-radius:4px;padding:14px;position:relative}
+.tool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;position:relative}
+.btn{height:30px;padding:0 14px;border-radius:3px;border:1px solid #dcdfe6;background:#fff;color:#606266;cursor:pointer;font-size:12.5px;position:relative}
+.btn.p{background:#409eff;border-color:#409eff;color:#fff}
+.btn.w{background:#e6a23c;border-color:#e6a23c;color:#fff}
+.btn.d{background:#fff;border-color:#f56c6c;color:#f56c6c}
+.btn.txt{border:none;background:none;color:#409eff;padding:0 4px;height:auto}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.ph{border:1px dashed #c0c4cc;border-radius:4px;height:520px;display:flex;align-items:center;justify-content:center;color:#909399;font-size:14px;background:#fafafa}
+.ipt{height:30px;border:1px solid #dcdfe6;border-radius:3px;padding:0 8px;font-size:12.5px;color:#606266;outline:none}
+.ipt:focus{border-color:#409eff}
+select.ipt{padding:0 4px}
+.flt{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px;position:relative}
+.flt label{color:#606266;margin-right:6px}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th{background:#f5f7fa;color:#606266;font-weight:normal;padding:10px 8px;border-bottom:1px solid #ebeef5;text-align:center}
+table.t td{padding:10px 8px;border-bottom:1px solid #ebeef5;text-align:center;color:#606266}
+.tag{display:inline-block;padding:0 8px;height:22px;line-height:22px;border-radius:3px;font-size:12px}
+.tag.r{background:#fef0f0;color:#f56c6c;border:1px solid #fde2e2}
+.tag.g{background:#f0f9eb;color:#67c23a;border:1px solid #e1f3d8}
+.tag.i{background:#f4f4f5;color:#909399;border:1px solid #e9e9eb}
+.pager{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:12px;color:#606266}
+.crumb{color:#909399}.crumb b{color:#303133;font-weight:normal}
+/* ---------- 弹窗 ---------- */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:100;padding-top:60px;overflow:auto}
+.mask.on{display:flex}
+.dlg{background:#fff;border-radius:4px;width:640px;position:relative;margin-bottom:40px}
+.dlg.sm{width:420px}
+.dlg .dh{padding:16px 20px;font-size:16px;color:#303133;display:flex;justify-content:space-between}
+.dlg .dh i{cursor:pointer;font-style:normal;color:#909399}
+.dlg .db{padding:6px 24px 10px}
+.dlg .df{padding:10px 20px 18px;text-align:right;display:flex;justify-content:flex-end;gap:8px}
+.fr{display:flex;margin-bottom:18px;position:relative}
+.fr>.lb{width:150px;text-align:right;padding-right:12px;line-height:30px;color:#606266;flex-shrink:0}
+.fr>.lb em{color:#f56c6c;font-style:normal;margin-right:3px}
+.fr>.ct{flex:1;line-height:30px}
+.q{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #909399;color:#909399;font-size:10px;line-height:12px;text-align:center;margin-left:3px;cursor:help;position:relative;font-style:normal}
+.q:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:280px;background:#303133;color:#fff;padding:8px 10px;border-radius:4px;font-size:12px;line-height:1.6;text-align:left;white-space:normal;z-index:200}
+.sw{display:inline-block;width:40px;height:20px;border-radius:10px;background:#dcdfe6;position:relative;cursor:pointer;vertical-align:middle;transition:.2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:#13ce66}.sw.on::after{left:22px}
+.inl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.inl .ipt{width:80px}
+.chk{display:inline-flex;align-items:center;gap:4px;margin-right:14px;cursor:pointer}
+textarea.ipt{width:100%;height:76px;padding:6px 8px;line-height:1.6;resize:none}
+.err{color:#f56c6c;font-size:12px;line-height:18px}
+.hint{color:#909399;font-size:12px;line-height:18px}
+.var{color:#409eff;cursor:pointer;font-size:12px}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#f0f9eb;border:1px solid #e1f3d8;color:#67c23a;padding:9px 18px;border-radius:4px;z-index:300;display:none}
+/* ---------- H5 ---------- */
+.h5wrap{display:flex;justify-content:center;padding:20px 0;background:#f0f2f5;border-radius:4px;min-height:760px}
+.phone{width:375px;height:720px;background:#f5f6f8;border-radius:28px;border:8px solid #222;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.ph-top{height:46px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold;position:relative;border-bottom:1px solid #eee}
+.ph-top span{position:absolute;left:14px;font-weight:normal;color:#666}
+.ph-body{flex:1;padding:12px;overflow:auto}
+.blk{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;position:relative}
+.blk .tt{font-size:14px;font-weight:bold;margin-bottom:10px}
+.pays{display:flex;gap:8px;flex-wrap:wrap}
+.pay{flex:1 1 30%;border:1px solid #e5e5e5;border-radius:8px;padding:10px 0;text-align:center;font-size:13px;cursor:pointer}
+.pay.on{border-color:#ff7a00;color:#ff7a00;background:#fff7ef}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.amt{border:1px solid #e5e5e5;border-radius:8px;padding:10px 0;text-align:center;cursor:pointer}
+.amt.on{border-color:#ff7a00;color:#ff7a00;background:#fff7ef}
+.go{height:44px;border-radius:22px;background:linear-gradient(90deg,#ff9a2e,#ff6a00);color:#fff;font-size:16px;border:none;width:100%;cursor:pointer;position:relative}
+.h5mask{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:10}
+.h5mask.on{display:flex}
+.h5dlg{width:290px;background:#fff;border-radius:14px;overflow:hidden;text-align:center}
+.h5dlg .a{padding:22px 18px 18px;font-size:14px;line-height:1.7;color:#333}
+.h5dlg .a b{display:block;font-size:16px;margin-bottom:8px}
+.h5dlg .bb{display:flex;border-top:1px solid #eee}
+.h5dlg .bb div{flex:1;height:44px;line-height:44px;cursor:pointer}
+.h5dlg .bb div+div{border-left:1px solid #eee;color:#ff6a00}
+.demo{margin-left:20px;width:220px;background:#fff;border-radius:6px;padding:12px;align-self:flex-start;font-size:12.5px;line-height:1.8}
+body.hide-notes .demo{display:none}
+</style>
+</head>
+<body>
+
+<div class="ptbar">
+  <b>拉单限制配置 · 交互原型</b>
+  <span class="tab on" data-p="p1">① 支付渠道 + 配置弹窗</span>
+  <span class="tab" data-p="p2">② 拉单限制记录</span>
+  <span class="tab" data-p="p3">③ H5 充值页拦截</span>
+  <span class="sp"></span>
+  <button class="tgl" id="tgl">隐藏说明</button>
+</div>
+
+<div class="wrap">
+<div class="proto">
+
+<!-- ================= 页面1：支付渠道 ================= -->
+<div class="page on" id="p1">
+  <div class="admin">
+    <div class="side">
+      <div class="logo">商户后台</div>
+      <div class="mi">首页</div><div class="mi">会员管理</div><div class="mi">财务管理</div>
+      <div class="mi sub">存款订单</div><div class="mi sub">提现列表</div><div class="mi sub">人工充提</div>
+      <div class="mi sub act">支付渠道</div>
+      <div class="mi">报表管理</div><div class="mi">系统设置</div>
+    </div>
+    <div class="main">
+      <div class="hd"><span class="crumb">财务管理 / <b>支付渠道</b></span><span class="sp"></span>ben</div>
+      <div class="body">
+        <div class="card">
+          <div class="tool">
+            <button class="btn p">新增渠道</button>
+            <span class="sp" style="flex:1"></span>
+            <button class="btn w" id="openCfg">拉单限制配置<span class="mk" style="top:-9px;right:-9px">1</span></button>
+            <button class="btn" onclick="go('p2')">拉单限制记录<span class="mk" style="top:-9px;right:-9px">2</span></button>
+          </div>
+          <div class="ph">原有支付渠道列表（保持不变）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 页面2：拉单限制记录 ================= -->
+<div class="page" id="p2">
+  <div class="admin">
+    <div class="side">
+      <div class="logo">商户后台</div>
+      <div class="mi">首页</div><div class="mi">会员管理</div><div class="mi">财务管理</div>
+      <div class="mi sub">存款订单</div><div class="mi sub">提现列表</div><div class="mi sub">人工充提</div>
+      <div class="mi sub act">支付渠道</div>
+      <div class="mi">报表管理</div><div class="mi">系统设置</div>
+    </div>
+    <div class="main">
+      <div class="hd"><span class="crumb">财务管理 / 支付渠道 / <b>拉单限制记录</b></span><span class="sp"></span>ben</div>
+      <div class="body">
+        <div class="card">
+          <div class="flt">
+            <span><label>用户ID</label><input class="ipt" id="fUid" placeholder="请输入用户ID" style="width:150px"></span>
+            <span><label>状态</label><select class="ipt" id="fSt" style="width:120px"><option value="">全部</option><option>限制中</option><option>已到期</option><option>已解除</option></select></span>
+            <span><label>触发时间</label><input class="ipt" value="2026-12-04 00:00:00" style="width:150px"> - <input class="ipt" value="2026-12-04 23:59:59" style="width:150px"></span>
+            <button class="btn p" id="qry">查询</button><button class="btn" id="rst">重置</button>
+            <span style="flex:1"></span>
+            <button class="btn" onclick="go('p1')">返回支付渠道</button>
+          </div>
+          <div style="position:relative">
+            <span class="mk" style="top:-6px;left:2px">3</span>
+            <table class="t">
+              <thead><tr><th>商户</th><th>用户ID</th><th>会员层级</th><th>触发时间</th><th>触发情况</th><th>限制时间</th><th>当日触发次数</th><th>状态</th><th>解除方式</th><th>操作</th></tr></thead>
+              <tbody id="tb"></tbody>
+            </table>
+          </div>
+          <div class="pager">共 <span id="cnt">0</span> 条 <select class="ipt"><option>20条/页</option></select><button class="btn" disabled>上一页</button><button class="btn" disabled>下一页</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 页面3：H5 ================= -->
+<div class="page" id="p3">
+  <div class="h5wrap">
+    <div class="phone">
+      <div class="ph-top"><span>‹</span>充值</div>
+      <div class="ph-body">
+        <div class="blk">
+          <div class="tt">支付方式</div>
+          <div class="pays" id="pays">
+            <div class="pay on" data-on="1">支付宝</div><div class="pay" data-on="1">微信</div><div class="pay" data-on="1">USDT</div>
+            <div class="pay" data-on="0">银行卡转账</div>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="tt">充值金额</div>
+          <div class="amts" id="amts"><div class="amt">100</div><div class="amt on">300</div><div class="amt">500</div><div class="amt">1000</div><div class="amt">2000</div><div class="amt">5000</div></div>
+        </div>
+        <button class="go" id="goPay">立即充值<span class="mk" style="top:-8px;right:-6px">4</span></button>
+      </div>
+      <div class="h5mask" id="h5m">
+        <div class="h5dlg">
+          <div class="a"><b>温馨提示</b><span id="h5msg"></span></div>
+          <div class="bb"><div onclick="h5close()">我知道了</div><div onclick="h5close()">联系客服</div></div>
+        </div>
+      </div>
+      <div class="h5mask" id="h5ok">
+        <div class="h5dlg">
+          <div class="a"><b>提交成功</b>正在跳转支付页面…</div>
+          <div class="bb"><div onclick="h5close()">确定</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo">
+      <b>演示控制（非上线内容）</b><br>
+      当前会员状态：<br>
+      <label class="chk"><input type="radio" name="ds" value="1" checked> 拉单限制中</label><br>
+      <label class="chk"><input type="radio" name="ds" value="0"> 正常</label><br>
+      <span class="hint">切换后点「立即充值」查看效果；选择「银行卡转账」不受限制。</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /proto -->
+
+<!-- ================= 说明栏 ================= -->
+<div class="notes" id="notes">
+  <div data-n="p1">
+    <h3>需求说明：支付渠道 - 拉单限制配置</h3>
+    <div class="bg">
+      <b>背景：</b>部分会员恶意拉单——短时间内反复提交线上充值订单但从不付款（如 711177721 当日 147 笔、711178758 当日 154 笔，全部「申请中」），占用三方/托管渠道额度，影响渠道成功率甚至导致渠道被风控。<br>
+      <b>目标：</b>在「支付渠道」页增加拉单限制配置，会员在设定时间内下单达到笔数且无一笔成功时，自动限制其线上充值一段时间。<br>
+      <b>提出：</b>运营 Cc（12/04），入口位置由 自来也 确认放在支付渠道。<br>
+      <b>适用：</b>播放器 商户后台，按商户独立配置。
+    </div>
+    <h4><span class="n">1</span>拉单限制配置（新增按钮）</h4>
+    <ul>
+      <li>位于支付渠道页右上角，点击弹出配置弹窗；原支付渠道列表不变。</li>
+      <li>配置项：</li>
+    </ul>
+    <table>
+      <tr><th style="width:84px">配置项</th><th>规则</th></tr>
+      <tr><td>功能开关</td><td>默认关闭。关闭时不做任何拦截，已在限制中的会员立即全部解除。</td></tr>
+      <tr><td>触发条件</td><td>「X 分钟内，下单 ≥ N 笔且无一笔成功」。X 范围 1–1440，默认 30；N 范围 2–100，默认 5。</td></tr>
+      <tr><td>限制时长</td><td>数值 + 单位（分钟/小时/天），默认 2 小时，最长 30 天。</td></tr>
+      <tr><td>不限制层级</td><td>多选会员层级，选中层级的会员不统计、不限制（如 VIP、测试层级）。默认不选。</td></tr>
+      <tr><td>前端提示文案</td><td>必填，≤100 字，可插入变量「剩余时间」，前端展示如「1小时52分」。</td></tr>
+    </table>
+    <h4>触发与限制规则</h4>
+    <ul>
+      <li><b>统计范围：</b>会员的线上存款订单（含托管订单），所有线上支付渠道合并统计；线下存款（银行卡转账等）、人工存款不统计。</li>
+      <li><b>“成功”口径：</b>订单最终为存款成功（含补单成功）。申请中、失败、超时、取消均算未成功。</li>
+      <li><b>校验时机：</b>会员每次提交线上充值时，回看最近 X 分钟的订单：已达 N 笔且无成功，则本次下单被拦截（不生成订单），同时开始限制。<br>例：30分钟/5笔 → 第 6 笔提交时被拦截。</li>
+      <li><b>限制内容：</b>限制期间所有线上支付方式均无法下单；线下存款不受影响。</li>
+      <li><b>解除方式：</b>① 到期自动解除；② 限制期间，之前的申请中订单回调成功，立即自动解除；③ 后台在「拉单限制记录」手动解除；④ 关闭功能开关时全部解除。</li>
+      <li>解除后重新开始统计，只看解除之后的新订单，避免刚解除又被立刻限制。</li>
+      <li><b>修改配置：</b>保存后对之后的下单生效；已在限制中的会员仍按原到期时间。</li>
+      <li>配置的修改记入后台操作日志（操作人、时间、修改前后内容）。</li>
+    </ul>
+    <h4><span class="n">2</span>拉单限制记录（新增入口）</h4>
+    <ul><li>跳转至拉单限制记录页，查看被限制会员和手动解除，详见页面②。</li></ul>
+  </div>
+
+  <div data-n="p2" style="display:none">
+    <h3>页面②：拉单限制记录</h3>
+    <div class="bg">供客服/运营查询哪些会员被限制、为何被限制，并可人工解除（如会员反馈支付失败造成误触发）。</div>
+    <h4><span class="n">3</span>列表说明</h4>
+    <ul>
+      <li>每触发一次生成一条记录，按触发时间倒序。</li>
+      <li><b>筛选：</b>用户ID（精确）、状态、触发时间（默认今日）。</li>
+      <li><b>触发情况：</b>展示触发当时的规则和实际数据，如「30分钟内下单 5 笔 / 成功 0 笔」。</li>
+      <li><b>限制时间：</b>开始 ~ 计划到期时间；提前解除时仍显示原计划到期时间，实际解除时间显示在解除方式中。</li>
+      <li><b>当日触发次数：</b>该会员今日被限制的次数，便于识别持续恶意拉单的会员，运营可进一步人工禁用账号。</li>
+      <li><b>状态：</b>限制中 / 已到期 / 已解除。</li>
+      <li><b>解除方式：</b>到期自动解除 / 订单成功自动解除 / 人工解除（操作人+时间）/ 关闭功能解除。</li>
+      <li><b>操作：</b>仅「限制中」显示「解除限制」，二次确认，备注选填；解除后会员可立即重新充值。</li>
+      <li>记录保留 90 天。</li>
+    </ul>
+  </div>
+
+  <div data-n="p3" style="display:none">
+    <h3>页面③：H5 充值页拦截效果</h3>
+    <h4><span class="n">4</span>立即充值</h4>
+    <ul>
+      <li>会员处于限制中时，选择任一线上支付方式点「立即充值」，不生成订单，弹出提示弹窗。</li>
+      <li>弹窗内容为后台配置的「前端提示文案」，变量「剩余时间」按实时剩余时间替换（不足1分钟显示「1分钟」）。</li>
+      <li>按钮：「我知道了」关闭弹窗；「联系客服」跳转现有在线客服。</li>
+      <li>选择线下支付方式（如银行卡转账）正常提交，不受限制。</li>
+      <li>恰好触发限制的那一笔（如第 6 笔）同样展示该弹窗。</li>
+      <li>APP 与 H5 一致；支付方式列表照常展示，不隐藏，不置灰。</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- ================= 配置弹窗 ================= -->
+<div class="mask" id="cfgMask">
+  <div class="dlg">
+    <div class="dh">拉单限制配置<i onclick="closeCfg()">✕</i></div>
+    <div class="db">
+      <div class="fr"><div class="lb">功能开关<i class="q" data-tip="开启后，会员在设定时间内下单达到笔数且无一笔成功时，将被暂停线上充值。关闭后不再拦截，限制中的会员会全部解除。">?</i></div>
+        <div class="ct"><span class="sw on" id="sw"></span> <span id="swt" style="margin-left:6px;color:#606266">已开启</span></div></div>
+
+      <div class="fr"><div class="lb"><em>*</em>触发条件<i class="q" data-tip="统计会员所有线上充值订单（含托管订单）。在设定的分钟数内，下单笔数达到设定值且没有一笔充值成功，会员再次下单时将被拦截并开始限制。线下存款、人工存款不计入。">?</i></div>
+        <div class="ct"><div class="inl"><input class="ipt" id="cMin" value="30"> 分钟内，下单 ≥ <input class="ipt" id="cCnt" value="5"> 笔，且无一笔成功</div>
+        <div class="err" id="eCond"></div></div></div>
+
+      <div class="fr"><div class="lb"><em>*</em>限制时长<i class="q" data-tip="触发后暂停该会员线上充值的时长，到期自动恢复。限制期间若之前的订单充值成功，会立即自动解除。">?</i></div>
+        <div class="ct"><div class="inl"><input class="ipt" id="cDur" value="2"><select class="ipt" id="cUnit" style="width:80px"><option>分钟</option><option selected>小时</option><option>天</option></select></div>
+        <div class="err" id="eDur"></div></div></div>
+
+      <div class="fr"><div class="lb">不限制层级<i class="q" data-tip="勾选的会员层级不参与统计，也不会被限制。不勾选则所有层级都适用。">?</i></div>
+        <div class="ct" id="lvls">
+          <label class="chk"><input type="checkbox"> 默认层级 0-1首存会员</label>
+          <label class="chk"><input type="checkbox"> 钱包提款层级</label>
+          <label class="chk"><input type="checkbox"> VIP层级</label>
+          <label class="chk"><input type="checkbox"> 测试层级</label>
+        </div></div>
+
+      <div class="fr"><div class="lb"><em>*</em>前端提示文案<i class="q" data-tip="会员被限制时点充值看到的提示。点击下方「插入剩余时间」可在文案中显示距离恢复的时间，例如「1小时52分」。">?</i></div>
+        <div class="ct"><textarea class="ipt" id="cMsg" maxlength="100">您近期未完成的充值订单过多，线上充值已暂停，请于{剩余时间}后再试，如有疑问请联系客服。</textarea>
+        <div class="inl" style="justify-content:space-between"><span class="var" id="insVar">+ 插入剩余时间</span><span class="hint"><span id="msgLen">0</span>/100</span></div>
+        <div class="err" id="eMsg"></div></div></div>
+
+      <div class="fr" style="margin-bottom:6px"><div class="lb">规则预览</div>
+        <div class="ct"><div class="hint" id="preview" style="line-height:1.7;padding-top:6px"></div></div></div>
+    </div>
+    <div class="df"><button class="btn" onclick="closeCfg()">取消</button><button class="btn p" id="saveCfg">保存</button></div>
+  </div>
+</div>
+
+<!-- 解除确认 -->
+<div class="mask" id="relMask">
+  <div class="dlg sm">
+    <div class="dh">解除限制<i onclick="closeRel()">✕</i></div>
+    <div class="db">
+      <p style="line-height:1.8;margin-bottom:10px">确定解除会员 <b id="relUid"></b> 的拉单限制？解除后该会员可立即发起线上充值。</p>
+      <textarea class="ipt" id="relNote" placeholder="备注（选填）" maxlength="50" style="height:60px"></textarea>
+    </div>
+    <div class="df"><button class="btn" onclick="closeRel()">取消</button><button class="btn p" id="relOk">确定</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+/* ---------- 页面切换 & 说明开关 ---------- */
+function go(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p));
+  document.querySelectorAll('.ptbar .tab').forEach(e=>e.classList.toggle('on',e.dataset.p===p));
+  document.querySelectorAll('#notes>div').forEach(e=>e.style.display=e.dataset.n===p?'':'none');
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.ptbar .tab').forEach(t=>t.onclick=()=>go(t.dataset.p));
+$('tgl').onclick=()=>{const h=document.body.classList.toggle('hide-notes');$('tgl').textContent=h?'显示说明':'隐藏说明';};
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',1800);}
+
+/* ---------- 配置 ---------- */
+let cfg={on:true,min:30,cnt:5,dur:2,unit:'小时',msg:$('cMsg').value};
+function openCfg(){
+  $('sw').classList.toggle('on',cfg.on);$('swt').textContent=cfg.on?'已开启':'已关闭';
+  $('cMin').value=cfg.min;$('cCnt').value=cfg.cnt;$('cDur').value=cfg.dur;$('cUnit').value=cfg.unit;$('cMsg').value=cfg.msg;
+  ['eCond','eDur','eMsg'].forEach(i=>$(i).textContent='');
+  upd();$('cfgMask').classList.add('on');
+}
+function closeCfg(){$('cfgMask').classList.remove('on');}
+$('openCfg').onclick=openCfg;
+$('sw').onclick=()=>{const on=$('sw').classList.toggle('on');$('swt').textContent=on?'已开启':'已关闭';upd();};
+function upd(){
+  $('msgLen').textContent=$('cMsg').value.length;
+  const on=$('sw').classList.contains('on');
+  const m=$('cMin').value||'X',c=$('cCnt').value||'N',d=$('cDur').value||'-',u=$('cUnit').value;
+  $('preview').innerHTML=on?`会员在 <b>${m} 分钟</b>内提交线上充值 <b>${c} 笔</b>且无一笔成功，第 <b>${isNaN(+c)?'N+1':(+c+1)}</b> 笔下单时被拦截，暂停线上充值 <b>${d}${u}</b>。`:'功能已关闭，不做任何拦截。';
+}
+['cMin','cCnt','cDur','cUnit','cMsg'].forEach(i=>$(i).addEventListener('input',upd));
+$('insVar').onclick=()=>{const t=$('cMsg'),s=t.selectionStart||t.value.length;if(t.value.length+6>100)return;t.value=t.value.slice(0,s)+'{剩余时间}'+t.value.slice(s);upd();t.focus();};
+const isInt=v=>/^\d+$/.test(v);
+$('saveCfg').onclick=()=>{
+  let ok=true;const m=$('cMin').value.trim(),c=$('cCnt').value.trim(),d=$('cDur').value.trim(),u=$('cUnit').value,msg=$('cMsg').value.trim();
+  $('eCond').textContent=$('eDur').textContent=$('eMsg').textContent='';
+  if(!isInt(m)||+m<1||+m>1440){$('eCond').textContent='分钟数请输入 1–1440 的整数';ok=false;}
+  else if(!isInt(c)||+c<2||+c>100){$('eCond').textContent='笔数请输入 2–100 的整数';ok=false;}
+  const maxD={分钟:43200,小时:720,天:30}[u];
+  if(!isInt(d)||+d<1||+d>maxD){$('eDur').textContent=`请输入 1–${maxD} 的整数（最长30天）`;ok=false;}
+  if(!msg){$('eMsg').textContent='请输入前端提示文案';ok=false;}
+  if(!ok)return;
+  cfg={on:$('sw').classList.contains('on'),min:+m,cnt:+c,dur:+d,unit:u,msg:msg};
+  closeCfg();toast('保存成功');
+};
+
+/* ---------- 记录列表 ---------- */
+let rows=[
+ {uid:'711177721',lv:'默认层级 0-1首存会员',t:'2026-12-04 18:41:05',min:30,cnt:5,s:'2026-12-04 18:41:05',e:'2026-12-04 20:41:05',day:6,st:'限制中',how:'-'},
+ {uid:'711178758',lv:'钱包提款层级',t:'2026-12-04 18:30:12',min:30,cnt:5,s:'2026-12-04 18:30:12',e:'2026-12-04 20:30:12',day:7,st:'限制中',how:'-'},
+ {uid:'711177721',lv:'默认层级 0-1首存会员',t:'2026-12-04 15:20:47',min:30,cnt:5,s:'2026-12-04 15:20:47',e:'2026-12-04 17:20:47',day:6,st:'已到期',how:'到期自动解除'},
+ {uid:'711175302',lv:'默认层级 0-1首存会员',t:'2026-12-04 14:02:19',min:30,cnt:5,s:'2026-12-04 14:02:19',e:'2026-12-04 16:02:19',day:1,st:'已解除',how:'订单成功自动解除<br>2026-12-04 14:09:33'},
+ {uid:'711176610',lv:'默认层级 0-1首存会员',t:'2026-12-04 11:46:08',min:30,cnt:5,s:'2026-12-04 11:46:08',e:'2026-12-04 13:46:08',day:1,st:'已解除',how:'人工解除 ben<br>2026-12-04 12:01:55'},
+];
+const stTag={限制中:'r',已到期:'i',已解除:'g'};
+function render(){
+  const u=$('fUid').value.trim(),s=$('fSt').value;
+  const list=rows.filter(r=>(!u||r.uid===u)&&(!s||r.st===s));
+  $('cnt').textContent=list.length;
+  $('tb').innerHTML=list.length?list.map(r=>`<tr>
+    <td>香蕉</td><td>${r.uid}</td><td>${r.lv}</td><td>${r.t}</td>
+    <td>${r.min}分钟内下单 ${r.cnt} 笔<br>成功 0 笔</td>
+    <td>${r.s}<br>~ ${r.e}</td><td>${r.day}</td>
+    <td><span class="tag ${stTag[r.st]}">${r.st}</span></td><td>${r.how}</td>
+    <td>${r.st==='限制中'?`<button class="btn txt" onclick="openRel(${rows.indexOf(r)})">解除限制</button>`:'-'}</td></tr>`).join('')
+    :'<tr><td colspan="10" style="color:#909399;padding:40px">暂无数据</td></tr>';
+}
+$('qry').onclick=render;
+$('rst').onclick=()=>{$('fUid').value='';$('fSt').value='';render();};
+let relIdx=-1;
+function openRel(i){relIdx=i;$('relUid').textContent=rows[i].uid;$('relNote').value='';$('relMask').classList.add('on');}
+function closeRel(){$('relMask').classList.remove('on');}
+$('relOk').onclick=()=>{const r=rows[relIdx];r.st='已解除';r.how='人工解除 ben<br>2026-12-04 18:52:10'+($('relNote').value.trim()?'<br>备注：'+$('relNote').value.trim():'');closeRel();render();toast('解除成功');};
+render();
+
+/* ---------- H5 ---------- */
+let payOnline=true;
+document.querySelectorAll('#pays .pay').forEach(p=>p.onclick=()=>{document.querySelectorAll('#pays .pay').forEach(x=>x.classList.remove('on'));p.classList.add('on');payOnline=p.dataset.on==='1';});
+document.querySelectorAll('#amts .amt').forEach(p=>p.onclick=()=>{document.querySelectorAll('#amts .amt').forEach(x=>x.classList.remove('on'));p.classList.add('on');});
+$('goPay').onclick=()=>{
+  const limited=document.querySelector('input[name=ds]:checked').value==='1';
+  if(limited&&payOnline&&cfg.on){
+    $('h5msg').textContent=cfg.msg.replace(/\{剩余时间\}/g,'1小时52分');
+    $('h5m').classList.add('on');
+  }else{$('h5ok').classList.add('on');}
+};
+function h5close(){$('h5m').classList.remove('on');$('h5ok').classList.remove('on');}
+</script>
+</body>
+</html>
