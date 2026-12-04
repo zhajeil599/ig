@@ -185,6 +185,39 @@ tr.new td{background:#fff8e1}
 .whp{height:32px}
 .ok.dk{background:#5a5a5a;border-radius:20px}
 .fl{display:flex;flex-direction:column;gap:2px}.fl .mt{color:#9ca3af;font-size:12px}
+/* 交易记录（现有深色样式） */
+.txd{background:#15171b;color:#fff}
+.txd .tb{padding:12px}
+.tabs2{display:flex;justify-content:space-between;padding:6px 12px 8px;font-size:13.5px;color:#ddd}
+.tabs2 span{cursor:pointer;position:relative;padding-bottom:6px}
+.tabs2 span.on{color:#fff;font-weight:700}
+.tabs2 span.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:18px;height:3px;border-radius:2px;background:#f43f5e}
+.flt{padding:4px 0 8px 96px;font-size:13px;color:#ddd}
+.list2{flex:1;overflow:auto}
+.txc{background:#2a2c31;border-radius:8px;margin:0 10px 8px;padding:10px 12px;display:flex;justify-content:space-between;gap:6px}
+.txc b{display:block;font-size:14px;margin-bottom:3px}
+.txc span{display:block;font-size:11px;color:#9a9ca3;line-height:1.6}
+.txc .r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.txc em{font-style:normal;color:#22c55e;font-weight:700;font-size:14px}
+.txc .r div{display:flex;align-items:center;gap:6px}.txc i{font-style:normal;color:#888;font-size:12px}
+.txc strong{font-size:17px;font-variant-numeric:tabular-nums}
+.txc.new{box-shadow:inset 3px 0 0 #f59e0b}
+/* 主播中心（现有浅色样式） */
+.acx{background:linear-gradient(180deg,#fde8dd 0%,#eef0fa 38%,#f4f5f9 100%);color:#111}
+.onl{font-size:10.5px;color:#e11d48;background:#fde2e6;border-radius:10px;padding:2px 7px}
+.acd{background:#fff;border-radius:14px;margin:8px 10px;padding:12px 14px}
+.acd>b{font-size:15px;display:block}.uid{font-size:11.5px;color:#888}
+.acd hr{border:0;border-top:1px solid #eee;margin:8px 0}
+.inc{display:flex;justify-content:space-between;align-items:center}
+.inc strong{color:#e11d48;font-size:22px;display:block;font-variant-numeric:tabular-nums}.inc small{font-size:11px}
+.wd{background:linear-gradient(90deg,#f472b6,#fb7185);color:#fff;border-radius:20px;padding:7px 30px;font-size:14px;font-weight:600}
+.mnu div{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13.5px;border-bottom:1px solid #f0f0f0}
+.mnu div:last-child{border:0}.mnu i{width:16px;height:16px;border:1.5px solid #555;border-radius:4px}.mnu span{margin-left:auto;color:#999}
+.fd h5{margin:0 0 4px;font-size:14px;padding-bottom:8px;border-bottom:1px solid #eee}
+.fi{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f0}
+.fi b{display:block;font-size:13.5px}.fi span{display:block;font-size:11px;color:#777;line-height:1.7}
+.fi strong{font-size:15px;font-variant-numeric:tabular-nums}.fi strong.p{color:#f43f5e}.fi strong.m{color:#111}
+.fi.new{box-shadow:inset 3px 0 0 #f59e0b;padding-left:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header>
@@ -249,7 +282,7 @@ function pay(u){
   const {a,f}=recTip(t,u.id,'付费语音',amt);
   recAF(t,'主播',S.anchor,'付费语音收入',a,`【${rm}】用户${u.id}付费`);
   recAF(t,'家族长',S.family,'付费语音收入',f,`【${rm}】用户${u.id}付费`);
-  if(u===S.me) S.ux.unshift({title:'付费语音-'+S.anchor.name,no,t,amt:-amt,n:true});
+  if(u===S.me) S.ux.unshift({title:'付费语音：'+S.anchor.id,no,t,amt:-amt,n:true});
   S.payers.push({uid:u.id,name:u.name,amt,at:t,session:S.ch.session,refunded:false});
   return true;
 }
@@ -259,7 +292,7 @@ function refund(p){
   const {a,f}=recTip(t,u.id,'付费语音退款',-p.amt);
   recAF(t,'主播',S.anchor,'付费语音退款',a,`【${rm}】用户${u.id}退款`);
   recAF(t,'家族长',S.family,'付费语音退款',f,`【${rm}】用户${u.id}退款`);
-  if(u===S.me) S.ux.unshift({title:'付费语音退款-'+S.anchor.name,no,t,amt:p.amt,n:true});
+  if(u===S.me) S.ux.unshift({title:'付费语音退款：'+S.anchor.id,no,t,amt:p.amt,n:true});
   p.refunded=true;
 }
 
@@ -329,7 +362,7 @@ function init(){
     recAF(t,'家族长',S.family,at,f,k==='tip'?`用户${uid}打赏`:`【小鹿的语音房】用户${uid}${k==='vref'?'退款':'付费'}`);
     const ut=k==='tip'?'主播打赏':type;
     recUF(t,u,ut,k==='vref'?amt:-amt,orderNo(t),k==='tip'?'打赏主播':'语音聊天室【小鹿的语音房】'+(k==='vref'?'自动退款':'付费收听'));
-    if(u===S.me) S.ux.unshift({title:(k==='tip'?'打赏主播-':k==='voice'?'付费语音-':'付费语音退款-')+S.anchor.name,no:orderNo(t),t,amt:k==='vref'?amt:-amt});
+    if(u===S.me) S.ux.unshift({title:(k==='tip'?'打赏给主播：':k==='voice'?'付费语音：':'付费语音退款：')+S.anchor.id,no:orderNo(t),t,amt:k==='vref'?amt:-amt});
   });
   S.ux.push({title:'心愿下单',no:orderNo(T0-5000*60000),t:T0-5000*60000,amt:-123.45});
   S.live=true;
@@ -570,29 +603,33 @@ function pgRoom(){
 }
 
 /* ---------- 客户端：交易记录 ---------- */
+const money=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function pgTx(){
   const tab=S.ui.txTab;
-  const list=tab==='主播'?S.ux.slice().sort((a,b)=>b.t-a.t).map(x=>`<div class="it ${x.n?'new':''}"><div><b>${x.title}</b>订单号：${x.no}<br>时间：${fmt(x.t)}</div><div class="r"><span style="color:#16a34a">成功</span><br><b class="${cl(x.amt)}">${sg(x.amt)}</b></div></div>`).join('')
-    :`<div class="ph2">${tab}记录（现有页面）</div>`;
-  return `<div class="crumb">客户端 / 我的 / 交易记录</div><div class="stage"><div class="phone"><div class="scr ph">
-    <div class="tb"><span class="bk">‹</span><div class="t"><b>交易记录</b></div></div>
-    <div class="tabs">${['充值','提现','消费','场馆','活动','主播'].map(t=>`<span class="${t===tab?'on':''}" data-a="txTab" data-v="${t}">${t}</span>`).join('')}</div>
-    <div class="list" style="display:flex;flex-direction:column">${list||'<div class="empty">暂无记录</div>'}</div></div></div></div>`;
+  const list=tab==='主播'?S.ux.slice().sort((a,b)=>b.t-a.t).map(x=>`<div class="txc ${x.n?'new':''}"><div><b>${x.title}</b><span>订单号：${x.no}</span><span>时间：${fmt(x.t)}</span></div><div class="r"><em>成功</em><div><i>⧉</i><strong>${money(x.amt)}</strong></div></div></div>`).join('')
+    :`<div class="ph2" style="color:#777">${tab}（现有页面）</div>`;
+  return `<div class="crumb">客户端 / 我的 / 交易记录（沿用现有页面结构，仅「主播」页签新增两类记录）</div><div class="stage"><div class="phone"><div class="scr txd">
+    <div class="tb"><span class="bk">‹</span><div class="t"><b>交易记录</b></div><span style="width:20px"></span></div>
+    <div class="tabs2">${['充值','提现','消费','场馆','活动','主播','划转'].map(t=>`<span class="${t===tab?'on':''}" data-a="txTab" data-v="${t}">${t}</span>`).join('')}</div>
+    ${tab==='主播'?'<div class="flt">时间 ▾</div>':''}
+    <div class="list2">${list||'<div class="empty">暂无记录</div>'}</div></div></div></div>`;
 }
 
 /* ---------- 客户端：主播中心-资金明细 ---------- */
 function pgAC(){
-  const chip=S.ui.acChip;
-  const map={'打赏收入':'打赏','付费语音收入':'付费语音收入','付费语音退款':'付费语音退款','订单收入':'订单收入'};
-  const rows=S.af.filter(r=>r.role==='主播'&&map[r.type]&&(chip==='全部'||map[r.type]===chip));
-  const item=r=>{const t=map[r.type];const sub=r.type==='订单收入'?r.remark:'用户'+(r.remark.match(/用户(\d+)/)||[])[1]+(t==='打赏'?'打赏':'');
-    return `<div class="it ${r.n?'new':''}"><div><b>${t}</b>${sub}<br>${fmt(r.t)}</div><div class="r"><b class="${cl(r.amt)}">${sg(r.amt)}</b></div></div>`};
-  return `<div class="crumb">客户端 / 我的 / 主播中心 / 资金明细（主播${S.anchor.name}登录）</div><div class="stage"><div class="phone"><div class="scr ph">
-    <div class="tb"><span class="bk">‹</span><div class="t"><b>主播中心</b></div></div>
-    <div class="ac">角色：主播　用户ID：${S.anchor.id}<br>我的收益<b>¥${m2(S.anchor.bal)}</b></div>
-    <div class="tabs"><span>我的资料</span><span>我的订单</span><span>游戏分析</span><span class="on">资金明细</span></div>
-    <div class="chipf">${['全部','打赏','付费语音收入','付费语音退款','订单收入'].map(c=>`<span class="${c===chip?'on':''}" data-a="acChip" data-v="${c}">${c}</span>`).join('')}</div>
-    <div class="list">${rows.map(item).join('')||'<div class="empty">暂无数据</div>'}${rows.length?'<div class="empty" style="padding:14px">没有更多数据了</div>':''}</div></div></div></div>`;
+  const T={'打赏收入':'打赏收入','付费语音收入':'付费语音收入','付费语音退款':'付费语音退款','订单收入':'订单收入'};
+  const rows=S.af.filter(r=>r.role==='主播'&&T[r.type]);
+  const uid=r=>(r.remark.match(/用户(\d+)/)||[])[1];
+  const desc=r=>r.type==='付费语音收入'?`用户${uid(r)}付费语音`:r.type==='付费语音退款'?`用户${uid(r)}付费语音退款`:r.type==='打赏收入'?`用户${uid(r)}打赏`:r.remark;
+  const menu=['我的资料','我的资源库','我的订单','提现记录','游戏分析'];
+  return `<div class="crumb">客户端 / 我的 / 主播中心（沿用现有页面结构，仅资金明细新增两类记录）</div><div class="stage"><div class="phone"><div class="scr acx">
+    <div class="tb"><span class="bk">‹</span><div class="t"><b>主播中心</b></div><span class="onl">上线中</span></div>
+    <div class="list2">
+      <div class="acd"><b>角色：主播</b><span class="uid">用户ID: ${S.anchor.id} ⧉</span><hr>
+        <div class="inc"><div><strong>¥${m2(S.anchor.bal)}</strong><small>我的收益</small></div><span class="wd">提现</span></div></div>
+      <div class="acd mnu">${menu.map(m=>`<div><i></i>${m}<span>›</span></div>`).join('')}</div>
+      <div class="acd fd"><h5>资金明细</h5>${rows.map(r=>`<div class="fi ${r.n?'new':''}"><div><b>${T[r.type]}</b><span>${desc(r)}</span><span>${fmt(r.t)}</span></div><strong class="${r.amt>=0?'p':'m'}">${r.amt>=0?'+':'−'}${m2(Math.abs(r.amt))}</strong></div>`).join('')}</div>
+    </div></div></div></div>`;
 }
 
 /* ---------- 需求说明 ---------- */
@@ -649,13 +686,15 @@ const NOTES={
 <h4>分成</h4><ul><li>用户付费金额按打赏分成比例在主播、家族长和平台之间分成，与打赏主播的分成规则一致，付费成功即入账。</li><li>自动退款时，按该笔付费当时的分成金额原额扣回主播和家族长；对方余额不足时照常扣回，余额可为负数。</li></ul>
 `,
 'client-tx':`<h3>客户端 · 交易记录</h3>
-<ul><li>「主播」页签增加两类记录：付费语音-房主昵称（支出，负数）、付费语音退款-房主昵称（收入，正数）。</li>
-<li>与其他主播类记录一样展示订单号、时间、状态和金额。</li>
-<li>先在【语音聊天室】完成付费或触发退款，这里会出现新记录（左侧黄色标记）。</li></ul>`,
+<ul><li>沿用现有页面和卡片样式，不改版。</li>
+<li>「主播」页签新增两类记录，展示结构与现有「打赏给主播」一致：付费语音：主播ID（支出，负数）、付费语音退款：主播ID（收入，正数）。</li>
+<li>每条记录展示订单号、时间、状态和金额，排序和时间筛选沿用现有规则。</li>
+<li>演示：在【语音聊天室】付费或触发退款后，这里会出现新记录（左侧黄色标记）。</li></ul>`,
 'client-ac':`<h3>客户端 · 主播中心 · 资金明细</h3>
-<ul><li>资金明细增加两类：付费语音收入（展示付费用户、时间、主播分成金额，正数）、付费语音退款（扣回的分成金额，负数）。</li><li>主播分成金额按打赏分成比例计算，与收到打赏时的分成规则一致。</li>
-<li>筛选标签同步增加「付费语音收入」「付费语音退款」。</li>
-<li>「我的收益」随入账和扣回实时变化。</li></ul>`};
+<ul><li>沿用现有页面和列表样式，不改版。</li>
+<li>资金明细新增两类记录：付费语音收入（说明：用户ID付费语音，正数）、付费语音退款（说明：用户ID付费语音退款，负数）。</li>
+<li>金额为主播分成金额，按打赏分成比例计算，与收到打赏时的分成规则一致；退款按该笔付费当时的分成金额原额扣回。</li>
+<li>「我的收益」随入账和扣回同步变化。</li></ul>`};
 
 /* ---------- 渲染 ---------- */
 const R={'admin-rooms':pgRooms,'admin-tips':()=>pgTips(false),'admin-af':pgAF,'agent-members':pgMembers,'agent-tips':()=>pgTips(true),'agent-uf':pgUF,'client-room':pgRoom,'client-tx':pgTx,'client-ac':pgAC};
