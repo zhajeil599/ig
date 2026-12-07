@@ -313,7 +313,7 @@
             </div>
             <div class="sub-menu">
                 <a href="javascript:void(0)" class="sub-item active" onclick="navTo(this, 'member')">会员列表</a>
-                <a href="javascript:void(0)" class="sub-item" onclick="navTo(this)">层级管理</a>
+                <a href="javascript:void(0)" class="sub-item" onclick="navTo(this, 'levels')">层级管理</a>
                 <a href="javascript:void(0)" class="sub-item" onclick="navTo(this)">用户银行卡列表</a>
                 <a href="javascript:void(0)" class="sub-item" onclick="navTo(this)">用户USDT列表</a>
                 <a href="javascript:void(0)" class="sub-item" onclick="navTo(this)">用户钱包列表</a>
@@ -419,7 +419,7 @@
                         <span class="ml-sub">已选 <b id="mlChecked">0</b> 项</span>
                     </div>
                     <div class="ml-toolbar-right">
-                        <button class="ui-btn ui-btn-danger">批量禁用</button>
+                        <button class="ui-btn ui-btn-primary" onclick="openBatch(true)">批量变更层级</button><button class="ui-btn ui-btn-danger">批量禁用</button>
                         <button class="ui-btn ui-btn-purple">批量解锁IM账号</button>
                         <button class="ui-btn ui-btn-success">导出会员列表</button>
                         <button class="ui-btn ui-btn-primary ui-btn-icon" title="刷新"><span class="ic-refresh"></span></button>
@@ -607,15 +607,7 @@
                 </div>
             </div>
 
-            <div class="prd-note">
-                <h4>研发需求说明文档，研发阅读实际前端页面不展示</h4>
-                <ul>
-                    <li><strong>新增入口【更新日志】：</strong>会员列表每行"操作"下拉菜单内新增【更新日志】按钮；会员【详情】弹窗底部同步新增【更新日志】按钮，两处打开的是同一个弹窗，只展示当前这位会员的记录。</li>
-                    <li><strong>功能目的：</strong>让商户可以追溯该会员在后台被改过什么、什么时候改的、谁改的，包括商户后台的操作，以及平台、前台直播群对该会员的封号 / 禁言。</li>
-                    <li><strong>按钮权限：</strong>新增权限项"会员列表-更新日志"，在后台角色权限中配置；未勾选该权限的后台账号不展示此按钮。</li>
-                    <li><strong>原有操作补记录：</strong>会员列表中的编辑备注、改手机、改密码、更新用户、解锁IM、返佣后台、批量禁用、批量解锁IM账号，提交成功后都需生成更新日志；记录规则详见更新日志弹窗底部的需求说明。</li>
-                </ul>
-            </div>
+            
     </div>
 
         <!-- ===================== 报表查询 - 彩票注单 ===================== -->
@@ -727,18 +719,32 @@
                 </div>
             </div>
 
-            <div class="prd-note">
-                <h4>研发需求说明文档，研发阅读实际前端页面不展示</h4>
-                <ul>
-                    <li><strong>新增操作列：</strong>彩票注单列表最后新增"操作"列，固定在表格最右侧，横向滚动时始终可见，列内提供【对冲查询】按钮。</li>
-                    <li><strong>对冲查询：</strong>点击后打开对冲查询弹窗，自动带入该注单的会员ID（作为目标会员）、彩种名称、期数（作为当前期数），三项不可修改；追溯历史期数、命中对冲期数默认 50 / 10，可修改。弹窗内的提交、任务列表、查看结果等交互与会员列表进入时一致，详见对冲查询弹窗内的需求说明。</li>
-                    <li><strong>按钮展示：</strong>所有注单均展示【对冲查询】按钮；彩种暂无可对冲玩法时（如动物彩、赛事），提交时提示"该彩种暂无可对冲玩法"。</li>
-                </ul>
-            </div>
+            
         </div>
 
         <!-- ===================== 原型未包含的页面 ===================== -->
-        <div class="page-body" id="page-placeholder" style="display: none;">
+        <section id="page-levels" class="page-body" style="display:none">
+<div class="grade-tabs"><span>首页 ×</span><span>层级管理 ×</span></div>
+<div class="grade-tools"><label>商户 <select id="gradeMerchant"><option value="">请选择</option></select></label>
+<button onclick="queryGrades()">查询</button><button onclick="editGrade()">新增</button>
+<label>自动分层　关 <input type="checkbox" role="switch" aria-label="自动分层" checked> 开</label>
+<button onclick="openBatch(false)">批量变更层级</button><button class="grade-refresh" title="刷新" aria-label="刷新" onclick="queryGrades()">⟳</button></div>
+<div class="grade-scroll"><table><thead><tr><th rowspan="2">层级名称</th><th rowspan="2">出入款模版名称</th><th colspan="4">自动晋级满足条件</th><th rowspan="2">会员数 ⓘ</th><th rowspan="2">是否默认</th><th rowspan="2">是否锁定</th><th rowspan="2">是否享受优惠</th><th rowspan="2">操作</th></tr><tr><th>存款次数</th><th>存款总额</th><th>取款次数</th><th>取款总额</th></tr></thead><tbody id="levelRows"></tbody></table></div>
+<div class="grade-pager"><span id="gradeTotal"></span><select id="gradeSize" aria-label="每页条数"><option>50条/页</option><option>100条/页</option></select><button disabled>‹</button><b>1</b><button disabled>›</button> 前往 <input aria-label="页" type="number" value="1" min="1" max="1" onchange="this.value=1"> 页</div>
+<dialog id="gradeEditor"><form id="gradeForm"><h3 id="gradeTitle"></h3><div id="gradeFields"></div><footer><button type="button" onclick="gradeEditor.close()">关闭</button> <button>提交</button></footer></form></dialog>
+</section>
+<style>
+.main-content:has(#page-levels[style*="block"]) #breadcrumb{display:none}
+#page-levels{padding:0 10px;background:#fff;color:#606266;font:14px/1.5 Arial,"Microsoft YaHei",sans-serif}
+.grade-tabs{height:38px;display:flex;align-items:stretch;margin:0 -10px;border-bottom:1px solid #dcdfe6;color:#409eff}.grade-tabs span{padding:8px 18px;border-right:1px solid #e4e7ed}
+.grade-tools{display:flex;align-items:center;gap:clamp(10px,2vw,32px);padding:15px 0 18px;flex-wrap:wrap}.grade-tools label{display:flex;gap:10px;align-items:center;font-weight:600;white-space:nowrap}
+#page-levels select,#gradeEditor input:not([type=radio]),#gradeEditor textarea,.grade-pager input{background:white;border:1px solid #dcdfe6;height:32px;border-radius:4px;padding:0 10px;color:#606266}
+#gradeMerchant{width:214px;border-color:#409eff!important}.grade-tools button,#gradeEditor button{background:#409eff;color:white;border:0;border-radius:4px;height:32px;padding:0 16px;cursor:pointer}.grade-refresh{margin-left:auto}
+.grade-tools input{appearance:none;width:40px;height:20px;border-radius:12px;background:#dcdfe6;cursor:pointer;padding:2px}.grade-tools input:checked{background:#409eff}.grade-tools input:before{content:"";display:block;background:white;width:16px;height:16px;border-radius:100%}.grade-tools input:checked:before{transform:translateX(20px)}
+.grade-scroll{height:max(360px,calc(100vh - 180px));overflow:auto;border:1px solid #ebeef5}.grade-scroll table{width:100%;min-width:1470px;border-collapse:separate;border-spacing:0;font-size:14px}.grade-scroll th,.grade-scroll td{text-align:center;border:0;border-bottom:1px solid #ebeef5;border-right:1px solid #ebeef5;padding:8px;height:41px;background:white;color:#606266;white-space:nowrap}.grade-scroll th{background:#f5f7fa;color:#909399;height:40px}.grade-scroll thead{position:sticky;top:0;z-index:2}.grade-scroll tr>:last-child:is(td,th[rowspan]){position:sticky;right:0;width:200px;box-shadow:-5px 0 8px -6px #9298a1}.grade-scroll button{border:0;background:#f56c6c;color:white;border-radius:3px;padding:0 11px;height:24px;cursor:pointer}.grade-scroll button+button{margin-left:12px}.grade-scroll button.enable{background:#409eff}
+.grade-pager{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:16px 0}.grade-pager button{border:0;background:white}.grade-pager b{color:#409eff}.grade-pager input{width:55px;text-align:center}
+#gradeEditor{position:fixed;inset:0;margin:auto;padding:24px;border:0;border-radius:6px;width:min(490px,94vw);max-height:90vh;overflow:auto}#gradeEditor::backdrop{background:#0006}#gradeFields>label,#gradeFields>fieldset{display:flex;align-items:center;gap:10px;margin:12px 0;border:0}#gradeFields>label>span{width:120px;text-align:right}#gradeFields fieldset legend{float:left;width:120px;text-align:right}#gradeEditor footer{text-align:right}
+</style><div class="page-body" id="page-placeholder" style="display: none;">
             <div class="placeholder-box" id="placeholderName"></div>
         </div>
     </div>
@@ -1705,70 +1711,7 @@
         </div>
     </div>
 
-    <div class="prd-doc-section">
-        <h4>📝 研发需求说明文档，研发阅读实际前端页面不展示</h4>
-
-        <h5>一、入口与带入规则</h5>
-        <ul>
-            <li><strong>展示形式：</strong>对冲查询以弹窗形式打开，不单独作为菜单页面。</li>
-            <li><strong>会员管理 - 会员列表 - 操作 - 【对冲查询】：</strong>带入该会员的会员ID作为目标会员，不可修改；彩种名称、当前期数为空，需手动选择 / 填写；追溯历史期数、命中对冲期数默认 50 / 10，可修改。会员列表【详情】弹窗底部的【对冲查询】规则相同。</li>
-            <li><strong>报表查询 - 彩票注单 - 操作 - 【对冲查询】：</strong>带入该注单的会员ID、彩种名称、期数（作为当前期数），三项均不可修改；追溯历史期数、命中对冲期数默认 50 / 10，可修改。</li>
-            <li><strong>弹窗内任务列表：</strong>只展示当前目标会员的查询任务（本商户后台账号提交的），方便查看该会员的历史查询结果。关闭弹窗不影响任务处理，再次打开同一会员的对冲查询可继续查看。</li>
-        </ul>
-
-        <h5>二、查询方式（异步任务，交互参照全量导出）</h5>
-        <ul>
-            <li><strong>弹窗结构：</strong>弹窗上方为查询条件区，下方为查询任务列表；点击任务的【查看结果】进入查询结果页，结果页左上角提供【返回查询任务】入口。</li>
-            <li><strong>提交查询：</strong>填写查询条件后点击【提交查询】，系统生成一条查询任务在后台处理，页面不等待结果。提交成功后在查询区下方提示"查询任务已提交，处理完成后可在下方列表点击【查看结果】"，新任务置顶显示在任务列表首行。提交后关闭弹窗或离开页面，任务继续处理。</li>
-            <li><strong>提交校验：</strong>
-                <br>- 查询条件均为必填，未填写时提示补全，不生成任务。
-                <br>- 所选彩种暂无可对冲玩法时，直接提示"该彩种暂无可对冲玩法"，不生成任务。
-                <br>- 同一后台账号已有相同查询条件（彩种、当前期数、目标会员、追溯历史期数、命中对冲期数均相同）的任务在排队或处理中，提示"相同条件的查询任务正在处理中，请勿重复提交"，不生成任务。
-                <br>- 同一后台账号同时排队或处理中的任务最多 3 个，超出时提示"当前已有 3 个查询任务正在处理，请等待完成后再提交"。</li>
-            <li><strong>任务列表：</strong>展示本商户后台账号提交的、目标会员为当前会员的查询任务，按提交时间倒序，分页展示。列表内容：任务编号、查询条件（彩种、当前期数、目标会员、追溯历史期数、命中对冲期数）、提交人、提交时间及完成时间、状态、结果、操作。</li>
-            <li><strong>任务状态：</strong>排队中 → 处理中（展示处理进度）→ 已完成 / 失败；已完成的任务超过 7 天变为已过期。列表中存在排队中或处理中的任务时自动刷新状态，也可点击【刷新】手动更新。</li>
-            <li><strong>结果列：</strong>已完成的任务直接显示命中的疑似对冲关系个数及涉及期数；没有命中时显示"未命中"。其他状态显示"—"。</li>
-            <li><strong>操作列：</strong>
-                <br>- 已完成：【查看结果】，进入查询结果页（未命中也可进入，结果页显示空状态提示）。
-                <br>- 处理中 / 排队中：不可操作，提示"处理完成后可查看"。
-                <br>- 失败：状态旁"?"悬浮显示失败原因；操作为【重新提交】，按原查询条件生成一条新任务，原失败任务保留。
-                <br>- 已过期：提示"结果已过期"，需重新提交查询。</li>
-            <li><strong>查询结果页：</strong>顶部展示本次任务的任务编号、查询条件及结果生成时间。结果为任务完成时的数据，之后不再变化；如需最新数据，请重新提交查询。结果页的列表、筛选、详情、规则说明交互见下方第三部分。</li>
-            <li><strong>结果保留：</strong>查询结果保留 7 天，过期后不可查看。</li>
-        </ul>
-
-        <h5>三、对冲判定与结果展示</h5>
-        <ul>
-            <li><strong>查询范围：</strong>以【当前期数】为起点往前推 N 期（含当前期，N=追溯历史期数），检索目标会员在这些期内的注单，与全平台（含其他商户）同彩种同期注单进行比对。</li>
-            <li><strong>单人对冲：</strong>同一彩种、同一期、同一可对冲玩法下，其他会员投注了与目标会员相反的选项（如大/小、单/双），且金额与目标会员在该选项上的金额相等，即判定为对冲。<br>
-                - 只要任意一个玩法满足即算，不要求双方投注玩法个数相同，双方的其他玩法不影响判定。例：目标会员下大100、双50、豹子20，对方只下小100，算对冲。</li>
-            <li><strong>组合对冲：</strong>同一期、同一玩法下，两名会员都投注了与目标会员相反的选项，且两人金额之和等于目标会员金额，判定为组合对冲。最多只按 2 人组合判定。<br>
-                - 单个会员金额已与目标会员相等的，按单人对冲处理，不再参与组合。<br>
-                - 同一期可能出现多个组合（如目标下小100，B、C、D 各下大50，则 B+C、B+D、C+D 均为组合），每个组合分别判定、分别统计。</li>
-            <li><strong>命中对冲期数（累计，不要求连续）：</strong>按"对冲关系"分别统计——单人对冲按同一会员统计，组合对冲按同一对会员组合统计。某对冲关系在 N 期内与目标会员形成对冲的期数累计 ≥ M（M=命中对冲期数）时列出。同一期内同一对冲关系在多个玩法上都对冲，只计 1 期。</li>
-            <li><strong>列表展示：</strong>按期数倒序，每期一组（期数、操作单元格合并），组内首行为目标会员，其后为该期命中的对冲会员；按该彩种的对冲玩法分列展示各会员的投注金额，参与对冲的金额加粗高亮。<br>
-                - 对冲会员账号后显示标签：疑似单人对冲 / 疑似组合对冲N（组合编号在本次查询结果内固定）；同一会员同期参与多个组合时打多个标签。<br>
-                - 列表上方展示本次命中的全部对冲关系及其命中期数，点击可筛选只看该关系涉及的期数。</li>
-            <li><strong>列表玩法列：</strong>只展示所选彩种的可对冲玩法（见下方"对冲玩法定义"），列固定，不随查询结果增减；某玩法本期无人下注时该列留空。<br>
-                - 每格展示该会员本期在该选项上的投注总额（不论是否参与对冲），参与疑似对冲的金额加粗高亮。<br>
-                - 非对冲玩法（如豹子、豹顺、特码等）不单独成列，合计金额展示在最后的"其他玩法"列，无则留空；明细在详情中查看。</li>
-            <li><strong>"疑似"文案：</strong>查询结果仅为按规则筛出的疑似对冲，由商户自行判断。页面中所有描述判定结果的文案均需带"疑似"，包括：任务列表结果列、结果汇总、对冲关系筛选项、对冲标签、详情标题、本期对冲关系、注单明细中的对冲标记。功能名称（对冲查询、对冲规则说明）、查询条件名称及任务状态不加。</li>
-            <li><strong>商户区分：</strong>与目标会员同商户（包括子商户）的会员，整行数据红色字体，账号完整显示，括号内显示所属商户名；其他商户的会员，整行数据黄色字体，账号只显示前2位+***+后4位，括号内显示"其他"。</li>
-            <li><strong>账号保护：</strong>其他商户会员的完整账号在页面、详情及任务结果中均不得出现，一律显示脱敏账号。</li>
-            <li><strong>详情展示：</strong>按期查看，顶部列出该期所有对冲关系的金额对应；下方展示目标会员及该期全部对冲会员在本期的所有投注（包括非对冲玩法，如豹子、豹顺等），命中对冲的投注高亮标注。</li>
-            <li><strong>规则说明：</strong>查询页及结果页均提供"对冲规则说明"入口，用通俗文字和例子向商户说明判定规则、颜色含义及查询任务的使用方式，内容见页面弹窗。</li>
-            <li><strong>对冲玩法定义（列表按此分列）：</strong><br>
-                - 一分快三&三分快三&视讯五分快三&鱼虾蟹&一分六合彩&PC28：大&小；单&双<br>
-                - 一分赛车：大&小；单&双；和大&和小；和单&和双<br>
-                - 百人牛牛：蓝方胜&红方胜；龙&虎<br>
-                - 一分快乐十分：第一球两面，大&小；单&双。第八球两面，大&小；单&双。总和，大&小；单&双。<br>
-                - 极速百家乐：庄&闲<br>
-                - 一分时时彩&一分11选5：第一球两面，大&小；单&双。总和，大&小；单&双。<br>
-                - 香港六合彩&澳门六合彩(旧/新/正)&三分六合&视讯十分六合：两面盘，大&小；单&双。<br>
-                - 一分/三分/五分动物彩、赛事：暂未定义对冲玩法，提交时提示"该彩种暂无可对冲玩法"。
-            </li>
-        </ul>
-    </div>
+    
 
     <div class="modal-overlay" id="detailModal">
         <div class="modal-content">
@@ -2349,7 +2292,7 @@
             const name = el.textContent.trim();
             document.getElementById('breadcrumb').textContent = `首页 / ${group} / ${name}`;
 
-            ['member', 'lottery', 'placeholder'].forEach(p => document.getElementById('page-' + p).style.display = 'none');
+            ['member', 'levels', 'lottery', 'placeholder'].forEach(p => document.getElementById('page-' + p).style.display = 'none');
             if (page) {
                 document.getElementById('page-' + page).style.display = 'block';
             } else {
@@ -2520,36 +2463,7 @@
             </div>
             
             <!-- 新增：右侧阴影区域研发需求说明文档 -->
-            <div style="width: 350px; background-color: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; flex-direction: column;">
-                <div style="font-size: 16px; font-weight: bold; color: #f5222d; margin-bottom: 15px; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px;">
-                    <i class="fa-solid fa-file-code"></i> 研发需求说明文档
-                    <div style="font-size: 12px; font-weight: normal; color: #888; margin-top: 4px;">注：实际前端页面不展示此模块，仅供研发阅读。</div>
-                </div>
-                
-                <div style="flex: 1; overflow-y: auto; font-size: 12px; line-height: 1.6; color: #555;">
-                    <div style="font-weight: bold; color: #333; margin-bottom: 5px;">【基础信息】</div>
-                    <ul style="padding-left: 15px; margin-bottom: 15px; color: #666;">
-                        <li><span style="color:#1890ff;">同手机注册数：</span>查询该用户绑定的手机号码在系统中所有站点关联的账户总数。</li>
-                        <li><span style="color:#1890ff;">同银行卡账户数：</span>查询该用户绑定的银行卡在系统中所有站点关联的账户总数。</li>
-                        <li><span style="color:#1890ff;">手机号关联拉黑：</span>同手机号关联的账户中，在“黑名单”中的账号数量汇总。</li>
-                        <li><span style="color:#1890ff;">银行卡关联拉黑：</span>同银行卡关联的账户中，在“黑名单”中的账号数量汇总。</li>
-                    </ul>
-
-                    <div style="font-weight: bold; color: #333; margin-bottom: 5px;">【概况信息】</div>
-                    <ul style="padding-left: 15px; margin-bottom: 15px; color: #666;">
-                        <li><span style="color:#1890ff;">累计消费+打赏：</span>统计历史至今，在站内消费总额 + 直播间打赏总额。</li>
-                        <li><span style="color:#1890ff;">近7日游戏损益：</span>当前时间倒推7天内的总派彩金额 - 7天内的总有效投注金额。负数表示客损，正数表示客赢。</li>
-                        <li><span style="color:#1890ff;">近7日充值：</span>近7日内的成功充值总次数和总金额。</li>
-                        <li><span style="color:#1890ff;">近7日有效下注：</span>近7日内在各三方游戏场馆产生的有效投注额度。</li>
-                        <li><span style="color:#1890ff;">近7天提现：</span>近7天内发起并成功的提现订单总数和总金额。</li>
-                        <li><span style="color:#1890ff;">充提百分比：</span>公式 = (历史总提现金额 / 历史总充值金额) * 100%。保留两位小数。若总充值为0则显示0%。</li>
-                        <li><span style="color:#1890ff;">累计领取佣金：</span>历史总计领取到的代理返佣金额。</li>
-                        <li><span style="color:#1890ff;">累计领取彩金：</span>历史总计系统派发或活动领取的福利彩金总额。</li>
-                        <li><span style="color:#1890ff;">团队总人数：</span>代理线下各级团队的裂变总人数。</li>
-                        <li><span style="color:#1890ff;">已注册天数：</span>当前日期减去注册日期的自然天数。</li>
-                    </ul>
-                </div>
-            </div>
+            
         </div>
     </div>
     <!-- 👆 风控查询弹窗结束 👆 -->
@@ -2636,79 +2550,7 @@
                     <button class="page-btn" onclick="logPage(1)">下一页</button>
                 </div>
 
-                <div class="prd-note" style="margin-top: 24px;">
-                    <h4>📝 研发需求说明文档，研发阅读实际前端页面不展示</h4>
-
-                    <h5>一、入口与展示形式</h5>
-                    <ul>
-                        <li>入口：会员列表-操作-【更新日志】、会员【详情】弹窗底部【更新日志】。以弹窗打开，只展示当前会员的记录，不单独作为菜单页面。</li>
-                        <li>弹窗顶部展示会员信息：用户ID、用户昵称、账号状态、禁言状态。
-                            <br>- 账号状态：显示会员当前账号状态；被平台封号时显示"封号中"，平台解除封号后恢复显示原状态。封号不再单独展示一个状态，避免与账号状态重复。
-                            <br>- 禁言状态：正常 / 禁言中。
-                            <br>- 封号、禁言没有期限，不展示到期时间；平台解除后状态才恢复。
-                            <br>- 状态取打开弹窗时的实时状态，便于商户先看到会员当前是否被平台处理。</li>
-                        <li>记录只能查看，不能编辑、不能删除。</li>
-                    </ul>
-
-                    <h5>二、哪些操作会产生记录</h5>
-                    <table>
-                        <tr><th style="width:110px;">操作来源</th><th style="width:110px;">变更类型</th><th>触发场景与记录内容</th></tr>
-                        <tr><td rowspan="9">商户后台</td><td>基本信息</td><td>更新用户中修改用户昵称、点击昵称【重置】、修改真实姓名；记录修改前后的值。</td></tr>
-                        <tr><td>手机号</td><td>改手机；记录修改前后的区号+手机号，手机号中间4位隐藏。</td></tr>
-                        <tr><td>密码</td><td>改密码；变更内容记为"登录密码 / 支付密码"，"原因 / 说明"记为"已修改登录密码 / 已修改支付密码"；查看时前后值都显示"******"，不展示密码内容。</td></tr>
-                        <tr><td>账号状态</td><td>更新用户中修改账号状态（启用 / 禁用 / 锁定）、列表【批量禁用】；批量操作在"原因 / 说明"中标注"批量禁用"，每位会员各生成一条记录。</td></tr>
-                        <tr><td>用户层级</td><td>更新用户中修改用户层级；记录修改前后的层级名称。</td></tr>
-                        <tr><td>充值等级</td><td>更新用户中修改充值等级。</td></tr>
-                        <tr><td>红包限额</td><td>更新用户中修改红包限额。</td></tr>
-                        <tr><td>备注</td><td>编辑备注；记录修改前后的备注内容，原来为空时显示"空"。</td></tr>
-                        <tr><td>IM账号 / 返佣后台</td><td>解锁IM（含列表【批量解锁IM账号】，标注"批量解锁"）；返佣后台开通账号（记录绑定的返佣后台账号）、重置返佣后台密码（只记录"已重置密码"）。</td></tr>
-                        <tr><td rowspan="2">平台</td><td>封号</td><td>平台后台对会员封号（如群聊天监控中对发言会员封号）、在禁言 / 封号列表中解除封号。封号记录封号原因（打广告 / 辱骂 / 玷污平台 / 自定义原因）、消息来源（聊天室 / 短视频评论区）及最后发言内容；解除记录"解除封号"。</td></tr>
-                        <tr><td>禁言</td><td>平台后台对会员禁言、在禁言 / 封号列表中解除禁言。禁言记录禁言原因、消息来源及最后发言内容；解除记录"解除禁言"。</td></tr>
-                        <tr><td>前台</td><td>禁言</td><td>直播群内对会员禁言（原因为"直播群禁言"），记录消息来源及最后发言内容。解除仍由平台后台操作，按平台解除记录。</td></tr>
-                    </table>
-                    <ul>
-                        <li>封号、禁言没有时长，不会到期自动解除，只能由平台在禁言 / 封号列表中手动解除；商户后台不能封号、禁言，也不能解除。</li>
-                        <li>只记录商户后台、平台和前台直播群禁言发起的变更；会员在前台自己修改的资料不在本功能记录。</li>
-                        <li>余额、充值、提现、划转、场馆转出等资金变动不在本功能记录，统一在资金明细中查看。</li>
-                        <li>只有提交成功的操作才生成记录；谷歌验证未通过、提交失败的不记录。值没有变化的项不记录（如更新用户时只改了真实姓名，只生成真实姓名一条）。</li>
-                        <li>一次保存修改了多项时，每项各生成一条记录，操作时间相同，方便按变更类型筛选。</li>
-                    </ul>
-
-                    <h5>三、列表展示规则</h5>
-                    <ul>
-                        <li>列表内容：操作时间、变更类型、变更内容、原因 / 说明、最后发言内容、操作来源、操作人、操作。按操作时间倒序，默认 20 条/页，可切换 50 / 100 条/页。</li>
-                        <li>变更内容：只展示本次修改的变更项名称，如"账号状态""用户层级"；一次修改多项时用顿号分隔。列表最后新增"操作"列，放【查看】按钮，点击弹出"数据变更详情"，样式与操作日志的查看一致：
-                            <br>- 顶部显示变更类型；下面分"变更前数据""变更后数据"两块，每行按"变更项:值"展示，变更后数据用红色加粗突出；原来没有值时显示"-"。
-                            <br>- 手机号中间4位隐藏；登录密码、支付密码、返佣后台密码的前后值都显示"******"，不展示密码内容。
-                            <br>- 解锁IM账号没有前后值，操作列显示"—"，操作内容写在"原因 / 说明"中。</li>
-                        <li>操作人：
-                            <br>- 商户后台：显示后台账号，下方灰色显示操作IP。
-                            <br>- 平台：统一显示"平台"，不展示平台人员账号。
-                            <br>- 前台：显示"前台"。</li>
-                        <li>封号 / 禁言类记录整行浅红色底，变更类型用红色 / 橙色标签，方便在全部记录中快速识别。</li>
-                        <li>最后发言内容：列表新增"最后发言内容"列，参照现有禁言 / 封号列表的"最后发言内容"展示。
-                            <br>- 封号、禁言记录展示该会员被处理时最近的发言，最多 5 条，每条一行，最新的在最上面；内容支持文字、表情、图片，图片显示缩略图，点击查看大图。
-                            <br>- 发言内容取封号 / 禁言当时的记录，之后会员发言被删除或撤回，此处仍保留。
-                            <br>- 解除封号、解除禁言的记录，以及其他类型的记录，该列显示"—"；处理前没有发言的也显示"—"。</li>
-                        <li>原因 / 说明：封号、禁言时展示原因及消息来源；密码修改、解锁IM、开通 / 重置返佣后台时展示具体操作；解除时展示"解除封号 / 解除禁言"；批量操作展示批量操作名称；其余操作无说明时显示"—"。</li>
-                    </ul>
-
-                    <h5>四、筛选与查询</h5>
-                    <ul>
-                        <li>所有记录（含封号、禁言）在同一个列表中展示，不分页签；需要只看封号或禁言时，通过变更类型筛选。</li>
-                        <li>变更类型：全部、基本信息、手机号、密码、账号状态、用户层级、充值等级、红包限额、备注、IM账号、返佣后台、封号、禁言。</li>
-                        <li>操作来源：全部、商户后台、平台、前台。</li>
-                        <li>操作人：输入后台账号模糊查询，只匹配商户后台的记录。</li>
-                        <li>操作时间：默认近 30 天，单次查询时间跨度最长 90 天，超出时提示"查询时间跨度不能超过 90 天"。</li>
-                        <li>【重置】恢复默认条件并重新查询。</li>
-                    </ul>
-
-                    <h5>五、记录保留与历史数据</h5>
-                    <ul>
-                        <li>记录长期保留，不随会员状态变化（如禁用、锁定）而清除。</li>
-                        <li>本功能上线前的历史操作不补录，上线后新产生的操作开始记录。</li>
-                    </ul>
-                </div>
+                
             </div>
             <div class="modal-footer">
                 <button class="btn-reset" onclick="closeTargetModal('logModal')">关闭</button>
@@ -3114,5 +2956,331 @@ body { background: #f2f3f5; color: var(--c-text); font-size: 13px; }
 .remark-textarea { border-color: var(--c-border); border-radius: 6px; }
 </style>
 
+<style>
+#batchDialog{width:min(460px,90vw);padding:0;border:1px solid #e5e8ee;border-radius:10px;color:#263246;box-shadow:0 20px 70px #13243a33}#batchDialog::backdrop{background:#15223666}
+#batchDialog h3{margin:0;padding:18px 24px;border-bottom:1px solid #e5e8ee}#batchDialog .fields{padding:18px 24px}#batchDialog label{display:block;margin-bottom:16px;font-size:14px}#batchDialog textarea,#batchDialog select{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:9px;border:1px solid #cdd4de;border-radius:5px;font:inherit}#batchDialog small,#batchDialog details{color:#657184;font-size:12px;line-height:1.7}#batchDialog footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 24px;border-top:1px solid #e5e8ee}#batchMessage{overflow-wrap:anywhere;color:#a14b13;font-size:13px}#batchDialog summary{cursor:pointer}
+</style>
+<dialog id="batchDialog" aria-labelledby="batchTitle"><h3 id="batchTitle">批量变更层级</h3><div class="fields">
+<label>用户 ID<textarea id="batchIds" rows="4" placeholder="100039991，100039992"></textarea><small>支持换行、空格或中英文逗号分隔。</small></label>
+<label>目标层级<select id="batchLevel"><option value="">请选择目标层级</option></select></label>
+<p id="batchMessage" role="status"></p>
+</div>
+<footer><button class="ui-btn" onclick="batchDialog.close()">关闭</button><button id="batchApply" class="ui-btn ui-btn-primary">核对变更</button></footer></dialog>
+<script>
+const batchUsers = new Map(Array.from(document.querySelectorAll('.ml-user'), user => [
+    user.querySelector('.mono').textContent.trim().split(' ').pop(), user
+]));
+const merchants=['test渠道','test2渠道','mengduo69','卡卡西测试跟随渠道','huziA','beita00','迪迦','huziAA8','huzi999'];
+merchants.forEach(name=>gradeMerchant.add(new Option(name,name)));
+const templates=['迪迦测试模板1','充值2000以上层级模版','无优惠层级模版2','银行卡手续费1% 支付宝3%'];
+const grades=[
+ ['渠道1默认层级 0-500可见',0,0,0,0,0,21066,true,false,true],
+ ['渠道1 2000-4999可见',1,0,2000,0,0,107,false,false,true],
+ ['渠道1 5000以上会员可见',1,0,5000,0,0,333,false,false,true],
+ ['渠道1',1,1,100000000,0,0,0,false,false,true],
+ ['渠道1 无优惠层级',2,10000,100000000,100000,100000000,11,false,true,false],
+ ['渠道1 20000以上',1,0,20000,0,0,114,false,true,true],
+ ['渠道1 1个亿层级',2,100,100000000,10,1000000,1,false,false,true],
+ ['套利层级',3,0,888888,3,0,2,false,false,false],
+ ['t1',2,1,1000,0,0,0,false,false,false]
+].map(([name,t,dc,da,wc,wa,count,def,locked,bonus],i)=>({name,template:templates[t],dc,da,wc,wa,count,def,locked,bonus,merchant:merchants[0],enabled:i!==8,note:''}));
+let merchantFilter='',editingGrade;
+function queryGrades(){merchantFilter=gradeMerchant.value;renderLevelCounts()}
+function renderLevelCounts(){
+    levelRows.replaceChildren();
+    batchLevel.replaceChildren(new Option('请选择目标层级',''));
+    grades.filter(g=>g.enabled).forEach(g=>batchLevel.add(new Option(g.name)));
+    const visible=grades.filter(g=>!merchantFilter||g.merchant===merchantFilter);
+    gradeTotal.textContent='共 '+visible.length+' 条';
+    for(const g of visible){
+        const row=levelRows.insertRow();
+        [g.name,g.template,g.dc,g.da,g.wc,g.wa,g.count,...[g.def,g.locked,g.bonus].map(v=>v?'是':'否')].forEach(v=>row.insertCell().textContent=v);
+        const actions=row.insertCell();
+        for(const title of ['修改','删除',g.enabled?'禁用':'启用']){
+            const button=document.createElement('button');button.textContent=title;actions.append(button);
+            if(title==='启用')button.className='enable';
+            button.onclick=()=>{
+                if(title==='修改')return editGrade(g);
+                if(!confirm('确定'+title+'「'+g.name+'」？'))return;
+                if(title==='删除')grades.splice(grades.indexOf(g),1);
+                else g.enabled=!g.enabled;
+                renderLevelCounts();
+            };
+        }
+    }
+    if(!visible.length){const cell=levelRows.insertRow().insertCell();cell.colSpan=11;cell.textContent='暂无数据'}
+}
+function editGrade(g){
+    editingGrade=g;
+    gradeTitle.textContent=g?'修改会员层级':'添加会员层级';
+    gradeFields.replaceChildren();
+    for(const [key,title,unit] of [['name','层级名称',''],['dc','存款次数','次'],['da','存款总额','元'],['wc','提款次数','次'],['wa','提款总额','元'],['def','是否默认层级'],['locked','是否锁定'],['bonus','是否享受优惠'],['template','出入款模板',''],['note','备注','']]){
+        if(unit===undefined){
+            const group=document.createElement('fieldset');
+            group.innerHTML='<legend>'+title+'</legend>';
+            for(const value of [true,false]){
+                const label=document.createElement('label'),radio=document.createElement('input');
+                radio.type='radio';radio.name=key;radio.value=String(value);radio.checked=(g?g[key]:key==='def')===value;label.append(radio,value?' 是':' 否');group.append(label);
+            }
+            gradeFields.append(group);continue;
+        }
+        const label=document.createElement('label'),caption=document.createElement('span');
+        caption.textContent=title;
+        const field=document.createElement(key==='template'?'select':key==='note'?'textarea':'input');
+        if(key==='template'){field.add(new Option('请选择',''));templates.forEach(t=>field.add(new Option(t)))}
+        if(unit){field.type='number';field.min='0';field.step=unit==='次'?'1':'0.01'}
+        field.name=key;field.required=key!=='note';field.value=g?g[key]:unit?'0':'';label.append(caption,field,unit);gradeFields.append(label);
+    }
+    gradeEditor.showModal();
+}
+gradeForm.onsubmit=e=>{
+    e.preventDefault();
+    const data=Object.fromEntries(new FormData(gradeForm));data.name=data.name.trim();
+    if(!data.name||grades.some(g=>g!==editingGrade&&g.name===data.name)){alert('请填写唯一的层级名称');return}
+    for(const key of ['def','locked','bonus'])data[key]=data[key]==='true';
+    const oldName=editingGrade?.name;
+    if(editingGrade)Object.assign(editingGrade,data);
+    else grades.push({...data,merchant:merchantFilter||merchants[0],count:0,enabled:true});
+    for(const user of batchUsers.values()){const tag=user.querySelector('.ml-tag');if(tag.textContent===oldName)tag.textContent=data.name}
+    gradeEditor.close();renderLevelCounts();
+};
+function resetBatchReview(){
+    batchApply.textContent='核对变更';
+    batchMessage.textContent='';
+    batchApply.hidden=false;
+    batchApply.style.display='';
+}
+function openBatch(fromMembers){
+    resetBatchReview();
+    batchIds.disabled=batchLevel.disabled=false;
+    batchIds.value=fromMembers?[...batchUsers].filter(([,user])=>user.closest('tr').querySelector('.ml-row-check').checked).map(([id])=>id).join('\n'):'';
+    batchLevel.value='';
+    batchDialog.append(specDock);
+    batchDialog.showModal();
+    batchIds.focus();
+}
+batchIds.oninput=batchLevel.onchange=resetBatchReview;
+batchApply.onclick=()=>{
+    const ids=[...new Set(batchIds.value.trim().split(/[\s,，]+/).filter(Boolean))];
+    const missing=ids.filter(id=>!batchUsers.has(id));
+    if(!ids.length || missing.length || !batchLevel.value){
+        batchMessage.textContent=!ids.length?'请填写用户 ID。':missing.length?'未找到以下用户 ID：'+missing.join('、'):'请选择目标层级。';
+        return;
+    }
+    const tags=ids.map(id=>batchUsers.get(id).querySelector('.ml-tag')).filter(tag=>tag.textContent!==batchLevel.value);
+    if(!tags.length){batchMessage.textContent='所填会员均已在目标层级，无需变更。';return;}
+    if(batchApply.textContent==='核对变更'){
+        batchMessage.textContent='共 '+ids.length+' 位会员，其中 '+tags.length+' 位将变更至「'+batchLevel.value+'」，其余已在该层级。';
+        batchApply.textContent='确认变更';
+        return;
+    }
+    const destination=grades.find(g=>g.name===batchLevel.value);
+    for(const tag of tags){
+        const previous=grades.find(g=>g.name===tag.textContent);
+        if(previous)previous.count=Math.max(0,previous.count-1);
+        destination.count++;
+        tag.textContent=destination.name;
+    }
+    renderLevelCounts();
+    batchMessage.textContent='变更完成，已更新 '+tags.length+' 位会员的层级。';
+    batchApply.style.display='none';
+    batchIds.disabled=batchLevel.disabled=true;
+};
+renderLevelCounts();
+</script><style>
+#batchDialog{position:fixed;inset:0;margin:auto;height:fit-content;max-height:94dvh;overflow:auto;}
+#specDock{position:fixed;top:8px;right:12px;z-index:2147483646;text-align:right;font:13px/1.65 "Microsoft YaHei",sans-serif;color:#263246;}
+#specToggle{border:1px solid #d5dce6;background:white;color:#42536a;border-radius:6px;padding:5px 12px;cursor:pointer;}
+#specPanel{width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 58px);overflow:auto;margin:8px 0 0 auto;text-align:left;background:white;border:1px solid #dbe1ea;border-radius:10px;box-shadow:0 10px 36px #182c4830;}
+#specPanel header{padding:15px 18px;font-size:16px;font-weight:600;border-bottom:1px solid #e6eaf0;}
+#specPanel details{padding:12px 18px;font-size:13px;color:#43536a;line-height:1.7;}
+#specPanel details+details{border-top:1px solid #edf0f4;}#specPanel summary{cursor:pointer;color:#253851;font-weight:600;}
+#specPanel .prd-note{overflow:auto;border:0;border-radius:0;background:white;padding:0;margin:10px 0 0;}
+</style>
+<aside id="specDock"><button id="specToggle" aria-controls="specPanel" aria-expanded="false">显示需求说明</button><section id="specPanel" hidden><header>需求说明</header><details open><summary>批量变更层级</summary><div class="prd-note">层级管理和会员列表均支持填写多个用户 ID，统一变更至选定层级。会员列表自动带入已勾选的 ID，可继续编辑。按换行、空格或中英文逗号分隔，重复 ID 合并。遇到无法匹配的 ID 时，提示修正后再次核对。确认前展示目标层级和实际变更人数，已在目标层级的会员跳过。确认后刷新会员标签与层级人数。<p>演示 ID：100039991、100039992。修改仅在本页有效。</p></div></details><details><summary>会员列表</summary><div class="prd-note">
+                
+                <ul>
+                    <li><strong>新增入口【更新日志】：</strong>会员列表每行"操作"下拉菜单内新增【更新日志】按钮；会员【详情】弹窗底部同步新增【更新日志】按钮，两处打开的是同一个弹窗，只展示当前这位会员的记录。</li>
+                    <li><strong>功能目的：</strong>让商户可以追溯该会员在后台被改过什么、什么时候改的、谁改的，包括商户后台的操作，以及平台、前台直播群对该会员的封号 / 禁言。</li>
+                    <li><strong>按钮权限：</strong>新增权限项"会员列表-更新日志"，在后台角色权限中配置；未勾选该权限的后台账号不展示此按钮。</li>
+                    <li><strong>原有操作补记录：</strong>会员列表中的编辑备注、改手机、改密码、更新用户、解锁IM、返佣后台、批量禁用、批量解锁IM账号，提交成功后都需生成更新日志；记录规则详见更新日志弹窗底部的需求说明。</li>
+                </ul>
+            </div></details><details><summary>彩票注单</summary><div class="prd-note">
+                
+                <ul>
+                    <li><strong>新增操作列：</strong>彩票注单列表最后新增"操作"列，固定在表格最右侧，横向滚动时始终可见，列内提供【对冲查询】按钮。</li>
+                    <li><strong>对冲查询：</strong>点击后打开对冲查询弹窗，自动带入该注单的会员ID（作为目标会员）、彩种名称、期数（作为当前期数），三项不可修改；追溯历史期数、命中对冲期数默认 50 / 10，可修改。弹窗内的提交、任务列表、查看结果等交互与会员列表进入时一致，详见对冲查询弹窗内的需求说明。</li>
+                    <li><strong>按钮展示：</strong>所有注单均展示【对冲查询】按钮；彩种暂无可对冲玩法时（如动物彩、赛事），提交时提示"该彩种暂无可对冲玩法"。</li>
+                </ul>
+            </div></details><details><summary>对冲查询</summary><div class="prd-note">
+        
+
+        <h5>一、入口与带入规则</h5>
+        <ul>
+            <li><strong>展示形式：</strong>对冲查询以弹窗形式打开，不单独作为菜单页面。</li>
+            <li><strong>会员管理 - 会员列表 - 操作 - 【对冲查询】：</strong>带入该会员的会员ID作为目标会员，不可修改；彩种名称、当前期数为空，需手动选择 / 填写；追溯历史期数、命中对冲期数默认 50 / 10，可修改。会员列表【详情】弹窗底部的【对冲查询】规则相同。</li>
+            <li><strong>报表查询 - 彩票注单 - 操作 - 【对冲查询】：</strong>带入该注单的会员ID、彩种名称、期数（作为当前期数），三项均不可修改；追溯历史期数、命中对冲期数默认 50 / 10，可修改。</li>
+            <li><strong>弹窗内任务列表：</strong>只展示当前目标会员的查询任务（本商户后台账号提交的），方便查看该会员的历史查询结果。关闭弹窗不影响任务处理，再次打开同一会员的对冲查询可继续查看。</li>
+        </ul>
+
+        <h5>二、查询方式（异步任务，交互参照全量导出）</h5>
+        <ul>
+            <li><strong>弹窗结构：</strong>弹窗上方为查询条件区，下方为查询任务列表；点击任务的【查看结果】进入查询结果页，结果页左上角提供【返回查询任务】入口。</li>
+            <li><strong>提交查询：</strong>填写查询条件后点击【提交查询】，系统生成一条查询任务在后台处理，页面不等待结果。提交成功后在查询区下方提示"查询任务已提交，处理完成后可在下方列表点击【查看结果】"，新任务置顶显示在任务列表首行。提交后关闭弹窗或离开页面，任务继续处理。</li>
+            <li><strong>提交校验：</strong>
+                <br>- 查询条件均为必填，未填写时提示补全，不生成任务。
+                <br>- 所选彩种暂无可对冲玩法时，直接提示"该彩种暂无可对冲玩法"，不生成任务。
+                <br>- 同一后台账号已有相同查询条件（彩种、当前期数、目标会员、追溯历史期数、命中对冲期数均相同）的任务在排队或处理中，提示"相同条件的查询任务正在处理中，请勿重复提交"，不生成任务。
+                <br>- 同一后台账号同时排队或处理中的任务最多 3 个，超出时提示"当前已有 3 个查询任务正在处理，请等待完成后再提交"。</li>
+            <li><strong>任务列表：</strong>展示本商户后台账号提交的、目标会员为当前会员的查询任务，按提交时间倒序，分页展示。列表内容：任务编号、查询条件（彩种、当前期数、目标会员、追溯历史期数、命中对冲期数）、提交人、提交时间及完成时间、状态、结果、操作。</li>
+            <li><strong>任务状态：</strong>排队中 → 处理中（展示处理进度）→ 已完成 / 失败；已完成的任务超过 7 天变为已过期。列表中存在排队中或处理中的任务时自动刷新状态，也可点击【刷新】手动更新。</li>
+            <li><strong>结果列：</strong>已完成的任务直接显示命中的疑似对冲关系个数及涉及期数；没有命中时显示"未命中"。其他状态显示"—"。</li>
+            <li><strong>操作列：</strong>
+                <br>- 已完成：【查看结果】，进入查询结果页（未命中也可进入，结果页显示空状态提示）。
+                <br>- 处理中 / 排队中：不可操作，提示"处理完成后可查看"。
+                <br>- 失败：状态旁"?"悬浮显示失败原因；操作为【重新提交】，按原查询条件生成一条新任务，原失败任务保留。
+                <br>- 已过期：提示"结果已过期"，需重新提交查询。</li>
+            <li><strong>查询结果页：</strong>顶部展示本次任务的任务编号、查询条件及结果生成时间。结果为任务完成时的数据，之后不再变化；如需最新数据，请重新提交查询。结果页的列表、筛选、详情、规则说明交互见下方第三部分。</li>
+            <li><strong>结果保留：</strong>查询结果保留 7 天，过期后不可查看。</li>
+        </ul>
+
+        <h5>三、对冲判定与结果展示</h5>
+        <ul>
+            <li><strong>查询范围：</strong>以【当前期数】为起点往前推 N 期（含当前期，N=追溯历史期数），检索目标会员在这些期内的注单，与全平台（含其他商户）同彩种同期注单进行比对。</li>
+            <li><strong>单人对冲：</strong>同一彩种、同一期、同一可对冲玩法下，其他会员投注了与目标会员相反的选项（如大/小、单/双），且金额与目标会员在该选项上的金额相等，即判定为对冲。<br>
+                - 只要任意一个玩法满足即算，不要求双方投注玩法个数相同，双方的其他玩法不影响判定。例：目标会员下大100、双50、豹子20，对方只下小100，算对冲。</li>
+            <li><strong>组合对冲：</strong>同一期、同一玩法下，两名会员都投注了与目标会员相反的选项，且两人金额之和等于目标会员金额，判定为组合对冲。最多只按 2 人组合判定。<br>
+                - 单个会员金额已与目标会员相等的，按单人对冲处理，不再参与组合。<br>
+                - 同一期可能出现多个组合（如目标下小100，B、C、D 各下大50，则 B+C、B+D、C+D 均为组合），每个组合分别判定、分别统计。</li>
+            <li><strong>命中对冲期数（累计，不要求连续）：</strong>按"对冲关系"分别统计——单人对冲按同一会员统计，组合对冲按同一对会员组合统计。某对冲关系在 N 期内与目标会员形成对冲的期数累计 ≥ M（M=命中对冲期数）时列出。同一期内同一对冲关系在多个玩法上都对冲，只计 1 期。</li>
+            <li><strong>列表展示：</strong>按期数倒序，每期一组（期数、操作单元格合并），组内首行为目标会员，其后为该期命中的对冲会员；按该彩种的对冲玩法分列展示各会员的投注金额，参与对冲的金额加粗高亮。<br>
+                - 对冲会员账号后显示标签：疑似单人对冲 / 疑似组合对冲N（组合编号在本次查询结果内固定）；同一会员同期参与多个组合时打多个标签。<br>
+                - 列表上方展示本次命中的全部对冲关系及其命中期数，点击可筛选只看该关系涉及的期数。</li>
+            <li><strong>列表玩法列：</strong>只展示所选彩种的可对冲玩法（见下方"对冲玩法定义"），列固定，不随查询结果增减；某玩法本期无人下注时该列留空。<br>
+                - 每格展示该会员本期在该选项上的投注总额（不论是否参与对冲），参与疑似对冲的金额加粗高亮。<br>
+                - 非对冲玩法（如豹子、豹顺、特码等）不单独成列，合计金额展示在最后的"其他玩法"列，无则留空；明细在详情中查看。</li>
+            <li><strong>"疑似"文案：</strong>查询结果仅为按规则筛出的疑似对冲，由商户自行判断。页面中所有描述判定结果的文案均需带"疑似"，包括：任务列表结果列、结果汇总、对冲关系筛选项、对冲标签、详情标题、本期对冲关系、注单明细中的对冲标记。功能名称（对冲查询、对冲规则说明）、查询条件名称及任务状态不加。</li>
+            <li><strong>商户区分：</strong>与目标会员同商户（包括子商户）的会员，整行数据红色字体，账号完整显示，括号内显示所属商户名；其他商户的会员，整行数据黄色字体，账号只显示前2位+***+后4位，括号内显示"其他"。</li>
+            <li><strong>账号保护：</strong>其他商户会员的完整账号在页面、详情及任务结果中均不得出现，一律显示脱敏账号。</li>
+            <li><strong>详情展示：</strong>按期查看，顶部列出该期所有对冲关系的金额对应；下方展示目标会员及该期全部对冲会员在本期的所有投注（包括非对冲玩法，如豹子、豹顺等），命中对冲的投注高亮标注。</li>
+            <li><strong>规则说明：</strong>查询页及结果页均提供"对冲规则说明"入口，用通俗文字和例子向商户说明判定规则、颜色含义及查询任务的使用方式，内容见页面弹窗。</li>
+            <li><strong>对冲玩法定义（列表按此分列）：</strong><br>
+                - 一分快三&三分快三&视讯五分快三&鱼虾蟹&一分六合彩&PC28：大&小；单&双<br>
+                - 一分赛车：大&小；单&双；和大&和小；和单&和双<br>
+                - 百人牛牛：蓝方胜&红方胜；龙&虎<br>
+                - 一分快乐十分：第一球两面，大&小；单&双。第八球两面，大&小；单&双。总和，大&小；单&双。<br>
+                - 极速百家乐：庄&闲<br>
+                - 一分时时彩&一分11选5：第一球两面，大&小；单&双。总和，大&小；单&双。<br>
+                - 香港六合彩&澳门六合彩(旧/新/正)&三分六合&视讯十分六合：两面盘，大&小；单&双。<br>
+                - 一分/三分/五分动物彩、赛事：暂未定义对冲玩法，提交时提示"该彩种暂无可对冲玩法"。
+            </li>
+        </ul>
+    </div></details><details><summary>风控查询</summary><div class="prd-note"><div style="flex: 1; overflow-y: auto; font-size: 12px; line-height: 1.6; color: #555;">
+                    <div style="font-weight: bold; color: #333; margin-bottom: 5px;">【基础信息】</div>
+                    <ul style="padding-left: 15px; margin-bottom: 15px; color: #666;">
+                        <li><span style="color:#1890ff;">同手机注册数：</span>查询该用户绑定的手机号码在系统中所有站点关联的账户总数。</li>
+                        <li><span style="color:#1890ff;">同银行卡账户数：</span>查询该用户绑定的银行卡在系统中所有站点关联的账户总数。</li>
+                        <li><span style="color:#1890ff;">手机号关联拉黑：</span>同手机号关联的账户中，在“黑名单”中的账号数量汇总。</li>
+                        <li><span style="color:#1890ff;">银行卡关联拉黑：</span>同银行卡关联的账户中，在“黑名单”中的账号数量汇总。</li>
+                    </ul>
+
+                    <div style="font-weight: bold; color: #333; margin-bottom: 5px;">【概况信息】</div>
+                    <ul style="padding-left: 15px; margin-bottom: 15px; color: #666;">
+                        <li><span style="color:#1890ff;">累计消费+打赏：</span>统计历史至今，在站内消费总额 + 直播间打赏总额。</li>
+                        <li><span style="color:#1890ff;">近7日游戏损益：</span>当前时间倒推7天内的总派彩金额 - 7天内的总有效投注金额。负数表示客损，正数表示客赢。</li>
+                        <li><span style="color:#1890ff;">近7日充值：</span>近7日内的成功充值总次数和总金额。</li>
+                        <li><span style="color:#1890ff;">近7日有效下注：</span>近7日内在各三方游戏场馆产生的有效投注额度。</li>
+                        <li><span style="color:#1890ff;">近7天提现：</span>近7天内发起并成功的提现订单总数和总金额。</li>
+                        <li><span style="color:#1890ff;">充提百分比：</span>公式 = (历史总提现金额 / 历史总充值金额) * 100%。保留两位小数。若总充值为0则显示0%。</li>
+                        <li><span style="color:#1890ff;">累计领取佣金：</span>历史总计领取到的代理返佣金额。</li>
+                        <li><span style="color:#1890ff;">累计领取彩金：</span>历史总计系统派发或活动领取的福利彩金总额。</li>
+                        <li><span style="color:#1890ff;">团队总人数：</span>代理线下各级团队的裂变总人数。</li>
+                        <li><span style="color:#1890ff;">已注册天数：</span>当前日期减去注册日期的自然天数。</li>
+                    </ul>
+                </div>
+            </div></details><details><summary>更新日志</summary><div class="prd-note">
+                    
+
+                    <h5>一、入口与展示形式</h5>
+                    <ul>
+                        <li>入口：会员列表-操作-【更新日志】、会员【详情】弹窗底部【更新日志】。以弹窗打开，只展示当前会员的记录，不单独作为菜单页面。</li>
+                        <li>弹窗顶部展示会员信息：用户ID、用户昵称、账号状态、禁言状态。
+                            <br>- 账号状态：显示会员当前账号状态；被平台封号时显示"封号中"，平台解除封号后恢复显示原状态。封号不再单独展示一个状态，避免与账号状态重复。
+                            <br>- 禁言状态：正常 / 禁言中。
+                            <br>- 封号、禁言没有期限，不展示到期时间；平台解除后状态才恢复。
+                            <br>- 状态取打开弹窗时的实时状态，便于商户先看到会员当前是否被平台处理。</li>
+                        <li>记录只能查看，不能编辑、不能删除。</li>
+                    </ul>
+
+                    <h5>二、哪些操作会产生记录</h5>
+                    <table>
+                        <tr><th style="width:110px;">操作来源</th><th style="width:110px;">变更类型</th><th>触发场景与记录内容</th></tr>
+                        <tr><td rowspan="9">商户后台</td><td>基本信息</td><td>更新用户中修改用户昵称、点击昵称【重置】、修改真实姓名；记录修改前后的值。</td></tr>
+                        <tr><td>手机号</td><td>改手机；记录修改前后的区号+手机号，手机号中间4位隐藏。</td></tr>
+                        <tr><td>密码</td><td>改密码；变更内容记为"登录密码 / 支付密码"，"原因 / 说明"记为"已修改登录密码 / 已修改支付密码"；查看时前后值都显示"******"，不展示密码内容。</td></tr>
+                        <tr><td>账号状态</td><td>更新用户中修改账号状态（启用 / 禁用 / 锁定）、列表【批量禁用】；批量操作在"原因 / 说明"中标注"批量禁用"，每位会员各生成一条记录。</td></tr>
+                        <tr><td>用户层级</td><td>更新用户中修改用户层级；记录修改前后的层级名称。</td></tr>
+                        <tr><td>充值等级</td><td>更新用户中修改充值等级。</td></tr>
+                        <tr><td>红包限额</td><td>更新用户中修改红包限额。</td></tr>
+                        <tr><td>备注</td><td>编辑备注；记录修改前后的备注内容，原来为空时显示"空"。</td></tr>
+                        <tr><td>IM账号 / 返佣后台</td><td>解锁IM（含列表【批量解锁IM账号】，标注"批量解锁"）；返佣后台开通账号（记录绑定的返佣后台账号）、重置返佣后台密码（只记录"已重置密码"）。</td></tr>
+                        <tr><td rowspan="2">平台</td><td>封号</td><td>平台后台对会员封号（如群聊天监控中对发言会员封号）、在禁言 / 封号列表中解除封号。封号记录封号原因（打广告 / 辱骂 / 玷污平台 / 自定义原因）、消息来源（聊天室 / 短视频评论区）及最后发言内容；解除记录"解除封号"。</td></tr>
+                        <tr><td>禁言</td><td>平台后台对会员禁言、在禁言 / 封号列表中解除禁言。禁言记录禁言原因、消息来源及最后发言内容；解除记录"解除禁言"。</td></tr>
+                        <tr><td>前台</td><td>禁言</td><td>直播群内对会员禁言（原因为"直播群禁言"），记录消息来源及最后发言内容。解除仍由平台后台操作，按平台解除记录。</td></tr>
+                    </table>
+                    <ul>
+                        <li>封号、禁言没有时长，不会到期自动解除，只能由平台在禁言 / 封号列表中手动解除；商户后台不能封号、禁言，也不能解除。</li>
+                        <li>只记录商户后台、平台和前台直播群禁言发起的变更；会员在前台自己修改的资料不在本功能记录。</li>
+                        <li>余额、充值、提现、划转、场馆转出等资金变动不在本功能记录，统一在资金明细中查看。</li>
+                        <li>只有提交成功的操作才生成记录；谷歌验证未通过、提交失败的不记录。值没有变化的项不记录（如更新用户时只改了真实姓名，只生成真实姓名一条）。</li>
+                        <li>一次保存修改了多项时，每项各生成一条记录，操作时间相同，方便按变更类型筛选。</li>
+                    </ul>
+
+                    <h5>三、列表展示规则</h5>
+                    <ul>
+                        <li>列表内容：操作时间、变更类型、变更内容、原因 / 说明、最后发言内容、操作来源、操作人、操作。按操作时间倒序，默认 20 条/页，可切换 50 / 100 条/页。</li>
+                        <li>变更内容：只展示本次修改的变更项名称，如"账号状态""用户层级"；一次修改多项时用顿号分隔。列表最后新增"操作"列，放【查看】按钮，点击弹出"数据变更详情"，样式与操作日志的查看一致：
+                            <br>- 顶部显示变更类型；下面分"变更前数据""变更后数据"两块，每行按"变更项:值"展示，变更后数据用红色加粗突出；原来没有值时显示"-"。
+                            <br>- 手机号中间4位隐藏；登录密码、支付密码、返佣后台密码的前后值都显示"******"，不展示密码内容。
+                            <br>- 解锁IM账号没有前后值，操作列显示"—"，操作内容写在"原因 / 说明"中。</li>
+                        <li>操作人：
+                            <br>- 商户后台：显示后台账号，下方灰色显示操作IP。
+                            <br>- 平台：统一显示"平台"，不展示平台人员账号。
+                            <br>- 前台：显示"前台"。</li>
+                        <li>封号 / 禁言类记录整行浅红色底，变更类型用红色 / 橙色标签，方便在全部记录中快速识别。</li>
+                        <li>最后发言内容：列表新增"最后发言内容"列，参照现有禁言 / 封号列表的"最后发言内容"展示。
+                            <br>- 封号、禁言记录展示该会员被处理时最近的发言，最多 5 条，每条一行，最新的在最上面；内容支持文字、表情、图片，图片显示缩略图，点击查看大图。
+                            <br>- 发言内容取封号 / 禁言当时的记录，之后会员发言被删除或撤回，此处仍保留。
+                            <br>- 解除封号、解除禁言的记录，以及其他类型的记录，该列显示"—"；处理前没有发言的也显示"—"。</li>
+                        <li>原因 / 说明：封号、禁言时展示原因及消息来源；密码修改、解锁IM、开通 / 重置返佣后台时展示具体操作；解除时展示"解除封号 / 解除禁言"；批量操作展示批量操作名称；其余操作无说明时显示"—"。</li>
+                    </ul>
+
+                    <h5>四、筛选与查询</h5>
+                    <ul>
+                        <li>所有记录（含封号、禁言）在同一个列表中展示，不分页签；需要只看封号或禁言时，通过变更类型筛选。</li>
+                        <li>变更类型：全部、基本信息、手机号、密码、账号状态、用户层级、充值等级、红包限额、备注、IM账号、返佣后台、封号、禁言。</li>
+                        <li>操作来源：全部、商户后台、平台、前台。</li>
+                        <li>操作人：输入后台账号模糊查询，只匹配商户后台的记录。</li>
+                        <li>操作时间：默认近 30 天，单次查询时间跨度最长 90 天，超出时提示"查询时间跨度不能超过 90 天"。</li>
+                        <li>【重置】恢复默认条件并重新查询。</li>
+                    </ul>
+
+                    <h5>五、记录保留与历史数据</h5>
+                    <ul>
+                        <li>记录长期保留，不随会员状态变化（如禁用、锁定）而清除。</li>
+                        <li>本功能上线前的历史操作不补录，上线后新产生的操作开始记录。</li>
+                    </ul>
+                </div></details></section></aside>
+<script>
+const specDock=document.getElementById('specDock');
+const specToggle=document.getElementById('specToggle');
+const specPanel=document.getElementById('specPanel');
+specToggle.onclick=()=>{
+    specPanel.hidden=!specPanel.hidden;
+    specToggle.setAttribute('aria-expanded',String(!specPanel.hidden));
+    specToggle.textContent=specPanel.hidden?'显示需求说明':'隐藏需求说明';
+};
+batchDialog.addEventListener('close',()=>document.body.append(specDock));
+</script>
 </body>
 </html>
