@@ -303,7 +303,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.2 · 2026-12-04<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.3 · 2026-12-08<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -333,7 +333,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.2 &nbsp;|&nbsp; 2026-12-04 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.3 &nbsp;|&nbsp; 2026-12-08 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：一集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。原有短剧继续按普通短剧播放，两类短剧在后台和前端列表中分开管理、分开展示。</p>
@@ -360,10 +360,10 @@
             <tr><td>互动剧</td><td>支持剧情分支选择的短剧类型，新增短剧时选择，创建后不可修改。</td></tr>
             <tr><td>开场片段</td><td>每集最先播放的一段视频，所有用户都从这里开始。</td></tr>
             <tr><td>选择点</td><td>一段视频播完后弹出选项的位置。出现时间 = 前面已播片段时长之和，系统自动计算。</td></tr>
-            <tr><td>场景</td><td>选择点下的一个选项，对应一段视频。每个选择点 2–4 个场景。</td></tr>
+            <tr><td>场景</td><td>选择点下的一个选项，对应一段视频。每个选择点 固定 2 个场景。</td></tr>
             <tr><td>层级</td><td>从开场到当前选择点经过的选择次数。第 1 次选择为第 1 层，后台最多配置 5 层。</td></tr>
             <tr><td>剧情路径</td><td>从开场片段到本集结束的一条完整播放线路，路径时长 = 路径上各片段时长之和。</td></tr>
-            <tr><td>整集时长</td><td>后台为每集定义的总秒数，用作前端进度条的总时长。</td></tr>
+            <tr><td>整集时长</td><td>从开场到结局的最长路径秒数。</td></tr>
           </table>
           <p style="margin-top:10px"><b>示例：</b>《抉择之夜》第 1 集（整集时长 76 秒）</p>
           <div class="ex-tree">
@@ -374,16 +374,15 @@
                 <div class="col"><div class="b sc">赴约 01:00–01:16 · 结束</div><div class="b sc">拒绝 01:00–01:12 · 结束</div></div>
               </div>
               <div class="b sc">挂断 00:35–00:55 · 结束</div>
-              <div class="b sc">关机 00:35–01:05 · 结束</div>
             </div>
           </div>
-          <p class="muted" style="font-size:12px">共 2 个选择点、4 条剧情路径，最长路径 76 秒，因此整集时长填 76。</p>
+          <p class="muted" style="font-size:12px">共 2 个选择点、3 条剧情路径，最长路径 76 秒，因此自动得出整集时长 76 秒。</p>
 
           <h3>四、总后台规则</h3>
           <ol>
             <li><b>短剧类型：</b>短剧管理新增「短剧类型」：普通短剧 / 互动剧。新增时选择，保存后不可修改。列表新增类型列和类型筛选。厂商、分类、标签、总集数、整部费用、是否收费、排序、状态、批量更新分类、随机排序对两类短剧一致。</li>
             <li><b>剧集管理：</b>互动剧的剧集管理弹窗中，不填播放地址，视频统一在「剧情配置」中设置；列表以「整集时长」「剧情结构」替代播放地址列，操作增加「剧情配置」。分集标题、分集序号、收费金额、免费时长、状态与普通短剧一致。</li>
-            <li><b>厂商上传：</b>互动剧的剧情与普通短剧一样由厂商提供，厂商上传剧集时一并提供该集的剧情结构（开场片段、各选择点的提示语与场景、每个片段播完后的去向）、每个片段的视频素材和整集时长。
+            <li><b>厂商上传：</b>互动剧的剧情与普通短剧一样由厂商提供，厂商上传剧集时一并提供该集的剧情结构（开场片段、各选择点的提示语与场景、每个片段播完后的去向）、每个片段的播放地址。
               <ul>
                 <li>上传须与短剧类型一致：互动剧只接收带剧情结构的剧集，普通短剧只接收单个播放地址的剧集，不一致时拒绝并返回原因。</li>
                 <li>上传时按下方「保存校验」同样的规则校验，不通过则整集拒绝并返回原因，不产生半成品剧集。</li>
@@ -395,16 +394,16 @@
             <li><b>剧情结构：</b>
               <ul>
                 <li>每集从开场片段开始；每个片段（开场片段或场景）播完后二选一：<b>本集结束</b>或<b>进入剧情选择</b>。</li>
-                <li>每个选择点 <b>2–4 个场景</b>，每个场景设置名称（前端选项按钮文案）和视频素材。</li>
+                <li>每个选择点 <b>固定 2 个场景</b>，左、右场景分别配置名称、展示图片路径和视频播放地址。</li>
                 <li>一集可有多个选择点（多次选择），同一层不同场景后的选择点可以不同、出现时间也可以不同。</li>
                 <li>层级后台最多 <b>5 层</b>：第 5 层选择点下的场景只能设为本集结束。前端不限层级，按后台配置播放。</li>
                 <li>当前素材每集一次选择，配置能力按多次选择支持。</li>
               </ul>
             </li>
-            <li><b>视频素材：</b>开场片段和每个场景各对应一个视频素材，来自厂商上传；后台调整时从该剧所属厂商的素材中选择。时长自动识别，用于计算选择点出现时间和路径时长。</li>
-            <li><b>整集时长：</b>必填，单位秒，是前端进度条的总时长（用户播放开场片段时进度条就按整集时长展示，而不是开场片段的时长）。须 ≥ 最长剧情路径时长；提供「按最长路径填入」。</li>
+<li><b>播放地址</b>：直接填写开场或分支地址，前端调用接口获取片段时长。</li>
+            <li><b>整集时长：</b>自动取所有完整剧情路径中最长一条的累计秒数。</li>
             <li><b>免费时长：</b>按整集时间轴累计计算，包含选择后播放的场景时长。</li>
-            <li><b>保存校验：</b>整集时长已填且不小于最长路径；所有片段已选素材；场景名称已填且同一选择点下不重复；每个选择点至少 2 个场景。不通过时列出原因并标红对应片段。</li>
+            <li><b>保存校验：</b>所有片段已填播放地址且成功取得时长；场景名称已填且同一选择点下不重复；每个选择点恰好 2 个场景。不通过时列出原因并标红对应片段。</li>
             <li><b>开启条件：</b>互动剧剧集剧情配置校验通过后才能开启。已开启剧集修改剧情配置，保存后对之后进入播放的用户生效。</li>
             <li><b>购买记录 / 分成：</b>互动剧按集、按整部购买，记录方式、折扣与平台和厂商分成规则与普通短剧一致。</li>
           </ol>
@@ -422,11 +421,11 @@
             <li><b>播放页：</b>保留现有元素（返回、收藏、静音、选集、推广入口、剧名 - 第 N 集、本集标题、全 N 集与付费标签），上下滑切集与普通短剧一致，切走时保留本集已做的选择。</li>
             <li><b>新剧频道：</b>互动剧和普通短剧一样按所属分类出现在新剧频道中，播放时使用互动剧的播放交互。</li>
             <li><b>纯净模式：</b>左右滑动进入纯净模式时，与普通短剧一样隐藏悬浮图标、标题和右侧按钮，但剧情选择浮层、进度条（含选择点标记）照常显示，保证可以选择剧情。</li>
-            <li><b>剧情选择：</b>片段播完自动暂停，画面虚化，弹出选择浮层（提示语 + 2–4 个场景按钮）。不自动选择，用户点选后无缝接播对应场景视频。</li>
-            <li><b>进度条：</b>总时长 = 整集时长，<b>常驻显示「当前时间 / 整集时长」</b>（现有进度条仅拖动时显示时间，互动剧需常驻以体现整集进度）；已播部分高亮；已确定的剧情为实线，下一个选择点之后的未选剧情为虚线；下一个选择点用菱形标记，已做过的选择用圆点标记。</li>
+            <li><b>剧情选择：</b>片段播完自动暂停，画面虚化，弹出选择浮层（提示语 + 固定 2 个场景图文选项）。不自动选择，左、右各展示一个分支；鼠标移入仅高亮该侧，单击该侧任意位置即播放对应分支，同步更新底部总时长。</li>
+            <li><b>进度条：</b>总时长随已选剧情更新，<b>常驻显示「当前时间 / 当前场景线总时长」</b>（现有进度条仅拖动时显示时间，互动剧需常驻以体现整集进度）；已播部分高亮；已确定的剧情为实线，下一个选择点之后的未选剧情为虚线；下一个选择点用菱形标记，已做过的选择用圆点标记。</li>
             <li><b>拖动：</b>只能在已确定的剧情范围内拖动，不能拖过下一个选择点（提示「前方是剧情选择点，请先做出选择」）；往回拖保留已做的选择。</li>
             <li><b>重新选择：</b>点进度条上已选过的圆点，确认后回到该选择点重新选择，之后的剧情按新选择播放。</li>
-            <li><b>本集结束：</b>展示结束浮层：下一集 / 回到上个选择点 / 重看本集。路径比整集时长短时，结束时进度条直接走满。重看本集清空本集选择。</li>
+            <li><b>本集结束：</b>展示结束浮层：下一集 / 回到上个选择点 / 重看本集。选定路径播放结束时，当前时间自然到达该路径总时长。重看本集清空本集选择。</li>
             <li><b>观看记录：</b>记住每集的选择和播放位置，再次进入按原选择继续播放；若后台已修改该集剧情配置导致原选择不存在，从本集开头播放。</li>
             <li><b>收费：</b>试看结束暂停并弹出现有「解锁剧集」弹窗（解锁本集、自动解锁下一集、解锁全剧、游戏流水折扣），取消后显示「试看结束，观看完整视频请 去付费」。购买一集即解锁该集全部场景。</li>
             <li><b>旧版 APP：</b>未更新的 APP 不展示互动剧，避免无法选择剧情。</li>
@@ -437,8 +436,8 @@
             <tr><th style="width:90px">端</th><th style="width:190px">页面</th><th>改动</th></tr>
             <tr><td>总后台</td><td>视频管理-短剧管理</td><td>新增短剧类型（新增 / 编辑弹窗、列表列、筛选）</td></tr>
             <tr><td>总后台</td><td>短剧管理-剧集管理弹窗</td><td>互动剧：去掉播放地址，新增整集时长、剧情结构列和「剧情配置」操作；未配置完成不能开启</td></tr>
-            <tr><td>总后台</td><td>剧集管理-剧情配置</td><td>新增：整集时长、剧情树（开场片段 / 选择点 / 场景）、选择素材、路径校验；展示剧情来源</td></tr>
-            <tr><td>厂商接口</td><td>剧集上传</td><td>互动剧剧集支持上传剧情结构、场景素材和整集时长，按后台同样规则校验</td></tr>
+            <tr><td>总后台</td><td>剧集管理-剧情配置</td><td>新增：整集时长、剧情树（开场片段 / 选择点 / 场景）、填写播放地址、查看路径时长；展示剧情来源</td></tr>
+            <tr><td>厂商接口</td><td>剧集上传</td><td>互动剧剧集支持上传剧情结构、各片段播放地址，按后台同样规则校验</td></tr>
             <tr><td>代理后台</td><td>短剧管理 / 下单短剧</td><td>新增类型列、剧情信息；下单互动剧解锁全部剧情</td></tr>
             <tr><td>H5 / APP</td><td>Ai短剧频道、搜索、我的短剧</td><td>新增「短剧 / 互动剧」切换、「互动」角标</td></tr>
             <tr><td>H5 / APP</td><td>互动剧播放页</td><td>新增：剧情选择浮层、分段进度条（常驻时间）、重新选择、结束浮层</td></tr>
@@ -557,7 +556,7 @@
           <ul>
             <li>去掉「播放地址」列：视频在「剧情配置」里按片段设置。</li>
             <li>新增「整集时长」：剧情配置中定义的总秒数。</li>
-            <li>新增「剧情结构」：如「2个选择点 · 4条路径 · 最深2层」；剧情不完整显示红色「未配置」。</li>
+            <li>新增「剧情结构」：如「2个选择点 · 3条路径 · 最深2层」；剧情不完整显示红色「未配置」。</li>
             <li>剧集通常由厂商上传（含剧情），也可在后台「新增」后到剧情配置中补齐。</li>
           </ul>
         </div>
@@ -600,10 +599,10 @@
               </div>
               <div class="br-head">
                 <span class="hl" style="display:inline-flex;align-items:center;gap:8px"><span class="mk abs">1</span>
-                  <span class="t"><span class="red">*</span> 整集时长</span>
-                  <span class="qtip">?<span class="pop">APP 进度条的总时长，单位秒。用户从开场片段开始，进度条就按这个时长展示。<br>须不小于最长剧情路径的时长，可点「按最长路径填入」。</span></span>
-                  <input class="ipt center" id="brTotal" oninput="setTotal(this.value)"> 秒
-                  <span class="link" onclick="fillLongest()">按最长路径填入</span>
+                  <span class="t">整集时长</span>
+<span class="qtip">?<span class="pop">自动取所有路径时长中的最大值。</span></span>
+                  <output id="brTotal"></output> 秒（自动计算）
+
                 </span>
                 <span class="stat" id="brStat"></span>
                 <span class="muted" id="brSrc"></span>
@@ -616,7 +615,7 @@
               </div>
               <div class="paths hl"><span class="mk abs">4</span>
                 <h5>剧情路径（共 <span id="pathCnt">0</span> 条）</h5>
-                <div class="tbl-wrap"><table><thead><tr><th style="width:50px">序号</th><th>剧情路径</th><th style="width:110px">路径时长</th><th style="width:160px">校验</th></tr></thead><tbody id="tbPaths"></tbody></table></div>
+                <div class="tbl-wrap"><table><thead><tr><th style="width:50px">序号</th><th>剧情路径</th><th style="width:110px">路径时长</th></tr></thead><tbody id="tbPaths"></tbody></table></div>
               </div>
             </div>
           </div>
@@ -626,11 +625,11 @@
         <h3>总后台 - 剧情配置 <span class="tag-new">新增</span></h3>
         <div class="sub">路径：短剧管理 › 剧集列表（剧集管理弹窗）› 剧情配置，全屏弹窗打开（仅互动剧）。剧情默认由厂商上传，这里查看和调整</div>
         <div class="note">
-          <div class="note-title"><span class="mk">1</span>整集时长（必填）</div>
+          <div class="note-title"><span class="mk">1</span>整集时长（自动计算）</div>
           <ul>
-            <li>正整数，单位秒，是 APP 进度条总时长。</li>
-            <li>须 ≥ 最长剧情路径时长，否则不能保存。</li>
-            <li>「按最长路径填入」：自动填入当前最长路径时长。</li>
+<li>逐条累加片段秒数，取最长路径，修改配置后自动重算。</li>
+
+
           </ul>
         </div>
         <div class="note">
@@ -639,27 +638,26 @@
             <li>每集固定从<b>开场片段</b>开始，开场片段不能删除。</li>
             <li>片段卡片展示：名称、播放时间（按素材时长自动累加）、素材、结束后去向。</li>
             <li>片段设为「进入剧情选择」后，下方出现<b>选择点</b>：层级、出现时间、提示语、场景数。</li>
-            <li>每个选择点下「＋ 添加场景」，<b>最多 4 个</b>，达到 4 个后入口隐藏。</li>
+            <li>创建选择点时自动生成左、右两个分支，各自填写图片路径和视频播放地址。</li>
             <li>顶部统计：选择点数、最深层级（x/5）、路径数。</li>
           </ul>
         </div>
         <div class="note">
           <div class="note-title"><span class="mk">3</span>片段编辑</div>
           <ul>
-            <li><b>场景名称</b>（场景必填，开场片段无）：APP 选项按钮文案，最多 10 字，同一选择点下不重复。</li>
-            <li><b>视频素材</b>（必选）：默认为厂商上传的素材；点「更换素材」从该剧所属厂商已上传的素材中选择，时长自动识别。</li>
+            <li><b>场景名称</b>（场景必填，开场片段无）：用于剧情路径标识，最多 10 字，同一选择点下不重复。</li>
+<li><b>播放地址</b>：直接填写开场或分支地址，前端调用接口获取片段时长。</li>
             <li><b>播放时间</b>：只读，按前序片段时长自动计算。</li>
             <li><b>播放结束后</b>：本集结束 / 进入剧情选择。改为「进入剧情选择」时自动生成 2 个空场景；改回「本集结束」时，二次确认后删除其后全部场景。</li>
             <li>第 5 层选择点下的场景，「进入剧情选择」置灰（后台最多 5 层）。</li>
-            <li><b>选择提示语</b>（选填，最多 20 字）：选择浮层标题；不填时 APP 显示「接下来，你想看哪段剧情？」。</li>
-            <li><b>删除场景</b>：其后有场景时二次确认，一并删除。删除后选择点不足 2 个场景时保存会被拦截。</li>
+            <li>每个选择点分别配置顶部标签、主标题和中间提示。每侧分别配置选项标题、说明和按钮文字。按钮文字留空时沿用场景名称。</li>
           </ul>
         </div>
         <div class="note">
           <div class="note-title"><span class="mk">4</span>剧情路径与保存校验</div>
           <ul>
-            <li>实时列出所有路径及时长，超出整集时长标红。</li>
-            <li>保存时依次校验：整集时长、素材、场景名称（必填 / 不重复）、每个选择点至少 2 个场景、路径时长。</li>
+            <li>实时列出所有路径及其时长。</li>
+            <li>保存时依次校验：播放地址及片段时长、场景名称（必填 / 不重复）、每个选择点恰好 2 个场景、路径时长。</li>
             <li>不通过：顶部列出原因，对应片段标红，不保存。</li>
             <li>通过：提示「保存成功」，该集变为已配置，可在剧集管理中开启，计入已上传集数；记录操作人和操作时间。</li>
             <li>「在 APP 中预览」：校验通过后直接跳到 APP 播放该集（原型联动）。</li>
@@ -1050,6 +1048,22 @@
 .ia-sub2 { font-size: 12px; color: #bbb; margin-bottom: 22px; line-height: 1.6; }
 .ia-opts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; width: 100%; }
 .ia-opt { min-width: 130px; flex: 0 1 calc(50% - 6px); padding: 12px 10px; border-radius: 24px; font-size: 15px; font-weight: bold; cursor: pointer; border: 1px solid rgba(255,90,140,.6); background: rgba(60,10,30,.45); }
+#iaChoice { padding:16px 0 0; justify-content:flex-start; background:linear-gradient(180deg,rgba(63,8,37,.95),rgba(93,34,64,.92) 50%,rgba(31,12,25,.98)); color:white; }
+#iaChoice .ia-pill { margin-bottom:6px; }
+#iaChoice .ia-q { font-size:15px; margin:0 12px 10px; }
+#iaChoice .ia-sub2 { display:none; }
+#iaOpts { position:relative; display:grid; grid-template-columns:1fr 1fr; flex:1; min-height:0; gap:1px; background:linear-gradient(transparent,#b37d94,transparent) center/1px 100% no-repeat; }
+#iaOpts[data-hint]:not([data-hint=&quot;&quot;])::after { content:attr(data-hint); pointer-events:none; position:absolute; top:49%; left:50%; transform:translate(-50%,-50%); font-size:10px; border-radius:15px; padding:4px 8px; background:#341225; }
+.ia-scene { border:0; position:relative; overflow:hidden; cursor:pointer; background:transparent; color:white; padding:0; }
+.ia-scene img { position:absolute; top:6%; left:3%; width:94%; height:65%; object-fit:contain; opacity:.72; transition:opacity .18s,transform .18s; }
+.ia-scene-copy { position:absolute; inset:auto 4% 3%; display:grid; justify-items:center; align-content:end; gap:6px; overflow-wrap:anywhere; }
+.ia-scene-copy strong { font-size:15px; color:white; }
+.ia-scene-copy small { color:#dfc1d0; font-size:12px; line-height:1.4; white-space:pre-line; }
+#iaChoicePill:empty,#iaChoiceQ:empty { display:none; }
+.ia-scene span { max-width:92%; width:max-content; padding:6px 14px; border:1px solid #ac6985; border-radius:18px; background:#4b2238; font-weight:bold; }
+.ia-scene:is(:hover,:focus-visible,:active) { background:radial-gradient(ellipse,rgba(255,93,158,.22),transparent 75%); }
+.ia-scene:is(:hover,:focus-visible,:active) img { opacity:1; transform:scale(1.04); }
+.ia-scene:is(:hover,:focus-visible,:active) span { background:#ce1265; border-color:#ff97c4; box-shadow:0 0 14px #df317e80; }
 .ia-opt.main { background: linear-gradient(135deg, #ff2a7a, #d6005c); border-color: transparent; box-shadow: 0 4px 16px rgba(255,42,122,.4); }
 .ia-opt:active { transform: scale(.97); }
 
@@ -2483,14 +2497,33 @@ body.clean .ia-mark { outline: none !important; }
   function iaShowChoice() {
     const seg = iaLast().seg;
     iaMode = &#x27;choice&#x27;; iaPlaying = false;
-    document.getElementById(&#x27;iaChoicePill&#x27;).textContent = `剧情选择 · 第${iaPath.length}次`;
-    document.getElementById(&#x27;iaChoiceQ&#x27;).textContent = seg.prompt || &#x27;接下来，你想看哪段剧情？&#x27;;
+    document.getElementById(&#x27;iaChoicePill&#x27;).textContent = seg.badge ?? `剧情选择 · 第${iaPath.length}次`;
+    document.getElementById(&#x27;iaChoiceQ&#x27;).textContent = seg.prompt ?? &#x27;接下来，你想看哪段剧情？&#x27;;
     const opts = document.getElementById(&#x27;iaOpts&#x27;);
+    opts.dataset.hint = seg.hint ?? &#x27;挑一个&#x27;;
     opts.innerHTML = &#x27;&#x27;;
     seg.opts.forEach((o, i) =&gt; {
-      const b = document.createElement(&#x27;div&#x27;);
-      b.className = &#x27;ia-opt&#x27; + (i === 0 ? &#x27; main&#x27; : &#x27;&#x27;);
-      b.textContent = o.name || &#x27;未命名场景&#x27;;
+      const b = document.createElement(&#x27;button&#x27;);
+      b.type = &#x27;button&#x27;;
+      b.className = &#x27;ia-scene&#x27;;
+      if (o.imageUrl) {
+        const img = document.createElement(&#x27;img&#x27;);
+        img.src = o.imageUrl;
+        img.alt = &#x27;&#x27;;
+        b.appendChild(img);
+      }
+      const label = document.createElement(&#x27;span&#x27;);
+      label.textContent = o.buttonText || o.name || &#x27;未命名场景&#x27;;
+      const copy = document.createElement(&#x27;div&#x27;);
+      copy.className = &#x27;ia-scene-copy&#x27;;
+      for (const [tag, text] of [[&#x27;strong&#x27;, o.headline], [&#x27;small&#x27;, o.description]]) {
+        if (!text) continue;
+        const el = document.createElement(tag);
+        el.textContent = text;
+        copy.appendChild(el);
+      }
+      copy.appendChild(label);
+      b.appendChild(copy);
       b.onclick = () =&gt; iaChoose(i);
       opts.appendChild(b);
     });
@@ -2550,9 +2583,13 @@ body.clean .ia-mark { outline: none !important; }
     document.getElementById(&#x27;iaEpsSheet&#x27;).classList.add(&#x27;on&#x27;);
   }
 
+  function iaLongest(seg) {
+    const children = seg.end === &#x27;choice&#x27; ? seg.opts : [];
+    return (seg.mat ? seg.mat.d : 0) + Math.max(0, ...children.map(iaLongest));
+  }
   function iaRender() {
     if (!IA) return;
-    const ep = iaEp(), total = ep.total || 1, last = iaLast(), lastEnd = segEnd(last), cur = iaCur();
+    const ep = iaEp(), total = iaLast().start + iaLongest(iaLast().seg) || 1, last = iaLast(), lastEnd = segEnd(last), cur = iaCur();
     const pct = v =&gt; Math.min(100, v / total * 100) + &#x27;%&#x27;;
     const showT = iaMode === &#x27;end&#x27; ? total : iaT;
     // 画面
@@ -2610,7 +2647,7 @@ body.clean .ia-mark { outline: none !important; }
     const bar = document.getElementById(&#x27;iaBar&#x27;);
     let blocked = false;
     const at = e =&gt; {
-      const r = bar.getBoundingClientRect(), ep = iaEp(), total = ep.total || 1;
+      const r = bar.getBoundingClientRect(), ep = iaEp(), total = iaLast().start + iaLongest(iaLast().seg) || 1;
       let t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total;
       let max = segEnd(iaLast());
       if (iaHasNext()) max -= 0.3;
@@ -2682,7 +2719,7 @@ body.clean .ia-mark { outline: none !important; }
         <div class="note">
           <div class="note-title"><span class="mk">2</span>剧情选择浮层</div>
           <ul>
-            <li>片段播完自动暂停，画面虚化，弹出浮层：「剧情选择」标签 + 提示语 + 场景按钮（2–4 个，第一个为主按钮样式）。</li>
+            <li>片段播完自动暂停，画面虚化，弹出浮层：「剧情选择」标签 + 提示语 + 固定 2 个场景选项（展示厂商提供的选项图及场景名称）。</li>
             <li>不倒计时、不自动选择，等待用户点选；点选后无缝接播对应场景，不出现明显加载等待。</li>
             <li>浮层出现时底部进度条保留，可往回拖动（浮层关闭，从拖到的位置继续播放）。</li>
           </ul>
@@ -2705,12 +2742,12 @@ body.clean .ia-mark { outline: none !important; }
             <span><i style="background:repeating-linear-gradient(90deg,#bbb 0 3px,transparent 3px 6px)"></i>待选择剧情</span>
           </div>
           <ul>
-            <li><b>总时长 = 后台整集时长</b>，从开场就展示完整时长（如 01:16），不是当前片段时长。</li>
-            <li>进度条下方<b>常驻</b>「播放/暂停 · 当前时间 / 整集时长 · 已选剧情」（现有普通短剧只在拖动时显示时间），当前时间按整集时间轴累计。</li>
+<li>开场显示整集最长路径时长。选定或重选场景后，分母立即更新为选择点之前的累计时长加所选场景到结局的最长时长。例：00:35 选「挂断」后，00:35 / 01:16 更新为 00:35 / 00:55。</li>
+            <li>进度条下方<b>常驻</b>「播放/暂停 · 当前时间 / 当前场景线总时长 · 已选剧情」（现有普通短剧只在拖动时显示时间），当前时间按整集时间轴累计。</li>
             <li>下一个选择点：白色菱形，靠近前 3 秒上方提示「即将进入剧情选择」。</li>
             <li>已做过的选择：白色圆点，点击弹出「回到此选择点重新选择？」，确认后按新选择播放。</li>
             <li>拖动范围：0 ～ 下一个选择点；越过时停在选择点前并提示。试看未付费时不能拖过试看时长。</li>
-            <li>路径比整集时长短：结束时进度条走满，时间显示整集时长。</li>
+
           </ul>
         </div>
         <div class="note">
@@ -3219,16 +3256,6 @@ body.clean .ia-mark { outline: none !important; }
   <div class="dlg-f"><span class="btn plain" onclick="closeDlg('dlgEp')">取消</span><span class="btn" onclick="saveEp()">保存</span></div>
 </div></div>
 
-<!-- 弹窗：选择素材 -->
-<div class="mask" id="dlgMat"><div class="dlg" style="width:640px">
-  <div class="dlg-h"><b>选择素材</b><span onclick="closeDlg('dlgMat')">×</span></div>
-  <div class="dlg-b">
-    <div class="filters"><div class="f"><span>素材名称</span><input class="ipt" id="matQ" style="width:220px" placeholder="请输入" oninput="renderMats()"></div></div>
-    <div class="tbl-wrap"><table class="mat-list"><thead><tr><th>素材名称</th><th>时长</th><th>上传时间</th><th>操作</th></tr></thead><tbody id="tbMats"></tbody></table></div>
-    <p class="muted" style="font-size:12px;margin:10px 0">素材时长自动识别，用于计算选择点出现时间和路径时长。</p>
-  </div>
-</div></div>
-
 <!-- 弹窗：二次确认 -->
 <div class="mask" id="dlgAsk"><div class="dlg" style="width:420px">
   <div class="dlg-h"><b>提示</b><span onclick="closeDlg('dlgAsk')">×</span></div>
@@ -3410,13 +3437,21 @@ body.clean .ia-mark { outline: none !important; }
 
   // ---------- 素材（示例数据） ----------
   const MATS = [
-    ['抉择之夜-E01-开场.mp4', 35], ['抉择之夜-E01-接听.mp4', 25], ['抉择之夜-E01-挂断.mp4', 20], ['抉择之夜-E01-关机.mp4', 30],
+    ['抉择之夜-E01-开场.mp4', 35], ['抉择之夜-E01-接听.mp4', 25], ['抉择之夜-E01-挂断.mp4', 20],
     ['抉择之夜-E01-赴约.mp4', 16], ['抉择之夜-E01-拒绝.mp4', 12], ['抉择之夜-E02-开场.mp4', 40], ['抉择之夜-E02-追上去.mp4', 28],
     ['抉择之夜-E02-原地等待.mp4', 22], ['抉择之夜-E03-开场.mp4', 38], ['抉择之夜-E03-坦白.mp4', 26], ['抉择之夜-E03-隐瞒.mp4', 24],
     ['抉择之夜-E03-离开.mp4', 18], ['抉择之夜-E03-彩蛋.mp4', 14]
   ].map((m, i) => ({ n: m[0], d: m[1], t: `2026-12-0${1 + (i % 3)} 1${i % 10}:2${i % 6}:08` }));
-  const mat = n => { const m = MATS.find(x => x.n === n); return m ? { n: m.n, d: m.d } : null; };
-  const sc = (name, m, end, prompt, opts) => ({ id: nid(), name, mat: m ? mat(m) : null, end: end || 'finish', prompt: prompt || '', opts: opts || [] });
+  const mat = n => { const m = MATS.find(x => x.n === n); return m ? { n: '/demo/' + m.n, d: m.d } : null; };
+  const sampleCopy = {
+    接听: ['听听他的来意', '接起电话，让对方把话说完。'],
+    挂断: ['让来电归于沉默', '按下挂断，把今晚留给自己。'],
+    赴约: ['赴一场夜约', '去约定的地方，听他当面解释。'],
+    拒绝: ['守住自己的决定', '婉拒邀约，结束这次通话。'],
+    追上去: ['追上那个身影', '在对方消失前问个明白。'],
+    原地等待: ['留在原地', '静候下一个线索。']
+  };
+  const sc = (name, m, end, prompt, opts) => ({ id: nid(), name, badge: '剧情选择', hint: '挑一个', headline: sampleCopy[name]?.[0] || '', description: sampleCopy[name]?.[1] || '', buttonText: name, imageUrl: m && name !== "开场片段" ? "互动剧示例图/" + name + ".png" : "", mat: m ? mat(m) : null, end: end || 'finish', prompt: prompt || '', opts: opts || [] });
 
   // ---------- 短剧 / 剧集数据（示例） ----------
   const DRAMAS = [
@@ -3430,7 +3465,7 @@ body.clean .ia-mark { outline: none !important; }
     { no: 1, title: '雨夜来电', total: 76, price: 0, free: 0, fav: 320, on: true, done: true,
       tree: sc('开场片段', '抉择之夜-E01-开场.mp4', 'choice', '深夜来电，她要不要接？', [
         sc('接听', '抉择之夜-E01-接听.mp4', 'choice', '对方约她见面，去不去？', [sc('赴约', '抉择之夜-E01-赴约.mp4'), sc('拒绝', '抉择之夜-E01-拒绝.mp4')]),
-        sc('挂断', '抉择之夜-E01-挂断.mp4'), sc('关机', '抉择之夜-E01-关机.mp4')]) },
+        sc('挂断', '抉择之夜-E01-挂断.mp4')]) },
     { no: 2, title: '不速之客', total: 68, price: 15, free: 15, fav: 210, on: true, done: true,
       tree: sc('开场片段', '抉择之夜-E02-开场.mp4', 'choice', '陌生人转身离开，要追上去吗？', [sc('追上去', '抉择之夜-E02-追上去.mp4'), sc('原地等待', '抉择之夜-E02-原地等待.mp4')]) },
     { no: 3, title: '真相浮出', total: '', price: 15, free: 15, fav: 0, on: false, done: false, tree: sc('开场片段', null) },
@@ -3462,21 +3497,19 @@ body.clean .ia-mark { outline: none !important; }
   }
   function validate(ep) {
     const errs = [], bad = new Set(), tree = ep.tree;
-    const tot = String(ep.total).trim();
-    if (tot === '') errs.push('请填写整集时长');
-    else if (!/^[1-9]\d*$/.test(tot)) errs.push('整集时长需为正整数（秒）');
     (function walk(seg, parent, idx) {
       const label = parent ? `场景「${seg.name || '未命名'}」` : '开场片段';
-      if (!seg.mat) { errs.push(`${label} 未选择视频素材`); bad.add(seg.id); }
+      if (!seg.mat) { errs.push(`${label} 未取得有效播放地址及时长`); bad.add(seg.id); }
+      if (parent && !seg.imageUrl?.trim()) { errs.push(`${label} 未填写图片路径`); bad.add(seg.id); }
       if (parent && !seg.name.trim()) { errs.push(`第 ${idx + 1} 个场景未填写场景名称`); bad.add(seg.id); }
       if (seg.end === 'choice') {
-        if (seg.opts.length < 2) { errs.push(`${label} 后的选择点至少需要 2 个场景`); bad.add(seg.id); }
+        if (seg.opts.length !== 2) { errs.push(`${label} 后的选择点必须恰有左右两个场景`); bad.add(seg.id); }
         const seen = {};
         seg.opts.forEach(o => { const k = o.name.trim(); if (k && seen[k]) { errs.push(`${label} 后的选择点场景名称「${k}」重复`); bad.add(o.id); } seen[k] = 1; });
         seg.opts.forEach((o, i) => walk(o, seg, i));
       }
     })(tree, null, 0);
-    if (/^[1-9]\d*$/.test(tot)) analyze(tree).paths.forEach(p => { if (p.dur > +tot) errs.push(`路径「${p.names.join(' → ')}」时长 ${p.dur} 秒，超过整集时长 ${tot} 秒`); });
+
     return { errs, bad };
   }
   const structTxt = ep => { const a = analyze(ep.tree); return `${a.nodes}个选择点 · ${a.paths.length}条路径<br><span class="muted">最深${a.maxL}层</span>`; };
@@ -3572,7 +3605,6 @@ body.clean .ia-mark { outline: none !important; }
     BR = i; SEL = brEp().tree.id; BAD = new Set(); document.getElementById('brErr').style.display = 'none';
     document.getElementById('brEpSel').innerHTML = IA_EPS.map((e, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>第${e.no}集 · ${esc(e.title)}</option>`).join('');
     document.getElementById('brTitle').textContent = '《抉择之夜》剧情配置';
-    document.getElementById('brTotal').value = brEp().total;
     document.getElementById('brSrc').textContent = brEp().done ? `来源：厂商上传 · 2026-12-04 10:2${i}:08` : '来源：后台新增，待配置';
     renderBranch(); if (!stay) go('v-branch');
   }
@@ -3581,10 +3613,10 @@ body.clean .ia-mark { outline: none !important; }
     const d = seg.mat ? seg.mat.d : 0, end = start + d, root = !parent;
     let h = `<div class="tn ${SEL === seg.id ? 'sel' : ''} ${BAD.has(seg.id) ? 'bad' : ''}" onclick="selSeg(${seg.id})">
       <div class="tn-h"><span class="tn-k ${root ? 'root' : 'sc'}">${root ? '开场片段' : '场景 ' + ABCD[idx]}</span><b>${root ? '开场片段' : esc(seg.name || '未命名场景')}</b><span class="tn-t">${seg.mat ? fmtT(start) + ' – ' + fmtT(end) : '--:--'}</span></div>
-      <div class="tn-m">${seg.mat ? '素材：' + esc(seg.mat.n) + ' · ' + d + '秒' : '<span class="red">未选择素材</span>'} ｜ 结束后：${seg.end === 'choice' ? '进入剧情选择' : '本集结束'}</div></div>`;
+      <div class="tn-m">${seg.mat ? '播放地址：' + esc(seg.mat.n) + ' · ' + d + '秒' : '<span class="red">未取得片段时长</span>'} ｜ 结束后：${seg.end === 'choice' ? '进入剧情选择' : '本集结束'}</div></div>`;
     if (seg.end === 'choice') {
-      h += `<div class="tn-node"><span class="dia"></span>选择点 · 第${layer}层 · 出现时间 ${seg.mat ? fmtT(end) : '--:--'}${seg.prompt ? ' · 「' + esc(seg.prompt) + '」' : ''} · ${seg.opts.length}/4 个场景</div>
-        <div class="tn-kids">${seg.opts.map((o, i) => segHTML(o, layer + 1, end, seg, i)).join('')}${seg.opts.length < 4 ? `<div class="tn-add" onclick="addOpt(${seg.id})">＋ 添加场景</div>` : ''}</div>`;
+      h += `<div class="tn-node"><span class="dia"></span>选择点 · 第${layer}层 · 出现时间 ${seg.mat ? fmtT(end) : '--:--'}${seg.prompt ? ' · 「' + esc(seg.prompt) + '」' : ''} · ${seg.opts.length}/2 个场景</div>
+        <div class="tn-kids">${seg.opts.map((o, i) => segHTML(o, layer + 1, end, seg, i)).join('')}</div>`;
     }
     return `<div>${h}</div>`;
   }
@@ -3594,11 +3626,13 @@ body.clean .ia-mark { outline: none !important; }
     document.getElementById('brStat').innerHTML = `选择点 <b>${a.nodes}</b> 个 · 最深 <b>${a.maxL}</b>/5 层 · 路径 <b>${a.paths.length}</b> 条 · 最长路径 <b>${a.longest}</b> 秒`;
   }
   function renderPaths() {
-    const ep = brEp(), a = analyze(ep.tree), tot = +ep.total || 0;
+    const ep = brEp(), a = analyze(ep.tree);
+    ep.total = a.longest;
+    document.getElementById('brTotal').textContent = ep.total;
     document.getElementById('pathCnt').textContent = a.paths.length;
     document.getElementById('tbPaths').innerHTML = a.paths.map((p, i) => {
-      const chk = p.open ? '<span class="red">选择点未添加场景</span>' : !tot ? '<span class="muted">未填整集时长</span>' : p.dur > tot ? `<span class="red">超出整集时长 ${p.dur - tot} 秒</span>` : '<span class="ok">✓ 通过</span>';
-      return `<tr><td>${i + 1}</td><td style="text-align:left">${p.names.map(esc).join(' → ')}</td><td>${p.dur} 秒（${fmtT(p.dur)}）</td><td>${chk}</td></tr>`;
+
+      return `<tr><td>${i + 1}</td><td style="text-align:left">${p.names.map(esc).join(' → ')}</td><td>${p.dur} 秒（${fmtT(p.dur)}）</td></tr>`;
     }).join('');
   }
   function renderEdit() {
@@ -3607,15 +3641,17 @@ body.clean .ia-mark { outline: none !important; }
     const { seg, parent, layer, start, idx } = L, root = !parent, end = start + (seg.mat ? seg.mat.d : 0), max = layer > 5;
     document.getElementById('brEdit').innerHTML = `
       <h4><span class="tn-k ${root ? 'root' : 'sc'}">${root ? '开场片段' : '场景 ' + ABCD[idx]}</span>${root ? '编辑开场片段' : `编辑场景（第${layer - 1}层选择点）`}</h4>
-      ${root ? '' : `<div class="fr"><label><i class="req">*</i>场景名称<span class="qtip">?<span class="pop">APP 剧情选择浮层上的按钮文字，最多 10 字。同一选择点下不能重复。</span></span></label><input class="ipt" maxlength="10" value="${esc(seg.name)}" placeholder="如：接听" oninput="upd('name',this.value)"></div>`}
-      <div class="fr"><label><i class="req">*</i>视频素材</label><div class="mat-box"><span class="btn plain sm" onclick="openMat()">${seg.mat ? '更换素材' : '选择素材'}</span>${seg.mat ? `<span class="nm">${esc(seg.mat.n)} · ${seg.mat.d}秒</span>` : '<span class="nm red">未选择</span>'}</div></div>
-      <div class="fr"><label>播放时间<span class="qtip">?<span class="pop">在整集时间轴上的播放区间，按前面片段的素材时长自动计算。</span></span></label><span class="ro">${seg.mat ? fmtT(start) + ' – ' + fmtT(end) : '选择素材后自动计算'}</span></div>
+      ${root ? '' : `<div class="fr"><label><i class="req">*</i>场景名称<span class="qtip">?<span class="pop">用于标识剧情路径，最多 10 字。同一选择点下不能重复。</span></span></label><input class="ipt" maxlength="10" value="${esc(seg.name)}" placeholder="如：接听" oninput="upd('name',this.value)"></div>`}
+      ${root ? '' : `<div class="fr"><label>按钮上方标题</label><input class="ipt" value="${esc(seg.headline ?? '')}" placeholder="" oninput="upd('headline',this.value)"></div><div class="fr"><label>按钮上方说明</label><input class="ipt" value="${esc(seg.description ?? '')}" placeholder="" oninput="upd('description',this.value)"></div><div class="fr"><label>按钮文字</label><input class="ipt" value="${esc(seg.buttonText ?? '')}" placeholder="留空沿用场景名称" oninput="upd('buttonText',this.value)"></div>`}
+      ${root ? '' : `<div class="fr"><label><i class="req">*</i>${idx === 0 ? "左" : "右"}侧图片路径</label><input class="ipt" value="${esc(seg.imageUrl || '')}" placeholder="厂商选项 PNG 地址" onchange="upd('imageUrl',this.value.trim())"></div>`}
+      <div class="fr"><label><i class="req">*</i>播放地址</label><div><input class="ipt" aria-label="播放地址" value="${esc(seg.url ?? seg.mat?.n ?? '')}" onchange="readAddress(this.value)" placeholder="/20261124/rE3cnGZT"><div>${seg.mat ? seg.mat.d + ' 秒' : esc(seg.status || '填写地址后获取时长')}</div></div></div>
+      <div class="fr"><label>播放时间<span class="qtip">?<span class="pop">在整集时间轴上的播放区间，按前面片段的素材时长自动计算。</span></span></label><span class="ro">${seg.mat ? fmtT(start) + ' – ' + fmtT(end) : '取得片段时长后自动计算'}</span></div>
       <div class="fr"><label><i class="req">*</i>播放结束后<span class="qtip">?<span class="pop">本集结束：播完展示本集结束浮层。<br>进入剧情选择：播完弹出选项，用户选择后播放对应场景。${max ? '<br>已到第 5 层，不能再添加选择。' : ''}</span></span></label>
         <div><label class="radio"><input type="radio" name="bEnd" ${seg.end !== 'choice' ? 'checked' : ''} onchange="setEnd('finish')"> 本集结束</label><label class="radio ${max ? 'dis' : ''}"><input type="radio" name="bEnd" ${seg.end === 'choice' ? 'checked' : ''} ${max ? 'disabled' : ''} onchange="setEnd('choice')"> 进入剧情选择</label></div></div>
       ${seg.end === 'choice' ? `
-      <div class="fr"><label>选择提示语<span class="qtip">?<span class="pop">选择浮层的标题，最多 20 字。不填时 APP 显示「接下来，你想看哪段剧情？」</span></span></label><input class="ipt" maxlength="20" value="${esc(seg.prompt)}" placeholder="选填" oninput="upd('prompt',this.value)"></div>
-      <div class="fr"><label>选择点</label><span class="ro">第${layer}层 · 出现时间 ${seg.mat ? fmtT(end) : '--:--'} · ${seg.opts.length}/4 个场景 ${seg.opts.length < 4 ? `<span class="link" onclick="addOpt(${seg.id})">添加场景</span>` : ''}</span></div>` : ''}
-      ${root ? '' : `<div style="border-top:1px solid var(--line);padding-top:12px;text-align:right"><span class="btn danger sm" onclick="delOpt()">删除此场景</span></div>`}`;
+      <div class="fr"><label>顶部标签</label><input class="ipt" value="${esc(seg.badge ?? '')}" placeholder="" oninput="upd('badge',this.value)"></div><div class="fr"><label>主标题</label><input class="ipt" value="${esc(seg.prompt ?? '')}" placeholder="" oninput="upd('prompt',this.value)"></div><div class="fr"><label>中间提示</label><input class="ipt" value="${esc(seg.hint ?? '')}" placeholder="" oninput="upd('hint',this.value)"></div>
+      <div class="fr"><label>选择点</label><span class="ro">第${layer}层 · 出现时间 ${seg.mat ? fmtT(end) : '--:--'} · ${seg.opts.length}/2 个场景 </span></div>` : ''}
+      `;
   }
   function selSeg(id) { SEL = id; renderTree(); renderEdit(); }
   function upd(k, v) { const L = locate(brEp().tree, SEL); if (!L) return; L.seg[k] = v; renderTree(); renderPaths(); }
@@ -3625,23 +3661,25 @@ body.clean .ia-mark { outline: none !important; }
     seg.end = v; if (v === 'choice' && !seg.opts.length) seg.opts = [sc('', null), sc('', null)];
     renderBranch();
   }
-  function addOpt(id) {
-    const L = locate(brEp().tree, id); if (!L || L.seg.opts.length >= 4) return toast('每个选择点最多 4 个场景', true);
-    const s = sc('', null); L.seg.opts.push(s); SEL = s.id; renderBranch();
+  async function readAddress(value) {
+    const seg = locate(brEp().tree, SEL).seg;
+    const url = value.trim(), request = (seg.request || 0) + 1;
+    Object.assign(seg, {url, request, mat: null, status: url ? '正在获取时长…' : ''});
+    renderBranch();
+    if (!url) return;
+    try {
+      const sample = MATS.find(m => '/demo/' + m.n === url);
+      if (!sample && !window.getVideoDuration) throw Error();
+      const seconds = sample ? sample.d : await window.getVideoDuration(url);
+      if (seg.request !== request) return;
+      if (!Number.isFinite(seconds) || seconds <= 0) throw Error();
+      seg.mat = {n: url, d: Math.ceil(seconds)};
+    } catch {
+      if (seg.request !== request) return;
+      seg.status = '无法获取时长，请检查地址。原型仅内置示例地址，其他地址需接入时长接口。';
+    }
+    renderBranch();
   }
-  function delOpt() {
-    const L = locate(brEp().tree, SEL); if (!L || !L.parent) return;
-    const doDel = () => { L.parent.opts.splice(L.idx, 1); SEL = L.parent.id; renderBranch(); };
-    L.seg.opts.length ? ask(`场景「${L.seg.name || '未命名'}」下还有 ${L.seg.opts.length} 个场景，删除后一并删除，确定吗？`, doDel) : doDel();
-  }
-  function setTotal(v) { brEp().total = v.trim(); renderPaths(); }
-  function fillLongest() { const a = analyze(brEp().tree); if (!a.longest) return toast('请先选择素材', true); brEp().total = a.longest; document.getElementById('brTotal').value = a.longest; renderPaths(); }
-  function openMat() { document.getElementById('matQ').value = ''; renderMats(); openDlg('dlgMat'); }
-  function renderMats() {
-    const q = document.getElementById('matQ').value.trim();
-    document.getElementById('tbMats').innerHTML = MATS.filter(m => !q || m.n.includes(q)).map(m => `<tr><td style="text-align:left">${esc(m.n)}</td><td>${m.d}秒</td><td>${m.t}</td><td><span class="link" onclick="pickMat('${esc(m.n)}')">选择</span></td></tr>`).join('') || '<tr><td colspan="4" class="muted">无匹配素材</td></tr>';
-  }
-  function pickMat(n) { const L = locate(brEp().tree, SEL); L.seg.mat = mat(n); BAD.delete(L.seg.id); closeDlg('dlgMat'); renderBranch(); }
   function checkBranch() {
     const ep = brEp(), { errs, bad } = validate(ep), box = document.getElementById('brErr');
     BAD = bad; renderTree();
