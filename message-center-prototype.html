@@ -364,23 +364,18 @@ mark{background:none;color:var(--cy);font-weight:700}
 
   <h3>需求变更记录</h3>
   <ul>
-    <li><b>V1.1 · 2026-12-09</b>：新增「退出群聊」，入口为已加入的群资料页、「我的群聊」⋯；见第十二节。</li>
-    <li><b>V1.2 · 2026-12-09</b>：
+    <li><b>V1.1 · 2026-12-09</b>：
       <ol>
-        <li>群详情按身份区分：普通成员看「群资料页」，管理员看「群管理页」（见第十三节）。</li>
-        <li>新增群管理：管理员可修改群名称、群公告、群头像、群类型、主动加群方式、邀请进群方式。</li>
-        <li>新增成员管理：管理员可对普通成员「禁言 / 解除禁言 / 踢出」，可填备注；入口为群成员列表「管理」、群聊中点击成员头像。</li>
-        <li>新增主动加群方式（自由加入 / 需要验证）与邀请进群方式（不需要审批 / 管理员审批）；「自由加入」的群在资料页直接「加入群聊」，无需验证。</li>
-        <li>新增「入群申请」审核页（管理员）；新增「群成员」列表（所有成员可看）。</li>
-        <li>「群介绍」统一更名为「群公告」。</li>
+        <li><b>退出群聊</b>：已加入的群资料页 / 群管理页、「我的群聊」⋯ 可退出群聊，二次确认，退出后删除群会话和聊天记录（见第十二节）。</li>
+        <li><b>群的创建</b>：群组只能由后台创建，前端不提供创建群入口。</li>
+        <li><b>群详情按身份区分</b>：普通成员看「群资料页」，管理员看「群管理页」（见第十三节）。</li>
+        <li><b>群管理</b>：管理员可修改群名称、群公告、群头像、主动加群方式；群类型固定为「公开群」，只展示不可修改。</li>
+        <li><b>主动加群方式</b>：自由加入（直接进群）/ 需要验证（管理员在「入群申请」中审核）。</li>
+        <li><b>邀请进群方式</b>：不需要审批 / 管理员审批，预留配置，本期暂不生效。</li>
+        <li><b>成员管理</b>：新增「群成员」列表（所有成员可看）；管理员可对普通成员禁言 / 解除禁言 / 踢出，可填备注，入口为群成员列表「管理」和群聊中点击成员头像。</li>
+        <li><b>邀请好友进群</b>：只有管理员可以拉人，普通成员无权限；管理员邀请的好友直接进群，单次最多 50 人（见第十四节）。</li>
+        <li><b>其他</b>：「群介绍」统一更名为「群公告」；交互说明区域加宽。</li>
       </ol></li>
-    <li><b>V1.3 · 2026-12-09</b>：
-      <ol>
-        <li>群类型固定为「公开群」，群管理页只展示、不可修改。</li>
-        <li>新增「邀请好友」：群成员可从好友中选择邀请进群，按「邀请进群方式」决定是否需要管理员审批（见第十四节）。</li>
-        <li>入群申请区分来源：用户主动搜索申请按「主动加群方式」；被邀请的按「邀请进群方式」，申请列表显示邀请人。</li>
-      </ol></li>
-    <li><b>V1.4 · 2026-12-09</b>：邀请好友进群限制单次最多 50 人。</li>
   </ul>
 
   <h3>演示数据（可直接搜索）</h3>
@@ -397,8 +392,8 @@ mark{background:none;color:var(--cy);font-weight:700}
       <code>82977700</code> 深夜聊天交流群</li>
     <li><b>已加入的群</b>：
       <code>80012345</code> VIP交流群（你是管理员，演示群管理） ·
-      <code>80023456</code> 周末开黑群（邀请无需审批） ·
-      <code>80034567</code> 新人互助群（邀请需管理员审批）</li>
+      <code>80023456</code> 周末开黑群 ·
+      <code>80034567</code> 新人互助群</li>
     <li><b>黑名单中</b>：<code>92584749</code> 涵琪_686 · <code>44140490</code> 思欣_693（搜得到，但无法添加）</li>
     <li><b>好友</b>：<code>10086888</code> 小鹿乱撞（也可搜昵称，如「阿杰」「七七」）</li>
     <li>按名称搜也可以：搜「交流群」同时出现已加入和未加入的群；搜「熊猫」出现两个官方账号和粉丝群。</li>
@@ -452,7 +447,7 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li><b>好友资料页</b>：有备注时标题显示备注名，下方显示「昵称：xxx」和 ID；没有备注只显示昵称。被拉黑的好友显示「已拉黑」标签。底部「发消息」进入单聊（从单聊页进来的直接返回原会话）。</li>
     <li><b>好友设置</b>：好友资料页右上角设置图标进入设置页，包含备注名、分组（移动到其他分组）、加入黑名单、删除好友。加入黑名单需二次确认，确认后同时删除该好友，返回通讯录；删除好友二次确认，并同时删除聊天记录，完成后返回通讯录。官方/客服账号的设置页不显示「加入黑名单」。</li>
     <li><b>未加入的群资料页</b>：显示群名、群号、人数、群公告。主动加群方式为「自由加入」时，提示「该群可直接加入」，点「加入群聊」立即入群并进入群聊；为「需要验证」时，可填写<b>验证信息</b>（选填，最多 30 字）。点「申请加群」发出申请，按钮变为「已申请，等待群管理员审核」，不能重复申请。</li>
-    <li><b>已加入的群资料页（普通成员）</b>：显示群名、群号、人数、群公告、「已加入」标签和「群成员」（只能查看）、「邀请好友」入口，底部「发消息」进入群聊（从群聊页进来的直接返回原会话），下方「退出群聊」，规则见「十二、退出群聊」。</li>
+    <li><b>已加入的群资料页（普通成员）</b>：显示群名、群号、人数、群公告、「已加入」标签和「群成员」（只能查看）入口，底部「发消息」进入群聊（从群聊页进来的直接返回原会话），下方「退出群聊」，规则见「十二、退出群聊」。</li>
   </ul>
 
   <h3>七、通讯录与好友</h3>
@@ -516,6 +511,7 @@ mark{background:none;color:var(--cy);font-weight:700}
 
   <h3>十三、群管理（管理员）</h3>
   <ul>
+    <li><b>群的创建</b>：群组只能由后台创建，前端不提供创建群入口。</li>
     <li><b>身份区分</b>：群聊页右上角「⋯」、「我的群聊」⋯、搜索结果进入群详情时，管理员进入「群管理页」，普通成员进入「群资料页」。「我的群聊」中管理员的群带「管理员」标签，有待审核申请时显示「N条入群申请」。</li>
     <li><b>群管理页</b>：浅色卡片列表，依次为群名称、群公告（显示一行摘要）、群ID（可复制，不可修改）、群头像、群类型、主动加群方式、邀请进群方式；下方为群成员、邀请好友、入群申请（红点显示待审核数），最底部「退出群组」。从群聊进入时不显示「发消息」。</li>
     <li><b>群名称</b>：弹窗修改，不能为空，最多 15 字；修改后群聊内提示「管理员将群名称修改为「XX」」。</li>
@@ -523,8 +519,8 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li><b>群头像</b>：底部弹窗选择「拍照 / 从相册选择」，更新后所有展示群头像的位置同步更新。</li>
     <li><b>群类型</b>：本期固定为「公开群」，所有群都可被搜索到群名、群号，只展示、不可修改。</li>
     <li><b>主动加群方式</b>（用户自己搜索到群后申请）：<b>自由加入</b>——用户在群资料页点「加入群聊」直接入群；<b>需要验证</b>——用户填写验证信息申请，管理员在「入群申请」中同意后入群。</li>
-    <li><b>邀请进群方式</b>（群成员通过「邀请好友」拉人）：<b>不需要审批</b>——被邀请的好友直接入群；<b>管理员审批</b>——被邀请人进入「入群申请」，管理员同意后入群。管理员本人邀请不需要审批。详见第十四节。</li>
-    <li><b>入群申请</b>：列出申请人昵称、ID；主动申请的显示验证信息，被邀请的显示「XX邀请」。可「同意 / 拒绝」；同意后人数 +1，群聊内提示「XX 加入了群聊」。</li>
+    <li><b>邀请进群方式</b>（预留配置，本期暂不生效）：可选「不需要审批 / 管理员审批」，默认「管理员审批」，可正常保存。因普通成员不能邀请好友进群、管理员邀请无需审批，本期该配置不影响任何流程，留作后续开放成员邀请时使用。</li>
+    <li><b>入群申请</b>：列出申请人昵称、ID；显示验证信息（未填写不显示）。可「同意 / 拒绝」；同意后人数 +1，群聊内提示「XX 加入了群聊」。</li>
     <li><b>群成员列表</b>：所有成员可查看，支持按昵称/ID 搜索；自己和管理员排在前面，带「我」「管理员」「已禁言」标签。管理员在普通成员右侧有「管理」按钮。</li>
     <li><b>禁言 / 踢出</b>：管理员点群成员列表「管理」，或在群聊中点该成员头像，弹出操作弹窗：昵称、ID（可复制）、操作（禁言 / 踢出，单选，默认禁言；已禁言的成员显示「解除禁言」）、备注（选填，最多 30 字，仅留作操作记录）。确认后：
       <ol>
@@ -536,14 +532,10 @@ mark{background:none;color:var(--cy);font-weight:700}
 
   <h3>十四、邀请好友进群</h3>
   <ul>
-    <li><b>入口</b>：普通成员在群资料页「邀请好友」（右侧提示「无需审批 / 需管理员审批」）；管理员在群管理页「邀请好友」。</li>
-    <li><b>选择好友</b>：复用群发的选好友页，按好友分组展示，支持全选全部、按分组全选、搜索勾选。<b>单次最多邀请 50 人</b>，头部显示「已选 N / 50」；全选或按分组全选超出时只选到 50 人，并提示多少人未选中；选满后再单选会提示「单次邀请最多选择50人」。已在群内、或已邀请正在审批中的好友不出现在列表；都不可选时显示「好友都已在群内或已在审批中」。</li>
-    <li><b>邀请后</b>：
-      <ol>
-        <li>管理员邀请，或邀请进群方式为「不需要审批」：好友直接入群，人数增加，群聊内提示「你邀请「XX」等N人加入了群聊」，提示「已邀请 N 位好友进群」。</li>
-        <li>邀请进群方式为「管理员审批」且邀请人是普通成员：每位好友生成一条入群申请，标注邀请人，提示「已发出邀请，等待群管理员审批」；管理员同意后入群，拒绝则不入群。</li>
-      </ol></li>
-    <li><b>与主动加群的区别</b>：用户自己搜索群号/群名申请的，按「主动加群方式」处理；通过群成员邀请的，按「邀请进群方式」处理。</li>
+    <li><b>权限</b>：只有群管理员可以邀请好友进群（拉人），普通成员没有邀请权限、看不到入口。</li>
+    <li><b>入口</b>：群管理页「邀请好友」。</li>
+    <li><b>选择好友</b>：复用群发的选好友页，按好友分组展示，支持全选全部、按分组全选、搜索勾选。<b>单次最多邀请 50 人</b>，头部显示「已选 N / 50」；全选或按分组全选超出时只选到 50 人，并提示多少人未选中；选满后再单选会提示「单次邀请最多选择50人」。已在群内、或已提交入群申请待审核的好友不出现在列表；都不可选时显示「好友都已在群内或已在审批中」。</li>
+    <li><b>邀请后</b>：被邀请的好友直接进群，不需要审批；人数增加，群聊内提示「你邀请「XX」等N人加入了群聊」，提示「已邀请 N 位好友进群」。</li>
   </ul>
 </aside>
 
@@ -609,10 +601,10 @@ for(const g of S.groups)for(let k=0;k<SIZES[g.id];k++){const i=fi++;
 S.friends[0].uid='10086888';S.friends[0].online=true;S.friends[1].online=true;
 for(const i of [40,73]){const f=S.friends[i];f.black=true}
 S.requests=[{id:'r1',name:'甜甜圈',uid:'52013140',msg:'我是在活动群里看到你的',st:0},{id:'r2',name:'大漠孤烟',uid:'66889911',msg:'加个好友一起玩',st:0},{id:'r3',name:'Momo',uid:'30217788',msg:'你好',st:1}];
-S.chats=[{id:'grp1',name:'VIP交流群',gid:'80012345',count:128,intro:'VIP专属福利群，活动、抽奖第一时间通知',role:'admin',type:'public',joinMode:'verify',inviteMode:'approve',
-   reqs:[{id:'jr1',name:'快乐小熊',uid:'61234567',msg:'我是VIP3，想进群参加活动',st:0},{id:'jr2',name:'夜行者',uid:'61239876',msg:'',st:0,inviter:'阿狸'}]},
- {id:'grp2',name:'周末开黑群',gid:'80023456',count:46,intro:'',role:'member',type:'public',joinMode:'free',inviteMode:'none',reqs:[]},
- {id:'grp3',name:'新人互助群',gid:'80034567',count:312,intro:'新人有问题可以在群里提问，老玩家会帮忙解答',role:'member',type:'public',joinMode:'verify',inviteMode:'approve',reqs:[]}];
+S.chats=[{id:'grp1',name:'VIP交流群',gid:'80012345',count:128,intro:'VIP专属福利群，活动、抽奖第一时间通知',role:'admin',type:'public',joinMode:'verify',
+   reqs:[{id:'jr1',name:'快乐小熊',uid:'61234567',msg:'我是VIP3，想进群参加活动',st:0},{id:'jr2',name:'夜行者',uid:'61239876',msg:'',st:0}]},
+ {id:'grp2',name:'周末开黑群',gid:'80023456',count:46,intro:'',role:'member',type:'public',joinMode:'free',reqs:[]},
+ {id:'grp3',name:'新人互助群',gid:'80034567',count:312,intro:'新人有问题可以在群里提问，老玩家会帮忙解答',role:'member',type:'public',joinMode:'verify',reqs:[]}];
 /* group members (prototype shows a sample of members) */
 const GM_NAMES=['七七','阿狸','老K','南风','可乐加冰','山海','半糖','十一','飞鱼','木子','锦鲤本鲤','路人甲','暴走萝莉','一只猫','月半弯'];
 function genMembers(g){const ms=[{id:'me',name:'我',uid:'10000001',role:g.role==='admin'?'admin':'member',me:true},{id:g.id+'_own',name:'群主大大',uid:String(10000000+hash(g.id)%89999999),role:'admin'}];
@@ -620,7 +612,7 @@ function genMembers(g){const ms=[{id:'me',name:'我',uid:'10000001',role:g.role=
   if(g.id==='grp1')['七七','阿狸'].forEach((n,i)=>{if(!ms.some(x=>x.name===n))ms.push({id:g.id+'_x'+i,name:n,uid:String(10000000+hash(n)%89999999),role:'member'})});
   if(g.id==='grp2'&&!ms.some(x=>x.name==='老K'))ms.push({id:'grp2_k',name:'老K',uid:'10032188',role:'member'});
   return ms}
-S.chats.forEach(g=>g.members=genMembers(g));
+S.chats.forEach(g=>{g.members=genMembers(g);g.inviteMode=g.inviteMode||'approve'});
 const G_JOIN={free:'自由加入',verify:'需要验证'},G_INV={none:'不需要审批',approve:'管理员审批'};
 /* not-yet-friends / not-yet-joined, reachable via search */
 S.strangers=[
@@ -632,9 +624,9 @@ S.strangers=[
 for(const f of S.friends.filter(f=>f.black))S.strangers.push({id:f.id,name:f.name,uid:f.uid,black:true});
 S.friends=S.friends.filter(f=>!f.black);
 S.pubGroups=[
- {id:'pg1',name:'全国男女交流群',gid:'82983381',count:2856,intro:'',type:'public',joinMode:'verify',inviteMode:'approve'},
- {id:'pg2',name:'熊猫TV官方粉丝群',gid:'82990012',count:1204,intro:'官方粉丝群，福利活动不定期发放',type:'public',joinMode:'free',inviteMode:'none'},
- {id:'pg3',name:'深夜聊天交流群',gid:'82977700',count:533,intro:'',type:'public',joinMode:'verify',inviteMode:'approve'}];
+ {id:'pg1',name:'全国男女交流群',gid:'82983381',count:2856,intro:'',type:'public',joinMode:'verify'},
+ {id:'pg2',name:'熊猫TV官方粉丝群',gid:'82990012',count:1204,intro:'官方粉丝群，福利活动不定期发放',type:'public',joinMode:'free'},
+ {id:'pg3',name:'深夜聊天交流群',gid:'82977700',count:533,intro:'',type:'public',joinMode:'verify'}];
 const m=(from,text,mins,who)=>({from,text,t:NOW-mins*MIN,who});
 S.convs=[
  {id:'c_sys',type:'sys',name:'江湖人',letter:true,msgs:[m('them','【系统消息】不好意思，妹妹现在忙碌，没法接您的订单，请稍后再试～',2)],unread:0},
@@ -838,7 +830,7 @@ PAGES.gprofile=p=>{
      <div class="pf-sub">群号：${g.gid}<button onclick="copyId('${g.gid}')">${I('copy',13,2)}</button></div><div class="pf-sub">${g.count}人</div></div></div>`;
   const intro=`<div class="pf-lb">群公告</div><div class="pf-tx ${g.intro?'has':''}">${esc(g.intro||EMPTY_SIGN)}</div>`;
   let mid='',btn='';
-  if(j){mid=`<div class="pf-row" onclick="pushPage('grpmembers',{id:'${g.id}'})">群成员<em>${g.count}人${I('chev',14,2)}</em></div><div class="pf-row" style="margin-top:0" onclick="inviteFriends('${g.id}')">邀请好友<em>${j.inviteMode==='approve'?'需管理员审批':'无需审批'}${I('chev',14,2)}</em></div>`;
+  if(j){mid=`<div class="pf-row" onclick="pushPage('grpmembers',{id:'${g.id}'})">群成员<em>${g.count}人${I('chev',14,2)}</em></div>`;
     btn=(prevIsChat('group',g.id)?'':`<button class="bigbtn full" onclick="pfGroupChat('${g.id}')">${I('send',17,2.2)}发消息</button>`)+`<button class="pf-quit" onclick="quitGroup('${g.id}')">退出群聊</button>`}
   else if(g.joinMode==='free'){mid=`<div class="pf-hint">该群可直接加入，无需验证</div>`;btn=`<button class="bigbtn full" onclick="pfJoin('${g.id}')">${I('plus',17,2.4)}加入群聊</button>`}
   else if(g.applied){mid=`<div class="pf-lb">验证信息</div><div class="pf-tx has">${esc(g.applyMsg||'（未填写）')}</div>`;btn=`<button class="bigbtn full" disabled>已申请，等待群管理员审核</button>`}
@@ -858,7 +850,7 @@ function gAdminPage(p,g){
       ${row('群头像',grpAv(g,34),`gEditAvatar('${g.id}')`)}
       ${row('群类型','公开群','')}
       ${row('主动加群方式',G_JOIN[g.joinMode],`gPick('${g.id}','joinMode')`)}
-      ${row('邀请进群方式',G_INV[g.inviteMode],`gPick('${g.id}','inviteMode')`)}
+      ${row('邀请进群方式',G_INV[g.inviteMode||'approve'],`gPick('${g.id}','inviteMode')`)}
     </div>
     <div class="gmg-card">
       ${row('群成员',`${g.count}人`,`pushPage('grpmembers',{id:'${g.id}'})`,{chev:true})}
@@ -873,7 +865,7 @@ function gAfter(){refreshTopPage();renderMain();renderBottom()}
 function gEditName(gid){const g=S.chats.find(x=>x.id===gid);showDialog({title:'修改群名称',input:{value:g.name,ph:'请输入群名称（≤15字）',max:15},onOk(v){if(!v){toast('群名称不能为空');return false}if(v===g.name)return;g.name=v;const c=S.convs.find(x=>x.type==='group'&&x.gid===gid);if(c)c.name=v;gSys(gid,`管理员将群名称修改为「${v}」`);toast('群名称已修改');gAfter()}})}
 function gEditAvatar(gid){const g=S.chats.find(x=>x.id===gid);const f=()=>{g.pal=g.pal==null?hash(g.id)%PAL.length:(g.pal+1)%PAL.length;toast('群头像已更新');gAfter()};showSheet('更换群头像',[{t:'拍照',fn:f},{t:'从相册选择',fn:f}])}
 function gPick(gid,key){const g=S.chats.find(x=>x.id===gid);
-  const M={joinMode:['主动加群方式',G_JOIN,'用户搜索到群后，申请加入的方式'],inviteMode:['邀请进群方式',G_INV,'普通成员邀请好友进群时，是否需要管理员审批']}[key];
+  const M={joinMode:['主动加群方式',G_JOIN,'用户搜索到群后，申请加入的方式'],inviteMode:['邀请进群方式',G_INV,'预留配置，本期暂不生效：普通成员不能邀请，管理员邀请无需审批']}[key];
   showSheet(`${M[0]}<br><span style="font-size:11.5px;color:var(--dim)">${M[2]}</span>`,Object.entries(M[1]).map(([k,t])=>({t,on:g[key]===k,fn:()=>{if(g[key]===k)return;g[key]=k;toast(`${M[0]}已改为「${t}」`);gAfter()}})))}
 PAGES.gnotice=p=>{const g=S.chats.find(x=>x.id===p.data.id);
   p.el.innerHTML=hdr('群公告','',`<button class="txtact" onclick="gSaveNotice('${g.id}')">保存</button>`)+`<div class="ntc"><textarea id="ntcIn" maxlength="200" placeholder="请输入群公告，所有群成员可见" oninput="document.getElementById('ntcCnt').textContent=this.value.length">${esc(g.intro)}</textarea><div class="cn"><span id="ntcCnt">${g.intro.length}</span>/200</div></div><div class="tip">· 群公告最多 200 字，可为空<br>· 保存后所有群成员在群资料页可见，群聊内同时提示「管理员更新了群公告」</div>`};
@@ -911,7 +903,7 @@ function memberOk(){const g=S.chats.find(x=>x.id===MACT.gid),u=g.members.find(x=
   MACT=null;gAfter()}
 /* join requests (admin) */
 PAGES.grpreqs=p=>{const g=S.chats.find(x=>x.id===p.data.id);if(!g){p.el.innerHTML=hdr('入群申请');return}
-  p.el.innerHTML=hdr('入群申请',esc(g.name))+`<div class="scroll">${g.reqs.map(r=>`<div class="li">${av(r.name,44)}<div class="bd"><div class="t1">${esc(r.name)}</div><div class="t2">ID ${r.uid}${r.inviter?` · <span style="color:var(--gold)">${esc(r.inviter)}邀请</span>`:r.msg?' · '+esc(r.msg):''}</div></div>${r.st===0?`<button class="btn gho" onclick="gReq('${g.id}','${r.id}',2)">拒绝</button><button class="btn pri" onclick="gReq('${g.id}','${r.id}',1)">同意</button>`:`<span class="done">${r.st===1?'已同意':'已拒绝'}</span>`}</div>`).join('')||emptyH('users','暂无入群申请')}<div class="tip">· 主动加群方式为「需要验证」时，用户的入群申请在此审核<br>· 邀请进群方式为「管理员审批」时，普通成员邀请的好友也在此审核，显示「XX邀请」<br>· 同意后对方进入群聊，群聊内提示「XX 加入了群聊」</div></div>`};
+  p.el.innerHTML=hdr('入群申请',esc(g.name))+`<div class="scroll">${g.reqs.map(r=>`<div class="li">${av(r.name,44)}<div class="bd"><div class="t1">${esc(r.name)}</div><div class="t2">ID ${r.uid}${r.inviter?` · <span style="color:var(--gold)">${esc(r.inviter)}邀请</span>`:r.msg?' · '+esc(r.msg):''}</div></div>${r.st===0?`<button class="btn gho" onclick="gReq('${g.id}','${r.id}',2)">拒绝</button><button class="btn pri" onclick="gReq('${g.id}','${r.id}',1)">同意</button>`:`<span class="done">${r.st===1?'已同意':'已拒绝'}</span>`}</div>`).join('')||emptyH('users','暂无入群申请')}<div class="tip">· 主动加群方式为「需要验证」时，用户的入群申请在此审核<br>· 同意后对方进入群聊，群聊内提示「XX 加入了群聊」</div></div>`};
 function gReq(gid,rid,st){const g=S.chats.find(x=>x.id===gid),r=g.reqs.find(x=>x.id===rid);r.st=st;
   if(st===1){g.members.push({id:gid+'_'+rid,name:r.name,uid:r.uid,role:'member'});g.count++;gSys(gid,`「${r.name}」加入了群聊`);toast('已同意，对方已进入群聊')}else toast('已拒绝');gAfter()}
 function pfJoin(id){const g=S.pubGroups.find(y=>y.id===id);
@@ -1061,7 +1053,7 @@ function moveSheet(id){const f=fr(id);showSheet('移动到分组',S.groups.map(g
 /* ---------- selection (broadcast / add members) ---------- */
 let SEL=null;const LIMIT=500;
 function startBroadcast(){SEL={mode:'bc',set:new Set(),open:new Set(['g0']),kw:''};pushPage('select',{mode:'bc'})}
-function inviteFriends(gid){const g=S.chats.find(x=>x.id===gid);if(!g)return;SEL={mode:'invite',target:gid,set:new Set(),open:new Set(['g0']),kw:''};pushPage('select',{mode:'invite',target:gid})}
+function inviteFriends(gid){const g=S.chats.find(x=>x.id===gid);if(!g)return;if(g.role!=='admin')return toast('仅群管理员可以邀请好友进群');SEL={mode:'invite',target:gid,set:new Set(),open:new Set(['g0']),kw:''};pushPage('select',{mode:'invite',target:gid})}
 const invState=f=>{const g=S.chats.find(x=>x.id===SEL.target);if(g.members.some(m=>m.uid===f.uid))return'in';if(g.reqs.some(r=>r.uid===f.uid&&r.st===0))return'pend';return''};
 function addMembers(gid){SEL={mode:'move',target:gid,set:new Set(),open:new Set(),kw:''};pushPage('select',{mode:'move',target:gid})}
 const INV_LIMIT=50;const lim=()=>SEL.mode==='bc'?LIMIT:SEL.mode==='invite'?INV_LIMIT:Infinity;
@@ -1069,7 +1061,7 @@ const limName=()=>SEL.mode==='invite'?'单次邀请':'单次群发';
 const elig=()=>S.friends.filter(f=>!f.black&&(SEL.mode==='invite'?!invState(f):(SEL.mode==='bc'||f.group!==SEL.target)));
 PAGES.select=p=>{
   const isB=SEL.mode==='bc',isI=SEL.mode==='invite',ig=isI&&S.chats.find(x=>x.id===SEL.target);
-  p.el.innerHTML=hdr(isB?'选择群发对象':isI?`邀请好友加入「${esc(ig.name)}」`:`添加成员到「${esc(grp(SEL.target).name)}」`,isB?'单次最多可选 500 人':isI?(ig.role==='admin'||ig.inviteMode==='none'?'好友将直接进群':'需群管理员审批后进群')+' · 单次最多 50 人':'从其他分组移入')+
+  p.el.innerHTML=hdr(isB?'选择群发对象':isI?`邀请好友加入「${esc(ig.name)}」`:`添加成员到「${esc(grp(SEL.target).name)}」`,isB?'单次最多可选 500 人':isI?'好友将直接进群 · 单次最多 50 人':'从其他分组移入')+
    `<div class="pad"><div class="sbox">${I('search',16)}<input id="selKw" placeholder="搜索昵称/备注/用户ID" value="${esc(SEL.kw)}" oninput="SEL.kw=this.value.trim();renderSel(true)"></div></div>
     <div id="selTop"></div><div class="scroll" id="selList"></div><div class="foot" id="selFoot"></div>`;
   renderSel();
@@ -1101,10 +1093,8 @@ function selAll(){const E=elig();if(SEL.set.size>=Math.min(lim(),E.length))SEL.s
 function selNext(){
   if(SEL.mode==='bc'){pushPage('compose',{ids:[...SEL.set]});return}
   if(SEL.mode==='invite'){const g=S.chats.find(x=>x.id===SEL.target),fs=[...SEL.set].map(fr).filter(Boolean),n=fs.length;
-    const direct=g.role==='admin'||g.inviteMode==='none';
-    if(direct){fs.forEach(f=>g.members.push({id:g.id+'_'+f.id,name:f.name,uid:f.uid,role:'member',inviter:'我'}));g.count+=n;
+    {fs.forEach(f=>g.members.push({id:g.id+'_'+f.id,name:f.name,uid:f.uid,role:'member',inviter:'我'}));g.count+=n;
       gSys(g.id,`你邀请「${fs.slice(0,3).map(f=>f.name).join('、')}」${n>3?`等${n}人`:''}加入了群聊`);popPage();toast(`已邀请 ${n} 位好友进群`)}
-    else{fs.forEach((f,i)=>g.reqs.push({id:'jr'+Date.now()+'_'+i,name:f.name,uid:f.uid,msg:'',st:0,inviter:'我'}));popPage();toast(`已发出邀请，等待群管理员审批（${n}人）`)}
     SEL=null;renderMain();return}
   const g=grp(SEL.target);const n=SEL.set.size;SEL.set.forEach(id=>fr(id).group=g.id);S.open.add(g.id);popPage();toast(`已将 ${n} 位好友移至「${g.name}」`);
 }
