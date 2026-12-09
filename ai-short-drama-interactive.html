@@ -255,6 +255,9 @@
   .anno-sw { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text2); cursor: pointer; user-select: none; }
   body.clean .notes, body.clean .mk, body.clean .legacy-tip, body.clean .ctrl { display: none !important; }
   body.clean .hl { outline: none !important; }
+  .proto-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; margin-right: 10px; border: 1px dashed var(--mark); border-radius: 4px; color: var(--mark); background: #fff7f7; font-size: 13px; cursor: pointer; }
+  .proto-btn::before { content: "原型"; font-size: 11px; color: #fff; background: var(--mark); border-radius: 3px; padding: 0 4px; margin-right: 6px; line-height: 16px; }
+  body.clean .proto-btn { display: none !important; }
   body.clean th.new { background: #fafafa; color: inherit; }
   body.clean td.new { background: inherit; }
   body.clean .summary .new { color: inherit; }
@@ -310,7 +313,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.5 · 2026-12-08<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.6 · 2026-12-09<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -340,7 +343,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.5 &nbsp;|&nbsp; 2026-12-08 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.6 &nbsp;|&nbsp; 2026-12-09 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：互动剧集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。<b>互动剧不要求整部都是互动的</b>：可以只有部分剧集有互动，其余剧集按普通方式播放。原有短剧继续按普通短剧播放，两类短剧在后台和前端列表中分开管理、分开展示。</p>
@@ -613,7 +616,7 @@
                 </span>
                 <span class="stat" id="brStat"></span>
                 <span class="muted" id="brSrc"></span>
-                <span class="acts"><span class="btn plain" onclick="previewInApp()">在 APP 中预览</span><span class="btn" onclick="saveBranch()">保存</span></span>
+                <span class="acts"><span class="proto-btn" onclick="previewInApp()" title="原型说明用，上线后没有此按钮">查看前端需求</span><span class="btn" onclick="saveBranch()">保存</span></span>
               </div>
               <div class="errbox" id="brErr"></div>
               <div class="br-wrap">
@@ -669,8 +672,7 @@
             <li>保存时依次校验：播放地址及片段时长、场景名称（必填 / 不重复）、每个选择点 2–4 个场景、路径时长。</li>
             <li>不通过：顶部列出原因，对应片段标红，不保存。</li>
             <li>通过：提示「保存成功」，该集变为已配置，可在剧集管理中开启，计入已上传集数；记录操作人和操作时间。</li>
-            <li>「在 APP 中预览」：校验通过后直接跳到 APP 播放该集（原型联动）。</li>
-          </ul>
+                      </ul>
         </div>
         <div class="note">
           <div class="note-title">剧情来源</div>
@@ -682,7 +684,7 @@
         </div>
         <div class="note todo">
           <div class="note-title">原型联动</div>
-          在这里改结构或时长并保存，APP 互动剧播放页会按新配置播放。可切换上方集数，第 3 集为未配置的空白状态。
+          在这里改结构或时长并保存，APP 互动剧播放页会按新配置播放。可切换上方集数，第 5 集为未配置的空白状态。<br>顶部虚线按钮「查看前端需求」仅为原型说明入口：点击跳到 APP 页，播放当前这一集，并对照查看前端需求；<b>实际上线没有此按钮</b>（隐藏标注后也不显示）。
         </div>
       </aside>
     </section>
@@ -3792,7 +3794,7 @@ body.clean .ia-mark { outline: none !important; }
     box.style.display = 'none'; ep.total = +ep.total; ep.done = true; document.getElementById('brSrc').textContent = '来源：后台修改 · ben · 2026-12-04 14:40:00'; renderEps(); syncIa(); return true;
   }
   function saveBranch() { if (checkBranch()) toast('保存成功，APP 已同步该集剧情'); }
-  function previewInApp() { if (!checkBranch()) return; go('v-app'); const i = BR; setTimeout(() => appCall('iaStart', i), 60); }
+  function previewInApp() { go('v-app'); const i = BR; setTimeout(() => appCall('iaStart', i), 60); }
 
   // ---------- APP 联动 ----------
   window.IA_DATA = () => ({ drama: '抉择之夜', eps: IA_EPS.map(e => e.type === 'nm'
