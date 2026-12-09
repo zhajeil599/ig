@@ -152,6 +152,11 @@ textarea.in{height:70px;padding:6px 10px;resize:vertical}
 .shmask.on{display:block}
 .hl2{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2c2c34;font-size:13px}
 .hl2 .s{color:#9a9aa5;font-size:11px}
+.hinfo{flex:none;vertical-align:1px;margin-left:4px;width:15px;height:15px;line-height:13px;font-size:10px;border-radius:50%;border:1px solid #8a8a95;background:none;color:#bbb;font-size:11px;font-weight:700;padding:0;cursor:pointer}
+.hinfo.on{border-color:#ff6b7a;color:#ff6b7a}
+.hpop{display:none;position:absolute;left:12px;top:44px;background:#3a3a44;color:#eee;font-size:12px;padding:7px 10px;border-radius:6px;z-index:3;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.hpop::before{content:'';position:absolute;top:-5px;left:44px;border:5px solid transparent;border-top:0;border-bottom-color:#3a3a44}
+.hpop.on{display:block}
 .htoast{position:absolute;left:50%;top:45%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;display:none;z-index:9}
 /* members & misc */
 .mlf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin-bottom:14px}
@@ -209,7 +214,7 @@ body.clean .new{outline:none!important}
 <body>
 <div class="top">
   <h1>代理报表优化 · 交互原型</h1>
-  <span class="ver">v2 · 2026-11-30 · 播放器（综合盘共用）</span>
+  <span class="ver">v2.1 · 2026-12-09 · 播放器（综合盘共用）</span>
   <div class="ends" id="ends"></div>
   <span class="ver anno">红色虚线框/编号 = 本期新增或调整，编号对应右侧说明</span><label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
 </div>
@@ -449,7 +454,7 @@ function dailyPage(scope){
   days.forEach(x=>{if(x.d==='2026-11-30'){x.today=1;x.bet=41200;x.tc=0;x.mine=0}});
   const sum=k=>days.reduce((a,x)=>a+x[k],0);
   return `<div class="bar">${timeBar()}${scope==='m'?'<label>商户</label>'+merSel()+'<label>代理ID</label><input class="in" value="100039429" placeholder="必填，输入代理ID">':'<label>数据范围</label><select class="sel"><option>整个团队</option><option>直属下级</option><option>指定下级代理</option></select><input class="in" placeholder="下级代理ID（选填）">'}<button class="btn p">查询</button><button class="btn">导出</button></div>
-  <div class="tip new"><span>代理 <b>100039429</b>（推广王）团队每日汇总</span><span class="mut">代理线 ${chainHtml(['100039429'],true)}</span></div>
+  <div class="tip new"><span>代理 <b>100039429</b>（推广王）团队每日汇总</span><span class="mut">代理线 ${chainHtml(['100039429'],true)}</span>${scope==='a'?'<span class="new org" style="padding:0 4px">ⓘ 今日数据更新存在10分钟左右延迟</span>':''}</div>
   <div class="tbl new"><table><thead><tr><th>日期</th><th>新增团队人数</th><th>绑定手机人数</th><th>充值人数</th><th>首充人数</th><th>充值金额</th><th>提现金额</th><th>充提差 ${q('充值金额 − 提现金额')}</th><th>团队有效投注</th><th>团队输赢</th><th>团队产生总佣金 ${q('当天团队内每个打码会员单独计算出的佣金之和，明细见【佣金来源】。')}</th><th>该代理获得佣金</th><th>操作</th></tr></thead><tbody>
   <tr style="font-weight:700;background:#f5f7fa"><td>合计</td><td>${sum('nw')}</td><td>${sum('bd')}</td><td>${sum('rcn')}</td><td>${sum('fc')}</td><td>${f2(sum('rc'))}</td><td>${f2(sum('wd'))}</td><td>${f2(sum('rc')-sum('wd'))}</td><td>${f2(sum('bet'))}</td><td>${wl(sum('win'))}</td><td>${f2(sum('tc'))}</td><td>${f2(sum('mine'))}</td><td></td></tr>
   ${days.map(x=>`<tr><td>${x.d}</td><td>${x.nw}</td><td>${x.bd}</td><td>${x.rcn}</td><td>${x.fc}</td><td>${f2(x.rc)}</td><td>${f2(x.wd)}</td><td>${f2(x.rc-x.wd)}</td><td>${f2(x.bet)}</td><td>${wl(x.win)}</td>${x.today?`<td colspan="2"><span class="mut">次日结算</span> ${q('佣金每天凌晨统一结算前一天的数据，今日产生的佣金明日可查')}</td><td>-</td>`:`<td>${f2(x.tc)}</td><td>${f2(x.mine)}</td><td><button class="btn txt" data-srcday="${x.d}">佣金来源</button></td>`}</tr>`).join('')}
@@ -561,8 +566,8 @@ function bindMembers(){
   document.querySelectorAll('.mlc').forEach(c=>c.onchange=()=>$('mlChk').textContent=document.querySelectorAll('.mlc:checked').length);
   document.querySelectorAll('#pbody [data-sp]').forEach(e=>e.onclick=()=>{const id=e.dataset.sp;if(!id)return;const on=S.mlSpecial[id];
     $('mSpT').textContent=on?'取消特殊代理':'设为特殊代理';
-    $('mSpB').innerHTML=on?`确定取消会员 <b>${id}</b> 的特殊代理标签？取消后该代理不再默认出现在【顶级代理】列表中，仍可通过会员ID查询；已开通的代理后台不受影响。`:`确定将顶级代理 <b>${id}</b> 设为<b>特殊代理</b>？设置后该代理会默认出现在【顶级代理】列表中。<div class="fr" style="margin-top:12px"><span>备注 ${q('选填，方便后台人员识别，如：抖音推广团队')}</span><input class="in" placeholder="选填"></div>`;
-    $('mSpOk').onclick=()=>{S.mlSpecial[id]=on?0:1;$('mSp').classList.remove('on');toast(on?'已取消特殊代理':'已设为特殊代理');go()};openM('mSp')});
+    $('mSpB').innerHTML=on?`确定取消会员 <b>${id}</b> 的特殊代理标签？取消后该代理不再默认出现在【顶级代理】列表中，仍可通过会员ID查询；已开通的代理后台不受影响。<div class="fr new" style="margin-top:12px"><span><i>*</i>谷歌验证码</span><input class="in" id="spG" placeholder="请输入谷歌验证码"></div>`:`确定将顶级代理 <b>${id}</b> 设为<b>特殊代理</b>？设置后该代理会默认出现在【顶级代理】列表中。<div class="fr" style="margin-top:12px"><span>备注 ${q('选填，方便后台人员识别，如：抖音推广团队')}</span><input class="in" placeholder="选填"></div><div class="fr new" style="margin-top:0"><span><i>*</i>谷歌验证码</span><input class="in" id="spG" placeholder="请输入谷歌验证码"></div>`;
+    $('mSpOk').onclick=()=>{if(!$('spG').value.trim()){toast('请输入谷歌验证码');return}S.mlSpecial[id]=on?0:1;$('mSp').classList.remove('on');toast(on?'已取消特殊代理':'已设为特殊代理');go()};openM('mSp')});
   document.querySelectorAll('#pbody [data-detail]').forEach(e=>e.onclick=()=>{const m=MEM.find(x=>x.id===e.dataset.detail);const c=chainOf(m.id);
     const it=(k,v,full)=>`<div class="dti${full?' full':''}"><span>${k}</span><div>${v}</div></div>`;
     $('mDetailB').innerHTML=`<div class="dtg">${it('用户ID',m.id)}${it('用户昵称',esc(m.nick))}${it('真实姓名',m.real||'-')}${it('直属上级',c.length>1?c[c.length-2]:'无（顶级代理）')}${it('手机号',m.ph||'未绑定')}${it('用户层级',m.lv)}${it('余额',m.bal)}${it('账号状态','<span class="grn">● '+m.st+'</span>')}${it('充值等级',m.rcLv)}
@@ -759,7 +764,8 @@ function renderH5(){
    <div class="blk new"><div style="text-align:center"><div style="font-size:12px;color:#aaa">累计获得佣金</div><div style="font-size:26px;font-weight:700;color:#ff6b7a;margin-top:2px">${f2(MY_CUM)}</div></div>
    <div class="hrow" style="display:flex;justify-content:space-between;text-align:center;font-size:12px;color:#aaa;margin-top:10px;border-top:1px solid #2c2c34;padding-top:10px"><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY('2026-11-29','2026-11-29'))}</strong>昨日佣金</div><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY('2026-11-01','2026-11-29'))}</strong>本月佣金</div><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY_PEND)}</strong>待发放</div></div>
    <div style="font-size:11px;color:#777;margin-top:8px;text-align:center">佣金每天凌晨统一结算前一天的数据，今日产生的佣金明日可查</div></div>
-   <div class="blk new"><div class="htabs">${['今日','昨日','本月','上月'].map((t,i)=>`<span class="${i===tab?'on':''}" data-ht="${i}">${t}</span>`).join('')}</div>
+   <div class="blk new" style="position:relative"><div class="htabs">${['今日','昨日','本月','上月'].map((t,i)=>`<span class="${i===tab?'on':''}" data-ht="${i}">${t}${i===0?'<button class="hinfo" id="hinfo" aria-label="数据更新说明">!</button>':''}</span>`).join('')}</div>
+   <div class="hpop" id="hpop">今日数据更新存在10分钟左右延迟</div>
    <div class="sg">${[...(st.c==null?[]:[['我的佣金',st.c]]),['团队人数','12,480'],['直属人数','3,862'],['新增人数',st.nw],['绑定手机',st.bd],['充值人数',st.rcn],['团队充值',st.rc],['团队提现',st.wd],['团队投注',st.bet],['团队输赢',st.win]].map(([t,v])=>`<div class="sc"><div class="t">${t}</div><div class="v">${v}</div></div>`).join('')}</div>
    <div style="text-align:center;font-size:11px;color:#777;margin-top:10px">------- 如数据未刷新，请稍后查看 -------</div></div></div>`;
   if(PAGE==='team'){const dir=S.hdir??1;
@@ -779,6 +785,7 @@ function renderH5(){
    <div style="text-align:center;color:#777;font-size:12px">没有更多了</div></div>`}
   $('stage').innerHTML=`<div class="phoneWrap"><div class="phone">${inner}<div class="shmask" id="shm"></div><div class="sheet" id="sheet"></div><div class="htoast" id="ht"></div></div></div>`;
   document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{if(!e.dataset.h){ht('同现网');return}PAGE=e.dataset.h;go()});
+  if($('hinfo'))$('hinfo').onclick=ev=>{ev.stopPropagation();$('hinfo').classList.toggle('on');$('hpop').classList.toggle('on')};
   document.querySelectorAll('[data-ht]').forEach(e=>e.onclick=()=>{S.htab=+e.dataset.ht;go()});
   document.querySelectorAll('[data-hd]').forEach(e=>e.onclick=()=>{S.hdir=+e.dataset.hd;go()});
   document.querySelectorAll('[data-rq]').forEach(e=>e.onclick=()=>{if(e.dataset.rq==='自定义'){openPicker();return}S.rq=e.dataset.rq;go()});
@@ -835,7 +842,7 @@ function bindCommon(root=document){
   root.querySelectorAll('[data-drop]').forEach(d=>d.querySelector('button').onclick=ev=>{ev.stopPropagation();document.querySelectorAll('.drop.on').forEach(x=>x!==d&&x.classList.remove('on'));d.classList.toggle('on');document.querySelectorAll('td.zup').forEach(x=>{x.classList.remove('zup');x.style.zIndex=''});const td=d.closest('td');if(td&&d.classList.contains('on')){td.classList.add('zup');td.style.zIndex=10};const m=d.querySelector('.menu'),rc=d.getBoundingClientRect();m.style.top=rc.bottom+4+'px';m.style.left=Math.max(8,rc.right-m.offsetWidth)+'px'});
   document.querySelectorAll('#stage table').forEach(t=>{const th=t.querySelector('thead tr:first-child th:last-child');if(th&&th.textContent.trim().startsWith('操作'))t.classList.add('op')});
 }
-document.addEventListener('click',()=>document.querySelectorAll('.drop.on').forEach(x=>x.classList.remove('on')));
+document.addEventListener('click',()=>{document.querySelectorAll('.drop.on').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.hpop.on,.hinfo.on').forEach(x=>x.classList.remove('on'))});
 document.addEventListener('scroll',()=>document.querySelectorAll('.drop.on').forEach(x=>x.classList.remove('on')),true);
 
 /* ================= notes ================= */
@@ -876,7 +883,7 @@ const N={
   <li>会员详情新增「代理线」一行，展示完整代理线、所在层级、团队人数。</li></ul>
   <h4>新增筛选</h4><ul><li><b>代理线</b>：输入任意代理的会员ID，查出他整条线下所有层级的会员。</li><li><b>代理标签</b>：全部 / 顶级代理 / 特殊代理 / 非顶级代理。</li></ul>
   <h4>更多操作</h4><ul>
-  <li><b>设为特殊代理 / 取消特殊代理</b>：只有顶级代理可以设置，非顶级代理按钮置灰；设置时可填备注；取消后不影响已开通的代理后台。</li>
+  <li><b>设为特殊代理 / 取消特殊代理</b>：只有顶级代理可以设置，非顶级代理按钮置灰；设置时可填备注；<b>设置和取消都需输入谷歌验证码</b>，未填写时提示「请输入谷歌验证码」；取消后不影响已开通的代理后台。</li>
   <li>原「返佣后台」改名为<b>代理后台</b>：只有顶级代理可操作，非顶级代理置灰。</li>
   <li>设为/取消特殊代理、开通代理后台、重置代理后台密码都写入该会员的更新日志。</li></ul>
   <h4><span class="mk">5</span>代理后台账号管理</h4><ul>
@@ -909,7 +916,7 @@ const N={
  'a:team':`<h4>团队成员</h4><ul><li>与商户后台【顶级代理-团队成员】一致：可展开列表、加载更多、输入会员ID定位并显示代理线。</li><li>只能看到自己团队内的会员；看不到会员手机号、真实姓名等隐私信息。</li></ul>`,
  'a:recharge':`<h4>充值记录</h4><ul><li>展示团队内会员的充值订单：时间、会员ID、代理线、直属/非直属、充值方式、金额、是否首充、状态。</li><li>可按会员ID、<b>下级代理线</b>（只看某个下级代理整条线）、关系、状态、时间筛选；顶部显示当前条件合计；支持导出。</li></ul>`,
  'a:game':`<h4>游戏记录</h4><ul><li>展示团队内会员的注单：投注时间、会员ID、代理线、游戏平台、游戏名称、注单号、投注金额、有效投注、会员输赢。</li><li>可按会员ID、下级代理线、游戏平台、时间筛选；顶部显示合计；支持导出。</li></ul>`,
- 'a:daily':`<h4>每日数据</h4><ul><li>内容与商户后台【每日数据】一致；数据范围可选整个团队、直属下级或指定某个下级代理。</li></ul>`,
+ 'a:daily':`<h4>每日数据</h4><ul><li>内容与商户后台【每日数据】一致；数据范围可选整个团队、直属下级或指定某个下级代理。</li><li>列表上方新增提示「<b>今日数据更新存在10分钟左右延迟</b>」。</li></ul>`,
  'a:src':`<h4>佣金来源</h4><ul><li>与商户后台【佣金来源】一致，默认只展示与本代理相关的记录；「计算明细」同样分平台计算和级差分配两步展示。</li></ul>`,
  'a:withdraw':`<h4>提现记录</h4><ul><li>展示团队内会员的提现申请：申请时间、会员ID、代理线、直属/非直属、提现方式、提现金额、手续费、实际到账、状态、完成时间。</li><li>可按会员ID、下级代理线、状态、时间筛选，顶部显示当前条件合计，可导出。</li><li>不展示收款账号、银行卡号等隐私信息。</li></ul>`,
  'a:gamerep':`<h4>游戏报表</h4><ul><li>按游戏平台汇总团队的投注人数、投注金额、有效投注、会员输赢，首行合计。<b>不展示佣金</b>：佣金按每个打码会员、每天、每个平台单独计算（档位按个人当日投注判断、按各自代理线分配），不能按平台合计额计算，佣金请在【佣金来源】中查看。</li><li>数据范围可选整个团队、直属下级或指定下级代理；可跳转游戏记录查看明细。</li></ul>`,
@@ -941,7 +948,7 @@ const N={
   <li><b>新增累计佣金区</b>：展示累计获得佣金，下方为昨日佣金、本月佣金（截至昨日）、待发放（佣金报表入口沿用上方功能菜单，不重复放）。底部提示「佣金每天凌晨统一结算前一天的数据，今日产生的佣金明日可查」。</li>
   <li>数据区可切换<b>今日 / 昨日 / 本月 / 上月</b>，展示：我的佣金、团队人数、直属人数、新增人数、绑定手机、充值人数、团队充值、团队提现、团队投注、团队输赢。</li>
   <li>佣金次日结算，选「今日」时<b>不展示「我的佣金」</b>；其余数据（新增、充值、提现、投注等）今日可实时查看。</li>
-  <li>非佣金数据每 10 分钟更新一次，底部提示「如数据未刷新，请稍后查看」。</li></ul>`,
+  <li>非佣金数据每 10 分钟更新一次，底部提示「如数据未刷新，请稍后查看」。</li><li>数据区「今日」标签文字右侧新增感叹号图标，点击弹出提示「<b>今日数据更新存在10分钟左右延迟</b>」，点击其他位置收起。</li></ul>`,
  'h:team':`<h4>成员管理</h4><ul><li>支持输入下级ID搜索，直属和非直属都能搜到。</li><li>直属卡片展示 TA的贡献、分成比例、团队人数、团队充值；可「设置」分成比例。</li><li>非直属卡片展示层级和<b>上级线</b>（我 › … › 该会员），方便代理知道这个人是哪条线带来的；</li><li>点卡片查看该下级的数据（今日 / 昨日 / 本月 / 上月，今日不展示 TA的贡献、TA产生总佣金）：TA的贡献、分成比例、TA产生总佣金、团队人数、新增、绑定手机、充值人数、团队充值、团队投注。</li></ul>`,
  'h:report':`<h4>佣金报表</h4><ul>
   <li>顶部时间快捷标签：<b>昨日、近7天、本月、上月、自定义</b>，默认本月，单手可点；当前时间范围显示在下方，点「修改 ›」或「自定义」从底部弹出日期选择。</li>
