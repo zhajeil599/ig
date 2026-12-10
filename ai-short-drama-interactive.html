@@ -313,7 +313,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.6 · 2026-12-09<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.7 · 2026-12-10<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -343,7 +343,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.6 &nbsp;|&nbsp; 2026-12-09 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.7 &nbsp;|&nbsp; 2026-12-10 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：互动剧集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。<b>互动剧不要求整部都是互动的</b>：可以只有部分剧集有互动，其余剧集按普通方式播放。原有短剧继续按普通短剧播放，两类短剧在后台和前端列表中分开管理、分开展示。</p>
@@ -393,15 +393,7 @@
           <ol>
             <li><b>短剧类型：</b>短剧管理新增「短剧类型」：普通短剧 / 互动剧。新增时选择，保存后不可修改。列表新增类型列和类型筛选。厂商、分类、标签、总集数、整部费用、是否收费、排序、状态、批量更新分类、随机排序对两类短剧一致。互动剧中可以同时有互动剧集和普通剧集。</li>
             <li><b>剧集管理：</b>互动剧的每一集需选择<b>剧集类型</b>：普通剧集 / 互动剧集。普通剧集与普通短剧剧集一样填写播放地址；互动剧集不填播放地址，视频统一在「剧情配置」中设置。互动剧的剧集列表新增「剧集类型」「整集时长」「剧情结构」列，互动剧集的操作增加「剧情配置」。剧集类型可在编辑分集时修改：已开启的剧集需先关闭；互动剧集改为普通剧集会清空该集剧情配置（二次确认）。分集标题、分集序号、收费金额、免费时长、状态与普通短剧一致。</li>
-            <li><b>厂商上传：</b>互动剧的剧情与普通短剧一样由厂商提供，厂商上传时按集标明剧集类型：普通剧集提供播放地址；互动剧集一并提供该集的剧情结构（开场片段、各选择点的提示语与场景、每个片段播完后的去向）、每个片段的播放地址和场景图片。
-              <ul>
-                <li>上传须与短剧类型一致：普通短剧只接收普通剧集；互动剧可接收普通剧集和互动剧集。普通短剧上传互动剧集时拒绝并返回原因。</li>
-                <li>互动剧集上传时按下方「保存校验」同样的规则校验，不通过则整集拒绝并返回原因，不产生半成品剧集。</li>
-                <li>上传成功后，在剧集管理中展示，剧情配置中可查看和调整；厂商重新上传同一集时，按最新上传内容更新该集剧情配置。</li>
-                <li>上传后的剧集状态与普通短剧厂商上传规则一致。</li>
-              </ul>
-            </li>
-            <li><b>已上传集数：</b>互动剧中，普通剧集按普通短剧口径计入；互动剧集按剧情结构完整（厂商上传成功或后台保存通过）计入已上传集数，前端「更新至 X 集」同口径。</li>
+            <li><b>已上传集数：</b>互动剧中，普通剧集按普通短剧口径计入；互动剧集按剧情配置保存通过计入已上传集数，前端「更新至 X 集」同口径。</li>
             <li><b>剧情结构：</b>
               <ul>
                 <li>每集从开场片段开始；每个片段（开场片段或场景）播完后二选一：<b>本集结束</b>或<b>进入剧情选择</b>。</li>
@@ -411,7 +403,15 @@
                 <li>当前素材每集一次选择，配置能力按多次选择支持。</li>
               </ul>
             </li>
-<li><b>播放地址</b>：直接填写开场或分支地址，前端调用接口获取片段时长。</li>
+<li><b>播放地址与片段时长</b>：
+              <ul>
+                <li>播放地址与普通剧集一样填写相对路径（如 /20261124/rE3cnGZT），开场片段和每个场景各填一个。</li>
+                <li><b>获取完整地址</b>：填写后，后台页面把相对路径传给后端，由后端拼出完整播放地址返回。拼接规则与普通剧集在 APP 播放时一致：当前配置的视频播放域名 + 相对路径 + 播放文件（m3u8）；如播放地址需要鉴权，后端一并带上签名参数。前端不自己拼地址，避免域名或规则调整后两边不一致。</li>
+                <li><b>计算时长</b>：前端拿到完整地址后只加载视频信息、不播放：m3u8 读取播放列表，累加各分片时长；如为 mp4 则读取视频自带的时长信息。结果向上取整到秒，显示在地址下方。</li>
+                <li><b>使用和保存</b>：取得的时长用于计算播放时间、路径时长和整集时长；保存剧情配置时，各片段时长随配置一起提交保存，APP 播放和进度条直接使用保存的时长，不在播放时重新计算。</li>
+                <li><b>获取失败</b>：地址不存在、10 秒内未返回或文件无法解析时，提示「无法获取时长，请检查地址」，该片段视为未取得时长，保存时拦截；修改地址后重新获取。</li>
+              </ul>
+            </li>
             <li><b>整集时长：</b>自动取所有完整剧情路径中最长一条的累计秒数。</li>
             <li><b>免费时长：</b>互动剧集按整集时间轴累计计算，包含选择后播放的场景时长。</li>
             <li><b>保存校验：</b>所有片段已填播放地址且成功取得时长；场景名称、图片路径已填且场景名称同一选择点下不重复；每个选择点 2–4 个场景。不通过时列出原因并标红对应片段。</li>
@@ -447,7 +447,6 @@
             <tr><td>总后台</td><td>视频管理-短剧管理</td><td>新增短剧类型（新增 / 编辑弹窗、列表列、筛选）</td></tr>
             <tr><td>总后台</td><td>短剧管理-剧集管理弹窗</td><td>互动剧：新增剧集类型（普通剧集 / 互动剧集）；互动剧集去掉播放地址，新增整集时长、剧情结构列和「剧情配置」操作，未配置完成不能开启</td></tr>
             <tr><td>总后台</td><td>剧集管理-剧情配置</td><td>新增：整集时长、剧情树（开场片段 / 选择点 / 2–4 个场景）、填写播放地址和图片路径、查看路径时长；展示剧情来源</td></tr>
-            <tr><td>厂商接口</td><td>剧集上传</td><td>互动剧可按集上传普通剧集或互动剧集（剧情结构、各片段播放地址、场景图片），按后台同样规则校验</td></tr>
             <tr><td>代理后台</td><td>短剧管理 / 下单短剧</td><td>新增类型列、剧集类型、剧情信息；下单互动剧解锁全部剧情</td></tr>
             <tr><td>H5 / APP</td><td>Ai短剧频道、搜索、我的短剧</td><td>新增「短剧 / 互动剧」切换、「互动」角标</td></tr>
             <tr><td>H5 / APP</td><td>互动剧播放页</td><td>新增：剧情选择浮层（2 / 3 / 4 个场景分屏）、分段进度条（常驻时间）、重新选择、结束浮层；普通剧集按原方式播放</td></tr>
@@ -567,7 +566,6 @@
             <li>新增「剧集类型」：普通剧集 / 互动剧集。互动剧不要求每集都互动，可以只有部分剧集有互动。</li>
             <li>普通剧集：与普通短剧剧集一致，填写播放地址；整集时长、剧情结构显示「-」。</li>
             <li>互动剧集：播放地址显示「-」，视频在「剧情配置」里按片段设置；「整集时长」为剧情配置自动计算的最长路径秒数；「剧情结构」如「2个选择点 · 3条路径 · 最深2层」，剧情不完整显示红色「未配置」。</li>
-            <li>剧集通常由厂商上传（含剧集类型和剧情），也可在后台「新增」后补齐。</li>
           </ul>
         </div>
         <div class="note">
@@ -633,7 +631,7 @@
       </div>
       <aside class="notes">
         <h3>总后台 - 剧情配置 <span class="tag-new">新增</span></h3>
-        <div class="sub">路径：短剧管理 › 剧集列表（剧集管理弹窗）› 剧情配置，全屏弹窗打开（仅互动剧集，顶部切换也只列出互动剧集）。剧情默认由厂商上传，这里查看和调整</div>
+        <div class="sub">路径：短剧管理 › 剧集列表（剧集管理弹窗）› 剧情配置，全屏弹窗打开（仅互动剧集，顶部切换也只列出互动剧集）。在这里配置和调整每集的剧情</div>
         <div class="note">
           <div class="note-title"><span class="mk">1</span>整集时长（自动计算）</div>
           <ul>
@@ -657,7 +655,7 @@
           <div class="note-title"><span class="mk">3</span>片段编辑</div>
           <ul>
             <li><b>场景名称</b>（场景必填，开场片段无）：用于剧情路径标识，最多 10 字，同一选择点下不重复。</li>
-<li><b>播放地址</b>：直接填写开场或分支地址，前端调用接口获取片段时长。</li>
+<li><b>播放地址</b>：填写相对路径。填写后由后端按普通剧集的播放规则拼出完整地址（视频播放域名 + 相对路径 + m3u8，需鉴权时带签名）返回，前端加载完整地址的视频信息（m3u8 累加分片时长，mp4 读取自带时长）算出秒数，显示在地址下方；获取失败提示「无法获取时长，请检查地址」，保存拦截。保存时片段时长一起保存，APP 直接使用。</li>
             <li><b>播放时间</b>：只读，按前序片段时长自动计算。</li>
             <li><b>播放结束后</b>：本集结束 / 进入剧情选择。改为「进入剧情选择」时自动生成 2 个空场景；改回「本集结束」时，二次确认后删除其后全部场景。</li>
             <li>第 5 层选择点下的场景，「进入剧情选择」置灰（后台最多 5 层）。</li>
@@ -673,14 +671,6 @@
             <li>不通过：顶部列出原因，对应片段标红，不保存。</li>
             <li>通过：提示「保存成功」，该集变为已配置，可在剧集管理中开启，计入已上传集数；记录操作人和操作时间。</li>
                       </ul>
-        </div>
-        <div class="note">
-          <div class="note-title">剧情来源</div>
-          <ul>
-            <li>剧情由厂商随剧集上传，上传时已按本页同样规则校验；本页用于查看和调整。</li>
-            <li>顶部显示来源：「厂商上传 · 时间」或「后台修改 · 操作人 · 时间」。</li>
-            <li>厂商重新上传同一集，以最新上传内容为准，覆盖后台调整。</li>
-          </ul>
         </div>
         <div class="note todo">
           <div class="note-title">原型联动</div>
@@ -2764,7 +2754,7 @@ body.clean .ia-mark { outline: none !important; }
         <div class="note">
           <div class="note-title"><span class="mk">2</span>剧情选择浮层</div>
           <ul>
-            <li>片段播完自动暂停，画面虚化，弹出浮层：「剧情选择」标签 + 提示语 + 2–4 个场景选项（展示厂商提供的选项图及场景名称），按场景数分屏：</li>
+            <li>片段播完自动暂停，画面虚化，弹出浮层：「剧情选择」标签 + 提示语 + 2–4 个场景选项（展示后台配置的场景图片及场景名称），按场景数分屏：</li>
           </ul>
           <div class="lay-demo">
             <div><div class="g g2"><i>A</i><i>B</i></div>2 个 · 左右</div>
@@ -3700,7 +3690,7 @@ body.clean .ia-mark { outline: none !important; }
     BR = i; SEL = brEp().tree.id; BAD = new Set(); document.getElementById('brErr').style.display = 'none';
     document.getElementById('brEpSel').innerHTML = IA_EPS.map((e, k) => e.type === 'ia' ? `<option value="${k}" ${k === i ? 'selected' : ''}>第${e.no}集 · ${esc(e.title)}</option>` : '').join('');
     document.getElementById('brTitle').textContent = '《抉择之夜》剧情配置';
-    document.getElementById('brSrc').textContent = brEp().done ? `来源：厂商上传 · 2026-12-04 10:2${i}:08` : '来源：后台新增，待配置';
+    document.getElementById('brSrc').textContent = brEp().done ? `最近保存：ben · 2026-12-04 10:2${i}:08` : '未配置';
     renderBranch(); if (!stay) go('v-branch');
   }
   function renderBranch() { renderTree(); renderEdit(); renderPaths(); }
@@ -3738,7 +3728,7 @@ body.clean .ia-mark { outline: none !important; }
       <h4><span class="tn-k ${root ? 'root' : 'sc'}">${root ? '开场片段' : '场景 ' + ABCD[idx]}</span>${root ? '编辑开场片段' : `编辑场景（第${layer - 1}层选择点）`}</h4>
       ${root ? '' : `<div class="fr"><label><i class="req">*</i>场景名称<span class="qtip">?<span class="pop">用于标识剧情路径，最多 10 字。同一选择点下不能重复。</span></span></label><input class="ipt" maxlength="10" value="${esc(seg.name)}" placeholder="如：接听" oninput="upd('name',this.value)"></div>`}
       ${root ? '' : `<div class="fr"><label>按钮上方标题</label><input class="ipt" value="${esc(seg.headline ?? '')}" placeholder="" oninput="upd('headline',this.value)"></div><div class="fr"><label>按钮上方说明</label><input class="ipt" value="${esc(seg.description ?? '')}" placeholder="" oninput="upd('description',this.value)"></div><div class="fr"><label>按钮文字</label><input class="ipt" value="${esc(seg.buttonText ?? '')}" placeholder="留空沿用场景名称" oninput="upd('buttonText',this.value)"></div>`}
-      ${root ? '' : `<div class="fr"><label><i class="req">*</i>${posName(parent.opts.length, idx)}图片路径<span class="qtip">?<span class="pop">APP 剧情选择浮层中该场景格子展示的图片。<br>2 个场景：左 / 右；3 个场景：左 / 中 / 右；4 个场景：左上 / 右上 / 左下 / 右下。</span></span></label><input class="ipt" value="${esc(seg.imageUrl || '')}" placeholder="厂商选项 PNG 地址" onchange="upd('imageUrl',this.value.trim())"></div>`}
+      ${root ? '' : `<div class="fr"><label><i class="req">*</i>${posName(parent.opts.length, idx)}图片路径<span class="qtip">?<span class="pop">APP 剧情选择浮层中该场景格子展示的图片。<br>2 个场景：左 / 右；3 个场景：左 / 中 / 右；4 个场景：左上 / 右上 / 左下 / 右下。</span></span></label><input class="ipt" value="${esc(seg.imageUrl || '')}" placeholder="场景图片地址" onchange="upd('imageUrl',this.value.trim())"></div>`}
       <div class="fr"><label><i class="req">*</i>播放地址</label><div><input class="ipt" aria-label="播放地址" value="${esc(seg.url ?? seg.mat?.n ?? '')}" onchange="readAddress(this.value)" placeholder="/20261124/rE3cnGZT"><div>${seg.mat ? seg.mat.d + ' 秒' : esc(seg.status || '填写地址后获取时长')}</div></div></div>
       <div class="fr"><label>播放时间<span class="qtip">?<span class="pop">在整集时间轴上的播放区间，按前面片段的素材时长自动计算。</span></span></label><span class="ro">${seg.mat ? fmtT(start) + ' – ' + fmtT(end) : '取得片段时长后自动计算'}</span></div>
       <div class="fr"><label><i class="req">*</i>播放结束后<span class="qtip">?<span class="pop">本集结束：播完展示本集结束浮层。<br>进入剧情选择：播完弹出选项，用户选择后播放对应场景。${max ? '<br>已到第 5 层，不能再添加选择。' : ''}</span></span></label>
@@ -3771,7 +3761,7 @@ body.clean .ia-mark { outline: none !important; }
   async function readAddress(value) {
     const seg = locate(brEp().tree, SEL).seg;
     const url = value.trim(), request = (seg.request || 0) + 1;
-    Object.assign(seg, {url, request, mat: null, status: url ? '正在获取时长…' : ''});
+    Object.assign(seg, {url, request, mat: null, status: url ? '正在获取完整地址并计算时长…' : ''});
     renderBranch();
     if (!url) return;
     try {
@@ -3783,7 +3773,7 @@ body.clean .ia-mark { outline: none !important; }
       seg.mat = {n: url, d: Math.ceil(seconds)};
     } catch {
       if (seg.request !== request) return;
-      seg.status = '无法获取时长，请检查地址。原型仅内置示例地址，其他地址需接入时长接口。';
+      seg.status = '无法获取时长，请检查地址（原型仅内置示例地址）';
     }
     renderBranch();
   }
@@ -3791,7 +3781,7 @@ body.clean .ia-mark { outline: none !important; }
     const ep = brEp(), { errs, bad } = validate(ep), box = document.getElementById('brErr');
     BAD = bad; renderTree();
     if (errs.length) { box.innerHTML = '保存失败，请处理以下问题：<br>' + errs.slice(0, 8).map((e, i) => `${i + 1}. ${esc(e)}`).join('<br>') + (errs.length > 8 ? `<br>…共 ${errs.length} 项` : ''); box.style.display = 'block'; toast(errs[0], true); return false; }
-    box.style.display = 'none'; ep.total = +ep.total; ep.done = true; document.getElementById('brSrc').textContent = '来源：后台修改 · ben · 2026-12-04 14:40:00'; renderEps(); syncIa(); return true;
+    box.style.display = 'none'; ep.total = +ep.total; ep.done = true; document.getElementById('brSrc').textContent = '最近保存：ben · 2026-12-04 14:40:00'; renderEps(); syncIa(); return true;
   }
   function saveBranch() { if (checkBranch()) toast('保存成功，APP 已同步该集剧情'); }
   function previewInApp() { go('v-app'); const i = BR; setTimeout(() => appCall('iaStart', i), 60); }
