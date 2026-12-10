@@ -297,6 +297,8 @@ mark{background:none;color:var(--cy);font-weight:700}
 .ntc{margin:12px;border-radius:12px;background:var(--card);padding:12px}
 .ntc textarea{width:100%;height:200px;border:0;outline:0;background:none;resize:none;font-size:14.5px;line-height:1.6}
 .ntc .cn{text-align:right;font-size:11.5px;color:var(--dim)}
+.gmg .sw{background:#dcdde5}.gmg .sw.on{background:var(--cy)}
+.gmg-r .lb small.wr{white-space:normal;max-width:262px;line-height:1.5}
 .pf-quit{display:block;width:100%;height:40px;margin-top:10px;border-radius:10px;background:#fff0f2;color:#e8395a;font-size:14px}
 
 /* overlay */
@@ -369,7 +371,7 @@ mark{background:none;color:var(--cy);font-weight:700}
         <li><b>退出群聊</b>：已加入的群资料页 / 群管理页、「我的群聊」⋯ 可退出群聊，二次确认，退出后删除群会话和聊天记录（见第十二节）。</li>
         <li><b>群的创建</b>：群组只能由后台创建，前端不提供创建群入口。</li>
         <li><b>群详情按身份区分</b>：普通成员看「群资料页」，管理员看「群管理页」（见第十三节）。</li>
-        <li><b>群管理</b>：管理员可修改群名称、群公告、群头像、主动加群方式；群类型固定为「公开群」，只展示不可修改。</li>
+        <li><b>群管理</b>：管理员可修改群名称、群公告、群头像、主动加群方式，可开启 / 关闭全员禁言；群类型固定为「公开群」，只展示不可修改。</li>
         <li><b>主动加群方式</b>：自由加入（直接进群）/ 需要验证（管理员在「入群申请」中审核）。</li>
         <li><b>邀请进群方式</b>：不需要审批 / 管理员审批，预留配置，本期暂不生效。</li>
         <li><b>成员管理</b>：新增「群成员」列表（所有成员可看）；管理员可对普通成员禁言 / 解除禁言 / 踢出，可填备注，入口为群成员列表「管理」和群聊中点击成员头像。</li>
@@ -393,7 +395,7 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li><b>已加入的群</b>：
       <code>80012345</code> VIP交流群（你是管理员，演示群管理） ·
       <code>80023456</code> 周末开黑群 ·
-      <code>80034567</code> 新人互助群</li>
+      <code>80034567</code> 新人互助群（已开启全员禁言，演示普通成员不能发言）</li>
     <li><b>黑名单中</b>：<code>92584749</code> 涵琪_686 · <code>44140490</code> 思欣_693（搜得到，但无法添加）</li>
     <li><b>好友</b>：<code>10086888</code> 小鹿乱撞（也可搜昵称，如「阿杰」「七七」）</li>
     <li>按名称搜也可以：搜「交流群」同时出现已加入和未加入的群；搜「熊猫」出现两个官方账号和粉丝群。</li>
@@ -516,6 +518,12 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li><b>群管理页</b>：浅色卡片列表，依次为群名称、群公告（显示一行摘要）、群ID（可复制，不可修改）、群头像、群类型、主动加群方式、邀请进群方式；下方为群成员、邀请好友、入群申请（红点显示待审核数），最底部「退出群组」。从群聊进入时不显示「发消息」。</li>
     <li><b>群名称</b>：弹窗修改，不能为空，最多 15 字；修改后群聊内提示「管理员将群名称修改为「XX」」。</li>
     <li><b>群公告</b>：进入编辑页，最多 200 字，可为空；修改后群聊内提示「管理员更新了群公告」，所有成员在群资料页可见。</li>
+    <li><b>全员禁言</b>：群公告下方单独一栏，开关形式，默认关闭，说明文案「全员禁言开启后，只允许群主和群管理员发言」。
+      <ol>
+        <li>开启需二次确认；关闭直接生效，不需确认。</li>
+        <li>开启后：群主和管理员正常发言；其他成员可查看消息，输入框替换为「群主已开启全员禁言，仅群主和群管理员可发言」。群聊内提示「管理员开启了全员禁言，仅群主和群管理员可发言」。</li>
+        <li>关闭后：成员恢复发言（单独被禁言的成员仍保持禁言），群聊内提示「管理员关闭了全员禁言」。</li>
+      </ol></li>
     <li><b>群头像</b>：底部弹窗选择「拍照 / 从相册选择」，更新后所有展示群头像的位置同步更新。</li>
     <li><b>群类型</b>：本期固定为「公开群」，所有群都可被搜索到群名、群号，只展示、不可修改。</li>
     <li><b>主动加群方式</b>（用户自己搜索到群后申请）：<b>自由加入</b>——用户在群资料页点「加入群聊」直接入群；<b>需要验证</b>——用户填写验证信息申请，管理员在「入群申请」中同意后入群。</li>
@@ -604,7 +612,7 @@ S.requests=[{id:'r1',name:'甜甜圈',uid:'52013140',msg:'我是在活动群里�
 S.chats=[{id:'grp1',name:'VIP交流群',gid:'80012345',count:128,intro:'VIP专属福利群，活动、抽奖第一时间通知',role:'admin',type:'public',joinMode:'verify',
    reqs:[{id:'jr1',name:'快乐小熊',uid:'61234567',msg:'我是VIP3，想进群参加活动',st:0},{id:'jr2',name:'夜行者',uid:'61239876',msg:'',st:0}]},
  {id:'grp2',name:'周末开黑群',gid:'80023456',count:46,intro:'',role:'member',type:'public',joinMode:'free',reqs:[]},
- {id:'grp3',name:'新人互助群',gid:'80034567',count:312,intro:'新人有问题可以在群里提问，老玩家会帮忙解答',role:'member',type:'public',joinMode:'verify',reqs:[]}];
+ {id:'grp3',name:'新人互助群',gid:'80034567',count:312,intro:'新人有问题可以在群里提问，老玩家会帮忙解答',role:'member',allMute:true,type:'public',joinMode:'verify',reqs:[]}];
 /* group members (prototype shows a sample of members) */
 const GM_NAMES=['七七','阿狸','老K','南风','可乐加冰','山海','半糖','十一','飞鱼','木子','锦鲤本鲤','路人甲','暴走萝莉','一只猫','月半弯'];
 function genMembers(g){const ms=[{id:'me',name:'我',uid:'10000001',role:g.role==='admin'?'admin':'member',me:true},{id:g.id+'_own',name:'群主大大',uid:String(10000000+hash(g.id)%89999999),role:'admin'}];
@@ -755,9 +763,9 @@ PAGES.chat=p=>{
   if(c.type==='group'){const g=S.chats.find(x=>x.id===c.gid);sub=g?g.count+'人':'';right=g?`<button class="act" onclick="openGroupProfile('${g.id}')">${I('more',20,2.5)}</button>`:''}
   if(c.type==='bc'){sub=c.ids.slice(0,3).map(id=>{const f=fr(id);return f?fname(f):'已删除'}).join('、')+(c.ids.length>3?` 等${c.ids.length}人`:'');right=`<button class="act" onclick="showRecipients('${c.id}')">${I('users',20)}</button>`}
   if(c.type==='sys')sub='官方账号';
-  const canSend=true;
+  const gq=c.type==='group'&&S.chats.find(x=>x.id===c.gid);const canSend=!(gq&&gq.role!=='admin'&&(gq.allMute||gq.members.find(m=>m.me)?.muted));
   p.el.innerHTML=hdr(esc(convName(c)),esc(sub),right)+`<div class="msgs" id="msgs_${c.id}">${msgsHTML(c)}</div>`+
-   (canSend?`<div class="ibar"><input id="in_${c.id}" placeholder="${c.type==='bc'?`补发给这 ${c.ids.length} 人…`:'说点什么…'}" maxlength="500" onkeydown="if(event.key==='Enter')sendMsg('${c.id}')"><button class="send" onclick="sendMsg('${c.id}')">${c.type==='bc'?'补发':'发送'}</button></div>`:`<div class="ronly">已将对方加入黑名单，不能发送消息 <button style="color:var(--cy);margin-left:6px" onclick="unblackChat('${c.fid}')">移出黑名单</button></div>`);
+   (canSend?`<div class="ibar"><input id="in_${c.id}" placeholder="${c.type==='bc'?`补发给这 ${c.ids.length} 人…`:'说点什么…'}" maxlength="500" onkeydown="if(event.key==='Enter')sendMsg('${c.id}')"><button class="send" onclick="sendMsg('${c.id}')">${c.type==='bc'?'补发':'发送'}</button></div>`:`<div class="ronly">${gq&&gq.allMute?'群主已开启全员禁言，仅群主和群管理员可发言':'你已被管理员禁言，不能发送消息'}</div>`);
   const box=p.el.querySelector('.msgs');box.scrollTop=box.scrollHeight;
 };
 function msgsHTML(c){
@@ -779,7 +787,7 @@ function sendMsg(id){
   c.msgs.push({from:'me',text:v,t:Date.now(),cnt:c.type==='bc'?c.ids.length:0});inp.value='';refreshChat(c);
   if(c.type==='bc'){toast(`已补发给 ${c.ids.length} 人`);return}
   setTimeout(()=>{
-    let who=null;if(c.type==='group'){const gg=S.chats.find(y=>y.id===c.gid);const pool=gg?gg.members.filter(y=>!y.me&&!y.muted):[];if(!pool.length)return;who=pick(pool).name}
+    let who=null;if(c.type==='group'){const gg=S.chats.find(y=>y.id===c.gid);const pool=gg?gg.members.filter(y=>!y.me&&!y.muted&&(!gg.allMute||y.role==='admin')):[];if(!pool.length)return;who=pick(pool).name}
     c.msgs.push({from:'them',text:pick(REPLY),t:Date.now(),who});
     const open=STACK.some(p=>p.type==='chat'&&p.data.id===c.id&&p===STACK[STACK.length-1]);
     if(open)refreshChat(c);else c.unread++;
@@ -846,6 +854,11 @@ function gAdminPage(p,g){
     <div class="gmg-card">
       ${row('群名称',esc(g.name),`gEditName('${g.id}')`,{dk:true})}
       ${row('群公告','',`pushPage('gnotice',{id:'${g.id}'})`,{sub:g.intro||'未设置',chev:true})}
+    </div>
+    <div class="gmg-card">
+      <div class="gmg-r" onclick="gToggleMute('${g.id}')"><div class="lb">全员禁言<small class="wr">全员禁言开启后，只允许群主和群管理员发言</small></div><span class="sw ${g.allMute?'on':''}"></span></div>
+    </div>
+    <div class="gmg-card">
       ${row('群ID',`${g.gid}<button onclick="event.stopPropagation();copyId('${g.gid}')" style="color:#9a9aa8;display:flex">${I('copy',15,2)}</button>`,'')}
       ${row('群头像',grpAv(g,34),`gEditAvatar('${g.id}')`)}
       ${row('群类型','公开群','')}
@@ -860,6 +873,10 @@ function gAdminPage(p,g){
     </div></div>
     ${fromChat?'':`<div class="pf-foot" style="background:#f2f3f7"><button class="bigbtn full" onclick="pfGroupChat('${g.id}')">${I('send',17,2.2)}发消息</button></div>`}</div>`;
 }
+function gToggleMute(gid){const g=S.chats.find(x=>x.id===gid);
+  const done=()=>{g.allMute=!g.allMute;gSys(gid,g.allMute?'管理员开启了全员禁言，仅群主和群管理员可发言':'管理员关闭了全员禁言');toast(g.allMute?'已开启全员禁言':'已关闭全员禁言');gAfter()};
+  if(g.allMute)return done();
+  showDialog({title:'开启全员禁言？',text:'开启后，只允许群主和群管理员发言，其他成员只能查看消息',okText:'开启',onOk:done})}
 function gSys(gid,text){const c=S.convs.find(x=>x.type==='group'&&x.gid===gid);if(c)c.msgs.push({from:'sys',text,t:Date.now()})}
 function gAfter(){refreshTopPage();renderMain();renderBottom()}
 function gEditName(gid){const g=S.chats.find(x=>x.id===gid);showDialog({title:'修改群名称',input:{value:g.name,ph:'请输入群名称（≤15字）',max:15},onOk(v){if(!v){toast('群名称不能为空');return false}if(v===g.name)return;g.name=v;const c=S.convs.find(x=>x.type==='group'&&x.gid===gid);if(c)c.name=v;gSys(gid,`管理员将群名称修改为「${v}」`);toast('群名称已修改');gAfter()}})}
