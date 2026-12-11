@@ -150,6 +150,7 @@
   .toc-group.old { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 14px; }
   .legacy .hl { outline-color: #c0c4cc; }
   .legacy .mk { background: #909399; }
+  .mk.old { background: #909399 !important; } .hl.old { outline-color: #c0c4cc !important; } th.old { background: #f5f7fa !important; color: var(--text3) !important; } td.old { background: none !important; }
   .legacy-tip { background: #f4f4f5; color: var(--text3); font-size: 12px; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; }
   .type-tag { display: inline-block; font-size: 12px; border-radius: 3px; padding: 0 6px; line-height: 20px; border: 1px solid; }
   .type-tag.ia { color: #c41d7f; background: #fff0f6; border-color: #ffadd2; }
@@ -318,7 +319,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.11 · 2026-12-11<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.13 · 2026-12-11<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -331,11 +332,11 @@
       <div class="toc-item" data-view="v-eps">短剧管理-剧集管理 <span class="tag-mod">修改</span></div>
       <div class="toc-item" data-view="v-branch">剧集管理-剧情配置 <span class="tag-new">新增</span></div>
       <div class="toc-item" data-view="v-cat">视频管理-短剧分类管理 <span class="tag-mod">修改</span></div>
-      <div class="toc-item" data-view="v-rec-admin">视频管理-短剧购买记录 <span class="tag-old">不改</span></div>
+      <div class="toc-item" data-view="v-rec-admin">视频管理-短剧购买记录 <span class="tag-mod">修改</span></div>
       <div class="toc-item" data-view="v-cfg">平台配置-通用配置 <span class="tag-old">不改</span></div>
       <div class="toc-group">代理后台</div>
       <div class="toc-item" data-view="v-agent">短剧管理 / 下单短剧 <span class="tag-mod">修改</span></div>
-      <div class="toc-item" data-view="v-rec-agent">短剧购买记录 <span class="tag-old">不改</span></div>
+      <div class="toc-item" data-view="v-rec-agent">短剧购买记录 <span class="tag-mod">修改</span></div>
       <div class="toc-group">H5 / APP</div>
       <div class="toc-item" data-view="v-app">Ai短剧频道 / 互动剧播放 <span class="tag-new">新增</span></div>
       <div class="toc-item" data-view="v-newdrama">新剧频道 / 纯净模式 <span class="tag-old">不改</span></div>
@@ -348,7 +349,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.11 &nbsp;|&nbsp; 2026-12-10 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.13 &nbsp;|&nbsp; 2026-12-10 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：互动剧集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。<b>互动剧不要求整部都是互动的</b>：可以只有部分剧集有互动，其余剧集按普通方式播放。原有短剧继续按普通短剧播放。两类短剧共用后台短剧分类，前端 AI短剧列表按分类混合展示；抖阴页新增「推荐」「互动剧」两个标签。</p>
@@ -427,9 +428,10 @@
               </ul>
             </li>
             <li><b>免费时长：</b>互动剧集的免费时长只对开场片段生效，不能超过开场片段时长；场景没有试看。</li>
+            <li><b>兼容短剧打码折扣（已上线）：</b>互动剧不改折扣功能本身，只沿用短剧打码折扣规则（平台通用配置「累计打码 x、打折比例 N%」），用户购买时累计打码达标即按「原价 × 打折比例」实付，四舍五入保留 2 位小数。开场（单集）、场景、整部、自动解锁下一集开场、场景自动解锁都适用；每次扣费时按用户当时的累计打码判定。余额校验和扣费都按实付价格；平台抽成按实付价格 × 分成比例计算。商户后台「下单短剧」不是用户自己购买，按原价计算，不适用打码折扣。</li>
             <li><b>保存校验：</b>所有片段已填播放地址且成功取得时长；场景名称、图片路径已填且场景名称同一选择点下不重复；每个选择点的场景数为 2、3、4、6、8 个之一。不通过时列出原因并标红对应片段。</li>
             <li><b>开启条件：</b>互动剧集剧情配置校验通过后才能开启；普通剧集与普通短剧一致。已开启剧集修改剧情配置，保存后对之后进入播放的用户生效。</li>
-            <li><b>购买记录 / 分成：</b>互动剧可按集（开场）、按场景、按整部购买。短剧购买记录新增购买方式「解锁场景」，并记录场景名称；打码折扣、平台和厂商分成规则与普通短剧一致，场景购买同样适用。</li>
+            <li><b>购买记录 / 分成：</b>互动剧可按集（开场）、按场景、按整部购买。总后台、代理后台短剧购买记录新增购买类型「场景」和「场景」列（场景名称 / 开场），新增购买类型筛选；每条记录照常记录原价、折扣、购买价格，平台和厂商分成按实付计算，与普通短剧一致。</li>
             <li><b>短剧分类：</b>页面同现网（分类名称、是否推荐、排序、关联短剧数量、操作人）。普通短剧和互动剧共用分类，新增 / 编辑短剧都必选分类，关联短剧数量两类都计入。本期扩展分类在前端的用法：
               <ul>
                 <li><b>排序</b>决定 APP AI短剧列表页二级分类的顺序（数字越小越靠前，相同按 ID）。</li>
@@ -481,7 +483,7 @@
             <tr><td>H5 / APP</td><td>AI短剧列表、搜索、我的短剧</td><td>新增二级分类（全部 + 后台分类）、「互动」角标</td></tr>
             <tr><td>H5 / APP</td><td>抖阴页</td><td>顶部新增「推荐」「互动剧」标签</td></tr>
             <tr><td>H5 / APP</td><td>剧情选择浮层 / 付费弹窗</td><td>场景价格标签、「解锁场景」确认弹窗、场景自动解锁；解锁剧集弹窗文案区分开场与全剧</td></tr>
-            <tr><td>总后台 / 代理后台</td><td>短剧购买记录</td><td>新增购买方式「解锁场景」，记录场景名称</td></tr>
+            <tr><td>总后台 / 代理后台</td><td>短剧购买记录</td><td>新增购买类型「场景」、「场景」列和购买类型筛选；原价 / 折扣 / 购买价格口径不变</td></tr>
             <tr><td>H5 / APP</td><td>互动剧播放页</td><td>新增：剧情选择浮层（2 / 3 / 4 / 6 / 8 个场景分屏）、分段进度条（常驻时间）、重新选择、结束浮层；普通剧集按原方式播放</td></tr>
             <tr><td>—</td><td>购买记录、厂商、解锁剧集弹窗</td><td>不变，互动剧沿用</td></tr>
           </table>
@@ -2353,6 +2355,8 @@ body.clean .ia-mark { outline: none !important; }
   let userBet = 65;                     // 当前用户累计打码量（服务端下发）
   let balance = 1200;
   const PRICE_EP = 15, PRICE_ALL = 888; // 原价
+  const curEpPrice = () =&gt; (iaPayCtx &amp;&amp; IA) ? (+iaEp().price || 0) : PRICE_EP;   // 互动剧集：开场价格
+  const curAllPrice = () =&gt; (iaPayCtx &amp;&amp; IA &amp;&amp; IA.allPrice) ? IA.allPrice : PRICE_ALL;
   let gameOrigin = &#x27;page-drama-play&#x27;;
 
   function discEnabled() { return DISC.rate &gt; 0 &amp;&amp; DISC.rate &lt; 100; }
@@ -2377,8 +2381,8 @@ body.clean .ia-mark { outline: none !important; }
   function refreshDiscUI() {
     const banner = document.getElementById(&#x27;discBanner&#x27;);
     const hint = document.getElementById(&#x27;payDiscHint&#x27;);
-    renderPriceBox(&#x27;priceBox1&#x27;, PRICE_EP);
-    renderPriceBox(&#x27;priceBoxAll&#x27;, PRICE_ALL);
+    renderPriceBox(&#x27;priceBox1&#x27;, curEpPrice());
+    renderPriceBox(&#x27;priceBoxAll&#x27;, curAllPrice());
     document.getElementById(&#x27;payBalance&#x27;).innerText = fmt(balance);
     if (!discEnabled()) {
       banner.style.display = &#x27;none&#x27;; hint.innerText = &#x27;&#x27;;
@@ -2443,7 +2447,7 @@ body.clean .ia-mark { outline: none !important; }
   }
 
   function confirmPayment() {
-    const orig = selectedPayOpt === 1 ? PRICE_EP : PRICE_ALL;
+    const orig = selectedPayOpt === 1 ? curEpPrice() : curAllPrice();
     const pay = realPrice(orig);          // 以实付价格扣费（服务端计算）
     if (balance &lt; pay) { showToast(&#x27;余额不足，请先充值&#x27;); return; }
     balance = Math.round((balance - pay) * 100) / 100;
@@ -2714,6 +2718,7 @@ body.clean .ia-mark { outline: none !important; }
     if (iaLocked() &amp;&amp; iaT &gt;= iaEp().free) { iaPay(); return; }
     iaPlaying = !iaPlaying; iaRender();
   }
+  window.IA_BACK_GAME = function () { iaPlaying = false; goGameCenter(); };
   function iaAskScene(i) {
     const o = iaLast().seg.opts[i], orig = scPrice(o), pay = realPrice(orig);
     if (iaScAuto &amp;&amp; balance &gt;= pay) { balance = Math.round((balance - pay) * 100) / 100; iaScUnlocked.add(o.id); showToast(`已自动解锁「${o.name}」，扣 ¥${fmt(pay)}`); iaChoose(i, true); return; }
@@ -2721,7 +2726,8 @@ body.clean .ia-mark { outline: none !important; }
     document.getElementById(&#x27;iaScBody&#x27;).innerHTML =
       `&lt;div class=&quot;sc-row&quot;&gt;&lt;span&gt;场景价格&lt;/span&gt;&lt;b&gt;${pay &lt; orig ? `&lt;span class=&quot;del&quot;&gt;¥${fmt(orig)}&lt;/span&gt;` : &#x27;&#x27;}¥${fmt(pay)}&lt;/b&gt;&lt;/div&gt;` +
       `&lt;div class=&quot;sc-row&quot;&gt;&lt;span&gt;当前余额&lt;/span&gt;&lt;b&gt;¥${fmt(balance)}&lt;/b&gt;&lt;/div&gt;` +
-      `&lt;p style=&quot;font-size:11px;color:#999;margin-top:8px;line-height:1.6&quot;&gt;解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。${pay &lt; orig ? &#x27;已按打码折扣价计算。&#x27; : &#x27;&#x27;}&lt;/p&gt;`;
+      (discEnabled() &amp;&amp; !qualified() ? `&lt;div class=&quot;sc-row&quot; style=&quot;align-items:center&quot;&gt;&lt;span style=&quot;color:#f5a623&quot;&gt;累计打码满 ${DISC.bet} 享${zhe()}，打码达标价 ¥${fmt(discPrice(orig))}&lt;/span&gt;&lt;b class=&quot;go-game-btn&quot; onclick=&quot;document.getElementById(&#x27;iaScSheet&#x27;).classList.remove(&#x27;on&#x27;);IA_BACK_GAME()&quot;&gt;去游戏&lt;/b&gt;&lt;/div&gt;` : &#x27;&#x27;) +
+      `&lt;p style=&quot;font-size:11px;color:#999;margin-top:8px;line-height:1.6&quot;&gt;解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。${pay &lt; orig ? `已达成累计打码 ${DISC.bet}，按${zhe()}计算。` : &#x27;&#x27;}&lt;/p&gt;`;
     document.getElementById(&#x27;iaScAuto&#x27;).checked = iaScAuto;
     document.getElementById(&#x27;iaScOk&#x27;).textContent = balance &lt; pay ? &#x27;余额不足，去充值&#x27; : &#x27;确认解锁&#x27;;
     document.getElementById(&#x27;iaScOk&#x27;).onclick = () =&gt; {
@@ -2950,7 +2956,7 @@ body.clean .ia-mark { outline: none !important; }
           <div class="note-title"><span class="mk">5</span>收费与其他</div>
           <ul>
             <li>开场：试看只对开场片段，到时暂停并弹出现有「解锁剧集」弹窗，文案为「解锁第 N 集开场（场景另计）」「解锁全剧（含全部场景）」；取消后显示「试看结束，观看完整视频请 去付费」。</li>
-            <li>场景：选择浮层每格右上角显示「免费 / ¥X / 已解锁」；点收费场景弹出「解锁场景」确认（价格、余额、本剧后续付费场景自动解锁），确认后扣费播放。已解锁场景永久有效，回到选择点或重看不再扣费；打码折扣同样适用。</li>
+            <li>场景：选择浮层每格右上角显示「免费 / ¥X / 已解锁」；点收费场景弹出「解锁场景」确认（价格、余额、本剧后续付费场景自动解锁），确认后扣费播放。已解锁场景永久有效，回到选择点或重看不再扣费；打码折扣同样适用：达标时价格标签显示折扣价，解锁弹窗显示折扣价并划线原价；未达标时弹窗显示「打码达标价 ¥X」和「去游戏」。</li>
             <li>收藏、静音、选集（剧集宫格 + 锁标）、推广入口、上下滑切集与普通短剧一致。</li>
             <li>互动剧中的普通剧集按普通短剧播放（无剧情选择）；选集宫格中互动剧集带「互动」标识。</li>
             <li>新剧频道中互动剧按分类展示；纯净模式下剧情选择浮层和进度条不隐藏。</li>
@@ -3022,7 +3028,7 @@ body.clean .ia-mark { outline: none !important; }
             <li><b>下单价格</b>：互动剧集的单集价格 = 开场价格 + 该集全部场景价格之和（各层场景都算），剧集下拉中显示「X 元（开场 A + 场景 B）」；普通剧集同现网。</li>
             <li><b>下单金额</b>：弹窗新增只读「下单金额」，随选择实时计算。全集：短剧支持整部购买时按整部价格（含全部开场和场景），否则按全部已上线剧集价格合计；指定剧集：按所选剧集价格合计。扣款方式同现网。</li>
             <li>下单后，所选互动剧集的开场和<b>全部场景一并解锁</b>，用户可自由选择剧情。用户之前已自行解锁的部分场景不退款、不抵扣。</li>
-            <li>购买记录：记录下单金额，购买方式同现网商户下单。</li>
+            <li>购买记录：记录下单金额，购买方式同现网商户下单。商户下单按原价，不适用打码折扣（折扣显示「-」）。</li>
           </ul>
         </div>
         <div class="note">
@@ -3297,8 +3303,8 @@ body.clean .ia-mark { outline: none !important; }
       </aside>
     </section>
     <!-- ================= 总后台-短剧购买记录 ================= -->
-    <section class="view legacy" id="v-rec-admin">
-      <div class="stage"><div class="legacy-tip">已上线页面（来自短剧打码折扣 v1.0），本期不改动，仅作完整需求参考。图中灰色标记对应右侧原需求说明。</div>
+    <section class="view" id="v-rec-admin">
+      <div class="stage">
         <div class="admin">
           <div class="a-side">
             <div class="a-logo">播放器</div>
@@ -3317,20 +3323,22 @@ body.clean .ia-mark { outline: none !important; }
                 <div class="f"><span>商户</span><select class="ipt"><option>请选择</option><option>test渠道</option><option>huziA</option></select></div>
                 <div class="f"><span>短剧名称</span><input class="ipt" placeholder="请输入"></div>
                 <div class="f"><span>用户ID</span><input class="ipt" placeholder="请输入"></div>
-                <div class="f hl" style="padding:2px 6px;"><span class="mk abs">3</span><span>是否折扣</span>
+                <div class="f hl" style="padding:2px 6px;"><span class="mk abs">4</span><span>购买类型</span>
+                  <select class="ipt" id="fTypeA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option>单集</option><option>整部</option><option>场景</option></select></div>
+                <div class="f hl old" style="padding:2px 6px;"><span class="mk abs old">3</span><span>是否折扣</span>
                   <select class="ipt" id="fDiscA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
                 <div class="f"><span>购买时间</span><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
                 <span class="btn">查询</span><span class="btn">导出</span><span class="btn plain">重置</span>
               </div>
-              <div class="summary hl" style="display:inline-flex;padding:2px 8px;" id="sumAdmin"></div>
+              <div class="summary hl old" style="display:inline-flex;padding:2px 8px;" id="sumAdmin"></div>
               <div class="tbl-wrap">
                 <table>
                   <thead><tr>
-                    <th>商户</th><th>订单ID</th><th>用户ID</th><th>名称</th><th>集号</th><th>购买类型</th>
-                    <th class="new">原价（元）<span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">1</span></th>
-                    <th class="new">折扣</th>
-                    <th class="new">购买价格（元）</th>
-                    <th>分成比例（%）</th><th>分成金额（元）<span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">2</span></th><th>购买时间</th>
+                    <th>商户</th><th>订单ID</th><th>用户ID</th><th>名称</th><th>集号</th><th class="new">场景 <span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">4</span></th><th>购买类型</th>
+                    <th class="old">原价（元）<span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">1</span></th>
+                    <th class="old">折扣</th>
+                    <th class="old">购买价格（元）</th>
+                    <th>分成比例（%）</th><th>分成金额（元）<span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">2</span></th><th>购买时间</th>
                   </tr></thead>
                   <tbody id="tbAdmin"></tbody>
                 </table>
@@ -3342,9 +3350,9 @@ body.clean .ia-mark { outline: none !important; }
       </div>
       <aside class="notes">
         <h3>总后台 - 短剧购买记录</h3>
-        <div class="sub">路径：总后台 › 视频管理 › 短剧购买记录</div>
+        <div class="sub">路径：总后台 › 视频管理 › 短剧购买记录。灰色 1–3 为短剧打码折扣（已上线）的内容，本期不改；红色 4 为互动剧兼容新增</div>
         <div class="note">
-          <div class="note-title"><span class="mk">1</span>列表调整</div>
+          <div class="note-title"><span class="mk old">1</span>列表调整</div>
           <ul>
             <li>新增「<b>原价（元）</b>」：购买时的短剧原价。</li>
             <li>新增「<b>折扣</b>」：打折订单显示如「8折」，未打折显示「-」。</li>
@@ -3353,22 +3361,31 @@ body.clean .ia-mark { outline: none !important; }
           </ul>
         </div>
         <div class="note">
-          <div class="note-title"><span class="mk">2</span>分成金额按实付计算</div>
+          <div class="note-title"><span class="mk old">2</span>分成金额按实付计算</div>
           分成金额 = 购买价格（实付）× 分成比例。<br>例：原价 5、8 折实付 4、分成比例 30% → 分成金额 1.2（原 1.5）。
         </div>
         <div class="note">
-          <div class="note-title"><span class="mk">3</span>筛选与统计</div>
+          <div class="note-title"><span class="mk old">3</span>筛选与统计</div>
           <ul>
             <li>新增筛选「是否折扣」：全部 / 是 / 否。</li>
             <li>统计行新增「<b>累计原价金额</b>」；原「累计购买金额」口径 = 实付金额合计。统计随筛选条件变化。</li>
             <li>导出：Excel 列与列表一致，包含原价、折扣、购买价格。</li>
           </ul>
         </div>
+        <div class="note">
+          <div class="note-title"><span class="mk">4</span>互动剧购买（本期新增）</div>
+          <ul>
+            <li>购买类型新增「<b>场景</b>」：用户解锁收费场景的订单，一个场景一条记录。互动剧集的开场购买，购买类型仍为「单集」。</li>
+            <li>新增「<b>场景</b>」列：场景订单显示场景名称；互动剧集开场订单显示「开场」；普通短剧和整部订单显示「-」。</li>
+            <li>新增筛选「购买类型」：全部 / 单集 / 整部 / 场景。</li>
+            <li>打码折扣规则对开场、场景同样适用：每笔记录原价、折扣、购买价格（实付），分成金额按实付计算，统计口径不变。</li>
+          </ul>
+        </div>
       </aside>
     </section>
     <!-- ================= 代理后台-短剧购买记录 ================= -->
-    <section class="view legacy" id="v-rec-agent">
-      <div class="stage"><div class="legacy-tip">已上线页面（来自短剧打码折扣 v1.0），本期不改动，仅作完整需求参考。图中灰色标记对应右侧原需求说明。</div>
+    <section class="view" id="v-rec-agent">
+      <div class="stage">
         <div class="admin">
           <div class="a-side">
             <div class="a-logo">test渠道</div>
@@ -3386,22 +3403,24 @@ body.clean .ia-mark { outline: none !important; }
                 <div class="f"><span>渠道商</span><select class="ipt"><option>请选择</option></select></div>
                 <div class="f"><span>短剧名称</span><input class="ipt" placeholder="请输入"></div>
                 <div class="f"><span>用户ID</span><input class="ipt" placeholder="请输入"></div>
-                <div class="f hl" style="padding:2px 6px;"><span class="mk abs">3</span><span>是否折扣</span>
+                <div class="f hl" style="padding:2px 6px;"><span class="mk abs">4</span><span>购买类型</span>
+                  <select class="ipt" id="fTypeB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option>单集</option><option>整部</option><option>场景</option></select></div>
+                <div class="f hl old" style="padding:2px 6px;"><span class="mk abs old">3</span><span>是否折扣</span>
                   <select class="ipt" id="fDiscB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
                 <div class="f"><span>购买时间</span><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
                 <span class="btn">查询</span><span class="btn plain">重置</span>
               </div>
-              <div class="summary hl" style="display:inline-flex;padding:2px 8px;" id="sumAgent"></div>
+              <div class="summary hl old" style="display:inline-flex;padding:2px 8px;" id="sumAgent"></div>
               <div class="tbl-wrap">
                 <table>
                   <thead><tr>
-                    <th>商户</th><th>渠道商</th><th>用户ID</th><th>产品名称</th><th>集号</th><th>购买类型</th>
-                    <th class="new">原价 <span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">1</span></th>
-                    <th class="new">折扣</th>
-                    <th class="new">购买价格 <span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">2</span></th>
+                    <th>商户</th><th>渠道商</th><th>用户ID</th><th>产品名称</th><th>集号</th><th class="new">场景 <span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">4</span></th><th>购买类型</th>
+                    <th class="old">原价 <span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">1</span></th>
+                    <th class="old">折扣</th>
+                    <th class="old">购买价格 <span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">2</span></th>
                     <th>购买时间</th>
                   </tr></thead>
-                  <tbody id="tbAgent"></tbody>
+                  <tbody id="tbAgentRec"></tbody>
                 </table>
               </div>
               <div class="pager">共 <span id="cntAgent"></span> 条 <select class="ipt" style="width:90px"><option>50条/页</option></select><span class="btn plain">上一页</span><span class="btn plain">下一页</span></div>
@@ -3411,21 +3430,30 @@ body.clean .ia-mark { outline: none !important; }
       </div>
       <aside class="notes">
         <h3>代理后台 - 短剧购买记录</h3>
-        <div class="sub">路径：代理后台 › 报表查询 › 短剧购买记录</div>
+        <div class="sub">路径：代理后台 › 报表查询 › 短剧购买记录。灰色 1–3 为短剧打码折扣（已上线）的内容，本期不改；红色 4 为互动剧兼容新增</div>
         <div class="note">
-          <div class="note-title"><span class="mk">1</span>原「价格」改为「原价」</div>
+          <div class="note-title"><span class="mk old">1</span>原「价格」改为「原价」</div>
           展示购买时的短剧原价。新增「折扣」列：打折订单显示如「8折」，否则「-」。
         </div>
         <div class="note">
-          <div class="note-title"><span class="mk">2</span>原「下单金额」改为「购买价格」</div>
+          <div class="note-title"><span class="mk old">2</span>原「下单金额」改为「购买价格」</div>
           = 用户实付金额（实际扣费金额）。原两列值相同，本期起达标订单两列不同。
         </div>
         <div class="note">
-          <div class="note-title"><span class="mk">3</span>筛选与统计</div>
+          <div class="note-title"><span class="mk old">3</span>筛选与统计</div>
           <ul>
             <li>新增筛选「是否折扣」：全部 / 是 / 否。</li>
             <li>统计新增「<b>累计原价金额</b>」；「累计购买金额」= 实付合计；累计购买人数不变。</li>
             <li>代理后台不展示分成相关列（与现状一致）。</li>
+          </ul>
+        </div>
+        <div class="note">
+          <div class="note-title"><span class="mk">4</span>互动剧购买（本期新增）</div>
+          <ul>
+            <li>购买类型新增「<b>场景</b>」：用户解锁收费场景的订单，一个场景一条记录。互动剧集的开场购买，购买类型仍为「单集」。</li>
+            <li>新增「<b>场景</b>」列：场景订单显示场景名称；互动剧集开场订单显示「开场」；普通短剧和整部订单显示「-」。</li>
+            <li>新增筛选「购买类型」：全部 / 单集 / 整部 / 场景。</li>
+            <li>打码折扣规则对开场、场景同样适用：每笔记录原价、折扣、购买价格（实付），分成金额按实付计算，统计口径不变。</li>
           </ul>
         </div>
       </aside>
@@ -3498,7 +3526,7 @@ body.clean .ia-mark { outline: none !important; }
         <div class="msel-box" onclick="agToggleDrop(event)"><div class="msel-tags" id="agTags"><span class="msel-ph">请选择剧集，可多选</span></div><span class="msel-arr">⌄</span></div>
         <div class="msel-drop" id="agDrop"></div>
       </div></div>
-    <div class="fr hl"><label>下单金额<span class="qtip">?<span class="pop">全集：短剧支持整部购买时按整部价格，否则按全部剧集价格合计。<br>指定剧集：按所选剧集价格合计。<br>互动剧集的价格 = 开场价格 + 该集全部场景价格之和。<br>扣款方式同现网。</span></span></label><div id="agTotal" style="line-height:32px"></div></div>
+    <div class="fr hl"><label>下单金额<span class="qtip">?<span class="pop">全集：短剧支持整部购买时按整部价格，否则按全部剧集价格合计。<br>指定剧集：按所选剧集价格合计。<br>互动剧集的价格 = 开场价格 + 该集全部场景价格之和。<br>商户下单按原价计算，不适用打码折扣。<br>扣款方式同现网。</span></span></label><div id="agTotal" style="line-height:32px"></div></div>
     <div class="fr" style="align-items:start"><label><i class="req">*</i>备注</label><textarea class="ipt" id="agNote" maxlength="100" rows="3" placeholder="请输入备注" style="height:auto;padding:8px 10px;resize:vertical"></textarea></div>
     <div class="fr"><label><i class="req">*</i>谷歌验证码</label><input class="ipt" id="agCode" placeholder="请输入谷歌验证码"></div>
   </div>
@@ -3566,6 +3594,11 @@ body.clean .ia-mark { outline: none !important; }
 
   // ---------- 购买记录数据（参照现有截图） ----------
   const ROWS = [
+    ['test渠道', 495, 100039788, '抉择之夜', '第1集', '场景', 5, 80, 30, '2026-12-11 10:26:40', '赴约'],
+    ['test渠道', 494, 100039788, '抉择之夜', '第1集', '场景', 3, 80, 30, '2026-12-11 10:25:12', '接听'],
+    ['test渠道', 493, 110795713, '抉择之夜', '第3集', '场景', 3, 100, 30, '2026-12-11 10:18:05', '报警'],
+    ['test渠道', 492, 110795713, '抉择之夜', '第3集', '单集', 10, 100, 30, '2026-12-11 10:16:47', '开场'],
+    ['huziA', 491, 100041468, '抉择之夜', '-', '整部', 30, 80, 80, '2026-12-11 09:58:31', '-'],
     ['test渠道', 484, 110799990, '这是一部每集收费不一样…', '第1集', '单集', 5, 80, 30, '2026-10-28 01:03:43'],
     ['test渠道', 483, 110795713, '迪迦新剧', '第2集', '单集', 20, 80, 30, '2026-10-27 23:20:35'],
     ['test渠道', 482, 110798538, '迪迦测试人数12', '第2集', '单集', 66, 100, 30, '2026-10-27 23:19:49'],
@@ -3584,30 +3617,31 @@ body.clean .ia-mark { outline: none !important; }
   const r2 = n => Math.round(n * 100) / 100;
 
   function filterRows(sel) {
-    const v = document.getElementById(sel).value;
-    return ROWS.filter(r => v === '' || (v === '1' ? r[7] < 100 : r[7] >= 100));
+    const v = document.getElementById(sel).value, t = (document.getElementById(sel === 'fDiscA' ? 'fTypeA' : 'fTypeB') || {}).value || '';
+    return ROWS.filter(r => (v === '' || (v === '1' ? r[7] < 100 : r[7] >= 100)) && (!t || r[5] === t));
   }
+  const scCell = r => `<td class="new">${r[10] || '-'}</td>`;
   function priceCells(r) {
     const orig = r[6], rate = r[7], pay = rate < 100 ? disc(orig, rate) : orig;
-    return { orig, pay, cells: `<td class="new">${fmt(orig)}</td><td class="new">${rate < 100 ? `<span class="zk">${zhe(rate)}</span>` : '-'}</td><td class="new"><b style="color:${rate < 100 ? '#cf1322' : 'inherit'}">${fmt(pay)}</b></td>` };
+    return { orig, pay, cells: `<td>${fmt(orig)}</td><td>${rate < 100 ? `<span class="zk">${zhe(rate)}</span>` : '-'}</td><td><b style="color:${rate < 100 ? '#cf1322' : 'inherit'}">${fmt(pay)}</b></td>` };
   }
   function renderAdmin() {
     const rows = filterRows('fDiscA'); let so = 0, sp = 0, sf = 0; const users = new Set();
     document.getElementById('tbAdmin').innerHTML = rows.map(r => {
       const p = priceCells(r), fee = r2(p.pay * r[8] / 100);
       so += p.orig; sp += p.pay; sf += fee; users.add(r[2]);
-      return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td>${p.cells}<td>${r[8]}</td><td>${fmt(fee)}</td><td>${r[9]}</td></tr>`;
+      return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[8]}</td><td>${fmt(fee)}</td><td>${r[9]}</td></tr>`;
     }).join('');
-    document.getElementById('sumAdmin').innerHTML = `<span class="mk abs">3</span><span class="new">累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计分成金额：<b>${fmt(r2(sf))}</b></span><span>累计购买人数：<b>${users.size}</b></span>`;
+    document.getElementById('sumAdmin').innerHTML = `<span class="mk abs old">3</span><span>累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计分成金额：<b>${fmt(r2(sf))}</b></span><span>累计购买人数：<b>${users.size}</b></span>`;
     document.getElementById('cntAdmin').textContent = rows.length;
   }
   function renderAgent() {
     const rows = filterRows('fDiscB').filter(r => r[0] === 'test渠道'); let so = 0, sp = 0; const users = new Set();
-    document.getElementById('tbAgent').innerHTML = rows.map(r => {
+    document.getElementById("tbAgentRec").innerHTML = rows.map(r => {
       const p = priceCells(r); so += p.orig; sp += p.pay; users.add(r[2]);
-      return `<tr><td>${r[0]}</td><td>官方渠道</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td>${p.cells}<td>${r[9]}</td></tr>`;
+      return `<tr><td>${r[0]}</td><td>官方渠道</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[9]}</td></tr>`;
     }).join('');
-    document.getElementById('sumAgent').innerHTML = `<span class="mk abs">3</span><span class="new">累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计购买人数：<b>${users.size}</b></span>`;
+    document.getElementById('sumAgent').innerHTML = `<span class="mk abs old">3</span><span>累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计购买人数：<b>${users.size}</b></span>`;
     document.getElementById('cntAgent').textContent = rows.length;
   }
   renderAdmin(); renderAgent();
@@ -3977,7 +4011,7 @@ body.clean .ia-mark { outline: none !important; }
   function previewInApp() { go('v-app'); const i = BR; setTimeout(() => appCall('iaStart', i), 60); }
 
   // ---------- APP 联动 ----------
-  window.IA_DATA = () => ({ drama: '抉择之夜', eps: IA_EPS.map(e => e.type === 'nm'
+  window.IA_DATA = () => ({ drama: '抉择之夜', allPrice: (DRAMAS.find(d => d.id === 73) || {}).price || 0, eps: IA_EPS.map(e => e.type === 'nm'
     ? { no: e.no, type: 'nm', title: e.title, total: e.dur, price: e.price, free: e.free, ok: e.on, tree: { id: 9000 + e.no, name: '正片', mat: { n: '正片', d: e.dur }, end: 'finish', prompt: '', opts: [] } }
     : { no: e.no, type: 'ia', title: e.title, total: +e.total, price: e.price, free: e.free, ok: e.on && e.done, tree: JSON.parse(JSON.stringify(e.tree)) }) });
   function syncIa() { try { renderAgDrama(); } catch (e) {} try { frame.contentWindow.iaRefresh && frame.contentWindow.iaRefresh(); } catch (e) {} }
