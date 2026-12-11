@@ -323,7 +323,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.14 · 2026-12-11<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.15 · 2026-12-11<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -353,7 +353,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.14 &nbsp;|&nbsp; 2026-12-10 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.15 &nbsp;|&nbsp; 2026-12-10 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：互动剧集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。<b>互动剧不要求整部都是互动的</b>：可以只有部分剧集有互动，其余剧集按普通方式播放。原有短剧继续按普通短剧播放。两类短剧共用后台短剧分类，前端 AI短剧列表按分类混合展示；抖阴页新增「推荐」「互动剧」两个标签。</p>
@@ -454,7 +454,8 @@
           <h3>六、H5 / APP 规则</h3>
           <ol>
             <li><b>AI短剧列表二级分类：</b>视频 › AI短剧 列表页标题栏下（广告横幅之上）展示二级分类：「全部」+ 后台短剧分类（按后台排序，分类下没有上架短剧时不展示），默认「全部」，横向可滑动。点分类只展示该分类的短剧，普通短剧和互动剧混合展示，排序同现网。原「短剧 / 互动剧」切换取消。</li>
-            <li><b>互动角标：</b>互动剧（含部分剧集互动的短剧）封面<b>左上角</b>加「互动」角标（右上角保留现有标签 / 付费状态）；搜索结果、我的短剧中的互动剧同样带角标。</li>
+            <li><b>互动角标：</b>互动剧（含部分剧集互动的短剧）封面<b>左上角</b>加「互动」角标，右上角保留现有标签 / 付费状态。出现互动剧封面的地方都要加：AI短剧列表、搜索结果、我的短剧、收藏记录（短剧）、浏览记录（短剧）。</li>
+            <li><b>我的短剧：</b>互动剧的「已解锁」显示「开场 X 集 · 场景 Y 个」；合计消费包含开场、场景、整部的实付金额，有折扣时后附划线原价（同现网）。整部已购显示「全剧」。收藏、浏览记录的付费状态：买过开场、场景或整部任一项即为「已付费」。</li>
             <li><b>抖阴页标签：</b>顶部由「AI短剧 · 短视频」改为「AI短剧 · 推荐 · 互动剧 · 短视频」。
               <ul>
                 <li><b>推荐</b>：随机播放所属分类「是否推荐 = 是」的短剧（普通短剧和互动剧都包含），播放交互与 AI短剧标签一致，标题下方显示所属分类。没有推荐分类时显示「暂无推荐短剧」。</li>
@@ -493,7 +494,7 @@
             <tr><td>总后台</td><td>剧集管理-剧情配置</td><td>新增：整集时长、剧情树（开场片段 / 选择点 / 2、3、4、6、8 个场景）、开场价格与场景价格、填写播放地址和图片路径、查看路径时长和路径价格</td></tr>
             <tr><td>总后台</td><td>视频管理-短剧分类管理</td><td>页面不变；互动剧共用分类；排序用于 AI短剧列表二级分类顺序，是否推荐用于抖阴「推荐」</td></tr>
             <tr><td>代理后台</td><td>短剧管理 / 下单短剧</td><td>新增类型列、剧集类型、剧情信息；互动剧集单集价格 = 开场 + 全部场景之和，下单弹窗新增「下单金额」；下单互动剧解锁全部剧情</td></tr>
-            <tr><td>H5 / APP</td><td>AI短剧列表、搜索、我的短剧</td><td>新增二级分类（全部 + 后台分类）、「互动」角标</td></tr>
+            <tr><td>H5 / APP</td><td>AI短剧列表、搜索、我的短剧、收藏记录、浏览记录</td><td>AI短剧列表新增二级分类（全部 + 后台分类）；各处互动剧封面加「互动」角标；我的短剧中互动剧的已解锁显示开场集数和场景个数</td></tr>
             <tr><td>H5 / APP</td><td>抖阴页</td><td>顶部新增「推荐」「互动剧」标签</td></tr>
             <tr><td>H5 / APP</td><td>剧情选择浮层 / 付费弹窗</td><td>场景价格标签、「解锁场景」确认弹窗、场景自动解锁；解锁剧集弹窗文案区分开场与全剧</td></tr>
             <tr><td>总后台 / 代理后台</td><td>短剧购买记录</td><td>新增购买类型「场景」、「场景」列和购买类型筛选；原价 / 折扣 / 购买价格口径不变</td></tr>
@@ -1061,6 +1062,9 @@
 .dtype-tabs span.on { color: #fff; font-weight: bold; }
 .dtype-tabs span.on::after { content: &#x27;&#x27;; position: absolute; left: 50%; bottom: 0; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: #ff2a55; }
 .dtype-tabs i { font-style: normal; font-size: 9px; background: #ff2a55; color: #fff; border-radius: 6px; padding: 0 4px; margin-left: 3px; vertical-align: top; }
+.my-cover-wrap { position: relative; flex-shrink: 0; line-height: 0; }
+.my-cover-wrap .tag-ia { line-height: normal; }
+.fav-cover .tag-ia { top: 4px; left: 4px; }
 .tag-ia { position: absolute; top: 6px; left: 6px; z-index: 2; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; color: #fff; background: linear-gradient(135deg, #b14cff, #ff2a8a); box-shadow: 0 2px 4px rgba(0,0,0,.3); }
 .ia-sub { font-size: 11px; color: #999; margin-top: 2px; }
 .ia-mark { outline: 2px dashed #ff4d4f; outline-offset: 2px; border-radius: 4px; }
@@ -1371,6 +1375,21 @@ body.clean .ia-mark { outline: none !important; }
       &lt;div class=&quot;my-drama-list&quot;&gt;
         &lt;!-- 根据付费时间倒序展示 --&gt;
         &lt;div class=&quot;my-drama-card&quot;&gt;
+          &lt;div class=&quot;my-cover-wrap&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;%237b2ff7&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;%232a0845&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;&lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;my-drama-info&quot;&gt;
+            &lt;div class=&quot;my-drama-title&quot;&gt;抉择之夜&lt;/div&gt;
+            &lt;div class=&quot;my-drama-meta&quot;&gt;
+              &lt;span&gt;总集数：7集&lt;/span&gt;
+              &lt;span&gt;已解锁：开场 2 集 · 场景 3 个&lt;/span&gt;
+              &lt;span&gt;上次购买：今天 10:26&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;my-drama-bottom&quot;&gt;
+              &lt;span class=&quot;my-drama-cost&quot;&gt;合计消费：19.40 &lt;s style=&quot;color:#888;font-weight:normal;font-size:11px;&quot;&gt;原价21&lt;/s&gt;&lt;/span&gt;
+              &lt;div class=&quot;my-drama-btn&quot; onclick=&quot;IA_BACK=&#x27;page-my-drama&#x27;;iaStart(0)&quot;&gt;去观看&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;my-drama-card&quot;&gt;
           &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;hsl(299,40%,48%)&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;hsl(339,45%,18%)&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;
           &lt;div class=&quot;my-drama-info&quot;&gt;
             &lt;div class=&quot;my-drama-title&quot;&gt;重生之千金归来&lt;/div&gt;
@@ -1459,6 +1478,18 @@ body.clean .ia-mark { outline: none !important; }
       &lt;!-- 短剧收藏列表 (新增: 倒序排列, 带集数和付费状态) --&gt;
       &lt;!-- 短剧收藏列表 (新增: 倒序排列, 带集数和付费状态) --&gt;
       &lt;div id=&quot;fav-list-drama&quot; class=&quot;fav-list&quot; style=&quot;display: none;&quot;&gt;
+        &lt;div class=&quot;fav-card&quot; style=&quot;cursor: pointer;&quot; onclick=&quot;IA_BACK=&#x27;page-favorites&#x27;;iaStart(0)&quot;&gt;
+          &lt;div class=&quot;fav-cover&quot; style=&quot;background-image:linear-gradient(160deg,#7b2ff7,#2a0845)&quot;&gt;
+            &lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;span class=&quot;fav-tag-bottom&quot;&gt;全7集&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;fav-info&quot;&gt;
+            &lt;div class=&quot;fav-title&quot;&gt;抉择之夜&lt;/div&gt;
+            &lt;div class=&quot;fav-meta&quot;&gt;
+              &lt;span class=&quot;fav-tag-drama&quot; style=&quot;color: #00e676; background: rgba(0,230,118,0.2);&quot;&gt;已付费&lt;/span&gt;
+              &lt;span&gt;今天 15:02&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
         &lt;!-- 第一条：最新收藏 (今天) --&gt;
         &lt;div class=&quot;fav-card&quot; style=&quot;cursor: pointer;&quot; onclick=&quot;openDramaModalFromList(this, &#x27;重生之千金归来&#x27;)&quot;&gt;
           &lt;div class=&quot;fav-cover&quot; style=&quot;background-image:linear-gradient(160deg,hsl(299,40%,48%),hsl(339,45%,18%))&quot;&gt;
@@ -1526,6 +1557,18 @@ body.clean .ia-mark { outline: none !important; }
 
       &lt;!-- 短剧浏览记录 (带点击弹窗事件) --&gt;
       &lt;div id=&quot;history-list-drama&quot; class=&quot;fav-list&quot; style=&quot;display: none;&quot;&gt;
+        &lt;div class=&quot;fav-card&quot; style=&quot;cursor: pointer;&quot; onclick=&quot;IA_BACK=&#x27;page-history&#x27;;iaStart(0)&quot;&gt;
+          &lt;div class=&quot;fav-cover&quot; style=&quot;background-image:linear-gradient(160deg,#7b2ff7,#2a0845)&quot;&gt;
+            &lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;span class=&quot;fav-tag-bottom&quot;&gt;全7集&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;fav-info&quot;&gt;
+            &lt;div class=&quot;fav-title&quot;&gt;抉择之夜&lt;/div&gt;
+            &lt;div class=&quot;fav-meta&quot;&gt;
+              &lt;span class=&quot;fav-tag-drama&quot; style=&quot;color: #00e676; background: rgba(0,230,118,0.2);&quot;&gt;已付费&lt;/span&gt;
+              &lt;span&gt;今天 15:40&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
         &lt;div class=&quot;fav-card&quot; style=&quot;cursor: pointer;&quot; onclick=&quot;openDramaModalFromList(this, &#x27;重生之千金归来&#x27;)&quot;&gt;
           &lt;div class=&quot;fav-cover&quot; style=&quot;background-image:linear-gradient(160deg,hsl(299,40%,48%),hsl(339,45%,18%))&quot;&gt;
             &lt;span class=&quot;fav-tag-bottom&quot;&gt;全120集&lt;/span&gt;
@@ -2532,7 +2575,8 @@ body.clean .ia-mark { outline: none !important; }
     
     // 模拟搜索结果的实时渲染
     const resultList = document.getElementById(&#x27;searchResultList&#x27;);
-    resultList.innerHTML = `
+    const iaHit = &#x27;抉择之夜&#x27;.includes(val.trim()) || val.includes(&#x27;抉择&#x27;);
+    resultList.innerHTML = (iaHit ? `&lt;div class=&quot;my-drama-card&quot; style=&quot;cursor:pointer;&quot; onclick=&quot;closeSearchPage();IA_BACK=&#x27;page-drama-list&#x27;;iaStart(0)&quot;&gt;&lt;div class=&quot;my-cover-wrap&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;%237b2ff7&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;%232a0845&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;&lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-info&quot;&gt;&lt;div class=&quot;my-drama-title&quot;&gt;抉择之夜&lt;/div&gt;&lt;div class=&quot;my-drama-meta&quot;&gt;&lt;span&gt;全7集 · 部分剧集可选择剧情&lt;/span&gt;&lt;span&gt;已解锁：开场 2 集 · 场景 3 个&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-bottom&quot;&gt;&lt;span class=&quot;my-drama-cost&quot;&gt;已付费&lt;/span&gt;&lt;div class=&quot;my-drama-btn&quot;&gt;立即播放&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;` : &#x27;&#x27;) + `
       &lt;div class=&quot;my-drama-card&quot; style=&quot;cursor:pointer;&quot; onclick=&quot;closeSearchPage(); playSpecificDrama(&#x27;${val}的逆袭&#x27;);&quot;&gt;
         &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;hsl(319,40%,48%)&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;hsl(359,45%,18%)&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;
         &lt;div class=&quot;my-drama-info&quot;&gt;
@@ -2903,7 +2947,7 @@ body.clean .ia-mark { outline: none !important; }
             <li>标题栏（返回、AI短剧、搜索、我的短剧）下、广告横幅上方展示二级分类：「全部」+ 总后台短剧分类，按后台排序，横向滑动；分类下没有上架短剧时不展示。原「短剧 / 互动剧」切换取消。</li>
             <li>默认「全部」；点某个分类只展示该分类的短剧，普通短剧和互动剧混合展示。分类在总后台修改后前端同步。</li>
             <li>互动剧封面左上角「互动」角标；右上角仍为后台标签或付费状态，底部「更新至 X 集 / 全 Y 集」不变。</li>
-            <li>搜索结果、我的短剧中的互动剧同样带角标。</li>
+            <li>搜索结果、我的短剧、收藏记录、浏览记录中的互动剧同样带角标；我的短剧中互动剧的「已解锁」显示「开场 X 集 · 场景 Y 个」，合计消费含场景。</li>
           </ul>
         </div>
         <div class="note">
