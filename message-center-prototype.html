@@ -301,6 +301,27 @@ mark{background:none;color:var(--cy);font-weight:700}
 .gmg-r .lb small.wr{white-space:normal;max-width:262px;line-height:1.5}
 .nkn{color:var(--sub);font-weight:400;font-size:.86em;margin-left:2px}
 .pf .nkn{color:#7a7a88}
+.gm2{padding:4px 12px 0}
+.gm2-card{background:#25243200;background:var(--card);border-radius:12px;margin-top:10px;overflow:hidden}
+.gm2-r{display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 12px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.gm2-card .gm2-r:last-child{border-bottom:0}.gm2-r.ro{cursor:default}
+.gm2-r .lb{flex:none}.gm2-r .lb.b{font-weight:600}
+.gm2-r .vl{margin-left:auto;color:var(--sub);font-size:13.5px;display:flex;align-items:center;gap:6px;min-width:0}
+.gm2-r .vl .one{font-style:normal;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm2-r .ch{color:var(--sub);display:flex;flex:none}
+.gm2-r .cp{color:var(--sub);display:flex}
+.gm2-r .lb2{flex:1;min-width:0}.gm2-r .lb2 small{display:block;font-size:11.5px;color:var(--sub);margin-top:4px}
+.gm2-r .lb2 p{margin:6px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.gm2-card .gm2-r:has(+.gm2-grid){border-bottom:0}
+.gm2-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px;padding:4px 10px 14px}
+.gm2-m{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:default;min-width:0}
+.gm2-m .av{border-radius:10px!important}
+.gm2-m span{font-size:11px;color:var(--sub);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm2-op{width:44px;height:44px;border-radius:10px;border:1px dashed rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;color:var(--sub);cursor:pointer}
+.gm2-m:has(.gm2-op){cursor:pointer}
+.sw.gsw.on{background:var(--green)}
+.gm2-quit{display:block;width:100%;height:46px;margin-top:14px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,77,109,.7);color:var(--red);font-size:15px}
+.gm2-chat{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;margin-top:10px;border-radius:12px;background:linear-gradient(90deg,var(--cy),#6af2c8);color:#10131a;font-weight:700;font-size:14px}
 .pf-quit{display:block;width:100%;height:40px;margin-top:10px;border-radius:10px;background:#fff0f2;color:#e8395a;font-size:14px}
 
 /* overlay */
@@ -536,7 +557,15 @@ mark{background:none;color:var(--cy);font-weight:700}
       </table></li>
     <li><b>身份区分</b>：</li>
     <li><b>身份区分</b>：群聊页右上角「⋯」、「我的群聊」⋯、搜索结果进入群详情时，群主和管理员进入「群管理页」，普通成员进入「群资料页」。「我的群聊」中带「群主」或「管理员」标签，有待审核申请时显示「N条入群申请」。</li>
-    <li><b>群管理页</b>：标题下显示「我的身份：群主 / 管理员」。浅色卡片列表，依次为群名称、群简介、群公告（均显示一行摘要）、群ID（可复制，不可修改）、群头像、群类型、主动加群方式、邀请进群方式；下方为群成员、邀请好友、入群申请（红点显示待审核数），最底部群主显示「解散群聊」、管理员显示「退出群组」。从群聊进入时不显示「发消息」。</li>
+    <li><b>群管理页</b>：深色卡片分组，从上到下：
+      <ol>
+        <li><b>群成员</b>：右侧「N人 >」进入群成员列表；下方头像宫格（每行 5 个）按群主、管理员、成员顺序展示前 8 人，末尾为「＋ 邀请」（进入邀请好友）和「－ 移除」（进入移除群成员页）。</li>
+        <li><b>群信息</b>：群名称、群号（可复制，不可修改）、群头像、群公告（已设置时直接展示内容，最多 3 行）、群简介。</li>
+        <li><b>全员禁言</b>：开关，开启为绿色。</li>
+        <li><b>群设置</b>：群类型（公开群，不可改）、主动加群方式、邀请进群方式、入群申请（红点显示待审核数）。</li>
+        <li>底部红框按钮：群主显示「解散群聊」，管理员显示「退出群聊」；不是从群聊进入时，下方再显示「发消息」。</li>
+      </ol></li>
+    <li><b>移除群成员</b>：群管理页「－ 移除」进入，只列出自己有权限移除的成员（群主：管理员和普通成员；管理员：普通成员），可搜索、多选，底部「移出群聊(N)」二次确认；移出后人数减少，群聊内提示「「XX」等N人已被群主/管理员移出群聊」，对方可重新申请加入。</li>
     <li><b>群名称</b>：弹窗修改，不能为空，最多 15 字；修改后群聊内提示「管理员将群名称修改为「XX」」。</li>
     <li><b>群简介</b>：进入编辑页，最多 50 字，可为空；用于介绍这个群，未加入的用户在搜索到群、申请加群时看到的是群简介；群成员在群资料页也可见。修改不在群聊内提示。</li>
     <li><b>群公告</b>：进入编辑页，最多 100 字，可为空；仅群成员可见（群资料页 / 群管理页），未加入的用户看不到；修改后群聊内提示「管理员更新了群公告」。</li>
@@ -563,7 +592,7 @@ mark{background:none;color:var(--cy);font-weight:700}
   <h3>十四、邀请好友进群</h3>
   <ul>
     <li><b>权限</b>：只有群主和群管理员可以邀请好友进群（拉人），普通成员没有邀请权限、看不到入口。</li>
-    <li><b>入口</b>：群管理页「邀请好友」。</li>
+    <li><b>入口</b>：群管理页群成员宫格末尾的「＋ 邀请」。</li>
     <li><b>选择好友</b>：复用群发的选好友页，按好友分组展示，支持全选全部、按分组全选、搜索勾选。<b>单次最多邀请 50 人</b>，头部显示「已选 N / 50」；全选或按分组全选超出时只选到 50 人，并提示多少人未选中；选满后再单选会提示「单次邀请最多选择50人」。已在群内、或已提交入群申请待审核的好友不出现在列表；都不可选时显示「好友都已在群内或已在审批中」。</li>
     <li><b>邀请后</b>：被邀请的好友直接进群，不需要审批；人数增加，群聊内提示「你邀请「XX」等N人加入了群聊」，提示「已邀请 N 位好友进群」。</li>
   </ul>
@@ -574,6 +603,7 @@ mark{background:none;color:var(--cy);font-weight:700}
 const IC={
 search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
 back:'<path d="M15 18l-6-6 6-6"/>',
 chev:'<path d="M9 6l6 6-6 6"/>',
 more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
@@ -889,30 +919,31 @@ function pfGroupChat(gid){if(prevIsChat('group',gid))return popPage();openGroupC
 /* admin view: 群管理 */
 function gAdminPage(p,g){
   const rq=g.reqs.filter(r=>!r.st).length,fromChat=prevIsChat('group',g.id);
-  const row=(lb,vl,fn,o={})=>`<div class="gmg-r ${fn?'':'ro'}" ${fn?`onclick="${fn}"`:''}><div class="lb">${lb}${o.sub!=null?`<small>${esc(o.sub)}</small>`:''}</div><div class="vl ${o.dk?'dk':''}">${vl}</div>${o.chev?`<span class="ch">${I('chev',16,2)}</span>`:''}</div>`;
-  p.el.innerHTML=`<div class="gmg"><div class="hdr"><button class="back" onclick="popPage()">${I('back',22,2)}</button><div class="tt">群管理<small>我的身份：${ROLE_TX[g.role]}</small></div></div><div class="gmg-sc">
-    <div class="gmg-card">
-      ${row('群名称',esc(g.name),`gEditName('${g.id}')`,{dk:true})}
-      ${row('群简介','',`pushPage('gnotice',{id:'${g.id}',k:'desc'})`,{sub:g.desc||'未设置',chev:true})}
-      ${row('群公告','',`pushPage('gnotice',{id:'${g.id}',k:'intro'})`,{sub:g.intro||'未设置',chev:true})}
+  const ord={owner:0,admin:1,member:2};const ms=[...g.members].sort((x,y)=>ord[x.role]-ord[y.role]).slice(0,8);
+  const chev=`<span class="ch">${I('chev',16,2)}</span>`;
+  const row=(lb,vl,fn,o={})=>`<div class="gm2-r ${fn?'':'ro'}" ${fn?`onclick="${fn}"`:''}><span class="lb">${lb}</span><span class="vl">${vl}</span>${fn&&!o.nochev?chev:''}</div>`;
+  const grid=ms.map(u=>`<div class="gm2-m">${av(mdisp(u),44)}<span>${esc(mdisp(u))}</span></div>`).join('')+
+    `<div class="gm2-m" onclick="inviteFriends('${g.id}')"><i class="gm2-op">${I('plus',20,1.8)}</i><span>邀请</span></div>`+
+    `<div class="gm2-m" onclick="pushPage('grpmembers',{id:'${g.id}',mode:'kick'})"><i class="gm2-op">${I('minus',20,1.8)}</i><span>移除</span></div>`;
+  p.el.innerHTML=hdr('群管理')+`<div class="scroll gm2">
+    <div class="gm2-card"><div class="gm2-r" onclick="pushPage('grpmembers',{id:'${g.id}'})"><span class="lb b">群成员</span><span class="vl">${g.count}人</span>${chev}</div><div class="gm2-grid">${grid}</div></div>
+    <div class="gm2-card">
+      ${row('群名称',esc(g.name),`gEditName('${g.id}')`)}
+      ${row('群号',`${g.gid}<button class="cp" onclick="event.stopPropagation();copyId('${g.gid}')">${I('copy',15,2)}</button>`,'')}
+      ${row('群头像',grpAv(g,26),`gEditAvatar('${g.id}')`,{nochev:true})}
+      ${g.intro?`<div class="gm2-r tall" onclick="pushPage('gnotice',{id:'${g.id}',k:'intro'})"><div class="lb2"><span>群公告</span><p>${esc(g.intro)}</p></div>${chev}</div>`:row('群公告','未设置',`pushPage('gnotice',{id:'${g.id}',k:'intro'})`)}
+      ${row('群简介',g.desc?`<em class="one">${esc(g.desc)}</em>`:'未设置',`pushPage('gnotice',{id:'${g.id}',k:'desc'})`)}
     </div>
-    <div class="gmg-card">
-      <div class="gmg-r" onclick="gToggleMute('${g.id}')"><div class="lb">全员禁言<small class="wr">全员禁言开启后，只允许群主和群管理员发言</small></div><span class="sw ${g.allMute?'on':''}"></span></div>
-    </div>
-    <div class="gmg-card">
-      ${row('群ID',`${g.gid}<button onclick="event.stopPropagation();copyId('${g.gid}')" style="color:#9a9aa8;display:flex">${I('copy',15,2)}</button>`,'')}
-      ${row('群头像',grpAv(g,34),`gEditAvatar('${g.id}')`)}
+    <div class="gm2-card"><div class="gm2-r" onclick="gToggleMute('${g.id}')"><div class="lb2"><span>全员禁言</span><small>全员禁言开启后，只允许群主和群管理员发言</small></div><span class="sw gsw ${g.allMute?'on':''}"></span></div></div>
+    <div class="gm2-card">
       ${row('群类型','公开群','')}
       ${row('主动加群方式',G_JOIN[g.joinMode],`gPick('${g.id}','joinMode')`)}
       ${row('邀请进群方式',G_INV[g.inviteMode||'approve'],`gPick('${g.id}','inviteMode')`)}
+      ${row('入群申请',rq?`<span class="ub">${rq}</span>`:'',`pushPage('grpreqs',{id:'${g.id}'})`)}
     </div>
-    <div class="gmg-card">
-      ${row('群成员',`${g.count}人`,`pushPage('grpmembers',{id:'${g.id}'})`,{chev:true})}
-      ${row('邀请好友','',`inviteFriends('${g.id}')`,{chev:true})}
-      ${row('入群申请',rq?`<span class="rb">${rq}</span>`:'暂无',`pushPage('grpreqs',{id:'${g.id}'})`,{chev:true})}
-      ${g.role==='owner'?`<button class="gmg-quit" onclick="dissolveGroup('${g.id}')">解散群聊</button>`:`<button class="gmg-quit" onclick="quitGroup('${g.id}')">退出群组</button>`}
-    </div></div>
-    ${fromChat?'':`<div class="pf-foot" style="background:#f2f3f7"><button class="bigbtn full" onclick="pfGroupChat('${g.id}')">${I('send',17,2.2)}发消息</button></div>`}</div>`;
+    ${g.role==='owner'?`<button class="gm2-quit" onclick="dissolveGroup('${g.id}')">解散群聊</button>`:`<button class="gm2-quit" onclick="quitGroup('${g.id}')">退出群聊</button>`}
+    ${fromChat?'':`<button class="gm2-chat" onclick="pfGroupChat('${g.id}')">${I('send',16,2.2)}发消息</button>`}
+    <div style="height:16px"></div></div>`;
 }
 function gToggleMute(gid){const g=S.chats.find(x=>x.id===gid);
   const done=()=>{g.allMute=!g.allMute;gSys(gid,g.allMute?`${ROLE_TX[g.role]}开启了全员禁言，仅群主和群管理员可发言`:`${ROLE_TX[g.role]}关闭了全员禁言`);toast(g.allMute?'已开启全员禁言':'已关闭全员禁言');gAfter()};
@@ -932,14 +963,24 @@ PAGES.gnotice=p=>{const g=S.chats.find(x=>x.id===p.data.id),k=p.data.k||'intro',
 function gSaveNotice(gid,k){const g=S.chats.find(x=>x.id===gid);const v=document.getElementById('ntcIn').value.trim();if(v!==(g[k]||'')){g[k]=v;if(k==='intro')gSys(gid,`${ROLE_TX[g.role]}更新了群公告`)}popPage();toast(GTXT[k].t+'已保存')}
 /* members */
 let GMK='';
+let GKICK=null;
 PAGES.grpmembers=p=>{const g=S.chats.find(x=>x.id===p.data.id);if(!g){p.el.innerHTML=hdr('群成员')+emptyH('users','你已不在该群');return}
   if(!isMgr(g)){p.el.innerHTML=hdr('群成员')+emptyH('users','仅群主和群管理员可查看群成员');return}
-    p.el.innerHTML=hdr('群成员',`${g.count}人`)+`<div class="pad"><div class="sbox">${I('search',16)}<input placeholder="搜索群成员昵称/ID" value="${esc(GMK)}" oninput="GMK=this.value.trim();renderGrpMem('${g.id}')"></div></div><div class="scroll" id="gmemList"></div>`;
+  const kick=p.data.mode==='kick';if(kick&&(!GKICK||GKICK.gid!==g.id))GKICK={gid:g.id,set:new Set()};if(!kick)GKICK=null;
+  p.el.innerHTML=hdr(kick?'移除群成员':'群成员',kick?(g.role==='owner'?'可移除管理员和普通成员':'可移除普通成员'):`${g.count}人`)+`<div class="pad"><div class="sbox">${I('search',16)}<input placeholder="搜索群成员昵称/ID" value="${esc(GMK)}" oninput="GMK=this.value.trim();renderGrpMem('${g.id}')"></div></div><div class="scroll" id="gmemList"></div>${kick?'<div class="foot" id="gkFoot"></div>':''}`;
   renderGrpMem(g.id)};
-function renderGrpMem(gid){const g=S.chats.find(x=>x.id===gid),k=GMK.toLowerCase();
-  const L=g.members.filter(u=>!k||mdisp(u).toLowerCase().includes(k)||u.uid.includes(k)).sort((a,b)=>{const o={owner:0,admin:1,member:2};return (o[a.role]-o[b.role])||(b.me-a.me)});
-  document.getElementById('gmemList').innerHTML=L.map(u=>`<div class="li">${av(mdisp(u),40)}<div class="bd"><div class="t1">${mdispH(u)}${u.me?'<span class="mtag me">我</span>':''}${roleTag(u.role)}${u.muted?'<span class="mtag mute">已禁言</span>':''}</div><div class="t2">ID ${u.uid}</div></div>${canManage(g,u)?`<button class="btn gho" onclick="memberAct('${g.id}','${u.id}')">管理</button>`:''}</div>`).join('')||emptyH('search','没有匹配的成员')+'';
+function renderGrpMem(gid){const g=S.chats.find(x=>x.id===gid),k=GMK.toLowerCase(),kick=!!GKICK;
+  const L=g.members.filter(u=>(!kick||canManage(g,u))&&(!k||mdisp(u).toLowerCase().includes(k)||u.uid.includes(k))).sort((a,b)=>{const o={owner:0,admin:1,member:2};return (o[a.role]-o[b.role])||(b.me-a.me)});
+  document.getElementById('gmemList').innerHTML=L.map(u=>`<div class="li" ${kick?`style="cursor:pointer" onclick="gkOne('${u.id}')"`:''}>${kick?`<i class="cb ${GKICK.set.has(u.id)?'on':''}"></i>`:''}${av(mdisp(u),40)}<div class="bd"><div class="t1">${mdispH(u)}${u.me?'<span class="mtag me">我</span>':''}${roleTag(u.role)}${u.muted?'<span class="mtag mute">已禁言</span>':''}</div><div class="t2">ID ${u.uid}</div></div>${!kick&&canManage(g,u)?`<button class="btn gho" onclick="memberAct('${g.id}','${u.id}')">管理</button>`:''}</div>`).join('')||emptyH('search',kick?'没有可移除的成员':'没有匹配的成员');
+  if(kick){const n=GKICK.set.size;document.getElementById('gkFoot').innerHTML=`<div class="pk"><span class="cnt">已选 <b>${n}</b></span></div><button class="btn dan solid" style="height:40px;padding:0 18px;border-radius:20px" ${n?'':'disabled'} onclick="gkDo()">移出群聊${n?`(${n})`:''}</button>`}
 }
+function gkOne(id){GKICK.set.has(id)?GKICK.set.delete(id):GKICK.set.add(id);renderGrpMem(GKICK.gid)}
+function gkDo(){const g=S.chats.find(x=>x.id===GKICK.gid),ids=[...GKICK.set],n=ids.length;
+  showDialog({title:`移出 ${n} 位成员？`,text:'移出后对方将离开该群，可重新申请加入',danger:true,okText:'移出',onOk(){
+    const names=g.members.filter(u=>ids.includes(u.id)).map(u=>u.name);
+    g.members=g.members.filter(u=>!ids.includes(u.id));g.count=Math.max(0,g.count-n);
+    gSys(g.id,`「${names.slice(0,3).join('、')}」${n>3?`等${n}人`:''}已被${ROLE_TX[g.role]}移出群聊`);
+    GKICK.set.clear();toast(`已移出 ${n} 位成员`);gAfter()}})}
 let MACT=null;
 function memberAct(gid,mid){
   const g=S.chats.find(x=>x.id===gid),u=g&&g.members.find(x=>x.id===mid);
