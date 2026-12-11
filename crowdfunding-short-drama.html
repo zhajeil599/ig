@@ -209,7 +209,7 @@ body.clean .new{outline:none!important}
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.5 · 2026-12-11 · 播放器（短剧模块）</span>
+  <span class="ver">v3.6 · 2026-12-11 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -650,9 +650,9 @@ function renderH5(){
       <div style="font-size:11px;margin-top:8px;text-align:center;color:${s==='fail'?'#ff8a8a':'#ffcf5c'}">${s==='fail'?`众筹未成功：已筹 ${f0(p.raised)}，未达最低众筹金额 ${f0(p.lim)}，认筹金额已全额退回`:p.raised>=p.lim?`已达成功线 · 众筹结束后次日开始分红`:`已筹达到 ${f0(p.lim)} 即众筹成功；结束时未达到，认筹金额全额退回`}</div></div>
      ${ranks.length?`<div class="blk new"><h5>项目收益榜 <span class="mk" style="margin:0">3</span><a data-h="names">认筹名单 ›</a></h5><div class="rank"><div id="rkIn">${ranks.map((r,i)=>`<div class="rk"><div class="no">#${i+1}</div><div><div class="nm">用户${r.u}</div><div class="sv">认筹：<b>${f0(r.a)}</b>　　${s==='div'||s==='done'?`累计分红：<b>${f2(r.d)}</b>`:'分红：众筹结束后开始'}</div></div></div>`).join('')}</div></div><div class="dots">${ranks.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div>`:''}
      <div class="blk new"><h5>认筹条件 <span class="mk" style="margin:0">4</span></h5>
-      <div class="irow"><span>起投金额</span><span>${f0(p.min)} 元</span></div>
-      <div class="irow"><span>单人最多可认</span><span>${f0(p.max)} 元${h?`<span style="color:#ffcf5c">（已认 ${f0(h)}）</span>`:''}</span></div>
-      <div class="irow"><span>最低众筹金额</span><span>${f0(p.lim)} 元（达到即成功）</span></div>
+      <div class="irow"><span>起投金额</span><span>¥${f0(p.min)}</span></div>
+      <div class="irow"><span>单人最多可认</span><span>¥${f0(p.max)}${h?`<span style="color:#ffcf5c">（已认 ${f0(h)}）</span>`:''}</span></div>
+      <div class="irow"><span>最低众筹金额</span><span>¥${f0(p.lim)}（达到即成功）</span></div>
       <div class="irow"><span>分红比例</span><span>该剧每日平台分成的 ${p.share}%</span></div>
       <div class="irow new"><span>观影权益</span><span>众筹成功后免费观看全集${isIa(p.name)?'（含全部场景）':''}</span></div>
       <div class="irow"><span>众筹时间</span><span>${p.start} ~ ${fd(endAt(p))}${endAt(p)<addD(pd(p.start),p.days)?'（已提前结束）':''}</span></div>
@@ -660,13 +660,13 @@ function renderH5(){
       ${!thItems(p).length?'<div class="irow"><span>参与门槛</span><span>不限</span></div>':`<div class="thbox new" style="margin-top:8px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>参与门槛${thItems(p).length>1?'（需同时满足）':''}</span>${thOk(p)?'<span class="ok">✓ 已达成</span>':'<span class="no">未达成</span>'}</div>${thItems(p).map(([k,t,v,need])=>`<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;color:#ccc"><span>${t} ≥ ${f0(need)}</span><span>${v>=need?'<span class="ok">✓</span>':`<span style="color:#f3c56c;cursor:pointer" data-goth="${k}">还差 ${f0(need-v)}，去${k==='rc'?'充值':'游戏'} ›</span>`}</span></div><div class="hbar"><i style="width:${Math.min(100,v/need*100)}%"></i></div><div style="color:#888">当前 ${f0(v)} / ${f0(need)}</div></div>`).join('')}</div>`}</div>
      ${h?`<div class="blk"><h5>我的认筹 <a data-h="mydetail">${s==='fail'?'查看退款':'查看分红'} ›</a></h5><div class="kv3"><div><b style="color:#ffcf5c">${f0(h)}</b>我的认筹</div><div><b>${s==='fail'?'-':(h/p.total*100).toFixed(2)+'%'}</b>分红占比</div><div><b>${s==='fail'?'已退款':s==='div'||s==='done'?f2(mySum(p)):'-'}</b>${s==='fail'?'认筹金额':'累计分红'}</div></div>${s==='div'||s==='done'?'<button class="mainbtn new" style="width:100%;margin-top:10px;height:34px" data-free="1">免费看全集</button>':s==='fail'?'':'<div style="font-size:11px;color:#888;text-align:center;margin-top:8px">众筹成功后可免费观看全集</div>'}</div>`:''}
      <div class="blk"><h5>众筹说明</h5><ol class="rules"><li>认筹后不可撤回。众筹到期或认满即结束：已认筹达到 <b>${f0(p.lim)}</b> 即众筹成功，<b>本金不退还</b>；未达到则众筹失败，<b>认筹金额全额退回账户余额</b>。</li><li>众筹成功后，认筹用户可<b>免费观看本剧全集</b>；次日起进入分红期，共 ${p.divDays} 天。</li><li>分红期内每天凌晨结算前一天：<b>分红池 = 该剧当天平台分成 × ${p.share}%</b>，你的分红 = 分红池 × 你的认筹金额 ÷ 众筹总额（${f0(p.total)}）。</li><li>分红直接发放到账户余额，可在「我的众筹」查看每天的分红。</li><li>分红多少取决于该剧实际销售情况，<b>不保证收益</b>。</li></ol></div></div>`;
-    if(!b.hide)bottom=`<div class="bbar new"><div class="step"><button data-st="-1">−</button><input id="amt" value="${defAmt(p)}" inputmode="numeric"><button data-st="1">+</button></div><div class="bsum">认筹金额<b>${f0(defAmt(p))} 元</b></div><button class="mainbtn" id="buy" ${b.dis?'disabled':''}>${s==='pre'?`<span data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">即将开抢</span>`:b.t}</button></div>`}
+    if(!b.hide)bottom=`<div class="bbar new"><div class="step"><button data-st="-1">−</button><input id="amt" value="${defAmt(p)}" inputmode="numeric"><button data-st="1">+</button></div><div class="bsum">认筹金额<b>¥${f0(defAmt(p))}</b></div><button class="mainbtn" id="buy" ${b.dis?'disabled':''}>${s==='pre'?`<span data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">即将开抢</span>`:b.t}</button></div>`}
   if(PAGE==='names'){const p=P.find(x=>x.id===S.pid);const list=rankOf(p,12).sort((a,b)=>b.t.localeCompare(a.t));
     inner=hd('认筹名单','detail')+`<div class="ph-bd"><div style="font-size:12px;color:#999;margin-bottom:6px">《${esc(p.name)}》共 ${f0(p.people)} 人认筹，按认筹时间倒序</div>${list.map(r=>`<div class="drow"><div>用户${r.u}<div class="s">${r.t}</div></div><div style="text-align:right">认筹 <b style="color:#ffcf5c">${f0(r.a)}</b><div class="s">累计分红 ${stOf(p)==='div'||stOf(p)==='done'?f2(r.d):'-'}</div></div></div>`).join('')}<div class="empty5">上拉加载更多</div></div>`}
   if(PAGE==='list'&&S.cft==='earn'){const mine=P.filter(p=>held(p.id));const ok=mine.filter(p=>stOf(p)!=='fail');const tot=mine.reduce((a,p)=>a+mySum(p),0);const y=fd(addD(day0(now()),-1),false);
     const yd=mine.reduce((a,p)=>{const r=divDays(p).find(x=>x.d===y);return a+(r?myDiv(p,r):0)},0);
     const days={};mine.forEach(p=>divDays(p).forEach(r=>{days[r.d]=days[r.d]||{v:0,n:[]};days[r.d].v+=myDiv(p,r);days[r.d].n.push(p.name)}));
-    inner=cfHead()+`<div class="ph-bd"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><b style="color:#fff">我的众筹</b><span style="color:#f3c56c;cursor:pointer" data-h="trade">交易记录 ›</span></div><div class="blk new"><div style="text-align:center;font-size:12px;color:#aaa">累计分红（元）</div><div class="big">${f2(tot)}</div><div class="sum4"><div><b>${f2(yd)}</b>昨日分红</div><div><b>${f0(ok.reduce((a,p)=>a+held(p.id),0))}</b>认筹本金 ${''}</div><div><b>${mine.length}</b>参与项目</div></div><div style="font-size:11px;color:#777;text-align:center;margin-top:8px">每天凌晨结算前一天的分红，直接发放到账户余额<br>认筹本金不含已退款项目</div></div>${adBanner('cfe')}
+    inner=cfHead()+`<div class="ph-bd"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><b style="color:#fff">我的众筹</b><span style="color:#f3c56c;cursor:pointer" data-h="trade">交易记录 ›</span></div><div class="blk new"><div style="text-align:center;font-size:12px;color:#aaa">累计分红</div><div class="big">${f2(tot)}</div><div class="sum4"><div><b>${f2(yd)}</b>昨日分红</div><div><b>${f0(ok.reduce((a,p)=>a+held(p.id),0))}</b>认筹本金 ${''}</div><div><b>${mine.length}</b>参与项目</div></div><div style="font-size:11px;color:#777;text-align:center;margin-top:8px">每天凌晨结算前一天的分红，直接发放到账户余额<br>认筹本金不含已退款项目</div></div>${adBanner('cfe')}
      <div class="ftabs">${[['proj','我的项目'],['day','每日分红']].map(([k,t])=>`<span class="${S.ptab===k?'on':''}" data-pt="${k}">${t}</span>`).join('')}</div>
      ${S.ptab==='proj'?mine.map(p=>{const s=stOf(p);return `<div class="mcard" data-my="${p.id}"><div class="pcv" style="background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))"></div><div class="pinfo"><div class="tt"><span style="font-size:14px">《${esc(p.name)}》</span><span class="st ${s}">${ST[s][2]}</span></div><div class="kv3" style="margin-top:4px"><div><b style="color:#ffcf5c">${f0(held(p.id))}</b>我的认筹</div><div><b>${s==='fail'?'-':(held(p.id)/p.total*100).toFixed(2)+'%'}</b>占比</div><div><b>${s==='fail'?'已退款':s==='div'||s==='done'?f2(mySum(p)):'-'}</b>${s==='fail'?'认筹金额':'累计分红'}</div></div><div style="font-size:11px;color:${s==='fail'?'#ff8a8a':'#888'}">${s==='ing'?'众筹中 · 达到成功线后，众筹结束次日开始分红':s==='div'?`分红期 ${fd(divStart(p),false)} ~ ${fd(divEnd(p),false)} · 可免费看全集`:s==='done'?'分红已结束 · 可免费看全集':s==='fail'?`众筹未成功 · ${fd(endAt(p))} 已全额退回 ${f0(held(p.id))}`:''}</div></div></div>`}).join('')||'<div class="empty5">还没有参与众筹</div>'
       :Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30).map(([d,x])=>`<div class="drow"><div>${d}<div class="s">${x.n.map(n=>'《'+esc(n)+'》').join(' ')}</div></div><b style="color:#ffcf5c">+${f2(x.v)}</b></div>`).join('')||'<div class="empty5">暂无分红</div>'}</div>${cfFloat()}`}
@@ -713,7 +713,7 @@ function bindH5(){
   $('shm').onclick=closeSheet;
   const amt=$('amt');if(!amt)return;
   const p=P.find(x=>x.id===S.pid);
-  const sync=()=>{let v=parseInt(amt.value)||0;amt.value=v;document.querySelector('.bsum b').textContent=f0(v)+' 元'};
+  const sync=()=>{let v=parseInt(amt.value)||0;amt.value=v;document.querySelector('.bsum b').textContent='¥'+f0(v)};
   amt.oninput=sync;
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{amt.value=Math.max(0,(parseInt(amt.value)||0)+(+b.dataset.st)*10);sync()});
   const buy=$('buy');buy.onclick=()=>{const b=btnState(p);if(b.go){ht(`未达参与门槛，跳转${b.go==='充值'?'充值页':'游戏大厅'}（现网）`);return}openConfirm(p,parseInt(amt.value)||0)};
@@ -736,7 +736,7 @@ function openConfirm(p,v){
      <div style="margin:8px 0 2px;color:#fff">《${esc(p.name)}》</div><div style="font-size:12px;color:#ffcf5c">起投 ${f0(p.min)} · 你最多还可认 ${f0(Math.max(0,room))}</div>
      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="color:#bbb;font-size:13px">认筹金额</span><div class="step"><button id="c-">−</button><input id="cAmt" value="${v}"><button id="c+">+</button></div></div>
      <div class="chips">${[['最低',p.min],['+100','+100'],['+500','+500'],['最大',room]].map(([t,x])=>`<span data-ch="${x}">${t}</span>`).join('')}</div>
-     <div class="irow"><span>应付合计</span><b style="color:#ffcf5c">${f0(v)} 元</b></div>
+     <div class="irow"><span>应付合计</span><b style="color:#ffcf5c">¥${f0(v)}</b></div>
      <div class="irow"><span>账户余额</span><span>${f2(ME.bal)}</span></div>
      <div class="irow"><span>认筹后我的分红占比</span><span>${((h+v)/p.total*100).toFixed(2)}%</span></div>
      <div class="htoast2" style="color:#ff6b7a;font-size:12px;min-height:18px;margin-top:6px">${err}</div>
@@ -750,10 +750,10 @@ function openConfirm(p,v){
     $('agLink').onclick=ev=>{ev.preventDefault();ev.stopPropagation();const ag=$('agree').checked;const de=endAt(p);
       $('pdlg').innerHTML=`<div class="bx"><div class="tt">认筹协议</div><div class="ct">
        <div class="kv"><span>项目</span><b>《${esc(p.name)}》</b></div>
-       <div class="kv"><span>单笔认筹</span><b>${f0(p.min)} 元起</b></div>
-       <div class="kv"><span>个人累计上限</span><b>${f0(p.max)} 元</b></div>
+       <div class="kv"><span>单笔认筹</span><b>¥${f0(p.min)} 起</b></div>
+       <div class="kv"><span>个人累计上限</span><b>¥${f0(p.max)}</b></div>
        <div class="kv"><span>认筹截止时间</span><b>${fd(de)}:00</b></div>
-       <div class="kv"><span>成功线</span><b>${f0(p.lim)} 元</b></div>
+       <div class="kv"><span>成功线</span><b>¥${f0(p.lim)}</b></div>
        <div class="kv"><span>分红比例</span><b>该剧平台抽成的 ${p.share}%</b></div>
        <div class="kv"><span>分红期</span><b>众筹成功次日起 ${p.divDays} 天</b></div>
        <ol><li>认筹金额从账户余额扣除，提交后不可撤回。</li>
@@ -765,7 +765,7 @@ function openConfirm(p,v){
     $('cOk').onclick=()=>{const e=checkAmt(p,v);if(e){ht(e);return}if(!$('agree').checked){ht('请先阅读并同意《认筹协议》');return}
       ME.bal-=v;p.raised+=v;if(!h)p.people++;(ME.rec[p.id]=ME.rec[p.id]||[]).push([v,fd(now())+':'+pad(now().getSeconds())]);
       if(p.raised>=p.total)p.fullAt=fd(now());
-      closeSheet();go();ht(`认筹成功：${f0(v)} 元`)};
+      closeSheet();go();ht(`认筹成功：¥${f0(v)}`)};
   };draw();
 }
 
