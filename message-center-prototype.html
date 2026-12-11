@@ -461,7 +461,7 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li>未输入时显示搜索历史（最多 8 条，可一键清空）和可搜索的范围。</li>
     <li>输入即实时匹配，结果分三组：<b>联系人</b>（昵称/备注/用户ID）、<b>群聊</b>（群名/群号）、<b>聊天记录</b>（消息内容，显示命中条数）。关键词青色高亮。</li>
     <li>联系人和群聊除了已有好友、已加入的群，也会搜出还不是好友的用户和还没加入的群：用户右侧显示「添加」，群右侧显示「加入」，已发过申请的显示「已申请」。官方账号带「官方」标签。</li>
-    <li>点击联系人或群聊（含「添加」「加入」按钮）进入对应的资料页，见「六、用户与群资料页」；点击聊天记录直接进入会话。</li>
+    <li>点击联系人、未加入的群（含「添加」「加入」按钮）进入对应的资料页，见「六、用户与群资料页」；<b>点击已加入的群直接进入群聊</b>；点击聊天记录直接进入会话。</li>
     <li>联系人超过 4 个时折叠，点「查看更多」展开。无结果时显示「暂无相关搜索结果」。</li>
     <li>按回车或点击结果会写入搜索历史。从通讯录进入的搜索、以及「添加好友/群聊」入口，只搜联系人和群聊，不搜聊天记录。</li>
   </ul>
@@ -474,7 +474,7 @@ mark{background:none;color:var(--cy);font-weight:700}
     <li><b>好友资料页</b>：有备注时标题显示备注名，下方显示「昵称：xxx」和 ID；没有备注只显示昵称。被拉黑的好友显示「已拉黑」标签。底部「发消息」进入单聊（从单聊页进来的直接返回原会话）。</li>
     <li><b>好友设置</b>：好友资料页右上角设置图标进入设置页，包含备注名、分组（移动到其他分组）、加入黑名单、删除好友。加入黑名单需二次确认，确认后同时删除该好友，返回通讯录；删除好友二次确认，并同时删除聊天记录，完成后返回通讯录。官方/客服账号的设置页不显示「加入黑名单」。</li>
     <li><b>未加入的群资料页</b>：显示群名、群号、人数、<b>群简介</b>（不展示群公告）。主动加群方式为「自由加入」时，提示「该群可直接加入」，点「加入群聊」立即入群并进入群聊；为「需要验证」时，可填写<b>验证信息</b>（选填，最多 30 字）。点「申请加群」发出申请，按钮变为「已申请，等待群管理员审核」，不能重复申请。</li>
-    <li><b>已加入的群资料页（普通成员）</b>：显示群名、群号、人数、群简介、群公告（未设置时显示「暂无群公告」）和「已加入」标签，不展示群成员入口（普通成员看不到其他成员列表），底部「发消息」进入群聊（从群聊页进来的直接返回原会话），下方「退出群聊」，规则见「十二、退出群聊」。</li>
+    <li><b>已加入的群资料页（普通成员）</b>：显示群名、群号、人数、群简介、群公告（未设置时显示「暂无群公告」）和「已加入」标签，不展示群成员入口（普通成员看不到其他成员列表），底部只有「退出群聊」，不提供「发消息」（从群聊进来的直接返回群聊），规则见「十二、退出群聊」。</li>
   </ul>
 
   <h3>七、通讯录与好友</h3>
@@ -563,7 +563,7 @@ mark{background:none;color:var(--cy);font-weight:700}
         <li><b>群信息</b>：群名称、群号（可复制，不可修改）、群头像、群公告（已设置时直接展示内容，最多 3 行）、群简介。</li>
         <li><b>全员禁言</b>：开关，开启为绿色。</li>
         <li><b>群设置</b>：群类型（公开群，不可改）、主动加群方式、邀请进群方式、入群申请（红点显示待审核数）。</li>
-        <li>底部红框按钮：群主显示「解散群聊」，管理员显示「退出群聊」；不是从群聊进入时，下方再显示「发消息」。</li>
+        <li>底部红框按钮：群主显示「解散群聊」，管理员显示「退出群聊」。页面不提供「发消息」，从群聊进入的直接返回群聊。</li>
       </ol></li>
     <li><b>移除群成员</b>：群管理页「－ 移除」进入，只列出自己有权限移除的成员（群主：管理员和普通成员；管理员：普通成员），可搜索、多选，底部「移出群聊(N)」二次确认；移出后人数减少，群聊内提示「「XX」等N人已被群主/管理员移出群聊」，对方可重新申请加入。</li>
     <li><b>群名称</b>：弹窗修改，不能为空，最多 15 字；修改后群聊内提示「管理员将群名称修改为「XX」」。</li>
@@ -909,7 +909,7 @@ PAGES.gprofile=p=>{
   const intro=j?descH+`<div class="pf-lb">群公告</div><div class="pf-tx ${g.intro?'has':''}">${esc(g.intro||'暂无群公告')}</div>`:descH;
   let mid='',btn='';
   if(j){mid='';
-    btn=(prevIsChat('group',g.id)?'':`<button class="bigbtn full" onclick="pfGroupChat('${g.id}')">${I('send',17,2.2)}发消息</button>`)+`<button class="pf-quit" onclick="quitGroup('${g.id}')">退出群聊</button>`}
+    btn=`<button class="pf-quit" style="margin-top:0" onclick="quitGroup('${g.id}')">退出群聊</button>`}
   else if(g.joinMode==='free'){mid=`<div class="pf-hint">该群可直接加入，无需验证</div>`;btn=`<button class="bigbtn full" onclick="pfJoin('${g.id}')">${I('plus',17,2.4)}加入群聊</button>`}
   else if(g.applied){mid=`<div class="pf-lb">验证信息</div><div class="pf-tx has">${esc(g.applyMsg||'（未填写）')}</div>`;btn=`<button class="bigbtn full" disabled>已申请，等待群管理员审核</button>`}
   else{mid=`<div class="pf-lb">验证信息</div><input class="pf-in" id="pfMsg" maxlength="30" placeholder="请填写验证信息">`;btn=`<button class="bigbtn full" onclick="pfJoin('${g.id}')">${I('plus',17,2.4)}申请加群</button>`}
@@ -942,7 +942,6 @@ function gAdminPage(p,g){
       ${row('入群申请',rq?`<span class="ub">${rq}</span>`:'',`pushPage('grpreqs',{id:'${g.id}'})`)}
     </div>
     ${g.role==='owner'?`<button class="gm2-quit" onclick="dissolveGroup('${g.id}')">解散群聊</button>`:`<button class="gm2-quit" onclick="quitGroup('${g.id}')">退出群聊</button>`}
-    ${fromChat?'':`<button class="gm2-chat" onclick="pfGroupChat('${g.id}')">${I('send',16,2.2)}发消息</button>`}
     <div style="height:16px"></div></div>`;
 }
 function gToggleMute(gid){const g=S.chats.find(x=>x.id===gid);
@@ -1059,7 +1058,7 @@ function renderSearch(){
   let h='';
   if(people.length){h+=`<div class="rs-h">联系人</div>`+(sMore?people:people.slice(0,4)).map(({f,friend})=>`<div class="rs" onclick="commitSearch();openProfile('${f.id}')">${av(friend?fname(f):f.name,40,friend&&f.online)}<div class="bd"><div class="t1">${friend?fdispH(f,kw):(f.black&&f.oldRemark?`${hlt(f.oldRemark,kw)}<span class="nkn">(${hlt(f.name,kw)})</span>`:hlt(f.name,kw))}${f.official?' <span class="tag gold">官方</span>':''}</div><div class="t2">ID：${hlt(f.uid,kw)}${friend?' · '+esc(grp(f.group)?.name||''):''}</div></div>${friend?'':f.black?'<button class="btn gho" disabled>已拉黑</button>':f.applied?'<button class="btn gho" disabled>已申请</button>':`<button class="btn pri" onclick="event.stopPropagation();commitSearch();openProfile('${f.id}')">添加</button>`}</div>`).join('');
     if(people.length>4&&!sMore)h+=`<button class="rs-more" onclick="sMore=true;renderSearch()">查看更多联系人（${people.length}）</button>`}
-  if(gs.length){h+=`<div class="rs-h">群聊</div>`+gs.map(({g,joined})=>`<div class="rs" onclick="commitSearch();openGroupProfile('${g.id}')">${grpAv(g,40,true)}<div class="bd"><div class="t1">${hlt(g.name,kw)}</div><div class="t2">群号：${hlt(g.gid,kw)} · ${g.count}人</div></div>${joined?'':g.applied?'<button class="btn gho" disabled>已申请</button>':`<button class="btn pri" onclick="event.stopPropagation();commitSearch();openGroupProfile('${g.id}')">加入</button>`}</div>`).join('')}
+  if(gs.length){h+=`<div class="rs-h">群聊</div>`+gs.map(({g,joined})=>`<div class="rs" onclick="commitSearch();${joined?`openGroupChat('${g.id}')`:`openGroupProfile('${g.id}')`}">${grpAv(g,40,true)}<div class="bd"><div class="t1">${hlt(g.name,kw)}</div><div class="t2">群号：${hlt(g.gid,kw)} · ${g.count}人</div></div>${joined?'':g.applied?'<button class="btn gho" disabled>已申请</button>':`<button class="btn pri" onclick="event.stopPropagation();commitSearch();openGroupProfile('${g.id}')">加入</button>`}</div>`).join('')}
   if(rec.length){h+=`<div class="rs-h">聊天记录</div>`+rec.map(r=>`<div class="rs" onclick="commitSearch();openChat('${r.c.id}')">${convAv(r.c,40)}<div class="bd"><div class="t1">${convNameH(r.c)}</div><div class="t2">${r.hits.length>1?r.hits.length+'条相关聊天记录':hlt(r.hits[0].text,kw)}</div></div></div>`).join('')}
   box.innerHTML=h||`<div class="empty"><div class="ei">${I('search',26)}</div>暂无相关搜索结果</div>`;
 }
