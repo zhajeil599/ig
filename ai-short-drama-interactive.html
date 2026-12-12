@@ -324,7 +324,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.19 · 2026-12-12<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.20 · 2026-12-12<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -354,7 +354,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.19 &nbsp;|&nbsp; 2026-12-12 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.20 &nbsp;|&nbsp; 2026-12-12 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：互动剧集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。<b>互动剧不要求整部都是互动的</b>：可以只有部分剧集有互动，其余剧集按普通方式播放。原有短剧继续按普通短剧播放。两类短剧共用后台短剧分类，前端 AI短剧列表按分类混合展示；抖阴页新增「推荐」「互动剧」两个标签。</p>
@@ -472,8 +472,8 @@
             <li><b>拖动：</b>只能在已确定的剧情范围内拖动，不能拖过下一个选择点（提示「前方是剧情选择点，请先做出选择」）；往回拖保留已做的选择。</li>
             <li><b>重新选择：</b>点进度条上已选过的圆点，确认后回到该选择点重新选择，之后的剧情按新选择播放。</li>
             <li><b>本集结束：</b>展示结束浮层：下一集 / 回到上个选择点 / 重看本集。选定路径播放结束时，当前时间自然到达该路径总时长。重看本集清空本集选择。</li>
-            <li><b>开场收费：</b>开场片段试看结束暂停并弹出现有「解锁剧集」弹窗，互动剧集中「解锁本集」改为「解锁第 N 集开场（场景另计）」，「解锁全剧」改为「解锁全剧（含全部场景）」；自动解锁下一集只解锁下一集开场。取消后显示「试看结束，观看完整视频请 去付费」。</li>
-            <li><b>场景收费：</b>剧情选择浮层每个场景右上角显示价格：免费 / ¥X（打码达标时显示折扣价）/ 已解锁。点收费且未解锁的场景，弹出「解锁场景」弹窗，两个选项（默认选中第一个）：<b>解锁本场景</b>（场景价格）、<b>解锁全剧（含全部场景）</b>（整部价格，短剧未设置整部价格时不显示）。价格展示同解锁剧集弹窗：打码达标显示折扣价并划线原价，未达标显示原价和「打码达标价」，并有「累计打码满 X 享 N 折，还差 Y · 去游戏」激励条。选项下方显示当前余额（不足时红字「还差 ¥Y」）和说明文案「解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。」（两个选项都显示；选全剧时补充「解锁全剧后，本剧全部剧集的开场和全部场景都可观看。」；打码达标时补充「已达成累计打码 X，按 N 折计算。」）。选「解锁本场景」时显示勾选项「本剧后续付费场景自动解锁」，勾选后之后余额足够时选择收费场景直接扣费并提示，不再弹窗。</li>
+            <li><b>开场收费：</b>开场片段试看结束暂停并弹出现有「解锁剧集」弹窗，互动剧集中「解锁本集」改为「解锁第 N 集开场（场景另计）」，「解锁全剧」改为「解锁全剧（含全部场景）」；自动解锁下一集只解锁下一集开场。弹窗底部显示说明文案：选互动集开场时为「解锁后永久有效，重看本集开场不再扣费；剧情中的收费场景需另外解锁，已解锁场景重看或回到选择点再次选择不再扣费。」，选普通集为「解锁后永久有效，重看本集不再扣费。」，选全剧为「解锁后永久有效，本剧全部剧集的开场和全部场景都可观看，重看或回到选择点再次选择不再扣费。」。取消后显示「试看结束，观看完整视频请 去付费」。</li>
+            <li><b>场景收费：</b>剧情选择浮层每个场景右上角显示价格：免费 / ¥X（打码达标时显示折扣价）/ 已解锁。点收费且未解锁的场景，弹出「解锁场景」弹窗（样式与「解锁剧集」弹窗一致：标题、当前余额、打码激励条、选项、说明文案、取消 / 确认支付），两个选项（默认选中第一个）：<b>解锁本场景</b>（场景价格）、<b>解锁全剧（含全部场景）</b>（整部价格，短剧未设置整部价格时不显示）。价格展示同解锁剧集弹窗：打码达标显示折扣价并划线原价，未达标显示原价和「打码达标价」，并有「累计打码满 X 享 N 折，还差 Y · 去游戏」激励条。选项下方显示当前余额（不足时红字「还差 ¥Y」）和说明文案「解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。」（两个选项都显示；选全剧时补充「解锁全剧后，本剧全部剧集的开场和全部场景都可观看。」；打码达标时补充「已达成累计打码 X，按 N 折计算。」）。选「解锁本场景」时显示勾选项「本剧后续付费场景自动解锁」，勾选后之后余额足够时选择收费场景直接扣费并提示，不再弹窗。</li>
             <li><b>已解锁</b>的场景永久有效，重看本集、回到选择点再次选择该场景不再扣费；购买整部后全部场景免费观看。</li>
             <li><b>余额不足：</b>余额判断按实付价格（打码折扣后）。
               <ul>
@@ -1790,15 +1790,6 @@ body.clean .ia-mark { outline: none !important; }
           &lt;div class=&quot;btns&quot;&gt;&lt;div onclick=&quot;document.getElementById(&#x27;iaBackSheet&#x27;).classList.remove(&#x27;on&#x27;)&quot;&gt;取消&lt;/div&gt;&lt;div class=&quot;ok&quot; id=&quot;iaBackOk&quot;&gt;重新选择&lt;/div&gt;&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
-      &lt;!-- 场景解锁 --&gt;
-      &lt;div class=&quot;ia-sheet-mask&quot; id=&quot;iaScSheet&quot; onclick=&quot;if(event.target===this)this.classList.remove(&#x27;on&#x27;)&quot;&gt;
-        &lt;div class=&quot;ia-sheet&quot;&gt;
-          &lt;h4 id=&quot;iaScT&quot;&gt;解锁场景&lt;/h4&gt;
-          &lt;div id=&quot;iaScBody&quot;&gt;&lt;/div&gt;
-          &lt;label id=&quot;iaScAutoRow&quot; style=&quot;display:flex;align-items:center;gap:6px;font-size:12px;color:#bbb;margin:10px 0 4px&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;iaScAuto&quot;&gt; 本剧后续付费场景自动解锁&lt;/label&gt;
-          &lt;div class=&quot;btns&quot;&gt;&lt;div onclick=&quot;document.getElementById(&#x27;iaScSheet&#x27;).classList.remove(&#x27;on&#x27;)&quot;&gt;再想想&lt;/div&gt;&lt;div class=&quot;ok&quot; id=&quot;iaScOk&quot;&gt;确认解锁&lt;/div&gt;&lt;/div&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
       &lt;!-- 选集 --&gt;
       &lt;div class=&quot;ia-sheet-mask&quot; id=&quot;iaEpsSheet&quot; onclick=&quot;if(event.target===this)this.classList.remove(&#x27;on&#x27;)&quot;&gt;
         &lt;div class=&quot;ia-sheet&quot;&gt;
@@ -1828,6 +1819,34 @@ body.clean .ia-mark { outline: none !important; }
   &lt;/div&gt;
 
   &lt;!-- === 全局付费弹窗 === --&gt;
+  &lt;!-- 互动剧：解锁场景（与解锁剧集弹窗同一样式） --&gt;
+  &lt;div class=&quot;modal-overlay&quot; id=&quot;iaScSheet&quot; style=&quot;z-index: 1001;&quot;&gt;
+    &lt;div class=&quot;modal-content pay-modal-content&quot;&gt;
+      &lt;div class=&quot;modal-close&quot; onclick=&quot;closeModal(&#x27;iaScSheet&#x27;)&quot;&gt;×&lt;/div&gt;
+      &lt;div id=&quot;iaScT&quot; style=&quot;font-size: 18px; font-weight: bold; text-align: center; margin-bottom: 10px;&quot;&gt;解锁场景&lt;/div&gt;
+      &lt;div class=&quot;pay-balance&quot;&gt;当前余额: &lt;strong id=&quot;iaScBal&quot;&gt;0&lt;/strong&gt;&lt;div id=&quot;iaScShort&quot; style=&quot;display:none;color:#ff6b7a;font-size:12px;margin-top:4px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;disc-banner todo&quot; id=&quot;iaScDisc&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;pay-options&quot;&gt;
+        &lt;div class=&quot;pay-opt active&quot; id=&quot;iaScOpt1&quot; data-so=&quot;sc&quot;&gt;
+          &lt;span class=&quot;pay-opt-title&quot; id=&quot;iaScOpt1Title&quot;&gt;解锁本场景&lt;/span&gt;
+          &lt;span class=&quot;price-box&quot; id=&quot;scPb1&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;label class=&quot;auto-unlock&quot; id=&quot;iaScAutoRow&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; id=&quot;iaScAuto&quot;&gt; 本剧后续付费场景自动解锁
+        &lt;/label&gt;
+        &lt;div class=&quot;pay-opt&quot; id=&quot;iaScOptAll&quot; data-so=&quot;all&quot; style=&quot;margin-top: 10px;&quot;&gt;
+          &lt;span class=&quot;pay-opt-title&quot;&gt;解锁全剧（含全部场景）&lt;/span&gt;
+          &lt;span class=&quot;price-box&quot; id=&quot;scPbAll&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p id=&quot;iaScHint&quot; style=&quot;font-size:11px;color:#999;margin:12px 2px 14px;line-height:1.6&quot;&gt;&lt;/p&gt;
+      &lt;div class=&quot;pay-actions&quot;&gt;
+        &lt;div class=&quot;pay-btn cancel&quot; onclick=&quot;closeModal(&#x27;iaScSheet&#x27;)&quot;&gt;取消&lt;/div&gt;
+        &lt;div class=&quot;pay-btn confirm&quot; id=&quot;iaScOk&quot;&gt;确认支付&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
   &lt;div class=&quot;modal-overlay&quot; id=&quot;paymentModal&quot; style=&quot;z-index: 1001;&quot;&gt;
     &lt;div class=&quot;modal-content pay-modal-content&quot;&gt;
       &lt;div class=&quot;modal-close&quot; onclick=&quot;closeModal(&#x27;paymentModal&#x27;)&quot;&gt;×&lt;/div&gt;
@@ -1848,6 +1867,7 @@ body.clean .ia-mark { outline: none !important; }
           &lt;span class=&quot;price-box&quot; id=&quot;priceBoxAll&quot;&gt;&lt;/span&gt;
         &lt;/div&gt;
       &lt;/div&gt;
+      &lt;p id=&quot;payHint&quot; style=&quot;display:none;font-size:11px;color:#999;margin:12px 2px 14px;line-height:1.6&quot;&gt;&lt;/p&gt;
       &lt;div class=&quot;pay-actions&quot;&gt;
         &lt;div class=&quot;pay-btn cancel&quot; onclick=&quot;closeModal(&#x27;paymentModal&#x27;)&quot;&gt;取消&lt;/div&gt;
         &lt;div class=&quot;pay-btn confirm&quot; id=&quot;payConfirmBtn&quot; onclick=&quot;confirmPayment()&quot;&gt;确认支付&lt;/div&gt;
@@ -2421,6 +2441,17 @@ body.clean .ia-mark { outline: none !important; }
       document.getElementById(&#x27;autoUnlockLabel&#x27;).style.display = &#x27;none&#x27;;
     }
     refreshShort();
+    payHintDraw();
+  }
+  // 互动剧：解锁剧集弹窗说明文案
+  function payHintDraw() {
+    const h = document.getElementById(&#x27;payHint&#x27;); if (!h) return;
+    if (!iaPayCtx) { h.style.display = &#x27;none&#x27;; return; }
+    const isIa = iaEp().type === &#x27;ia&#x27;;
+    h.textContent = selectedPayOpt === 1
+      ? (isIa ? &#x27;解锁后永久有效，重看本集开场不再扣费；剧情中的收费场景需另外解锁，已解锁场景重看或回到选择点再次选择不再扣费。&#x27; : &#x27;解锁后永久有效，重看本集不再扣费。&#x27;)
+      : &#x27;解锁后永久有效，本剧全部剧集的开场和全部场景都可观看，重看或回到选择点再次选择不再扣费。&#x27;;
+    h.style.display = &#x27;block&#x27;;
   }
 
   // ================= 【本期新增】短剧打码折扣 =================
@@ -2805,27 +2836,34 @@ body.clean .ia-mark { outline: none !important; }
     let sel = &#x27;sc&#x27;;
     const draw = () =&gt; {
       const need = realPrice(sel === &#x27;sc&#x27; ? orig : allOrig), short = Math.round((need - balance) * 100) / 100;
-      document.getElementById(&#x27;iaScBody&#x27;).innerHTML =
-        `&lt;div class=&quot;pay-opt ${sel === &#x27;sc&#x27; ? &#x27;active&#x27; : &#x27;&#x27;}&quot; data-so=&quot;sc&quot; style=&quot;margin-bottom:10px&quot;&gt;&lt;span class=&quot;pay-opt-title&quot;&gt;解锁本场景&lt;/span&gt;&lt;span class=&quot;price-box&quot; id=&quot;scPb1&quot;&gt;&lt;/span&gt;&lt;/div&gt;` +
-        (allOrig ? `&lt;div class=&quot;pay-opt ${sel === &#x27;all&#x27; ? &#x27;active&#x27; : &#x27;&#x27;}&quot; data-so=&quot;all&quot;&gt;&lt;span class=&quot;pay-opt-title&quot;&gt;解锁全剧（含全部场景）&lt;/span&gt;&lt;span class=&quot;price-box&quot; id=&quot;scPbAll&quot;&gt;&lt;/span&gt;&lt;/div&gt;` : &#x27;&#x27;) +
-        `&lt;div class=&quot;sc-row&quot; style=&quot;margin-top:10px&quot;&gt;&lt;span&gt;当前余额&lt;/span&gt;&lt;b&gt;¥${fmt(balance)}${short &gt; 0 ? `&lt;span style=&quot;color:#ff6b7a;margin-left:6px&quot;&gt;还差 ¥${fmt(short)}&lt;/span&gt;` : &#x27;&#x27;}&lt;/b&gt;&lt;/div&gt;` +
-        (discEnabled() &amp;&amp; !qualified() ? `&lt;div class=&quot;sc-row&quot; style=&quot;align-items:center&quot;&gt;&lt;span style=&quot;color:#f5a623&quot;&gt;累计打码满 ${DISC.bet} 享${zhe()}，还差 ${fmt(Math.max(0, DISC.bet - userBet))}&lt;/span&gt;&lt;b class=&quot;go-game-btn&quot; onclick=&quot;document.getElementById(&#x27;iaScSheet&#x27;).classList.remove(&#x27;on&#x27;);IA_BACK_GAME()&quot;&gt;去游戏&lt;/b&gt;&lt;/div&gt;` : &#x27;&#x27;) +
-        `&lt;p style=&quot;font-size:11px;color:#999;margin-top:8px;line-height:1.6&quot;&gt;解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。${sel === &#x27;all&#x27; ? &#x27;解锁全剧后，本剧全部剧集的开场和全部场景都可观看。&#x27; : &#x27;&#x27;}${qualified() &amp;&amp; discEnabled() ? `已达成累计打码 ${DISC.bet}，按${zhe()}计算。` : &#x27;&#x27;}&lt;/p&gt;`;
+      document.getElementById(&#x27;iaScBal&#x27;).textContent = fmt(balance);
+      const sh = document.getElementById(&#x27;iaScShort&#x27;);
+      sh.style.display = short &gt; 0 ? &#x27;block&#x27; : &#x27;none&#x27;;
+      sh.textContent = short &gt; 0 ? `本次需支付 ${fmt(need)}，还差 ${fmt(short)}` : &#x27;&#x27;;
+      refreshDiscUI();
+      const src = document.getElementById(&#x27;discBanner&#x27;), ban = document.getElementById(&#x27;iaScDisc&#x27;);
+      ban.className = src.className; ban.style.display = src.style.display;
+      ban.innerHTML = src.innerHTML.replace(&#x27;onclick=&quot;goGameCenter()&quot;&#x27;, `onclick=&quot;closeModal(&#x27;iaScSheet&#x27;);IA_BACK_GAME()&quot;`);
+      document.getElementById(&#x27;iaScOpt1&#x27;).classList.toggle(&#x27;active&#x27;, sel === &#x27;sc&#x27;);
+      document.getElementById(&#x27;iaScOptAll&#x27;).classList.toggle(&#x27;active&#x27;, sel === &#x27;all&#x27;);
+      document.getElementById(&#x27;iaScOptAll&#x27;).style.display = allOrig ? &#x27;flex&#x27; : &#x27;none&#x27;;
       renderPriceBox(&#x27;scPb1&#x27;, orig); if (allOrig) renderPriceBox(&#x27;scPbAll&#x27;, allOrig);
-      document.querySelectorAll(&#x27;#iaScBody [data-so]&#x27;).forEach(el =&gt; el.onclick = () =&gt; { sel = el.dataset.so; draw(); });
+      document.querySelectorAll(&#x27;#iaScSheet [data-so]&#x27;).forEach(el =&gt; el.onclick = () =&gt; { sel = el.dataset.so; draw(); });
       document.getElementById(&#x27;iaScAutoRow&#x27;).style.display = sel === &#x27;sc&#x27; ? &#x27;flex&#x27; : &#x27;none&#x27;;
-      document.getElementById(&#x27;iaScOk&#x27;).textContent = short &gt; 0 ? &#x27;余额不足，去充值&#x27; : &#x27;确认解锁&#x27;;
-      document.getElementById(&#x27;iaScOk&#x27;).onclick = () =&gt; {
+      document.getElementById(&#x27;iaScHint&#x27;).textContent = &#x27;解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。&#x27; + (sel === &#x27;all&#x27; ? &#x27;解锁全剧后，本剧全部剧集的开场和全部场景都可观看。&#x27; : &#x27;&#x27;);
+      const ok = document.getElementById(&#x27;iaScOk&#x27;);
+      ok.textContent = short &gt; 0 ? &#x27;余额不足，去充值&#x27; : &#x27;确认支付&#x27;;
+      ok.onclick = () =&gt; {
         if (short &gt; 0) { showToast(&#x27;跳转充值页（现网）；充值成功返回后停在选择浮层，需再次选择&#x27;); return; }
         balance = Math.round((balance - need) * 100) / 100;
         if (sel === &#x27;all&#x27;) { IA.eps.forEach(e =&gt; iaUnlocked.add(e.no)); iaAllDrama = true; showToast(`已解锁全剧，扣 ¥${fmt(need)}`); }
         else { iaScUnlocked.add(o.id); iaScAuto = document.getElementById(&#x27;iaScAuto&#x27;).checked; showToast(`已解锁「${o.name}」，扣 ¥${fmt(need)}`); }
-        document.getElementById(&#x27;iaScSheet&#x27;).classList.remove(&#x27;on&#x27;); iaChoose(i, true);
+        closeModal(&#x27;iaScSheet&#x27;); iaChoose(i, true);
       };
     };
     document.getElementById(&#x27;iaScAuto&#x27;).checked = iaScAuto;
     draw();
-    document.getElementById(&#x27;iaScSheet&#x27;).classList.add(&#x27;on&#x27;);
+    document.getElementById(&#x27;iaScSheet&#x27;).classList.add(&#x27;active&#x27;);
   }
   function iaPay() { iaPayCtx = true; currentEpisode = iaEp().no; iaPlaying = false; openPaymentModal(); }
   window.iaAfterPay = function (opt) {
@@ -3049,7 +3087,7 @@ body.clean .ia-mark { outline: none !important; }
           <ul>
             <li>开场：试看只对开场片段，到时暂停并弹出现有「解锁剧集」弹窗，文案为「解锁第 N 集开场（场景另计）」「解锁全剧（含全部场景）」；取消后显示「试看结束，观看完整视频请 去付费」。</li>
             <li>余额不足：解锁剧集弹窗显示「本次需支付 X，还差 Y」、按钮「余额不足，去充值」；解锁场景弹窗显示「还差 ¥Y」；场景自动解锁余额不足时提示「余额不足，自动解锁未成功」并弹出解锁场景弹窗。充值返回后弹窗保留，需再次确认。</li>
-            <li>场景：选择浮层每格右上角显示「免费 / ¥X / 已解锁」；点收费场景弹出「解锁场景」弹窗：解锁本场景 / 解锁全剧（含全部场景）两个选项、余额、说明文案、本剧后续付费场景自动解锁（仅选本场景时显示），确认后扣费播放。已解锁场景永久有效，回到选择点或重看不再扣费；打码折扣同样适用：达标时价格标签显示折扣价，解锁弹窗显示折扣价并划线原价；未达标时弹窗显示「打码达标价 ¥X」和「去游戏」。</li>
+            <li>场景：选择浮层每格右上角显示「免费 / ¥X / 已解锁」；点收费场景弹出「解锁场景」弹窗（与解锁剧集弹窗同一样式）：解锁本场景 / 解锁全剧（含全部场景）两个选项、余额、说明文案、本剧后续付费场景自动解锁（仅选本场景时显示），确认后扣费播放。已解锁场景永久有效，回到选择点或重看不再扣费；打码折扣同样适用：达标时价格标签显示折扣价，解锁弹窗显示折扣价并划线原价；未达标时弹窗显示「打码达标价 ¥X」和「去游戏」。</li>
             <li>收藏、静音、选集（剧集宫格 + 锁标）、推广入口、上下滑切集与普通短剧一致。</li>
             <li>互动剧中的普通剧集按普通短剧播放（无剧情选择）；选集宫格中互动剧集带「互动」标识。</li>
             <li>新剧频道中互动剧按分类展示；纯净模式下剧情选择浮层和进度条不隐藏。</li>
