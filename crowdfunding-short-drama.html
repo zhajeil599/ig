@@ -119,6 +119,7 @@ td small{display:block;color:#73767a;font-size:12px}
 .tcard{background:#171d29;border-radius:10px;padding:12px;margin-bottom:10px;font-size:12px;color:#999;line-height:1.8}.tcard .r1{display:flex;justify-content:space-between;font-size:14px;color:#fff}.tcard .ok{color:#6fdc8c;font-size:12px}.tcard .amt{font-size:15px;font-weight:700}
 .cfgrow{display:grid;grid-template-columns:200px 220px auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}.cfgrow>span:first-child{text-align:right;font-weight:700;font-size:13px}
 .etabs{display:flex;gap:0;border-bottom:1px solid #e4e7ed;margin-bottom:12px;flex-wrap:wrap}.etabs span{padding:8px 14px;font-size:13px;color:#5a5e66}.etabs span.on{color:#1f6fd1;border-bottom:2px solid #409eff}
+.baltip{flex:none;background:rgba(255,107,122,.14);border-top:1px solid rgba(255,107,122,.35);color:#ffb3bb;font-size:12px;padding:7px 14px;display:flex;justify-content:space-between;gap:8px}.baltip span{color:#f7c75b;cursor:pointer;flex:none}
 .iatag{display:inline-block;font-size:10px;line-height:15px;padding:0 5px;border-radius:3px;background:linear-gradient(135deg,#b14cff,#ff2a7a);color:#fff;margin-left:6px;vertical-align:middle;font-weight:400}
 .htag{display:inline-block;border:1px solid #5a4a2a;color:#f3c56c;border-radius:4px;padding:0 5px;font-size:10px;margin-right:4px}
 .hbar{height:6px;background:#263042;border-radius:3px;overflow:hidden}.hbar i{display:block;height:100%;background:linear-gradient(90deg,#f7c75b,#e8912d)}
@@ -209,7 +210,7 @@ body.clean .new{outline:none!important}
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.8 · 2026-12-11 · 播放器（短剧模块）</span>
+  <span class="ver">v3.9 · 2026-12-12 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -591,6 +592,7 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <li><b>参与门槛</b>：累计充值、累计打码流水可同时配置，填 0 为不限，两项都配置时需同时满足。</li>
 <li><b>抢购</b>：到开始时间才开放，先提交先成交，总认筹不会超过众筹总金额；单用户累计不超过单人上限，每笔不低于起投（剩余额度不足起投时可一次认完）。</li>
 <li><b>认筹不可撤回</b>，提交前需同意《认筹协议》。</li>
+<li><b>余额不足</b>：详情页余额低于起投时提前提示去充值；认筹金额超过余额时实时显示还差多少，按钮变「余额不足，去充值」，充值后需再次确认。</li>
 <li><b>免费观看</b>只在众筹成功后开通，避免认筹后看完剧再因失败退款白看。互动剧的免费范围包含全部剧集的开场和全部付费场景。</li>
 <li><b>兼容短剧打码折扣（已上线）</b>：折扣功能本身不改。参与门槛的累计打码和打码折扣是同一个数；平台抽成按折后实付计算，用户享折扣会让该剧分红减少；认筹金额本身不打折。</li>
 <li><b>互动剧</b>：普通短剧和互动剧都能开众筹。互动剧按「开场 + 场景」分开收费，分红用的平台抽成包含开场和场景解锁的收入，与普通短剧同一口径。</li>
@@ -661,7 +663,8 @@ function renderH5(){
       ${!thItems(p).length?'<div class="irow"><span>参与门槛</span><span>不限</span></div>':`<div class="thbox new" style="margin-top:8px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>参与门槛${thItems(p).length>1?'（需同时满足）':''}</span>${thOk(p)?'<span class="ok">✓ 已达成</span>':'<span class="no">未达成</span>'}</div>${thItems(p).map(([k,t,v,need])=>`<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;color:#ccc"><span>${t} ≥ ${f0(need)}</span><span>${v>=need?'<span class="ok">✓</span>':`<span style="color:#f3c56c;cursor:pointer" data-goth="${k}">还差 ${f0(need-v)}，去${k==='rc'?'充值':'游戏'} ›</span>`}</span></div><div class="hbar"><i style="width:${Math.min(100,v/need*100)}%"></i></div><div style="color:#888">当前 ${f0(v)} / ${f0(need)}</div></div>`).join('')}</div>`}</div>
      ${h?`<div class="blk"><h5>我的认筹 <a data-h="mydetail">${s==='fail'?'查看退款':'查看分红'} ›</a></h5><div class="kv3"><div><b style="color:#ffcf5c">${f0(h)}</b>我的认筹</div><div><b>${s==='fail'?'-':(h/p.total*100).toFixed(2)+'%'}</b>分红占比</div><div><b>${s==='fail'?'已退款':s==='div'||s==='done'?f2(mySum(p)):'-'}</b>${s==='fail'?'认筹金额':'累计分红'}</div></div>${s==='div'||s==='done'?'<button class="mainbtn new" style="width:100%;margin-top:10px;height:34px" data-free="1">免费看全集</button>':s==='fail'?'':'<div style="font-size:11px;color:#888;text-align:center;margin-top:8px">众筹成功后可免费观看全集</div>'}</div>`:''}
      <div class="blk"><h5>众筹说明</h5><ol class="rules"><li>认筹后不可撤回。众筹到期或认满即结束：已认筹达到 <b>${f0(p.lim)}</b> 即众筹成功，<b>本金不退还</b>；未达到则众筹失败，<b>认筹金额全额退回账户余额</b>。</li><li>众筹成功后，认筹用户可<b>免费观看本剧全集</b>；次日起进入分红期，共 ${p.divDays} 天。</li><li>分红期内每天凌晨结算前一天：<b>分红池 = 该剧当天平台分成 × ${p.share}%</b>，你的分红 = 分红池 × 你的认筹金额 ÷ 众筹总额（${f0(p.total)}）。</li><li>分红直接发放到账户余额，可在「我的众筹」查看每天的分红。</li><li>分红多少取决于该剧实际销售情况，<b>不保证收益</b>。</li></ol></div></div>`;
-    if(!b.hide)bottom=`<div class="bbar new"><div class="step"><button data-st="-1">−</button><input id="amt" value="${defAmt(p)}" inputmode="numeric"><button data-st="1">+</button></div><div class="bsum">认筹金额<b>¥${f0(defAmt(p))}</b></div><button class="mainbtn" id="buy" ${b.dis?'disabled':''}>${s==='pre'?`<span data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">即将开抢</span>`:b.t}</button></div>`}
+    if(!b.hide&&(s==='pre'||s==='ing')&&thOk(p)&&ME.bal<Math.min(p.min,p.total-p.raised))bottom+=`<div class="baltip new">当前余额 ¥${f2(ME.bal)}，不足起投 ¥${f0(Math.min(p.min,p.total-p.raised))}${s==='pre'?'，开抢前先充值，避免错过':''}<span id="goRc2">去充值 ›</span></div>`;
+    if(!b.hide)bottom+=`<div class="bbar new"><div class="step"><button data-st="-1">−</button><input id="amt" value="${defAmt(p)}" inputmode="numeric"><button data-st="1">+</button></div><div class="bsum">认筹金额<b>¥${f0(defAmt(p))}</b></div><button class="mainbtn" id="buy" ${b.dis?'disabled':''}>${s==='pre'?`<span data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">即将开抢</span>`:b.t}</button></div>`}
   if(PAGE==='names'){const p=P.find(x=>x.id===S.pid);const list=rankOf(p,12).sort((a,b)=>b.t.localeCompare(a.t));
     inner=hd('认筹名单','detail')+`<div class="ph-bd"><div style="font-size:12px;color:#999;margin-bottom:6px">《${esc(p.name)}》共 ${f0(p.people)} 人认筹，按认筹时间倒序</div>${list.map(r=>`<div class="drow"><div>用户${r.u}<div class="s">${r.t}</div></div><div style="text-align:right">认筹 <b style="color:#ffcf5c">${f0(r.a)}</b><div class="s">累计分红 ${stOf(p)==='div'||stOf(p)==='done'?f2(r.d):'-'}</div></div></div>`).join('')}<div class="empty5">上拉加载更多</div></div>`}
   if(PAGE==='list'&&S.cft==='earn'){const mine=P.filter(p=>held(p.id));const ok=mine.filter(p=>stOf(p)!=='fail');const tot=mine.reduce((a,p)=>a+mySum(p),0);const y=fd(addD(day0(now()),-1),false);
@@ -717,6 +720,7 @@ function bindH5(){
   const sync=()=>{let v=parseInt(amt.value)||0;amt.value=v;document.querySelector('.bsum b').textContent='¥'+f0(v)};
   amt.oninput=sync;
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{amt.value=Math.max(0,(parseInt(amt.value)||0)+(+b.dataset.st)*10);sync()});
+  if($('goRc2'))$('goRc2').onclick=()=>ht('跳转充值页（现网），充值成功返回本详情页');
   const buy=$('buy');buy.onclick=()=>{const b=btnState(p);if(b.go){ht(`未达参与门槛，跳转${b.go==='充值'?'充值页':'游戏大厅'}（现网）`);return}openConfirm(p,parseInt(amt.value)||0)};
 }
 function checkAmt(p,v){const h=held(p.id),left=p.total-p.raised,room=Math.min(p.max-h,left);
@@ -728,7 +732,6 @@ function checkAmt(p,v){const h=held(p.id),left=p.total-p.raised,room=Math.min(p.
   if(v>left)return`剩余可认额度不足，当前最多可认 ${f0(room)}`;
   if(v>p.max-h)return`超出单人认筹上限，你最多还可认 ${f0(p.max-h)}`;
   if(v<p.min&&v!==left)return`最低认筹 ${f0(p.min)}`;
-  if(v>ME.bal)return'余额不足，请先充值';
   return''}
 function openConfirm(p,v){
   const h=held(p.id),left=p.total-p.raised,room=Math.min(p.max-h,left);
@@ -738,16 +741,15 @@ function openConfirm(p,v){
      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="color:#bbb;font-size:13px">认筹金额</span><div class="step"><button id="c-">−</button><input id="cAmt" value="${v}"><button id="c+">+</button></div></div>
      <div class="chips">${[['最低',p.min],['+100','+100'],['+500','+500'],['最大',room]].map(([t,x])=>`<span data-ch="${x}">${t}</span>`).join('')}</div>
      <div class="irow"><span>应付合计</span><b style="color:#ffcf5c">¥${f0(v)}</b></div>
-     <div class="irow"><span>账户余额</span><span>${f2(ME.bal)}</span></div>
+     <div class="irow new"><span>账户余额</span><span>¥${f2(ME.bal)}${!err&&v>ME.bal?`<b style="color:#ff6b7a;margin-left:6px">还差 ¥${f2(v-ME.bal)}</b>`:''}</span></div>
      <div class="irow"><span>认筹后我的分红占比</span><span>${((h+v)/p.total*100).toFixed(2)}%</span></div>
      <div class="htoast2" style="color:#ff6b7a;font-size:12px;min-height:18px;margin-top:6px">${err}</div>
      <label class="chk"><input type="checkbox" id="agree"> <span>我已阅读并同意 <a id="agLink" class="new" style="cursor:pointer">《认筹协议》</a>：认筹后不可撤回；众筹成功（达到 ${f0(p.lim)}）本金不退还，未成功全额退款；分红不保证收益。</span></label>
-     <button class="mainbtn" style="width:100%" id="cOk">确认认筹</button>${err==='余额不足，请先充值'?'<div style="text-align:center;margin-top:8px;color:#f3c56c;font-size:13px;cursor:pointer" id="goRc">去充值 ›</div>':''}`);
+     <button class="mainbtn" style="width:100%" id="cOk">${!err&&v>ME.bal?'余额不足，去充值':'确认认筹'}</button>`);
     $('cx').onclick=closeSheet;
     $('cAmt').oninput=()=>{v=parseInt($('cAmt').value)||0;draw();const i=$('cAmt');i.focus();i.setSelectionRange(i.value.length,i.value.length)};
     $('c-').onclick=()=>{v=Math.max(0,v-10);draw()};$('c+').onclick=()=>{v+=10;draw()};
     document.querySelectorAll('[data-ch]').forEach(c=>c.onclick=()=>{const x=c.dataset.ch;v=x.startsWith('+')?v+(+x.slice(1)):+x;draw()});
-    if($('goRc'))$('goRc').onclick=()=>ht('跳转充值页（现网）');
     $('agLink').onclick=ev=>{ev.preventDefault();ev.stopPropagation();const ag=$('agree').checked;const de=endAt(p);
       $('pdlg').innerHTML=`<div class="bx"><div class="tt">认筹协议</div><div class="ct">
        <div class="kv"><span>项目</span><b>《${esc(p.name)}》</b></div>
@@ -763,7 +765,8 @@ function openConfirm(p,v){
        <li>众筹成功后，可免费观看该剧全集${isIa(p.name)?'（互动剧含全部剧集的开场和全部付费场景）':''}。众筹成功前已自行付费购买的剧集或场景不退款。</li>
        <li>认筹、退款、分红结果以平台实际处理为准。</li></ol></div><div class="ok" id="agOk">${ag?'我知道了':'我已阅读并同意'}</div></div>`;
       $('pdlg').classList.add('on');$('agOk').onclick=()=>{$('pdlg').classList.remove('on');$('agree').checked=true}};
-    $('cOk').onclick=()=>{const e=checkAmt(p,v);if(e){ht(e);return}if(!$('agree').checked){ht('请先阅读并同意《认筹协议》');return}
+    $('cOk').onclick=()=>{const e=checkAmt(p,v);if(e){ht(e);return}if(v>ME.bal){ht('跳转充值页（现网）；充值成功返回本页，认筹弹层保留，需再次点确认认筹');return}if(!$('agree').checked){ht('请先阅读并同意《认筹协议》');return}
+      if(stOf(p)!=='ing'||p.raised+v>p.total){ht('额度已变化，请重新确认');go();return}
       ME.bal-=v;p.raised+=v;if(!h)p.people++;(ME.rec[p.id]=ME.rec[p.id]||[]).push([v,fd(now())+':'+pad(now().getSeconds())]);
       if(p.raised>=p.total)p.fullAt=fd(now());
       closeSheet();go();ht(`认筹成功：¥${f0(v)}`)};
@@ -864,7 +867,12 @@ const NF=()=>({
   <li>提交时依次校验，不通过在弹层内提示、不关闭弹层：①不在众筹时间内；②未达参与门槛；③额度已认满；④已达单人上限；⑤超出剩余额度（提示最多可认）；⑥超出单人上限（提示最多还可认）；⑦低于最低认筹金额；⑧余额不足（显示「去充值」）。</li>
   <li>剩余额度低于最低认筹金额时，允许一次认完剩余额度。同一用户可多次认筹，累计不超过单人上限。</li>
   <li>认筹协议：确认认筹弹层勾选项中的《认筹协议》可点击，弹窗展示协议：项目、起投、个人累计上限、认筹截止时间、成功线、分红比例、分红期（取自项目配置），以及认筹不可撤回、成功 / 失败处理、分红计算方式、免费观看、以平台处理结果为准等固定条款。点「我已阅读并同意」关闭弹窗并自动勾选；未勾选不能提交。</li>
-  <li>认筹成功：扣余额，账变「众筹认筹」；认筹金额全额归平台（从用户所属商户额度中扣除）。认筹后不可撤回。</li></ul>${DEMOF()}`,
+  <li>认筹成功：扣余额，账变「众筹认筹」；认筹金额全额归平台（从用户所属商户额度中扣除）。认筹后不可撤回。</li></ul>${DEMOF()}<h4>余额不足</h4><ul>
+  <li>余额判断按认筹金额（认筹不打折）。</li>
+  <li><b>详情页</b>：未开抢或众筹中、已满足门槛、但余额低于起投（剩余额度不足起投时按剩余额度）时，底部按钮上方常驻提示「当前余额 ¥X，不足起投 ¥Y」，未开抢时追加「开抢前先充值，避免错过」，右侧「去充值」。</li>
+  <li><b>确认认筹弹层</b>：认筹金额大于余额时，账户余额后实时显示红字「还差 ¥Z」，主按钮变为「余额不足，去充值」；调低金额到余额以内后恢复「确认认筹」。</li>
+  <li>点「去充值」跳转现网充值页；充值成功返回原页面，弹层和已填金额保留，余额刷新，用户需再次点「确认认筹」，不自动认筹。</li>
+  <li>提交时再次校验：余额不足、额度已被抢完、众筹已结束都提示并不扣款（抢购时余额或额度可能已变化）。</li></ul>`,
  'h:names':`<h4>认筹名单</h4><ul><li>展示该项目全部认筹用户：脱敏用户名、认筹时间、认筹金额、累计分红（分红期开始前显示「-」）。按认筹时间倒序，上拉分页加载。</li></ul>`,
  'h:mine':`<h4>收益（我的众筹）</h4><ul>
   <li>累计分红卡片下方展示「众筹收益横幅」广告（商户后台 › 广告列表配置，未配置不展示）。</li>
@@ -945,6 +953,7 @@ const RULES=`<details open><summary>资金与分红规则</summary><ul>
  <li><b>发放</b>：分成期内每天凌晨结算前一天，分红直接发到用户余额（账变「众筹分红」），同时给用户所属商户加等额额度（资金类型「众筹分红」）。</li>
  <li><b>分成期</b>：众筹成功后，从众筹结束次日起算，共「分成天数」天。</li>
  <li><b>认筹金额不打折</b>：认筹不是短剧购买，不适用短剧打码折扣，按用户填写的认筹金额扣款。</li>
+ <li><b>余额不足</b>：详情页余额低于起投时常驻提示并提供「去充值」（未开抢时提醒提前充值）；确认认筹弹层金额超过余额时实时显示「还差 ¥Z」，按钮变「余额不足，去充值」。充值后回到原页面，需用户再次确认，不自动认筹。</li>
  <li><b>观影权益</b>：众筹成功后，认筹用户免费观看该剧全集；互动剧包含全部剧集的开场和全部付费场景。众筹期间不开通，避免众筹失败全额退款后用户已看完全集。众筹成功前已自行购买的部分不退款。</li>
  <li><b>举例</b>：众筹总金额 20,000、成功线 16,000、分成比例 50%。结束时已认筹 18,000 → 成功。某天平台抽成 800 → 分红池 400；用户认筹 200（占 1%）→ 当天分红 4.00。若结束时只认筹 9,800 → 失败，全额退款。</li></ul></details>
  <details><summary>参与门槛口径</summary><ul>
