@@ -324,7 +324,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.17 · 2026-12-12<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.18 · 2026-12-12<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -354,7 +354,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.17 &nbsp;|&nbsp; 2026-12-12 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.18 &nbsp;|&nbsp; 2026-12-12 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：互动剧集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。<b>互动剧不要求整部都是互动的</b>：可以只有部分剧集有互动，其余剧集按普通方式播放。原有短剧继续按普通短剧播放。两类短剧共用后台短剧分类，前端 AI短剧列表按分类混合展示；抖阴页新增「推荐」「互动剧」两个标签。</p>
@@ -475,13 +475,23 @@
             <li><b>开场收费：</b>开场片段试看结束暂停并弹出现有「解锁剧集」弹窗，互动剧集中「解锁本集」改为「解锁第 N 集开场（场景另计）」，「解锁全剧」改为「解锁全剧（含全部场景）」；自动解锁下一集只解锁下一集开场。取消后显示「试看结束，观看完整视频请 去付费」。</li>
             <li><b>场景收费：</b>剧情选择浮层每个场景右上角显示价格：免费 / ¥X（打码达标时显示折扣价）/ 已解锁。点收费且未解锁的场景，弹出「解锁场景」确认：场景价格、当前余额，确认后扣费并播放该场景；余额不足时按钮为「余额不足，去充值」。可勾选「本剧后续付费场景自动解锁」，之后余额足够时选择收费场景直接扣费并提示，不再弹窗。</li>
             <li><b>已解锁</b>的场景永久有效，重看本集、回到选择点再次选择该场景不再扣费；购买整部后全部场景免费观看。</li>
+            <li><b>余额不足：</b>余额判断按实付价格（打码折扣后）。
+              <ul>
+                <li><b>解锁剧集弹窗（开场 / 整部）</b>：所选项的实付价格大于余额时，余额下方红字「本次需支付 X，还差 Y」，「确认支付」变为「余额不足，去充值」；切换选项实时重算（例如够付开场、不够付整部）。</li>
+                <li><b>解锁场景弹窗</b>：余额后显示红字「还差 ¥Y」，按钮为「余额不足，去充值」。</li>
+                <li><b>场景自动解锁</b>：余额不足时不扣费，提示「余额不足，自动解锁未成功」，并弹出解锁场景弹窗（显示还差多少）；自动解锁设置保持开启。</li>
+                <li><b>开场自动解锁下一集</b>：余额不足时不扣费，下一集按试看播放开场，试看结束弹出解锁剧集弹窗并显示余额不足。</li>
+                <li>点「去充值」跳转现网充值页；充值成功返回原播放页，暂停在原处，弹窗或选择浮层保留并刷新余额，用户需再次确认，不自动扣费。</li>
+                <li>普通剧集的余额不足处理同现网。商户后台下单的余额校验同现网。</li>
+              </ul>
+            </li>
             <li><b>旧版 APP：</b>未更新的 APP 不展示互动剧，避免无法选择剧情。</li>
           </ol>
 
           <h3>七、付费流程</h3>
           <p>互动剧和普通剧的付费环节不同，但每个付费环节付多少，都走同一套打码折扣计价（短剧打码折扣，已上线）。商户后台「下单短剧」不是用户自己购买，按原价计算，不走折扣计价，所以没有画进流程图。</p>
           <div class="flow-fig"><div class="flow-cap">图 1 · 互动剧付费流程</div><svg class="flowsvg" viewBox="0 0 680 760" role="img" aria-label="互动剧付费流程" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#909399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="210" y="30" width="200" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="52.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">进入一集互动剧</text><line x1="310" y1="74" x2="310" y2="102" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="104" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">已买整部 / 商户下单本集？</text><line x1="460" y1="126" x2="498" y2="126" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="479" y="116" text-anchor="middle" font-size="12" fill="#909399">是</text><rect x="500" y="104" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/><text x="570.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#085041">全部免费观看</text><line x1="310" y1="148" x2="310" y2="182" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="168" text-anchor="start" font-size="12" fill="#909399">否</text><rect x="160" y="184" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="206.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">开场要收费且没解锁？</text><line x1="200" y1="228" x2="200" y2="268" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="210" y="252" text-anchor="start" font-size="12" fill="#909399">是</text><rect x="40" y="270" width="260" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="170.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">试看结束，付费解锁</text><text x="170.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">付开场价，或付整部价</text><path d="M460 206 L560 206 L560 392 L462 392" fill="none" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="510" y="198" text-anchor="middle" font-size="12" fill="#909399">否</text><line x1="200" y1="326" x2="200" y2="368" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="370" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="392.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">播放开场，到达选择点</text><line x1="310" y1="414" x2="310" y2="448" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="450" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="472.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">选的场景要收费且没解锁？</text><line x1="200" y1="494" x2="200" y2="534" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="210" y="518" text-anchor="start" font-size="12" fill="#909399">是</text><rect x="40" y="536" width="260" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="170.0" y="554.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">付场景价</text><text x="170.0" y="574.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">弹窗确认，或已开自动解锁</text><path d="M460 472 L560 472 L560 662 L462 662" fill="none" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="510" y="464" text-anchor="middle" font-size="12" fill="#909399">否</text><line x1="200" y1="592" x2="200" y2="632" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="634" width="300" height="56" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="652.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">播放所选场景</text><text x="310.0" y="672.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#606266">↻ 还有选择点就再判断一次</text><rect x="160" y="722" width="14" height="14" rx="3" fill="#FAECE7" stroke="#D85A30"/><text x="182" y="729" dominant-baseline="central" font-size="12" fill="#606266">要付钱（按打码折扣计价）</text><rect x="420" y="722" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75"/><text x="442" y="729" dominant-baseline="central" font-size="12" fill="#606266">免费</text></svg>
-            <ul><li>一集互动剧最多在两处付费：开场一次，每个收费场景各一次。</li><li>已解锁的场景永久有效，重看或回到选择点再次选择，都不再扣费。</li><li>「自动解锁下一集」只解锁下一集开场；场景有单独的「本剧后续付费场景自动解锁」。</li></ul></div>
+            <ul><li>一集互动剧最多在两处付费：开场一次，每个收费场景各一次。</li><li>已解锁的场景永久有效，重看或回到选择点再次选择，都不再扣费。</li><li>「自动解锁下一集」只解锁下一集开场；场景有单独的「本剧后续付费场景自动解锁」。</li><li>任一付费环节余额不足：不扣费，弹窗显示还差多少，按钮变「余额不足，去充值」；自动解锁余额不足时不扣费并回到弹窗确认。</li></ul></div>
           <div class="flow-fig"><div class="flow-cap">图 2 · 普通剧付费流程（同现网）</div><svg class="flowsvg" viewBox="0 0 680 580" role="img" aria-label="普通剧付费流程" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#909399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="210" y="30" width="200" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="52.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">进入一集普通剧</text><line x1="310" y1="74" x2="310" y2="102" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="104" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">本集免费或已解锁？</text><line x1="460" y1="126" x2="498" y2="126" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="479" y="116" text-anchor="middle" font-size="12" fill="#909399">是</text><rect x="500" y="104" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/><text x="570.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#085041">直接观看</text><line x1="310" y1="148" x2="310" y2="182" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="168" text-anchor="start" font-size="12" fill="#909399">否</text><rect x="160" y="184" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="206.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">已开自动解锁下一集？</text><line x1="460" y1="206" x2="498" y2="206" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="479" y="196" text-anchor="middle" font-size="12" fill="#909399">是</text><rect x="500" y="184" width="140" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="570.0" y="202.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">自动扣本集价</text><text x="570.0" y="222.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">可随时取消</text><line x1="310" y1="228" x2="310" y2="262" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="248" text-anchor="start" font-size="12" fill="#909399">否</text><rect x="160" y="264" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="286.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">试看（免费时长）</text><line x1="310" y1="308" x2="310" y2="342" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="344" width="300" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="310.0" y="362.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">试看结束，付费解锁</text><text x="310.0" y="382.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">付本集价，或付整部价</text><line x1="310" y1="400" x2="310" y2="434" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><path d="M570 240 L570 464 L462 464" fill="none" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="436" width="300" height="56" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="454.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">播放本集</text><text x="310.0" y="474.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#606266">↻ 上滑下一集再判断一次</text><rect x="160" y="532" width="14" height="14" rx="3" fill="#FAECE7" stroke="#D85A30"/><text x="182" y="539" dominant-baseline="central" font-size="12" fill="#606266">要付钱（按打码折扣计价）</text><rect x="420" y="532" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75"/><text x="442" y="539" dominant-baseline="central" font-size="12" fill="#606266">免费</text></svg>
             <ul><li>「已解锁」包括已买本集、已买整部、商户下单。</li><li>自动解锁时余额不足，按现网规则提示。</li></ul></div>
           <div class="flow-fig"><div class="flow-cap">图 3 · 打码折扣计价（图 1、图 2 中所有付费环节共用）</div><svg class="flowsvg" viewBox="0 0 680 370" role="img" aria-label="打码折扣计价" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#909399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="130" y="30" width="420" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="340.0" y="52.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">到付费环节：单集 / 开场 / 场景 / 整部</text><line x1="340" y1="74" x2="340" y2="102" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="190" y="104" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="340.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">折扣开启且累计打码达标？</text><line x1="230" y1="148" x2="230" y2="188" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="240" y="172" text-anchor="start" font-size="12" fill="#909399">是</text><line x1="450" y1="148" x2="450" y2="188" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="438" y="172" text-anchor="end" font-size="12" fill="#909399">否</text><rect x="40" y="190" width="270" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="175.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">按折扣价扣费</text><text x="175.0" y="228.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">实付 = 原价 × 打折比例</text><rect x="370" y="190" width="270" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="505.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">按原价扣费</text><text x="505.0" y="228.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">弹窗展示达标价 + 去游戏</text><line x1="175" y1="246" x2="175" y2="284" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><line x1="505" y1="246" x2="505" y2="284" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="110" y="286" width="460" height="56" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="340.0" y="304.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">按实付价格校验余额并扣费</text><text x="340.0" y="324.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#606266">平台抽成 = 实付 × 分成比例</text></svg>
@@ -1822,7 +1832,7 @@ body.clean .ia-mark { outline: none !important; }
     &lt;div class=&quot;modal-content pay-modal-content&quot;&gt;
       &lt;div class=&quot;modal-close&quot; onclick=&quot;closeModal(&#x27;paymentModal&#x27;)&quot;&gt;×&lt;/div&gt;
       &lt;div style=&quot;font-size: 18px; font-weight: bold; text-align: center; margin-bottom: 10px;&quot;&gt;解锁剧集&lt;/div&gt;
-      &lt;div class=&quot;pay-balance&quot;&gt;当前余额: &lt;strong id=&quot;payBalance&quot;&gt;1200&lt;/strong&gt;&lt;/div&gt;
+      &lt;div class=&quot;pay-balance&quot;&gt;当前余额: &lt;strong id=&quot;payBalance&quot;&gt;1200&lt;/strong&gt;&lt;div id=&quot;payShort&quot; style=&quot;display:none;color:#ff6b7a;font-size:12px;margin-top:4px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
       &lt;!-- 【新增】打码折扣激励条：未达标=激励去游戏；已达标=已享折扣 --&gt;
       &lt;div class=&quot;disc-banner todo&quot; id=&quot;discBanner&quot;&gt;&lt;/div&gt;
       &lt;div class=&quot;pay-options&quot;&gt;
@@ -1840,7 +1850,7 @@ body.clean .ia-mark { outline: none !important; }
       &lt;/div&gt;
       &lt;div class=&quot;pay-actions&quot;&gt;
         &lt;div class=&quot;pay-btn cancel&quot; onclick=&quot;closeModal(&#x27;paymentModal&#x27;)&quot;&gt;取消&lt;/div&gt;
-        &lt;div class=&quot;pay-btn confirm&quot; onclick=&quot;confirmPayment()&quot;&gt;确认支付&lt;/div&gt;
+        &lt;div class=&quot;pay-btn confirm&quot; id=&quot;payConfirmBtn&quot; onclick=&quot;confirmPayment()&quot;&gt;确认支付&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -2393,6 +2403,12 @@ body.clean .ia-mark { outline: none !important; }
 
   // 8. 付费逻辑
   let selectedPayOpt = 1;
+  function refreshShort() {
+    const el = document.getElementById(&#x27;payShort&#x27;), btn = document.getElementById(&#x27;payConfirmBtn&#x27;); if (!el) return;
+    const need = realPrice(selectedPayOpt === 1 ? curEpPrice() : curAllPrice());
+    if (iaPayCtx &amp;&amp; balance &lt; need) { el.style.display = &#x27;block&#x27;; el.textContent = `本次需支付 ${fmt(need)}，还差 ${fmt(Math.round((need - balance) * 100) / 100)}`; btn.textContent = &#x27;余额不足，去充值&#x27;; }
+    else { el.style.display = &#x27;none&#x27;; btn.textContent = &#x27;确认支付&#x27;; }
+  }
   function selectPayOpt(opt) {
     selectedPayOpt = opt;
     document.getElementById(&#x27;payOpt1&#x27;).classList.remove(&#x27;active&#x27;);
@@ -2404,6 +2420,7 @@ body.clean .ia-mark { outline: none !important; }
       document.getElementById(&#x27;payOptAll&#x27;).classList.add(&#x27;active&#x27;);
       document.getElementById(&#x27;autoUnlockLabel&#x27;).style.display = &#x27;none&#x27;;
     }
+    refreshShort();
   }
 
   // ================= 【本期新增】短剧打码折扣 =================
@@ -2494,6 +2511,7 @@ body.clean .ia-mark { outline: none !important; }
   // 外层原型页调用
   window.applyDiscConfig = function(cfg) { DISC = cfg; refreshDiscUI(); };
   window.setUserBet = function(v) { userBet = v; refreshDiscUI(); };
+  window.setBalance = function(v) { balance = v; refreshDiscUI(); refreshShort(); };
 
   function openPaymentModal() {
     document.getElementById(&#x27;paymentModal&#x27;).classList.add(&#x27;active&#x27;);
@@ -2506,7 +2524,7 @@ body.clean .ia-mark { outline: none !important; }
   function confirmPayment() {
     const orig = selectedPayOpt === 1 ? curEpPrice() : curAllPrice();
     const pay = realPrice(orig);          // 以实付价格扣费（服务端计算）
-    if (balance &lt; pay) { showToast(&#x27;余额不足，请先充值&#x27;); return; }
+    if (balance &lt; pay) { showToast(iaPayCtx ? &#x27;跳转充值页（现网）；充值成功返回后弹窗保留，需再次确认支付&#x27; : &#x27;余额不足，请先充值&#x27;); return; }
     balance = Math.round((balance - pay) * 100) / 100;
     const tail = pay &lt; orig ? `，实付 ${fmt(pay)}（原价 ${fmt(orig)}）` : `，实付 ${fmt(pay)}`;
     if (selectedPayOpt === 1) {
@@ -2779,17 +2797,18 @@ body.clean .ia-mark { outline: none !important; }
   window.IA_BACK_GAME = function () { iaPlaying = false; goGameCenter(); };
   function iaAskScene(i) {
     const o = iaLast().seg.opts[i], orig = scPrice(o), pay = realPrice(orig);
+    if (iaScAuto &amp;&amp; balance &lt; pay) showToast(&#x27;余额不足，自动解锁未成功&#x27;);
     if (iaScAuto &amp;&amp; balance &gt;= pay) { balance = Math.round((balance - pay) * 100) / 100; iaScUnlocked.add(o.id); showToast(`已自动解锁「${o.name}」，扣 ¥${fmt(pay)}`); iaChoose(i, true); return; }
     document.getElementById(&#x27;iaScT&#x27;).textContent = `解锁场景「${o.name}」`;
     document.getElementById(&#x27;iaScBody&#x27;).innerHTML =
       `&lt;div class=&quot;sc-row&quot;&gt;&lt;span&gt;场景价格&lt;/span&gt;&lt;b&gt;${pay &lt; orig ? `&lt;span class=&quot;del&quot;&gt;¥${fmt(orig)}&lt;/span&gt;` : &#x27;&#x27;}¥${fmt(pay)}&lt;/b&gt;&lt;/div&gt;` +
-      `&lt;div class=&quot;sc-row&quot;&gt;&lt;span&gt;当前余额&lt;/span&gt;&lt;b&gt;¥${fmt(balance)}&lt;/b&gt;&lt;/div&gt;` +
+      `&lt;div class=&quot;sc-row&quot;&gt;&lt;span&gt;当前余额&lt;/span&gt;&lt;b&gt;¥${fmt(balance)}${balance &lt; pay ? `&lt;span style=&quot;color:#ff6b7a;margin-left:6px&quot;&gt;还差 ¥${fmt(Math.round((pay - balance) * 100) / 100)}&lt;/span&gt;` : &#x27;&#x27;}&lt;/b&gt;&lt;/div&gt;` +
       (discEnabled() &amp;&amp; !qualified() ? `&lt;div class=&quot;sc-row&quot; style=&quot;align-items:center&quot;&gt;&lt;span style=&quot;color:#f5a623&quot;&gt;累计打码满 ${DISC.bet} 享${zhe()}，打码达标价 ¥${fmt(discPrice(orig))}&lt;/span&gt;&lt;b class=&quot;go-game-btn&quot; onclick=&quot;document.getElementById(&#x27;iaScSheet&#x27;).classList.remove(&#x27;on&#x27;);IA_BACK_GAME()&quot;&gt;去游戏&lt;/b&gt;&lt;/div&gt;` : &#x27;&#x27;) +
       `&lt;p style=&quot;font-size:11px;color:#999;margin-top:8px;line-height:1.6&quot;&gt;解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。${pay &lt; orig ? `已达成累计打码 ${DISC.bet}，按${zhe()}计算。` : &#x27;&#x27;}&lt;/p&gt;`;
     document.getElementById(&#x27;iaScAuto&#x27;).checked = iaScAuto;
     document.getElementById(&#x27;iaScOk&#x27;).textContent = balance &lt; pay ? &#x27;余额不足，去充值&#x27; : &#x27;确认解锁&#x27;;
     document.getElementById(&#x27;iaScOk&#x27;).onclick = () =&gt; {
-      if (balance &lt; pay) { showToast(&#x27;跳转充值页（现网）&#x27;); return; }
+      if (balance &lt; pay) { showToast(&#x27;跳转充值页（现网）；充值成功返回后停在选择浮层，需再次选择&#x27;); return; }
       balance = Math.round((balance - pay) * 100) / 100; iaScUnlocked.add(o.id); iaScAuto = document.getElementById(&#x27;iaScAuto&#x27;).checked;
       document.getElementById(&#x27;iaScSheet&#x27;).classList.remove(&#x27;on&#x27;); showToast(`已解锁「${o.name}」，扣 ¥${fmt(pay)}`); iaChoose(i, true);
     };
@@ -2914,6 +2933,8 @@ body.clean .ia-mark { outline: none !important; }
               <span class="btn plain" onclick="appCall('iaStart',3)">第 4 集（4 选 1）</span>
               <span class="btn plain" onclick="appCall('iaStart',5)">第 6 集（6 选 1）</span>
               <span class="btn plain" onclick="appCall('iaStart',6)">第 7 集（8 选 1）</span>
+              <span class="btn plain" onclick="appCall('setBalance',2);toast('用户余额已设为 2')">余额设为 2（不足）</span>
+              <span class="btn plain" onclick="appCall('setBalance',1200);toast('用户余额已恢复 1200')">余额恢复 1200</span>
             </div>
             <div class="sep"></div>
             <div class="row">
@@ -3014,6 +3035,7 @@ body.clean .ia-mark { outline: none !important; }
           <div class="note-title"><span class="mk">5</span>收费与其他</div>
           <ul>
             <li>开场：试看只对开场片段，到时暂停并弹出现有「解锁剧集」弹窗，文案为「解锁第 N 集开场（场景另计）」「解锁全剧（含全部场景）」；取消后显示「试看结束，观看完整视频请 去付费」。</li>
+            <li>余额不足：解锁剧集弹窗显示「本次需支付 X，还差 Y」、按钮「余额不足，去充值」；解锁场景弹窗显示「还差 ¥Y」；场景自动解锁余额不足时提示「余额不足，自动解锁未成功」并弹出解锁场景弹窗。充值返回后弹窗保留，需再次确认。</li>
             <li>场景：选择浮层每格右上角显示「免费 / ¥X / 已解锁」；点收费场景弹出「解锁场景」确认（价格、余额、本剧后续付费场景自动解锁），确认后扣费播放。已解锁场景永久有效，回到选择点或重看不再扣费；打码折扣同样适用：达标时价格标签显示折扣价，解锁弹窗显示折扣价并划线原价；未达标时弹窗显示「打码达标价 ¥X」和「去游戏」。</li>
             <li>收藏、静音、选集（剧集宫格 + 锁标）、推广入口、上下滑切集与普通短剧一致。</li>
             <li>互动剧中的普通剧集按普通短剧播放（无剧情选择）；选集宫格中互动剧集带「互动」标识。</li>
