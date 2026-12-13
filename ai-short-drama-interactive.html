@@ -324,7 +324,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.20 · 2026-12-12<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.21 · 2026-12-13<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -354,7 +354,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.20 &nbsp;|&nbsp; 2026-12-12 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.21 &nbsp;|&nbsp; 2026-12-13 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：互动剧集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。<b>互动剧不要求整部都是互动的</b>：可以只有部分剧集有互动，其余剧集按普通方式播放。原有短剧继续按普通短剧播放。两类短剧共用后台短剧分类，前端 AI短剧列表按分类混合展示；抖阴页新增「推荐」「互动剧」两个标签。</p>
@@ -456,7 +456,7 @@
           <ol>
             <li><b>AI短剧列表二级分类：</b>视频 › AI短剧 列表页标题栏下（广告横幅之上）展示二级分类：「全部」+ 后台短剧分类（按后台排序，分类下没有上架短剧时不展示），默认「全部」，横向可滑动。点分类只展示该分类的短剧，普通短剧和互动剧混合展示，排序同现网。原「短剧 / 互动剧」切换取消。</li>
             <li><b>互动角标：</b>互动剧（含部分剧集互动的短剧）封面<b>左上角</b>加「互动」角标，右上角保留现有标签 / 付费状态。出现互动剧封面的地方都要加：AI短剧列表、搜索结果、我的短剧、收藏记录（短剧）、浏览记录（短剧）。</li>
-            <li><b>我的短剧：</b>互动剧的「已解锁」显示「开场 X 集 · 场景 Y 个」；合计消费包含开场、场景、整部的实付金额，有折扣时后附划线原价（同现网）。整部已购显示「全剧」。收藏、浏览记录的付费状态：买过开场、场景或整部任一项即为「已付费」。</li>
+            <li><b>我的短剧：</b>互动剧的「已解锁」显示「开场 X 集 · 场景 Y 个」，集和场景分开统计，买了场景不算解锁一集：X 为已解锁的集数（普通剧集已买的集、互动剧集已买开场的集、商户下单的集；免费的集不计，同现网），Y 为已解锁的收费场景个数（单独购买和商户下单一并解锁的都计入；免费场景不计）；哪一项为 0 就不显示该项，例如只买了场景显示「已解锁：场景 3 个」。合计消费包含开场、场景、整部的实付金额，有折扣时后附划线原价（同现网）。整部已购显示「全剧」。收藏、浏览记录的付费状态：买过开场、场景或整部任一项即为「已付费」。</li>
             <li><b>抖阴页标签：</b>顶部由「AI短剧 · 短视频」改为「AI短剧 · 推荐 · 互动剧 · 短视频」。
               <ul>
                 <li><b>推荐</b>：随机播放所属分类「是否推荐 = 是」的短剧（普通短剧和互动剧都包含），播放交互与 AI短剧标签一致，标题下方显示所属分类。没有推荐分类时显示「暂无推荐短剧」。</li>
@@ -467,7 +467,7 @@
             <li><b>播放页：</b>保留现有元素（返回、收藏、静音、选集、推广入口、剧名 - 第 N 集、本集标题、全 N 集与付费标签），上下滑切集与普通短剧一致。互动剧中的<b>普通剧集按普通短剧播放</b>（无剧情选择，进度条与现有一致），互动剧集使用下方的互动播放交互；选集宫格中互动剧集带「互动」标识。</li>
             <li><b>新剧频道：</b>互动剧和普通短剧一样按所属分类出现在新剧频道中，播放时使用互动剧的播放交互。</li>
             <li><b>纯净模式：</b>左右滑动进入纯净模式时，与普通短剧一样隐藏悬浮图标、标题和右侧按钮，但剧情选择浮层、进度条（含选择点标记）照常显示，保证可以选择剧情。</li>
-            <li><b>剧情选择：</b>片段播完自动暂停，画面虚化，弹出选择浮层（顶部标签 + 主标题 + 中间提示 + 2、3、4、6、8 个场景图文选项）。不自动选择，按场景数分屏，每格展示一个分支：<ul><li>2 个场景：左右两格，中间提示居中</li><li>3 个场景：左中右三格，中间提示在顶部居中</li><li>4 个场景：田字格（2 × 2），中间提示在十字中心</li><li>6 个场景：两列三行，中间提示在选项区上方居中</li><li>8 个场景：两列四行，中间提示在选项区上方居中</li></ul>6、8 个场景时每格较小，只展示图片、按钮上方标题和按钮，不展示说明文字。鼠标移入（手机端为按下）时该格图片点亮并放大、按钮高亮，其他格压暗；单击该格任意位置即播放对应分支，同步更新底部总时长。场景图片未配置或加载失败时显示默认占位图，不出现破图。3、4 个场景时每格较小，说明文字最多展示 2 行。</li>
+            <li><b>剧情选择：</b>片段播完自动暂停，画面虚化，弹出选择浮层（顶部标签 + 主标题 + 中间提示 + 2、3、4、6、8 个场景图文选项）。浮层左上角保留「返回」按钮，点击退出播放页、回到进入前的页面；浮层不设关闭按钮。不自动选择，按场景数分屏，每格展示一个分支：<ul><li>2 个场景：左右两格，中间提示居中</li><li>3 个场景：左中右三格，中间提示在顶部居中</li><li>4 个场景：田字格（2 × 2），中间提示在十字中心</li><li>6 个场景：两列三行，中间提示在选项区上方居中</li><li>8 个场景：两列四行，中间提示在选项区上方居中</li></ul>6、8 个场景时每格较小，只展示图片、按钮上方标题和按钮，不展示说明文字。鼠标移入（手机端为按下）时该格图片点亮并放大、按钮高亮，其他格压暗；单击该格任意位置即播放对应分支，同步更新底部总时长。场景图片未配置或加载失败时显示默认占位图，不出现破图。3、4 个场景时每格较小，说明文字最多展示 2 行。</li>
             <li><b>进度条：</b>总时长随已选剧情更新，<b>常驻显示「当前时间 / 当前场景线总时长」</b>（现有进度条仅拖动时显示时间，互动剧需常驻以体现整集进度）；已播部分高亮；已确定的剧情为实线，下一个选择点之后的未选剧情为虚线；下一个选择点用菱形标记，已做过的选择用圆点标记。</li>
             <li><b>拖动：</b>只能在已确定的剧情范围内拖动，不能拖过下一个选择点（提示「前方是剧情选择点，请先做出选择」）；往回拖保留已做的选择。</li>
             <li><b>重新选择：</b>点进度条上已选过的圆点，确认后回到该选择点重新选择，之后的剧情按新选择播放。</li>
@@ -1086,7 +1086,7 @@
 .ia-video.blur { filter: blur(14px) brightness(.55); }
 .ia-vlabel { text-align: center; color: rgba(255,255,255,.75); font-size: 22px; font-weight: bold; letter-spacing: 2px; text-shadow: 0 2px 8px rgba(0,0,0,.4); }
 .ia-vlabel small { display: block; font-size: 12px; font-weight: normal; letter-spacing: 0; color: rgba(255,255,255,.5); margin-top: 8px; }
-.ia-back { position: absolute; top: 50px; left: 15px; z-index: 30; background: rgba(0,0,0,.3); border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ia-back { position: absolute; top: 50px; left: 15px; z-index: 36; background: rgba(0,0,0,.3); border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .ia-badge { position: absolute; top: 56px; left: 58px; z-index: 30; font-size: 11px; padding: 3px 8px; border-radius: 10px; background: linear-gradient(135deg, #b14cff, #ff2a8a); }
 .ia-info { position: absolute; left: 15px; right: 70px; bottom: 92px; z-index: 20; }
 .ia-info .t1 { font-size: 16px; font-weight: bold; margin-bottom: 4px; }
@@ -1397,6 +1397,21 @@ body.clean .ia-mark { outline: none !important; }
             &lt;div class=&quot;my-drama-bottom&quot;&gt;
               &lt;span class=&quot;my-drama-cost&quot;&gt;合计消费：19.40 &lt;s style=&quot;color:#888;font-weight:normal;font-size:11px;&quot;&gt;原价21&lt;/s&gt;&lt;/span&gt;
               &lt;div class=&quot;my-drama-btn&quot; onclick=&quot;IA_BACK=&#x27;page-my-drama&#x27;;iaStart(0)&quot;&gt;去观看&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;my-drama-card&quot;&gt;
+          &lt;div class=&quot;my-cover-wrap&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;%237b2ff7&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;%232a0845&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;&lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;my-drama-info&quot;&gt;
+            &lt;div class=&quot;my-drama-title&quot;&gt;午夜来电&lt;/div&gt;
+            &lt;div class=&quot;my-drama-meta&quot;&gt;
+              &lt;span&gt;总集数：5集&lt;/span&gt;
+              &lt;span&gt;已解锁：场景 3 个&lt;/span&gt;
+              &lt;span&gt;上次购买：今天 09:12&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;my-drama-bottom&quot;&gt;
+              &lt;span class=&quot;my-drama-cost&quot;&gt;合计消费：9&lt;/span&gt;
+              &lt;div class=&quot;my-drama-btn&quot; onclick=&quot;IA_BACK=&#x27;page-my-drama&#x27;;showToast(&#x27;示例：只买了场景、开场免费&#x27;)&quot;&gt;去观看&lt;/div&gt;
             &lt;/div&gt;
           &lt;/div&gt;
         &lt;/div&gt;
