@@ -340,7 +340,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.25 · 2026-12-14<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.27 · 2026-12-14<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -370,7 +370,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.25 &nbsp;|&nbsp; 2026-12-14 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.27 &nbsp;|&nbsp; 2026-12-14 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <div class="chglog">
             <div class="chglog-h">修改日志（2026-12-14）</div>
@@ -383,6 +383,8 @@
               <tr><td>试看</td><td>未付费时，开场<b>试看结束自动弹出一次</b>解锁剧集弹窗，再取消后显示「去付费」。互动剧中的普通剧集同样处理。</td></tr>
               <tr><td>商户下单</td><td>互动剧集的下单价格由「开场 + 全部场景之和」改为该集的单集价格。</td></tr>
               <tr><td>购买记录</td><td>购买类型新增「开场」（只买开场）；互动剧集买本集记为「单集」，场景列显示「本集全部」；购买类型筛选新增「开场」。</td></tr>
+              <tr><td>单集价格为 0</td><td>单集价格为 0 表示本集全部免费，开场和场景价格必须为 0：剧情配置中价格输入框置灰，保存时拦截；在剧集管理中把已配好价格的集改为 0 时，弹窗确认后开场和全部场景价格一并清零。</td></tr>
+              <tr><td>选集锁标</td><td>补充互动剧集的锁标规则：只在开场收费且未解锁时显示锁；开场免费、已买开场 / 本集 / 整部、商户下单时不显示；场景是否购买不影响锁标。</td></tr>
               <tr><td>横屏播放</td><td>新增横屏规则：横版视频的互动剧进入横屏后，<b>剧情选择浮层和付费弹窗都在横屏里直接弹出</b>，不退出横屏。选择浮层场景按横屏排列（2 / 3 / 4 个一行，6 个 3 × 2，8 个 4 × 2）；付费弹窗以右侧侧边栏展示，内容与竖屏一致。</td></tr>
               <tr><td>我的短剧 / 付费流程</td><td>我的短剧「已解锁」改为分别显示集数、开场集数、场景个数；付费流程图 1 按新规则重画，删除自动解锁相关说明。</td></tr>
             </table>
@@ -458,7 +460,7 @@
             <li><b>整集时长：</b>自动取所有完整剧情路径中最长一条的累计秒数。</li>
             <li><b>收费方式：</b>互动剧集有三种价格，分别配置、互不关联：
               <ul>
-                <li><b>单集价格</b>：解锁本集开场和全部场景的价格，即剧集管理中该集的「收费金额」，新增 / 编辑分集时配置；0 为本集全部免费。</li>
+                <li><b>单集价格</b>：解锁本集开场和全部场景的价格，即剧集管理中该集的「收费金额」，新增 / 编辑分集时配置。<b>0 表示本集全部免费</b>，此时开场价格和场景价格都必须为 0：<ul><li>剧情配置中，单集价格为 0 时开场价格、场景价格输入框置灰并固定为 0，提示「单集价格为 0（本集免费），开场和场景价格固定为 0」；保存时如有开场或场景价格大于 0，拦截并提示「单集价格为 0 表示本集免费，开场和场景价格需为 0」，标红对应片段。</li><li>已配置好开场或场景价格后，在剧集管理中把单集价格改为 0 并提交时，弹出确认「单集价格为 0 表示本集免费，提交后该集的开场价格和全部场景价格将一并改为 0。已购买过该集开场或场景的用户不退款。确定吗？」；确定后开场和全部场景价格一并改为 0，取消则不保存。</li><li>单集价格从 0 改为大于 0 后，开场和场景价格仍为 0，需到剧情配置中重新设置。改价前已免费观看过的用户不保留权益，按新价格付费，同现网改价规则。</li></ul></li>
                 <li><b>开场价格</b>：只看本集开场片段的价格，在剧情配置中编辑开场片段时单独配置，0 为免费，与单集价格无关联。</li>
                 <li><b>场景价格</b>：每个场景单独定价，0 为免费。用户选择收费场景时需解锁，未解锁的场景不能播放。多层选择时每一层的场景分别收费。</li>
                 <li>单集价格由运营自行定价，不要求等于「开场 + 全部场景」之和；剧情配置顶部同时显示单集价格和「开场 + 全部场景」合计，方便核对。「剧情路径」列出每条路径的总价（开场 + 路径上各场景）。剧集列表的收费金额显示「单集 X」，下方显示「开场 Y · N 个场景收费」。</li>
@@ -498,7 +500,7 @@
                 <li>AI短剧、短视频两个标签同现网。</li>
               </ul>
             </li>
-            <li><b>播放页：</b>保留现有元素（返回、收藏、静音、选集、推广入口、剧名 - 第 N 集、本集标题、全 N 集与付费标签），上下滑切集与普通短剧一致。互动剧中的<b>普通剧集按普通短剧播放</b>（无剧情选择，进度条与现有一致），互动剧集使用下方的互动播放交互；选集宫格中互动剧集带「互动」标识。</li>
+            <li><b>播放页：</b>保留现有元素（返回、收藏、静音、选集、推广入口、剧名 - 第 N 集、本集标题、全 N 集与付费标签），上下滑切集与普通短剧一致。互动剧中的<b>普通剧集按普通短剧播放</b>（无剧情选择，进度条与现有一致），互动剧集使用下方的互动播放交互；选集宫格中互动剧集带「互动」标识。<b>选集锁标</b>：互动剧集只在<b>开场收费且未解锁</b>时显示锁；开场免费、已买开场、已买本集 / 整部、商户下单时不显示锁。场景是否购买不影响锁标（场景价格在剧情选择浮层中显示），例如开场免费、只解锁了一个场景的集不显示锁。普通剧集同现网。</li>
             <li><b>新剧频道：</b>互动剧和普通短剧一样按所属分类出现在新剧频道中，播放时使用互动剧的播放交互。</li>
             <li><b>纯净模式：</b>左右滑动进入纯净模式时，与普通短剧一样隐藏悬浮图标、标题和右侧按钮，但剧情选择浮层、进度条（含选择点标记）照常显示，保证可以选择剧情。</li>
             <li><b>剧情选择：</b>片段播完自动暂停，画面虚化，弹出选择浮层（顶部标签 + 主标题 + 中间提示 + 2、3、4、6、8 个场景图文选项）。浮层左上角保留「返回」按钮，点击退出播放页、回到进入前的页面；浮层不设关闭按钮。不自动选择，按场景数分屏，每格展示一个分支：<ul><li>2 个场景：左右两格，中间提示居中</li><li>3 个场景：左中右三格，中间提示在顶部居中</li><li>4 个场景：田字格（2 × 2），中间提示在十字中心</li><li>6 个场景：两列三行，中间提示在选项区上方居中</li><li>8 个场景：两列四行，中间提示在选项区上方居中</li></ul>6、8 个场景时每格较小，只展示图片、按钮上方标题和按钮，不展示说明文字。鼠标移入（手机端为按下）时该格图片点亮并放大、按钮高亮，其他格压暗；单击该格任意位置即播放对应分支，同步更新底部总时长。场景图片未配置或加载失败时显示默认占位图，不出现破图。3、4 个场景时每格较小，说明文字最多展示 2 行。</li>
@@ -777,7 +779,7 @@
         <div class="note">
           <div class="note-title"><span class="mk">5</span>收费</div>
           <ul>
-            <li>编辑开场片段时填写「开场价格」，单独配置，与剧集管理中的「收费金额」（单集价格）无关联。</li>
+            <li>编辑开场片段时填写「开场价格」，单独配置，与剧集管理中的「收费金额」（单集价格）无关联。单集价格为 0 时开场和场景价格输入框置灰、固定为 0，保存时如有大于 0 的价格则拦截。</li>
             <li>编辑场景时填写「场景价格」，0 为免费；用户选择该场景时额外支付。</li>
             <li>剧情树中每个片段名称后显示价格标签（开场 X 元 / X 元 / 免费）。</li>
             <li>顶部统计显示「单集价格 X 元 · 开场 + 全部场景合计 Y 元」，单集价格在剧集管理中设置，这里只读，方便核对定价。</li>
@@ -2822,7 +2824,7 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
   const iaScUnlocked = new Set(); let iaAllDrama = false;
   const iaEpAll = new Set();   // 已买本集（含全部场景）的互动剧集
   const scPrice = o =&gt; +(o.price || 0);
-  const iaFull = e =&gt; iaAllDrama || iaEpAll.has(e.no);
+  const iaFull = e =&gt; iaAllDrama || iaEpAll.has(e.no) || (e.type === &#x27;ia&#x27; &amp;&amp; !(+e.price));   // 单集价格为 0：本集全部免费
   const scOpen = o =&gt; !scPrice(o) || iaFull(iaEp()) || iaScUnlocked.has(o.id);
   const iaF = s =&gt; { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, &#x27;0&#x27;) + &#x27;:&#x27; + String(s % 60).padStart(2, &#x27;0&#x27;); };
   const iaData = () =&gt; { try { return window.parent.IA_DATA(); } catch (e) { return IA_FALLBACK; } };
@@ -3027,7 +3029,7 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
     IA.eps.forEach((e, k) =&gt; {
       const d = document.createElement(&#x27;div&#x27;);
       d.className = (k === iaIdx ? &#x27;cur&#x27; : &#x27;&#x27;) + (e.ok ? &#x27;&#x27; : &#x27; dis&#x27;);
-      d.innerHTML = `${e.no}${e.type === &#x27;ia&#x27; ? &#x27;&lt;b class=&quot;iak&quot;&gt;互动&lt;/b&gt;&#x27; : &#x27;&#x27;}&lt;em&gt;${!e.ok ? &#x27;未上线&#x27; : e.price &gt; 0 &amp;&amp; !(e.type === &#x27;ia&#x27; ? iaFull(e) : iaUnlocked.has(e.no)) ? &#x27;🔒&#x27; : &#x27;&#x27;}&lt;/em&gt;`;
+      d.innerHTML = `${e.no}${e.type === &#x27;ia&#x27; ? &#x27;&lt;b class=&quot;iak&quot;&gt;互动&lt;/b&gt;&#x27; : &#x27;&#x27;}&lt;em&gt;${!e.ok ? &#x27;未上线&#x27; : (e.type === &#x27;ia&#x27; ? (+e.op &gt; 0 &amp;&amp; !iaUnlocked.has(e.no) &amp;&amp; !iaFull(e)) : (e.price &gt; 0 &amp;&amp; !iaUnlocked.has(e.no))) ? &#x27;🔒&#x27; : &#x27;&#x27;}&lt;/em&gt;`;
       d.onclick = () =&gt; { if (!e.ok) return showToast(&#x27;该集暂未上线&#x27;); document.getElementById(&#x27;iaEpsSheet&#x27;).classList.remove(&#x27;on&#x27;); iaStart(k); };
       g.appendChild(d);
     });
@@ -3254,7 +3256,7 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
             <li>余额不足：解锁剧集弹窗显示「本次需支付 X，还差 Y」、按钮「余额不足，去充值」；解锁场景弹窗同样显示还差多少。充值返回后弹窗保留，需再次确认。</li>
             <li>场景：选择浮层每格右上角显示「免费 / ¥X / 已解锁」；每次点收费且未解锁的场景都弹出「解锁场景」弹窗（与解锁剧集弹窗同一样式）：解锁本场景 / 解锁本集（含全部场景）/ 解锁全剧（含全部场景）三个选项、余额、说明文案，确认后扣费播放，没有自动解锁。已解锁场景永久有效，回到选择点或重看不再扣费；打码折扣同样适用：达标时价格标签显示折扣价，解锁弹窗显示折扣价并划线原价；未达标时弹窗显示「打码达标价 ¥X」和「去游戏」。</li>
             <li>收藏、静音、选集（剧集宫格 + 锁标）、推广入口、上下滑切集与普通短剧一致。</li>
-            <li>互动剧中的普通剧集按普通短剧播放（无剧情选择）；选集宫格中互动剧集带「互动」标识。</li>
+            <li>互动剧中的普通剧集按普通短剧播放（无剧情选择）；选集宫格中互动剧集带「互动」标识。选集锁标：互动剧集只在开场收费且未解锁时显示锁，开场免费或已买开场 / 本集 / 整部时不显示，场景购买与否不影响锁标。</li>
             <li>新剧频道中互动剧按分类展示；纯净模式下剧情选择浮层和进度条不隐藏。</li>
           </ul>
         </div>
@@ -3810,7 +3812,7 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
       <div><label class="radio"><input type="radio" name="det" value="nm" onchange="deTypeChange()"> 普通剧集</label><label class="radio"><input type="radio" name="det" value="ia" onchange="deTypeChange()"> 互动剧集</label></div></div>
     <div class="fr" id="deUrlRow"><label>播放地址</label><input class="ipt" id="deUrl" placeholder="请输入播放地址"></div>
     <div class="fr" id="deIaRow"><label>剧集视频<span class="qtip">?<span class="pop">互动剧没有单一播放地址。保存分集后，在剧集管理列表点「剧情配置」设置开场片段和各场景视频。</span></span></label><span class="ro">在「剧情配置」中设置</span></div>
-    <div class="fr"><label>收费金额<span class="qtip">?<span class="pop">单位元，0 表示免费。<br>互动剧集：此处为单集价格，即解锁本集开场和全部场景的价格。开场价格、各场景价格在剧情配置中单独设置，与此处无关联。</span></span></label><input class="ipt" id="dePrice"></div>
+    <div class="fr"><label>收费金额<span class="qtip">?<span class="pop">单位元，0 表示免费。<br>互动剧集：此处为单集价格，即解锁本集开场和全部场景的价格。开场价格、各场景价格在剧情配置中单独设置。<br>单集价格为 0 表示本集全部免费，开场和场景价格需为 0。</span></span></label><input class="ipt" id="dePrice"></div>
     <div class="fr"><label>免费时长<span class="qtip">?<span class="pop">未付费用户可免费观看的秒数。互动剧集只对开场片段生效，不能超过开场片段时长；场景没有试看。</span></span></label><input class="ipt" id="deFree"></div>
   </div>
   <div class="dlg-f"><span class="btn plain" onclick="closeDlg('dlgEp')">取消</span><span class="btn" onclick="saveEp()">保存</span></div>
@@ -4101,7 +4103,11 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
         seg.opts.forEach((o, i) => walk(o, seg, i));
       }
     })(tree, null, 0);
-
+    // 单集价格为 0 = 本集全部免费：开场和场景价格需为 0
+    if (!(+ep.price)) {
+      const paid = []; (function w(g, root) { if (root ? +(ep.op || 0) > 0 : +g.price > 0) paid.push(g.id); (g.opts || []).forEach(o => w(o, false)); })(tree, true);
+      if (paid.length) { errs.push('单集价格为 0 表示本集免费，开场和场景价格需为 0'); paid.forEach(id => bad.add(id)); }
+    }
     return { errs, bad };
   }
   const scSum = tree => { let t = 0; (function w(g, root) { if (!root) t += +g.price || 0; (g.opts || []).forEach(o => w(o, false)); })(tree, true); return Math.round(t * 100) / 100; };
@@ -4217,6 +4223,12 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
       closeDlg('dlgEp'); renderEps(); syncIa();
       toast(iaD && !EDIT_EP && type === 'ia' ? '保存成功，请点「剧情配置」设置剧集视频' : '保存成功');
     };
+    if (iaD && EDIT_EP && EDIT_EP.type === 'ia' && type === 'ia' && price === 0 && (+(EDIT_EP.op || 0) > 0 || scSum(EDIT_EP.tree) > 0)) {
+      return ask('单集价格为 0 表示本集免费，提交后该集的开场价格和全部场景价格将一并改为 0。已购买过该集开场或场景的用户不退款。确定吗？', () => {
+        EDIT_EP.op = 0; (function w(g) { (g.opts || []).forEach(o => { o.price = 0; w(o); }); })(EDIT_EP.tree);
+        apply();
+      });
+    }
     if (iaD && EDIT_EP && EDIT_EP.type !== type) {
       if (EDIT_EP.on) return toast('已开启的剧集需先关闭才能修改剧集类型', true);
       if (EDIT_EP.type === 'ia') return ask('改为普通剧集将清空该集的剧情配置，确定吗？', apply);
@@ -4271,7 +4283,7 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
       ${root ? '' : `<div class="fr"><label><i class="req">*</i>场景名称<span class="qtip">?<span class="pop">用于标识剧情路径，最多 10 字。同一选择点下不能重复。</span></span></label><input class="ipt" maxlength="10" value="${esc(seg.name)}" placeholder="如：接听" oninput="upd('name',this.value)"></div>`}
       ${root ? '' : `<div class="fr"><label>按钮上方标题</label><input class="ipt" value="${esc(seg.headline ?? '')}" placeholder="" oninput="upd('headline',this.value)"></div><div class="fr"><label>按钮上方说明</label><input class="ipt" value="${esc(seg.description ?? '')}" placeholder="" oninput="upd('description',this.value)"></div><div class="fr"><label>按钮文字</label><input class="ipt" value="${esc(seg.buttonText ?? '')}" placeholder="留空沿用场景名称" oninput="upd('buttonText',this.value)"></div>`}
       ${root ? '' : `<div class="fr"><label><i class="req">*</i>${posName(parent.opts.length, idx)}图片路径<span class="qtip">?<span class="pop">APP 剧情选择浮层中该场景格子展示的图片。<br>2 个场景：左 / 右；3 个场景：左 / 中 / 右；4 个场景：田字格；6 个场景：两列三行；8 个场景：两列四行。按场景 A–H 顺序从左到右、从上到下排列。</span></span></label><input class="ipt" value="${esc(seg.imageUrl || '')}" placeholder="场景图片地址" onchange="upd('imageUrl',this.value.trim())"></div>`}
-      <div class="fr hl"><label><i class="req">*</i>${root ? '开场价格' : '场景价格'}<span class="qtip">?<span class="pop">${root ? '用户只看本集开场片段需支付的金额，0 为免费。单独配置，与剧集管理中的「收费金额」（单集价格，含开场和全部场景）无关联。<br>未付费时按「免费时长」试看开场片段。' : '用户选择该场景时需额外支付的金额，0 为免费。<br>已解锁的场景永久有效，重看、回到选择点再次选择不再扣费。<br>购买本集或整部短剧时包含全部场景。'}</span></span></label><div style="display:flex;align-items:center;gap:6px"><input class="ipt" style="width:120px" value="${root ? (brEp().op ?? 0) : (seg.price ?? 0)}" oninput="setPrice(this.value)"> 元</div></div>
+      <div class="fr hl"><label><i class="req">*</i>${root ? '开场价格' : '场景价格'}<span class="qtip">?<span class="pop">${root ? '用户只看本集开场片段需支付的金额，0 为免费。单独配置，与剧集管理中的「收费金额」（单集价格，含开场和全部场景）无关联。<br>未付费时按「免费时长」试看开场片段。' : '用户选择该场景时需额外支付的金额，0 为免费。<br>已解锁的场景永久有效，重看、回到选择点再次选择不再扣费。<br>购买本集或整部短剧时包含全部场景。'}</span></span></label><div><div style="display:flex;align-items:center;gap:6px"><input class="ipt" style="width:120px" value="${root ? (brEp().op ?? 0) : (seg.price ?? 0)}" oninput="setPrice(this.value)"${+brEp().price ? '' : ' disabled'}> 元</div>${+brEp().price ? '' : '<div class="muted" style="font-size:12px;margin-top:4px">单集价格为 0（本集免费），开场和场景价格固定为 0</div>'}</div></div>
       <div class="fr"><label><i class="req">*</i>播放地址</label><div><input class="ipt" aria-label="播放地址" value="${esc(seg.url ?? seg.mat?.n ?? '')}" onchange="readAddress(this.value)" placeholder="/20261124/rE3cnGZT"><div>${seg.mat ? seg.mat.d + ' 秒' : esc(seg.status || '填写地址后获取时长')}</div></div></div>
       <div class="fr"><label>播放时间<span class="qtip">?<span class="pop">在整集时间轴上的播放区间，按前面片段的素材时长自动计算。</span></span></label><span class="ro">${seg.mat ? fmtT(start) + ' – ' + fmtT(end) : '取得片段时长后自动计算'}</span></div>
       <div class="fr"><label><i class="req">*</i>播放结束后<span class="qtip">?<span class="pop">本集结束：播完展示本集结束浮层。<br>进入剧情选择：播完弹出选项，用户选择后播放对应场景。${max ? '<br>已到第 5 层，不能再添加选择。' : ''}</span></span></label>
