@@ -128,6 +128,11 @@
   .doc { max-width: 900px; background: #fff; border-radius: 6px; padding: 28px 36px 40px; box-shadow: 0 1px 4px rgba(0,0,0,.08); line-height: 1.8; color: var(--text2); }
   .doc h2 { color: var(--text); font-size: 20px; margin-bottom: 6px; }
   .doc .meta { font-size: 12px; color: var(--text3); margin-bottom: 20px; }
+  .chglog { border: 1px solid #ffd591; background: #fffbe6; border-radius: 6px; padding: 12px 16px; margin: 14px 0 6px; }
+  .chglog-h { font-weight: 700; color: #ad6800; font-size: 15px; margin-bottom: 4px; }
+  .chglog-p { color: #8c6d1f; font-size: 12px; margin: 0 0 8px; }
+  .chglog table { margin: 0; background: #fff; }
+  .chglog td { vertical-align: top; }
   .doc h3 { color: var(--text); font-size: 16px; margin: 24px 0 8px; padding-left: 10px; border-left: 3px solid var(--blue); line-height: 1.3; }
   .doc p, .doc li { font-size: 14px; }
   .doc ul, .doc ol { padding-left: 22px; }
@@ -324,7 +329,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.21 · 2026-12-13<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.23 · 2026-12-14<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -354,7 +359,22 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.21 &nbsp;|&nbsp; 2026-12-13 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.23 &nbsp;|&nbsp; 2026-12-14 &nbsp;|&nbsp; 需求来源：自来也</div>
+
+          <div class="chglog">
+            <div class="chglog-h">修改日志（2026-12-14）</div>
+            <p class="chglog-p">以下为在原需求基础上的修改，正文已按修改后的规则更新。</p>
+            <table>
+              <tr><th style="width:150px">模块</th><th>修改内容</th></tr>
+              <tr><td>收费方式</td><td>互动剧集的<b>单集价格与开场价格分开</b>：剧集管理中的「收费金额」改为单集价格，即解锁本集开场和全部场景的价格；开场价格改为在剧情配置中单独配置，两者不再同步。单集价格由运营自行定价，不要求等于「开场 + 全部场景」之和。已单独买过的开场或场景，再买本集或全剧不抵扣、不退款。</td></tr>
+              <tr><td>付费弹窗</td><td>新增「<b>解锁本集（含全部场景）</b>」选项，价格为单集价格。解锁剧集弹窗改为：解锁开场 / 解锁本集（含全部场景）/ 解锁全剧（含全部场景）；解锁场景弹窗改为：解锁本场景 / 解锁本集（含全部场景）/ 解锁全剧（含全部场景）。</td></tr>
+              <tr><td>自动扣费</td><td><b>互动剧去掉自动扣费</b>：删除「自动解锁下一集」和「本剧后续付费场景自动解锁」，付费都由用户在弹窗中选择。开场收费且未解锁时，进入该集即弹出解锁剧集弹窗；<b>开场免费或已买开场直接播放，不弹窗</b>；单集价格为 0 时本集全部免费，不弹窗。每次选到未解锁的收费场景都弹出解锁场景弹窗。互动剧中的普通剧集同样没有自动解锁下一集；普通短剧不受影响。</td></tr>
+              <tr><td>试看</td><td>未付费时，开场<b>试看结束自动弹出一次</b>解锁剧集弹窗，再取消后显示「去付费」。互动剧中的普通剧集同样处理。</td></tr>
+              <tr><td>商户下单</td><td>互动剧集的下单价格由「开场 + 全部场景之和」改为该集的单集价格。</td></tr>
+              <tr><td>购买记录</td><td>购买类型新增「开场」（只买开场）；互动剧集买本集记为「单集」，场景列显示「本集全部」；购买类型筛选新增「开场」。</td></tr>
+              <tr><td>我的短剧 / 付费流程</td><td>我的短剧「已解锁」改为分别显示集数、开场集数、场景个数；付费流程图 1 按新规则重画，删除自动解锁相关说明。</td></tr>
+            </table>
+          </div>
 
           <h3>一、背景与目标</h3>
           <p>新增「互动剧」短剧类型：互动剧集先播放一段剧情，播完后由用户自己选择后续场景，不同选择播放不同的剧情视频。让用户参与剧情走向，提升观看沉浸感和付费意愿。<b>互动剧不要求整部都是互动的</b>：可以只有部分剧集有互动，其余剧集按普通方式播放。原有短剧继续按普通短剧播放。两类短剧共用后台短剧分类，前端 AI短剧列表按分类混合展示；抖阴页新增「推荐」「互动剧」两个标签。</p>
@@ -424,19 +444,21 @@
               </ul>
             </li>
             <li><b>整集时长：</b>自动取所有完整剧情路径中最长一条的累计秒数。</li>
-            <li><b>收费方式：</b>互动剧集按「开场 + 场景」分开定价：
+            <li><b>收费方式：</b>互动剧集有三种价格，分别配置、互不关联：
               <ul>
-                <li><b>开场价格</b>：看本集开场片段需支付的金额，0 为免费，即剧集管理中该集的「收费金额」，在剧情配置中也可修改（同一个值）。</li>
-                <li><b>场景价格</b>：每个场景单独定价，0 为免费。用户选择收费场景时额外支付，未解锁的场景不能播放。多层选择时每一层的场景分别收费。</li>
-                <li>剧情配置中每个片段显示价格；「剧情路径」列出每条路径的总价（开场 + 路径上各场景），方便运营核对。剧集列表的收费金额显示「开场 X · N 个场景收费」。</li>
+                <li><b>单集价格</b>：解锁本集开场和全部场景的价格，即剧集管理中该集的「收费金额」，新增 / 编辑分集时配置；0 为本集全部免费。</li>
+                <li><b>开场价格</b>：只看本集开场片段的价格，在剧情配置中编辑开场片段时单独配置，0 为免费，与单集价格无关联。</li>
+                <li><b>场景价格</b>：每个场景单独定价，0 为免费。用户选择收费场景时需解锁，未解锁的场景不能播放。多层选择时每一层的场景分别收费。</li>
+                <li>单集价格由运营自行定价，不要求等于「开场 + 全部场景」之和；剧情配置顶部同时显示单集价格和「开场 + 全部场景」合计，方便核对。「剧情路径」列出每条路径的总价（开场 + 路径上各场景）。剧集列表的收费金额显示「单集 X」，下方显示「开场 Y · N 个场景收费」。</li>
                 <li><b>整部费用</b>包含全部剧集的开场和全部场景；普通剧集收费与普通短剧一致。</li>
+                <li>已单独购买的开场或场景，之后再买本集或整部时不抵扣、不退款。</li>
               </ul>
             </li>
             <li><b>免费时长：</b>互动剧集的免费时长只对开场片段生效，不能超过开场片段时长；场景没有试看。</li>
-            <li><b>兼容短剧打码折扣（已上线）：</b>互动剧不改折扣功能本身，只沿用短剧打码折扣规则（平台通用配置「累计打码 x、打折比例 N%」），用户购买时累计打码达标即按「原价 × 打折比例」实付，四舍五入保留 2 位小数。开场（单集）、场景、整部、自动解锁下一集开场、场景自动解锁都适用；每次扣费时按用户当时的累计打码判定。余额校验和扣费都按实付价格；平台抽成按实付价格 × 分成比例计算。商户后台「下单短剧」不是用户自己购买，按原价计算，不适用打码折扣。</li>
+            <li><b>兼容短剧打码折扣（已上线）：</b>互动剧不改折扣功能本身，只沿用短剧打码折扣规则（平台通用配置「累计打码 x、打折比例 N%」），用户购买时累计打码达标即按「原价 × 打折比例」实付，四舍五入保留 2 位小数。开场、本集（含全部场景）、场景、整部都适用；每次扣费时按用户当时的累计打码判定。余额校验和扣费都按实付价格；平台抽成按实付价格 × 分成比例计算。商户后台「下单短剧」不是用户自己购买，按原价计算，不适用打码折扣。</li>
             <li><b>保存校验：</b>所有片段已填播放地址且成功取得时长；场景名称、图片路径已填且场景名称同一选择点下不重复；每个选择点的场景数为 2、3、4、6、8 个之一。不通过时列出原因并标红对应片段。</li>
             <li><b>开启条件：</b>互动剧集剧情配置校验通过后才能开启；普通剧集与普通短剧一致。已开启剧集修改剧情配置，保存后对之后进入播放的用户生效。</li>
-            <li><b>购买记录 / 分成：</b>互动剧可按集（开场）、按场景、按整部购买。总后台、代理后台短剧购买记录新增购买类型「场景」和「场景」列（场景名称 / 开场），新增购买类型筛选；每条记录照常记录原价、折扣、购买价格，平台和厂商分成按实付计算，与普通短剧一致。</li>
+            <li><b>购买记录 / 分成：</b>互动剧可按开场、按本集（含全部场景）、按场景、按整部购买。总后台、代理后台短剧购买记录新增购买类型「开场」「场景」、新增「场景」列和购买类型筛选：互动剧集买本集记为「单集」（场景列显示「本集全部」），只买开场记为「开场」，买场景记为「场景」（场景列显示场景名称）；每条记录照常记录原价、折扣、购买价格，平台和厂商分成按实付计算，与普通短剧一致。</li>
             <li><b>短剧分类：</b>页面同现网（分类名称、是否推荐、排序、关联短剧数量、操作人）。普通短剧和互动剧共用分类，新增 / 编辑短剧都必选分类，关联短剧数量两类都计入。本期扩展分类在前端的用法：
               <ul>
                 <li><b>排序</b>决定 APP AI短剧列表页二级分类的顺序（数字越小越靠前，相同按 ID）。</li>
@@ -448,7 +470,7 @@
           <h3>五、代理后台规则</h3>
           <ol>
             <li><b>短剧管理：</b>列表新增「短剧类型」列；互动剧的剧集列表新增「剧集类型」，互动剧集额外展示「剧情信息」（整集时长、选择点数、路径数），方便客服解答用户问题。</li>
-            <li><b>下单短剧：</b>互动剧集按「开场价格 + 该集全部场景价格」作为单集价格计算下单金额，弹窗新增只读「下单金额」（全集优先按整部价格）。选择短剧下拉中互动剧带「互动」标识；为用户下单互动剧的全集或指定剧集后，所选互动剧集的全部场景一并解锁，用户可自由选择剧情。</li>
+            <li><b>下单短剧：</b>互动剧集按该集的单集价格（剧集管理中的「收费金额」，含开场和全部场景）计算下单金额，弹窗新增只读「下单金额」（全集优先按整部价格）。选择短剧下拉中互动剧带「互动」标识；为用户下单互动剧的全集或指定剧集后，所选互动剧集的开场和全部场景一并解锁，用户可自由选择剧情。</li>
             <li><b>短剧购买记录：</b>不变。</li>
           </ol>
 
@@ -456,7 +478,7 @@
           <ol>
             <li><b>AI短剧列表二级分类：</b>视频 › AI短剧 列表页标题栏下（广告横幅之上）展示二级分类：「全部」+ 后台短剧分类（按后台排序，分类下没有上架短剧时不展示），默认「全部」，横向可滑动。点分类只展示该分类的短剧，普通短剧和互动剧混合展示，排序同现网。原「短剧 / 互动剧」切换取消。</li>
             <li><b>互动角标：</b>互动剧（含部分剧集互动的短剧）封面<b>左上角</b>加「互动」角标，右上角保留现有标签 / 付费状态。出现互动剧封面的地方都要加：AI短剧列表、搜索结果、我的短剧、收藏记录（短剧）、浏览记录（短剧）。</li>
-            <li><b>我的短剧：</b>互动剧的「已解锁」显示「开场 X 集 · 场景 Y 个」，集和场景分开统计，买了场景不算解锁一集：X 为已解锁的集数（普通剧集已买的集、互动剧集已买开场的集、商户下单的集；免费的集不计，同现网），Y 为已解锁的收费场景个数（单独购买和商户下单一并解锁的都计入；免费场景不计）；哪一项为 0 就不显示该项，例如只买了场景显示「已解锁：场景 3 个」。合计消费包含开场、场景、整部的实付金额，有折扣时后附划线原价（同现网）。整部已购显示「全剧」。收藏、浏览记录的付费状态：买过开场、场景或整部任一项即为「已付费」。</li>
+            <li><b>我的短剧：</b>互动剧的「已解锁」显示「X 集 · 开场 Y 集 · 场景 Z 个」，分开统计：X 为整集已解锁的集数（普通剧集已买的集、互动剧集已买本集的集、商户下单的集；免费的集不计，同现网）；Y 为只买了开场的互动剧集数；Z 为单独购买的收费场景个数（整集已解锁的集内场景不重复计，免费场景不计）。哪一项为 0 就不显示该项，例如只买了场景显示「已解锁：场景 3 个」。合计消费包含开场、本集、场景、整部的实付金额，有折扣时后附划线原价（同现网）。整部已购显示「全剧」。收藏、浏览记录的付费状态：买过开场、本集、场景或整部任一项即为「已付费」。</li>
             <li><b>抖阴页标签：</b>顶部由「AI短剧 · 短视频」改为「AI短剧 · 推荐 · 互动剧 · 短视频」。
               <ul>
                 <li><b>推荐</b>：随机播放所属分类「是否推荐 = 是」的短剧（普通短剧和互动剧都包含），播放交互与 AI短剧标签一致，标题下方显示所属分类。没有推荐分类时显示「暂无推荐短剧」。</li>
@@ -472,15 +494,15 @@
             <li><b>拖动：</b>只能在已确定的剧情范围内拖动，不能拖过下一个选择点（提示「前方是剧情选择点，请先做出选择」）；往回拖保留已做的选择。</li>
             <li><b>重新选择：</b>点进度条上已选过的圆点，确认后回到该选择点重新选择，之后的剧情按新选择播放。</li>
             <li><b>本集结束：</b>展示结束浮层：下一集 / 回到上个选择点 / 重看本集。选定路径播放结束时，当前时间自然到达该路径总时长。重看本集清空本集选择。</li>
-            <li><b>开场收费：</b>开场片段试看结束暂停并弹出现有「解锁剧集」弹窗，互动剧集中「解锁本集」改为「解锁第 N 集开场（场景另计）」，「解锁全剧」改为「解锁全剧（含全部场景）」；自动解锁下一集只解锁下一集开场。弹窗底部显示说明文案：选互动集开场时为「解锁后永久有效，重看本集开场不再扣费；剧情中的收费场景需另外解锁，已解锁场景重看或回到选择点再次选择不再扣费。」，选普通集为「解锁后永久有效，重看本集不再扣费。」，选全剧为「解锁后永久有效，本剧全部剧集的开场和全部场景都可观看，重看或回到选择点再次选择不再扣费。」。取消后显示「试看结束，观看完整视频请 去付费」。</li>
-            <li><b>场景收费：</b>剧情选择浮层每个场景右上角显示价格：免费 / ¥X（打码达标时显示折扣价）/ 已解锁。点收费且未解锁的场景，弹出「解锁场景」弹窗（样式与「解锁剧集」弹窗一致：标题、当前余额、打码激励条、选项、说明文案、取消 / 确认支付），两个选项（默认选中第一个）：<b>解锁本场景</b>（场景价格）、<b>解锁全剧（含全部场景）</b>（整部价格，短剧未设置整部价格时不显示）。价格展示同解锁剧集弹窗：打码达标显示折扣价并划线原价，未达标显示原价和「打码达标价」，并有「累计打码满 X 享 N 折，还差 Y · 去游戏」激励条。选项下方显示当前余额（不足时红字「还差 ¥Y」）和说明文案「解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。」（两个选项都显示；选全剧时补充「解锁全剧后，本剧全部剧集的开场和全部场景都可观看。」；打码达标时补充「已达成累计打码 X，按 N 折计算。」）。选「解锁本场景」时显示勾选项「本剧后续付费场景自动解锁」，勾选后之后余额足够时选择收费场景直接扣费并提示，不再弹窗。</li>
-            <li><b>已解锁</b>的场景永久有效，重看本集、回到选择点再次选择该场景不再扣费；购买整部后全部场景免费观看。</li>
+            <li><b>进入剧集付费：</b>互动剧集开场收费且未解锁（未买开场 / 本集 / 整部，也不是商户下单）时，进入该集先暂停并弹出「解锁剧集」弹窗，由用户选择，不自动扣费；<b>开场免费或已买开场时不弹窗，直接播放开场</b>（之后选到收费场景时，在解锁场景弹窗中仍可选本集或全剧）。三个选项（默认选中第一个）：<b>解锁第 N 集开场（场景另计）</b>（开场价格）、<b>解锁本集（含全部场景）</b>（单集价格，为 0 时不显示）、<b>解锁全剧（含全部场景）</b>（整部价格，未设置整部价格时不显示）。价格展示、打码激励条、余额与现网解锁剧集弹窗一致；弹窗中没有「自动解锁下一集」。说明文案随选项：解锁开场为「解锁后永久有效，重看本集开场不再扣费；剧情中的收费场景需另外解锁。」；解锁本集为「解锁后永久有效，本集开场和全部场景都可观看，重看或回到选择点再次选择不再扣费。」；解锁全剧为「解锁后永久有效，本剧全部剧集的开场和全部场景都可观看，重看或回到选择点再次选择不再扣费。」。单集价格为 0 时本集全部免费，不弹窗。</li>
+            <li><b>试看：</b>进入时弹窗点「取消」或 ×，按免费时长试看开场；<b>试看结束自动暂停并再弹出一次</b>解锁剧集弹窗，再取消后显示「试看已结束，解锁后可继续选择剧情 去付费」（普通剧集为「试看结束，观看完整视频请 去付费」），点「去付费」可再次打开弹窗。免费时长为 0 时不试看，取消后直接显示「去付费」。互动剧中的普通剧集同样是试看结束自动弹出一次解锁剧集弹窗（解锁本集 / 解锁全剧）。</li>
+            <li><b>互动剧不自动扣费：</b>互动剧（含其中的普通剧集）不提供「自动解锁下一集」和场景自动解锁，每次付费都由用户在弹窗中选择并确认。互动剧中的普通剧集仍是试看结束自动弹出解锁剧集弹窗（解锁本集 / 解锁全剧），只是没有「自动解锁下一集」。普通短剧的自动解锁同现网，不受影响。</li>
+            <li><b>场景收费：</b>剧情选择浮层每个场景右上角显示价格：免费 / ¥X（打码达标时显示折扣价）/ 已解锁。<b>每次</b>点收费且未解锁的场景，都弹出「解锁场景」弹窗（样式与「解锁剧集」弹窗一致：标题、当前余额、打码激励条、选项、说明文案、取消 / 确认支付），由用户选择，不自动扣费。三个选项（默认选中第一个）：<b>解锁本场景</b>（场景价格）、<b>解锁本集（含全部场景）</b>（单集价格，为 0 时不显示）、<b>解锁全剧（含全部场景）</b>（整部价格，未设置时不显示）。价格展示同解锁剧集弹窗：打码达标显示折扣价并划线原价，未达标显示原价和「打码达标价」，并有「累计打码满 X 享 N 折，还差 Y · 去游戏」激励条。说明文案「解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。」三个选项都显示；选本集时补充「解锁本集后，本集开场和全部场景都可观看。」，选全剧时补充「解锁全剧后，本剧全部剧集的开场和全部场景都可观看。」，打码达标时补充「已达成累计打码 X，按 N 折计算。」。弹窗中没有自动解锁勾选项。</li>
+            <li><b>已解锁</b>的开场、场景永久有效，重看本集、回到选择点再次选择该场景不再扣费；购买本集后本集开场和全部场景免费观看；购买整部后全部剧集的开场和场景免费观看。</li>
             <li><b>余额不足：</b>余额判断按实付价格（打码折扣后）。
               <ul>
-                <li><b>解锁剧集弹窗（开场 / 整部）</b>：所选项的实付价格大于余额时，余额下方红字「本次需支付 X，还差 Y」，「确认支付」变为「余额不足，去充值」；切换选项实时重算（例如够付开场、不够付整部）。</li>
-                <li><b>解锁场景弹窗</b>：余额后显示红字「还差 ¥Y」，按钮为「余额不足，去充值」。</li>
-                <li><b>场景自动解锁</b>：余额不足时不扣费，提示「余额不足，自动解锁未成功」，并弹出解锁场景弹窗（显示还差多少）；自动解锁设置保持开启。</li>
-                <li><b>开场自动解锁下一集</b>：余额不足时不扣费，下一集按试看播放开场，试看结束弹出解锁剧集弹窗并显示余额不足。</li>
+                <li><b>解锁剧集弹窗（开场 / 本集 / 整部）</b>：所选项的实付价格大于余额时，余额下方红字「本次需支付 X，还差 Y」，「确认支付」变为「余额不足，去充值」；切换选项实时重算（例如够付开场、不够付本集）。</li>
+                <li><b>解锁场景弹窗（场景 / 本集 / 整部）</b>：同上，余额下方红字「本次需支付 X，还差 Y」，按钮为「余额不足，去充值」，切换选项实时重算。</li>
                 <li>点「去充值」跳转现网充值页；充值成功返回原播放页，暂停在原处，弹窗或选择浮层保留并刷新余额，用户需再次确认，不自动扣费。</li>
                 <li>普通剧集的余额不足处理同现网。商户后台下单的余额校验同现网。</li>
               </ul>
@@ -490,10 +512,10 @@
 
           <h3>七、付费流程</h3>
           <p>互动剧和普通剧的付费环节不同，但每个付费环节付多少，都走同一套打码折扣计价（短剧打码折扣，已上线）。商户后台「下单短剧」不是用户自己购买，按原价计算，不走折扣计价，所以没有画进流程图。</p>
-          <div class="flow-fig"><div class="flow-cap">图 1 · 互动剧付费流程</div><svg class="flowsvg" viewBox="0 0 680 760" role="img" aria-label="互动剧付费流程" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#909399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="210" y="30" width="200" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="52.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">进入一集互动剧</text><line x1="310" y1="74" x2="310" y2="102" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="104" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">已买整部 / 商户下单本集？</text><line x1="460" y1="126" x2="498" y2="126" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="479" y="116" text-anchor="middle" font-size="12" fill="#909399">是</text><rect x="500" y="104" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/><text x="570.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#085041">全部免费观看</text><line x1="310" y1="148" x2="310" y2="182" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="168" text-anchor="start" font-size="12" fill="#909399">否</text><rect x="160" y="184" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="206.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">开场要收费且没解锁？</text><line x1="200" y1="228" x2="200" y2="268" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="210" y="252" text-anchor="start" font-size="12" fill="#909399">是</text><rect x="40" y="270" width="260" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="170.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">试看结束，付费解锁</text><text x="170.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">付开场价，或付整部价</text><path d="M460 206 L560 206 L560 392 L462 392" fill="none" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="510" y="198" text-anchor="middle" font-size="12" fill="#909399">否</text><line x1="200" y1="326" x2="200" y2="368" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="370" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="392.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">播放开场，到达选择点</text><line x1="310" y1="414" x2="310" y2="448" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="450" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="472.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">选的场景要收费且没解锁？</text><line x1="200" y1="494" x2="200" y2="534" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="210" y="518" text-anchor="start" font-size="12" fill="#909399">是</text><rect x="40" y="536" width="260" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="170.0" y="554.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">付场景价</text><text x="170.0" y="574.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">弹窗确认，或已开自动解锁</text><path d="M460 472 L560 472 L560 662 L462 662" fill="none" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="510" y="464" text-anchor="middle" font-size="12" fill="#909399">否</text><line x1="200" y1="592" x2="200" y2="632" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="634" width="300" height="56" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="652.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">播放所选场景</text><text x="310.0" y="672.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#606266">↻ 还有选择点就再判断一次</text><rect x="160" y="722" width="14" height="14" rx="3" fill="#FAECE7" stroke="#D85A30"/><text x="182" y="729" dominant-baseline="central" font-size="12" fill="#606266">要付钱（按打码折扣计价）</text><rect x="420" y="722" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75"/><text x="442" y="729" dominant-baseline="central" font-size="12" fill="#606266">免费</text></svg>
-            <ul><li>一集互动剧最多在两处付费：开场一次，每个收费场景各一次。</li><li>已解锁的场景永久有效，重看或回到选择点再次选择，都不再扣费。</li><li>「自动解锁下一集」只解锁下一集开场；场景有单独的「本剧后续付费场景自动解锁」。</li><li>任一付费环节余额不足：不扣费，弹窗显示还差多少，按钮变「余额不足，去充值」；自动解锁余额不足时不扣费并回到弹窗确认。</li></ul></div>
+          <div class="flow-fig"><div class="flow-cap">图 1 · 互动剧付费流程</div><svg class="flowsvg" viewBox="0 0 680 800" role="img" aria-label="互动剧付费流程" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#909399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="210" y="30" width="200" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="52.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">进入一集互动剧</text><line x1="310" y1="74" x2="310" y2="102" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="140" y="104" width="340" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">已买本集 / 整部，或商户下单本集？</text><line x1="480" y1="126" x2="508" y2="126" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="494" y="116" text-anchor="middle" font-size="12" fill="#909399">是</text><rect x="510" y="104" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/><text x="580.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#085041">全部免费观看</text><line x1="310" y1="148" x2="310" y2="182" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="168" text-anchor="start" font-size="12" fill="#909399">否</text><rect x="160" y="184" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="206.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">开场要收费且没买？</text><line x1="310" y1="228" x2="310" y2="262" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="248" text-anchor="start" font-size="12" fill="#909399">是</text><path d="M460 206 L590 206 L590 444 L462 444" fill="none" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="525" y="198" text-anchor="middle" font-size="12" fill="#909399">否（直接播放）</text><rect x="90" y="264" width="440" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="310.0" y="282.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">弹窗让用户选（不自动扣费）</text><text x="310.0" y="302.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">开场价 / 本集价（含全部场景）/ 整部价；取消则试看，结束自动再弹一次</text><line x1="310" y1="320" x2="310" y2="350" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="352" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="374.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">选的是本集或整部？</text><line x1="460" y1="374" x2="508" y2="374" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="484" y="364" text-anchor="middle" font-size="12" fill="#909399">是</text><rect x="510" y="352" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/><text x="580.0" y="374.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#085041">本集全部可看</text><line x1="310" y1="396" x2="310" y2="420" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="412" text-anchor="start" font-size="12" fill="#909399">否（开场）</text><rect x="160" y="422" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="444.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">播放开场，到达选择点</text><line x1="310" y1="466" x2="310" y2="498" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="500" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="522.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">选的场景要收费且没解锁？</text><line x1="200" y1="544" x2="200" y2="582" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="210" y="566" text-anchor="start" font-size="12" fill="#909399">是</text><rect x="40" y="584" width="300" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="190.0" y="602.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">弹窗让用户选（每次都弹）</text><text x="190.0" y="622.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">场景价 / 本集价 / 整部价</text><path d="M460 522 L590 522 L590 704 L462 704" fill="none" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="530" y="514" text-anchor="middle" font-size="12" fill="#909399">否</text><line x1="200" y1="640" x2="200" y2="674" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="676" width="300" height="56" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="694.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">播放所选场景</text><text x="310.0" y="714.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#606266">↻ 还有选择点就再判断一次</text><rect x="160" y="762" width="14" height="14" rx="3" fill="#FAECE7" stroke="#D85A30"/><text x="182" y="769" dominant-baseline="central" font-size="12" fill="#606266">要付钱（按打码折扣计价）</text><rect x="420" y="762" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75"/><text x="442" y="769" dominant-baseline="central" font-size="12" fill="#606266">免费</text></svg>
+            <ul><li>进入开场收费且未解锁的互动剧集、每次选到未解锁的收费场景，都弹窗由用户选择，不自动扣费；开场免费或已买开场直接播放。</li><li>进入时取消弹窗则按免费时长试看开场，试看结束自动再弹一次。</li><li>已解锁的场景永久有效，重看或回到选择点再次选择，都不再扣费。</li><li>解锁剧集弹窗：开场价 / 本集价（含全部场景）/ 整部价；解锁场景弹窗：场景价 / 本集价 / 整部价。买了本集或整部，本集剩余场景都不再弹窗。</li><li>互动剧没有「自动解锁下一集」和场景自动解锁。</li><li>任一付费环节余额不足：不扣费，弹窗显示还差多少，按钮变「余额不足，去充值」。</li></ul></div>
           <div class="flow-fig"><div class="flow-cap">图 2 · 普通剧付费流程（同现网）</div><svg class="flowsvg" viewBox="0 0 680 580" role="img" aria-label="普通剧付费流程" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#909399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="210" y="30" width="200" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="52.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">进入一集普通剧</text><line x1="310" y1="74" x2="310" y2="102" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="104" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">本集免费或已解锁？</text><line x1="460" y1="126" x2="498" y2="126" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="479" y="116" text-anchor="middle" font-size="12" fill="#909399">是</text><rect x="500" y="104" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/><text x="570.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#085041">直接观看</text><line x1="310" y1="148" x2="310" y2="182" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="168" text-anchor="start" font-size="12" fill="#909399">否</text><rect x="160" y="184" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="206.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">已开自动解锁下一集？</text><line x1="460" y1="206" x2="498" y2="206" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="479" y="196" text-anchor="middle" font-size="12" fill="#909399">是</text><rect x="500" y="184" width="140" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="570.0" y="202.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">自动扣本集价</text><text x="570.0" y="222.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">可随时取消</text><line x1="310" y1="228" x2="310" y2="262" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="320" y="248" text-anchor="start" font-size="12" fill="#909399">否</text><rect x="160" y="264" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="286.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">试看（免费时长）</text><line x1="310" y1="308" x2="310" y2="342" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="344" width="300" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="310.0" y="362.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">试看结束，付费解锁</text><text x="310.0" y="382.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">付本集价，或付整部价</text><line x1="310" y1="400" x2="310" y2="434" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><path d="M570 240 L570 464 L462 464" fill="none" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="160" y="436" width="300" height="56" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="310.0" y="454.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">播放本集</text><text x="310.0" y="474.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#606266">↻ 上滑下一集再判断一次</text><rect x="160" y="532" width="14" height="14" rx="3" fill="#FAECE7" stroke="#D85A30"/><text x="182" y="539" dominant-baseline="central" font-size="12" fill="#606266">要付钱（按打码折扣计价）</text><rect x="420" y="532" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75"/><text x="442" y="539" dominant-baseline="central" font-size="12" fill="#606266">免费</text></svg>
-            <ul><li>「已解锁」包括已买本集、已买整部、商户下单。</li><li>自动解锁时余额不足，按现网规则提示。</li></ul></div>
+            <ul><li>「已解锁」包括已买本集、已买整部、商户下单。</li><li>自动解锁时余额不足，按现网规则提示。</li><li>本图为普通短剧。互动剧中的普通剧集同此流程，但没有「自动解锁下一集」。</li></ul></div>
           <div class="flow-fig"><div class="flow-cap">图 3 · 打码折扣计价（图 1、图 2 中所有付费环节共用）</div><svg class="flowsvg" viewBox="0 0 680 370" role="img" aria-label="打码折扣计价" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#909399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="130" y="30" width="420" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="340.0" y="52.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">到付费环节：单集 / 开场 / 场景 / 整部</text><line x1="340" y1="74" x2="340" y2="102" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="190" y="104" width="300" height="44" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="340.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">折扣开启且累计打码达标？</text><line x1="230" y1="148" x2="230" y2="188" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="240" y="172" text-anchor="start" font-size="12" fill="#909399">是</text><line x1="450" y1="148" x2="450" y2="188" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><text x="438" y="172" text-anchor="end" font-size="12" fill="#909399">否</text><rect x="40" y="190" width="270" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="175.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">按折扣价扣费</text><text x="175.0" y="228.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">实付 = 原价 × 打折比例</text><rect x="370" y="190" width="270" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="505.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#712B13">按原价扣费</text><text x="505.0" y="228.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">弹窗展示达标价 + 去游戏</text><line x1="175" y1="246" x2="175" y2="284" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><line x1="505" y1="246" x2="505" y2="284" stroke="#909399" stroke-width="1.2" marker-end="url(#fa)"/><rect x="110" y="286" width="460" height="56" rx="8" fill="#f4f4f5" stroke="#b1b3b8" stroke-width="1"/><text x="340.0" y="304.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#303133">按实付价格校验余额并扣费</text><text x="340.0" y="324.0" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#606266">平台抽成 = 实付 × 分成比例</text></svg>
             <ul><li>每次扣费时，按用户当时的累计打码判定是否达标，包括自动解锁的扣费。</li><li>折扣价四舍五入保留 2 位小数；打折比例为 100 表示不打折。</li></ul></div>
 
@@ -501,14 +523,14 @@
           <table>
             <tr><th style="width:90px">端</th><th style="width:190px">页面</th><th>改动</th></tr>
             <tr><td>总后台</td><td>视频管理-短剧管理</td><td>新增短剧类型（新增 / 编辑弹窗、列表列、筛选）</td></tr>
-            <tr><td>总后台</td><td>短剧管理-剧集管理弹窗</td><td>互动剧：新增剧集类型（普通剧集 / 互动剧集）；互动剧集去掉播放地址，新增整集时长、剧情结构列和「剧情配置」操作，未配置完成不能开启</td></tr>
-            <tr><td>总后台</td><td>剧集管理-剧情配置</td><td>新增：整集时长、剧情树（开场片段 / 选择点 / 2、3、4、6、8 个场景）、开场价格与场景价格、填写播放地址和图片路径、查看路径时长和路径价格</td></tr>
+            <tr><td>总后台</td><td>短剧管理-剧集管理弹窗</td><td>互动剧：新增剧集类型（普通剧集 / 互动剧集）；互动剧集去掉播放地址，新增整集时长、剧情结构列和「剧情配置」操作，未配置完成不能开启；互动剧集的收费金额为单集价格（含开场和全部场景）</td></tr>
+            <tr><td>总后台</td><td>剧集管理-剧情配置</td><td>新增：整集时长、剧情树（开场片段 / 选择点 / 2、3、4、6、8 个场景）、开场价格（单独配置）与场景价格、单集价格核对、填写播放地址和图片路径、查看路径时长和路径价格</td></tr>
             <tr><td>总后台</td><td>视频管理-短剧分类管理</td><td>页面不变；互动剧共用分类；排序用于 AI短剧列表二级分类顺序，是否推荐用于抖阴「推荐」</td></tr>
-            <tr><td>代理后台</td><td>短剧管理 / 下单短剧</td><td>新增类型列、剧集类型、剧情信息；互动剧集单集价格 = 开场 + 全部场景之和，下单弹窗新增「下单金额」；下单互动剧解锁全部剧情</td></tr>
-            <tr><td>H5 / APP</td><td>AI短剧列表、搜索、我的短剧、收藏记录、浏览记录</td><td>AI短剧列表新增二级分类（全部 + 后台分类）；各处互动剧封面加「互动」角标；我的短剧中互动剧的已解锁显示开场集数和场景个数</td></tr>
+            <tr><td>代理后台</td><td>短剧管理 / 下单短剧</td><td>新增类型列、剧集类型、剧情信息；互动剧集按单集价格（含全部场景）下单，下单弹窗新增「下单金额」；下单互动剧解锁全部剧情</td></tr>
+            <tr><td>H5 / APP</td><td>AI短剧列表、搜索、我的短剧、收藏记录、浏览记录</td><td>AI短剧列表新增二级分类（全部 + 后台分类）；各处互动剧封面加「互动」角标；我的短剧中互动剧的已解锁分别显示集数、开场集数和场景个数</td></tr>
             <tr><td>H5 / APP</td><td>抖阴页</td><td>顶部新增「推荐」「互动剧」标签</td></tr>
-            <tr><td>H5 / APP</td><td>剧情选择浮层 / 付费弹窗</td><td>场景价格标签、「解锁场景」确认弹窗、场景自动解锁；解锁剧集弹窗文案区分开场与全剧</td></tr>
-            <tr><td>总后台 / 代理后台</td><td>短剧购买记录</td><td>新增购买类型「场景」、「场景」列和购买类型筛选；两个后台都新增「短剧类型」列和筛选；原价 / 折扣 / 购买价格口径不变</td></tr>
+            <tr><td>H5 / APP</td><td>剧情选择浮层 / 付费弹窗</td><td>场景价格标签；进入互动剧集弹窗选择解锁开场 / 本集 / 全剧；「解锁场景」弹窗选择本场景 / 本集 / 全剧；互动剧不自动扣费（无自动解锁下一集、无场景自动解锁）</td></tr>
+            <tr><td>总后台 / 代理后台</td><td>短剧购买记录</td><td>新增购买类型「开场」「场景」、「场景」列和购买类型筛选；两个后台都新增「短剧类型」列和筛选；原价 / 折扣 / 购买价格口径不变</td></tr>
             <tr><td>H5 / APP</td><td>互动剧播放页</td><td>新增：剧情选择浮层（2 / 3 / 4 / 6 / 8 个场景分屏）、分段进度条（常驻时间）、重新选择、结束浮层；普通剧集按原方式播放</td></tr>
             <tr><td>—</td><td>购买记录、厂商、解锁剧集弹窗</td><td>不变，互动剧沿用</td></tr>
           </table>
@@ -638,7 +660,7 @@
         </div>
         <div class="note">
           <div class="note-title">其余不变</div>
-          分集标题、分集序号、状态、删除与普通短剧一致。收费金额：普通剧集同现网；互动剧集为开场价格，列表显示「开场 X · N 个场景收费」，场景价格在剧情配置中设置。免费时长：互动剧集只对开场片段生效。
+          分集标题、分集序号、状态、删除与普通短剧一致。收费金额：普通剧集同现网；互动剧集为单集价格（解锁本集开场和全部场景），列表显示「单集 X」，下方显示「开场 Y · N 个场景收费」；开场价格和场景价格在剧情配置中单独设置。免费时长：互动剧集只对开场片段生效。
         </div>
       </aside>
     </section>
@@ -735,9 +757,10 @@
         <div class="note">
           <div class="note-title"><span class="mk">5</span>收费</div>
           <ul>
-            <li>编辑开场片段时填写「开场价格」，即该集在剧集管理中的「收费金额」，两处修改同步。</li>
+            <li>编辑开场片段时填写「开场价格」，单独配置，与剧集管理中的「收费金额」（单集价格）无关联。</li>
             <li>编辑场景时填写「场景价格」，0 为免费；用户选择该场景时额外支付。</li>
             <li>剧情树中每个片段名称后显示价格标签（开场 X 元 / X 元 / 免费）。</li>
+            <li>顶部统计显示「单集价格 X 元 · 开场 + 全部场景合计 Y 元」，单集价格在剧集管理中设置，这里只读，方便核对定价。</li>
             <li>修改价格保存后，对之后解锁的用户生效；已解锁的用户不受影响。</li>
           </ul>
         </div>
@@ -1391,7 +1414,7 @@ body.clean .ia-mark { outline: none !important; }
             &lt;div class=&quot;my-drama-title&quot;&gt;抉择之夜&lt;/div&gt;
             &lt;div class=&quot;my-drama-meta&quot;&gt;
               &lt;span&gt;总集数：7集&lt;/span&gt;
-              &lt;span&gt;已解锁：开场 2 集 · 场景 3 个&lt;/span&gt;
+              &lt;span&gt;已解锁：1 集 · 开场 1 集 · 场景 3 个&lt;/span&gt;
               &lt;span&gt;上次购买：今天 10:26&lt;/span&gt;
             &lt;/div&gt;
             &lt;div class=&quot;my-drama-bottom&quot;&gt;
@@ -1846,9 +1869,10 @@ body.clean .ia-mark { outline: none !important; }
           &lt;span class=&quot;pay-opt-title&quot; id=&quot;iaScOpt1Title&quot;&gt;解锁本场景&lt;/span&gt;
           &lt;span class=&quot;price-box&quot; id=&quot;scPb1&quot;&gt;&lt;/span&gt;
         &lt;/div&gt;
-        &lt;label class=&quot;auto-unlock&quot; id=&quot;iaScAutoRow&quot;&gt;
-          &lt;input type=&quot;checkbox&quot; id=&quot;iaScAuto&quot;&gt; 本剧后续付费场景自动解锁
-        &lt;/label&gt;
+        &lt;div class=&quot;pay-opt&quot; id=&quot;iaScOptEp&quot; data-so=&quot;ep&quot; style=&quot;margin-top: 10px;&quot;&gt;
+          &lt;span class=&quot;pay-opt-title&quot;&gt;解锁本集（含全部场景）&lt;/span&gt;
+          &lt;span class=&quot;price-box&quot; id=&quot;scPbEp&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
         &lt;div class=&quot;pay-opt&quot; id=&quot;iaScOptAll&quot; data-so=&quot;all&quot; style=&quot;margin-top: 10px;&quot;&gt;
           &lt;span class=&quot;pay-opt-title&quot;&gt;解锁全剧（含全部场景）&lt;/span&gt;
           &lt;span class=&quot;price-box&quot; id=&quot;scPbAll&quot;&gt;&lt;/span&gt;
@@ -1864,7 +1888,7 @@ body.clean .ia-mark { outline: none !important; }
 
   &lt;div class=&quot;modal-overlay&quot; id=&quot;paymentModal&quot; style=&quot;z-index: 1001;&quot;&gt;
     &lt;div class=&quot;modal-content pay-modal-content&quot;&gt;
-      &lt;div class=&quot;modal-close&quot; onclick=&quot;closeModal(&#x27;paymentModal&#x27;)&quot;&gt;×&lt;/div&gt;
+      &lt;div class=&quot;modal-close&quot; onclick=&quot;payCancel()&quot;&gt;×&lt;/div&gt;
       &lt;div style=&quot;font-size: 18px; font-weight: bold; text-align: center; margin-bottom: 10px;&quot;&gt;解锁剧集&lt;/div&gt;
       &lt;div class=&quot;pay-balance&quot;&gt;当前余额: &lt;strong id=&quot;payBalance&quot;&gt;1200&lt;/strong&gt;&lt;div id=&quot;payShort&quot; style=&quot;display:none;color:#ff6b7a;font-size:12px;margin-top:4px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
       &lt;!-- 【新增】打码折扣激励条：未达标=激励去游戏；已达标=已享折扣 --&gt;
@@ -1877,6 +1901,10 @@ body.clean .ia-mark { outline: none !important; }
         &lt;label class=&quot;auto-unlock&quot; id=&quot;autoUnlockLabel&quot;&gt;
           &lt;input type=&quot;checkbox&quot; id=&quot;autoUnlockCheck&quot; checked&gt; 自动解锁下一集
         &lt;/label&gt;
+        &lt;div class=&quot;pay-opt&quot; id=&quot;payOptEp&quot; onclick=&quot;selectPayOpt(&#x27;ep&#x27;)&quot; style=&quot;margin-top: 10px; display: none;&quot;&gt;
+          &lt;span class=&quot;pay-opt-title&quot;&gt;解锁本集（含全部场景）&lt;/span&gt;
+          &lt;span class=&quot;price-box&quot; id=&quot;priceBoxEp&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
         &lt;div class=&quot;pay-opt&quot; id=&quot;payOptAll&quot; onclick=&quot;selectPayOpt(&#x27;all&#x27;)&quot; style=&quot;margin-top: 10px;&quot;&gt;
           &lt;span class=&quot;pay-opt-title&quot;&gt;解锁全剧 (立省30%)&lt;/span&gt;
           &lt;span class=&quot;price-box&quot; id=&quot;priceBoxAll&quot;&gt;&lt;/span&gt;
@@ -1884,7 +1912,7 @@ body.clean .ia-mark { outline: none !important; }
       &lt;/div&gt;
       &lt;p id=&quot;payHint&quot; style=&quot;display:none;font-size:11px;color:#999;margin:12px 2px 14px;line-height:1.6&quot;&gt;&lt;/p&gt;
       &lt;div class=&quot;pay-actions&quot;&gt;
-        &lt;div class=&quot;pay-btn cancel&quot; onclick=&quot;closeModal(&#x27;paymentModal&#x27;)&quot;&gt;取消&lt;/div&gt;
+        &lt;div class=&quot;pay-btn cancel&quot; onclick=&quot;payCancel()&quot;&gt;取消&lt;/div&gt;
         &lt;div class=&quot;pay-btn confirm&quot; id=&quot;payConfirmBtn&quot; onclick=&quot;confirmPayment()&quot;&gt;确认支付&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -2435,26 +2463,30 @@ body.clean .ia-mark { outline: none !important; }
   }
 
   function closeModal(id) { document.getElementById(id).classList.remove(&#x27;active&#x27;); }
+  // 解锁剧集弹窗：取消 / ×
+  function payCancel() {
+    closeModal(&#x27;paymentModal&#x27;);
+    if (!iaPayCtx) return;
+    iaPayCtx = false;
+    if (iaMode === &#x27;play&#x27; &amp;&amp; !(iaLocked() &amp;&amp; iaT &gt;= iaEp().free)) iaPlaying = true;   // 开场免费 / 已解锁直接播；收费则按免费时长试看
+    iaRender();
+  }
 
   // 8. 付费逻辑
   let selectedPayOpt = 1;
   function refreshShort() {
     const el = document.getElementById(&#x27;payShort&#x27;), btn = document.getElementById(&#x27;payConfirmBtn&#x27;); if (!el) return;
-    const need = realPrice(selectedPayOpt === 1 ? curEpPrice() : curAllPrice());
+    const need = realPrice(payOrig(selectedPayOpt));
     if (iaPayCtx &amp;&amp; balance &lt; need) { el.style.display = &#x27;block&#x27;; el.textContent = `本次需支付 ${fmt(need)}，还差 ${fmt(Math.round((need - balance) * 100) / 100)}`; btn.textContent = &#x27;余额不足，去充值&#x27;; }
-    else { el.style.display = &#x27;none&#x27;; btn.textContent = &#x27;确认支付&#x27;; }
+    else { el.style.display = &#x27;none&#x27;; btn.textContent = need === 0 &amp;&amp; iaPayCtx ? &#x27;观看开场&#x27; : &#x27;确认支付&#x27;; }
   }
   function selectPayOpt(opt) {
     selectedPayOpt = opt;
-    document.getElementById(&#x27;payOpt1&#x27;).classList.remove(&#x27;active&#x27;);
-    document.getElementById(&#x27;payOptAll&#x27;).classList.remove(&#x27;active&#x27;);
-    if(opt === 1) {
-      document.getElementById(&#x27;payOpt1&#x27;).classList.add(&#x27;active&#x27;);
-      document.getElementById(&#x27;autoUnlockLabel&#x27;).style.display = &#x27;flex&#x27;;
-    } else {
-      document.getElementById(&#x27;payOptAll&#x27;).classList.add(&#x27;active&#x27;);
-      document.getElementById(&#x27;autoUnlockLabel&#x27;).style.display = &#x27;none&#x27;;
-    }
+    document.getElementById(&#x27;payOpt1&#x27;).classList.toggle(&#x27;active&#x27;, opt === 1);
+    document.getElementById(&#x27;payOptEp&#x27;).classList.toggle(&#x27;active&#x27;, opt === &#x27;ep&#x27;);
+    document.getElementById(&#x27;payOptAll&#x27;).classList.toggle(&#x27;active&#x27;, opt === &#x27;all&#x27;);
+    // 互动剧不自动扣费：没有「自动解锁下一集」；普通短剧同现网
+    document.getElementById(&#x27;autoUnlockLabel&#x27;).style.display = opt === 1 &amp;&amp; !iaPayCtx ? &#x27;flex&#x27; : &#x27;none&#x27;;
     refreshShort();
     payHintDraw();
   }
@@ -2464,7 +2496,8 @@ body.clean .ia-mark { outline: none !important; }
     if (!iaPayCtx) { h.style.display = &#x27;none&#x27;; return; }
     const isIa = iaEp().type === &#x27;ia&#x27;;
     h.textContent = selectedPayOpt === 1
-      ? (isIa ? &#x27;解锁后永久有效，重看本集开场不再扣费；剧情中的收费场景需另外解锁，已解锁场景重看或回到选择点再次选择不再扣费。&#x27; : &#x27;解锁后永久有效，重看本集不再扣费。&#x27;)
+      ? (isIa ? (+iaEp().op ? &#x27;解锁后永久有效，重看本集开场不再扣费；剧情中的收费场景需另外解锁。&#x27; : &#x27;开场免费观看；剧情中的收费场景需另外解锁。&#x27;) : &#x27;解锁后永久有效，重看本集不再扣费。&#x27;)
+      : selectedPayOpt === &#x27;ep&#x27; ? &#x27;解锁后永久有效，本集开场和全部场景都可观看，重看或回到选择点再次选择不再扣费。&#x27;
       : &#x27;解锁后永久有效，本剧全部剧集的开场和全部场景都可观看，重看或回到选择点再次选择不再扣费。&#x27;;
     h.style.display = &#x27;block&#x27;;
   }
@@ -2475,7 +2508,10 @@ body.clean .ia-mark { outline: none !important; }
   let userBet = 65;                     // 当前用户累计打码量（服务端下发）
   let balance = 1200;
   const PRICE_EP = 15, PRICE_ALL = 888; // 原价
-  const curEpPrice = () =&gt; (iaPayCtx &amp;&amp; IA) ? (+iaEp().price || 0) : PRICE_EP;   // 互动剧集：开场价格
+  const curEpPrice = () =&gt; (iaPayCtx &amp;&amp; IA) ? (iaEp().type === &#x27;ia&#x27; ? (+iaEp().op || 0) : (+iaEp().price || 0)) : PRICE_EP;   // 互动剧集：开场价格；普通剧集：单集价格
+  const curEpFull = () =&gt; (iaPayCtx &amp;&amp; IA &amp;&amp; iaEp().type === &#x27;ia&#x27;) ? (+iaEp().price || 0) : 0;   // 互动剧集：单集价格（含全部场景）
+  const iaOpOpen = () =&gt; iaEp().type === &#x27;ia&#x27; &amp;&amp; (!(+iaEp().op) || iaUnlocked.has(iaEp().no));   // 开场免费或已买
+  const payOrig = opt =&gt; opt === &#x27;all&#x27; ? curAllPrice() : opt === &#x27;ep&#x27; ? curEpFull() : (iaPayCtx &amp;&amp; IA &amp;&amp; iaOpOpen() ? 0 : curEpPrice());
   const curAllPriceIa = () =&gt; (IA &amp;&amp; IA.allPrice) ? IA.allPrice : 0;
   const curAllPrice = () =&gt; (iaPayCtx &amp;&amp; IA &amp;&amp; IA.allPrice) ? IA.allPrice : PRICE_ALL;
   let gameOrigin = &#x27;page-drama-play&#x27;;
@@ -2504,6 +2540,10 @@ body.clean .ia-mark { outline: none !important; }
     const hint = document.getElementById(&#x27;payDiscHint&#x27;);
     renderPriceBox(&#x27;priceBox1&#x27;, curEpPrice());
     renderPriceBox(&#x27;priceBoxAll&#x27;, curAllPrice());
+    if (iaPayCtx &amp;&amp; IA &amp;&amp; iaEp().type === &#x27;ia&#x27;) {
+      if (iaOpOpen()) document.getElementById(&#x27;priceBox1&#x27;).innerHTML = `&lt;span class=&quot;price-now&quot;&gt;${+iaEp().op ? &#x27;已解锁&#x27; : &#x27;免费&#x27;}&lt;/span&gt;`;
+      if (curEpFull()) renderPriceBox(&#x27;priceBoxEp&#x27;, curEpFull());
+    }
     document.getElementById(&#x27;payBalance&#x27;).innerText = fmt(balance);
     if (!discEnabled()) {
       banner.style.display = &#x27;none&#x27;; hint.innerText = &#x27;&#x27;;
@@ -2562,22 +2602,27 @@ body.clean .ia-mark { outline: none !important; }
 
   function openPaymentModal() {
     document.getElementById(&#x27;paymentModal&#x27;).classList.add(&#x27;active&#x27;);
-    document.getElementById(&#x27;payOpt1Title&#x27;).innerText = iaPayCtx &amp;&amp; iaEp().type === &#x27;ia&#x27; ? `解锁第${currentEpisode}集开场（场景另计）` : `解锁本集 (第${currentEpisode}集)`;
+    const iaE = iaPayCtx &amp;&amp; iaEp().type === &#x27;ia&#x27;;
+    document.getElementById(&#x27;payOpt1Title&#x27;).innerText = iaE ? `${iaOpOpen() ? &#x27;观看&#x27; : &#x27;解锁&#x27;}第${currentEpisode}集开场（场景另计）` : `解锁本集 (第${currentEpisode}集)`;
+    document.getElementById(&#x27;payOptEp&#x27;).style.display = iaE &amp;&amp; curEpFull() ? &#x27;flex&#x27; : &#x27;none&#x27;;
     document.querySelector(&#x27;#payOptAll .pay-opt-title&#x27;).innerText = iaPayCtx ? &#x27;解锁全剧（含全部场景）&#x27; : &#x27;解锁全剧 (立省30%)&#x27;;
     refreshDiscUI();
     selectPayOpt(1);
   }
 
   function confirmPayment() {
-    const orig = selectedPayOpt === 1 ? curEpPrice() : curAllPrice();
+    const orig = payOrig(selectedPayOpt);
     const pay = realPrice(orig);          // 以实付价格扣费（服务端计算）
+    if (iaPayCtx &amp;&amp; pay === 0) { closeModal(&#x27;paymentModal&#x27;); iaPayCtx = false; iaAfterPay(1); return; }   // 开场免费 / 已解锁：直接观看
     if (balance &lt; pay) { showToast(iaPayCtx ? &#x27;跳转充值页（现网）；充值成功返回后弹窗保留，需再次确认支付&#x27; : &#x27;余额不足，请先充值&#x27;); return; }
     balance = Math.round((balance - pay) * 100) / 100;
     const tail = pay &lt; orig ? `，实付 ${fmt(pay)}（原价 ${fmt(orig)}）` : `，实付 ${fmt(pay)}`;
     if (selectedPayOpt === 1) {
       unlockedEpisodes.push(currentEpisode);
-      autoUnlockEnabled = document.getElementById(&#x27;autoUnlockCheck&#x27;).checked;
-      showToast(&#x27;已解锁第&#x27; + currentEpisode + &#x27;集&#x27; + tail);
+      if (!iaPayCtx) autoUnlockEnabled = document.getElementById(&#x27;autoUnlockCheck&#x27;).checked;   // 互动剧不自动扣费
+      showToast((iaPayCtx &amp;&amp; iaEp().type === &#x27;ia&#x27; ? `已解锁第${currentEpisode}集开场` : &#x27;已解锁第&#x27; + currentEpisode + &#x27;集&#x27;) + tail);
+    } else if (selectedPayOpt === &#x27;ep&#x27;) {
+      showToast(`已解锁第${currentEpisode}集（含全部场景）` + tail);
     } else {
       for(let i=1; i&lt;=totalEpisodes; i++) unlockedEpisodes.push(i);
       showToast(&#x27;已解锁全剧&#x27; + tail);
@@ -2642,7 +2687,7 @@ body.clean .ia-mark { outline: none !important; }
     // 模拟搜索结果的实时渲染
     const resultList = document.getElementById(&#x27;searchResultList&#x27;);
     const iaHit = &#x27;抉择之夜&#x27;.includes(val.trim()) || val.includes(&#x27;抉择&#x27;);
-    resultList.innerHTML = (iaHit ? `&lt;div class=&quot;my-drama-card&quot; style=&quot;cursor:pointer;&quot; onclick=&quot;closeSearchPage();IA_BACK=&#x27;page-drama-list&#x27;;iaStart(0)&quot;&gt;&lt;div class=&quot;my-cover-wrap&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;%237b2ff7&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;%232a0845&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;&lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-info&quot;&gt;&lt;div class=&quot;my-drama-title&quot;&gt;抉择之夜&lt;/div&gt;&lt;div class=&quot;my-drama-meta&quot;&gt;&lt;span&gt;全7集 · 部分剧集可选择剧情&lt;/span&gt;&lt;span&gt;已解锁：开场 2 集 · 场景 3 个&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-bottom&quot;&gt;&lt;span class=&quot;my-drama-cost&quot;&gt;已付费&lt;/span&gt;&lt;div class=&quot;my-drama-btn&quot;&gt;立即播放&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;` : &#x27;&#x27;) + `
+    resultList.innerHTML = (iaHit ? `&lt;div class=&quot;my-drama-card&quot; style=&quot;cursor:pointer;&quot; onclick=&quot;closeSearchPage();IA_BACK=&#x27;page-drama-list&#x27;;iaStart(0)&quot;&gt;&lt;div class=&quot;my-cover-wrap&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;%237b2ff7&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;%232a0845&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;&lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-info&quot;&gt;&lt;div class=&quot;my-drama-title&quot;&gt;抉择之夜&lt;/div&gt;&lt;div class=&quot;my-drama-meta&quot;&gt;&lt;span&gt;全7集 · 部分剧集可选择剧情&lt;/span&gt;&lt;span&gt;已解锁：1 集 · 开场 1 集 · 场景 3 个&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-bottom&quot;&gt;&lt;span class=&quot;my-drama-cost&quot;&gt;已付费&lt;/span&gt;&lt;div class=&quot;my-drama-btn&quot;&gt;立即播放&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;` : &#x27;&#x27;) + `
       &lt;div class=&quot;my-drama-card&quot; style=&quot;cursor:pointer;&quot; onclick=&quot;closeSearchPage(); playSpecificDrama(&#x27;${val}的逆袭&#x27;);&quot;&gt;
         &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;hsl(319,40%,48%)&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;hsl(359,45%,18%)&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;
         &lt;div class=&quot;my-drama-info&quot;&gt;
@@ -2711,17 +2756,20 @@ body.clean .ia-mark { outline: none !important; }
   let IA_BACK = &#x27;page-drama-list&#x27;;
 
   const IA_FALLBACK = { drama: &#x27;抉择之夜&#x27;, eps: [{ no: 1, type: &#x27;ia&#x27;, title: &#x27;雨夜来电&#x27;, total: 30, price: 0, free: 0, ok: true, tree: { id: 1, name: &#x27;开场片段&#x27;, mat: { n: &#x27;开场&#x27;, d: 10 }, end: &#x27;choice&#x27;, prompt: &#x27;要接电话吗？&#x27;, opts: [{ id: 2, name: &#x27;接听&#x27;, mat: { n: &#x27;a&#x27;, d: 20 }, end: &#x27;finish&#x27;, opts: [] }, { id: 3, name: &#x27;挂断&#x27;, mat: { n: &#x27;b&#x27;, d: 12 }, end: &#x27;finish&#x27;, opts: [] }] } }] };
+  let iaTrialAsked = false;   // 本次进入试看结束后是否已自动弹过付费窗
   let IA = null, iaIdx = 0, iaPath = [], iaT = 0, iaPlaying = false, iaMode = &#x27;play&#x27;, iaSpeed = 1, iaPayCtx = false, iaDragging = false;
   const iaUnlocked = new Set();
-  const iaScUnlocked = new Set(); let iaAllDrama = false, iaScAuto = false;
+  const iaScUnlocked = new Set(); let iaAllDrama = false;
+  const iaEpAll = new Set();   // 已买本集（含全部场景）的互动剧集
   const scPrice = o =&gt; +(o.price || 0);
-  const scOpen = o =&gt; !scPrice(o) || iaAllDrama || iaScUnlocked.has(o.id);
+  const iaFull = e =&gt; iaAllDrama || iaEpAll.has(e.no);
+  const scOpen = o =&gt; !scPrice(o) || iaFull(iaEp()) || iaScUnlocked.has(o.id);
   const iaF = s =&gt; { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, &#x27;0&#x27;) + &#x27;:&#x27; + String(s % 60).padStart(2, &#x27;0&#x27;); };
   const iaData = () =&gt; { try { return window.parent.IA_DATA(); } catch (e) { return IA_FALLBACK; } };
   const segEnd = p =&gt; p.start + (p.seg.mat ? p.seg.mat.d : 0);
   const iaLast = () =&gt; iaPath[iaPath.length - 1];
   const iaEp = () =&gt; IA.eps[iaIdx];
-  const iaLocked = () =&gt; iaEp().price &gt; 0 &amp;&amp; !iaUnlocked.has(iaEp().no);
+  const iaLocked = () =&gt; { const e = iaEp(); return e.type === &#x27;ia&#x27; ? (+e.op &gt; 0 &amp;&amp; !iaUnlocked.has(e.no) &amp;&amp; !iaFull(e)) : (e.price &gt; 0 &amp;&amp; !iaUnlocked.has(e.no)); };
   const iaHasNext = () =&gt; { const l = iaLast(); return l.seg.end === &#x27;choice&#x27; &amp;&amp; l.seg.opts.length &gt; 0; };
   const iaCur = () =&gt; { for (let k = 0; k &lt; iaPath.length; k++) if (iaT &lt; segEnd(iaPath[k])) return iaPath[k]; return iaLast(); };
 
@@ -2736,9 +2784,12 @@ body.clean .ia-mark { outline: none !important; }
     iaIdx = i; iaPath = [{ seg: ep.tree, start: 0 }]; iaT = 0; iaMode = &#x27;play&#x27;; iaPlaying = true;
     document.getElementById(&#x27;iaChoice&#x27;).classList.remove(&#x27;on&#x27;); document.getElementById(&#x27;iaEnd&#x27;).classList.remove(&#x27;on&#x27;);
     document.querySelectorAll(&#x27;.ia-sheet-mask&#x27;).forEach(m =&gt; m.classList.remove(&#x27;on&#x27;));
-    closeModal(&#x27;paymentModal&#x27;);
+    closeModal(&#x27;paymentModal&#x27;); closeModal(&#x27;iaScSheet&#x27;);
     if (!document.getElementById(&#x27;page-ia-play&#x27;).classList.contains(&#x27;active&#x27;)) switchPage(&#x27;page-ia-play&#x27;);
     iaRender();
+    iaTrialAsked = false;
+    // 互动剧集开场收费且未解锁：进入即弹窗让用户选择（开场 / 本集 / 全剧），不自动扣费；开场免费或已买开场直接播放
+    if (ep.type === &#x27;ia&#x27; &amp;&amp; iaLocked()) { iaTrialAsked = !(+ep.free &gt; 0); iaPay(); }
   };
   window.iaJumpNode = function () {
     if (!IA || !document.getElementById(&#x27;page-ia-play&#x27;).classList.contains(&#x27;active&#x27;)) { iaStart(0); }
@@ -2843,14 +2894,12 @@ body.clean .ia-mark { outline: none !important; }
   }
   window.IA_BACK_GAME = function () { iaPlaying = false; goGameCenter(); };
   function iaAskScene(i) {
-    const o = iaLast().seg.opts[i], orig = scPrice(o), pay = realPrice(orig);
-    if (iaScAuto &amp;&amp; balance &lt; pay) showToast(&#x27;余额不足，自动解锁未成功&#x27;);
-    if (iaScAuto &amp;&amp; balance &gt;= pay) { balance = Math.round((balance - pay) * 100) / 100; iaScUnlocked.add(o.id); showToast(`已自动解锁「${o.name}」，扣 ¥${fmt(pay)}`); iaChoose(i, true); return; }
+    const o = iaLast().seg.opts[i], orig = scPrice(o), ep = iaEp();
     document.getElementById(&#x27;iaScT&#x27;).textContent = `解锁场景「${o.name}」`;
-    const allOrig = curAllPriceIa();
+    const allOrig = curAllPriceIa(), epOrig = +ep.price || 0;
     let sel = &#x27;sc&#x27;;
     const draw = () =&gt; {
-      const need = realPrice(sel === &#x27;sc&#x27; ? orig : allOrig), short = Math.round((need - balance) * 100) / 100;
+      const need = realPrice(sel === &#x27;sc&#x27; ? orig : sel === &#x27;ep&#x27; ? epOrig : allOrig), short = Math.round((need - balance) * 100) / 100;
       document.getElementById(&#x27;iaScBal&#x27;).textContent = fmt(balance);
       const sh = document.getElementById(&#x27;iaScShort&#x27;);
       sh.style.display = short &gt; 0 ? &#x27;block&#x27; : &#x27;none&#x27;;
@@ -2860,29 +2909,32 @@ body.clean .ia-mark { outline: none !important; }
       ban.className = src.className; ban.style.display = src.style.display;
       ban.innerHTML = src.innerHTML.replace(&#x27;onclick=&quot;goGameCenter()&quot;&#x27;, `onclick=&quot;closeModal(&#x27;iaScSheet&#x27;);IA_BACK_GAME()&quot;`);
       document.getElementById(&#x27;iaScOpt1&#x27;).classList.toggle(&#x27;active&#x27;, sel === &#x27;sc&#x27;);
+      document.getElementById(&#x27;iaScOptEp&#x27;).classList.toggle(&#x27;active&#x27;, sel === &#x27;ep&#x27;);
       document.getElementById(&#x27;iaScOptAll&#x27;).classList.toggle(&#x27;active&#x27;, sel === &#x27;all&#x27;);
+      document.getElementById(&#x27;iaScOptEp&#x27;).style.display = epOrig ? &#x27;flex&#x27; : &#x27;none&#x27;;
       document.getElementById(&#x27;iaScOptAll&#x27;).style.display = allOrig ? &#x27;flex&#x27; : &#x27;none&#x27;;
-      renderPriceBox(&#x27;scPb1&#x27;, orig); if (allOrig) renderPriceBox(&#x27;scPbAll&#x27;, allOrig);
+      renderPriceBox(&#x27;scPb1&#x27;, orig); if (epOrig) renderPriceBox(&#x27;scPbEp&#x27;, epOrig); if (allOrig) renderPriceBox(&#x27;scPbAll&#x27;, allOrig);
       document.querySelectorAll(&#x27;#iaScSheet [data-so]&#x27;).forEach(el =&gt; el.onclick = () =&gt; { sel = el.dataset.so; draw(); });
-      document.getElementById(&#x27;iaScAutoRow&#x27;).style.display = sel === &#x27;sc&#x27; ? &#x27;flex&#x27; : &#x27;none&#x27;;
-      document.getElementById(&#x27;iaScHint&#x27;).textContent = &#x27;解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。&#x27; + (sel === &#x27;all&#x27; ? &#x27;解锁全剧后，本剧全部剧集的开场和全部场景都可观看。&#x27; : &#x27;&#x27;);
+      document.getElementById(&#x27;iaScHint&#x27;).textContent = &#x27;解锁后永久有效，重看或回到选择点再次选择该场景不再扣费。&#x27; + (sel === &#x27;ep&#x27; ? &#x27;解锁本集后，本集开场和全部场景都可观看。&#x27; : sel === &#x27;all&#x27; ? &#x27;解锁全剧后，本剧全部剧集的开场和全部场景都可观看。&#x27; : &#x27;&#x27;);
       const ok = document.getElementById(&#x27;iaScOk&#x27;);
       ok.textContent = short &gt; 0 ? &#x27;余额不足，去充值&#x27; : &#x27;确认支付&#x27;;
       ok.onclick = () =&gt; {
         if (short &gt; 0) { showToast(&#x27;跳转充值页（现网）；充值成功返回后停在选择浮层，需再次选择&#x27;); return; }
         balance = Math.round((balance - need) * 100) / 100;
         if (sel === &#x27;all&#x27;) { IA.eps.forEach(e =&gt; iaUnlocked.add(e.no)); iaAllDrama = true; showToast(`已解锁全剧，扣 ¥${fmt(need)}`); }
-        else { iaScUnlocked.add(o.id); iaScAuto = document.getElementById(&#x27;iaScAuto&#x27;).checked; showToast(`已解锁「${o.name}」，扣 ¥${fmt(need)}`); }
+        else if (sel === &#x27;ep&#x27;) { iaEpAll.add(ep.no); iaUnlocked.add(ep.no); showToast(`已解锁第${ep.no}集（含全部场景），扣 ¥${fmt(need)}`); }
+        else { iaScUnlocked.add(o.id); showToast(`已解锁「${o.name}」，扣 ¥${fmt(need)}`); }
         closeModal(&#x27;iaScSheet&#x27;); iaChoose(i, true);
       };
     };
-    document.getElementById(&#x27;iaScAuto&#x27;).checked = iaScAuto;
     draw();
     document.getElementById(&#x27;iaScSheet&#x27;).classList.add(&#x27;active&#x27;);
   }
   function iaPay() { iaPayCtx = true; currentEpisode = iaEp().no; iaPlaying = false; openPaymentModal(); }
   window.iaAfterPay = function (opt) {
-    if (opt === &#x27;all&#x27;) { IA.eps.forEach(e =&gt; iaUnlocked.add(e.no)); iaAllDrama = true; } else iaUnlocked.add(iaEp().no);
+    if (opt === &#x27;all&#x27;) { IA.eps.forEach(e =&gt; iaUnlocked.add(e.no)); iaAllDrama = true; }
+    else if (opt === &#x27;ep&#x27;) { iaEpAll.add(iaEp().no); iaUnlocked.add(iaEp().no); }
+    else if (iaEp().type !== &#x27;ia&#x27; || +iaEp().op) iaUnlocked.add(iaEp().no);
     if (iaMode === &#x27;play&#x27;) iaPlaying = true;
     iaRender();
   };
@@ -2892,7 +2944,7 @@ body.clean .ia-mark { outline: none !important; }
     IA.eps.forEach((e, k) =&gt; {
       const d = document.createElement(&#x27;div&#x27;);
       d.className = (k === iaIdx ? &#x27;cur&#x27; : &#x27;&#x27;) + (e.ok ? &#x27;&#x27; : &#x27; dis&#x27;);
-      d.innerHTML = `${e.no}${e.type === &#x27;ia&#x27; ? &#x27;&lt;b class=&quot;iak&quot;&gt;互动&lt;/b&gt;&#x27; : &#x27;&#x27;}&lt;em&gt;${!e.ok ? &#x27;未上线&#x27; : e.price &gt; 0 &amp;&amp; !iaUnlocked.has(e.no) ? &#x27;🔒&#x27; : &#x27;&#x27;}&lt;/em&gt;`;
+      d.innerHTML = `${e.no}${e.type === &#x27;ia&#x27; ? &#x27;&lt;b class=&quot;iak&quot;&gt;互动&lt;/b&gt;&#x27; : &#x27;&#x27;}&lt;em&gt;${!e.ok ? &#x27;未上线&#x27; : e.price &gt; 0 &amp;&amp; !(e.type === &#x27;ia&#x27; ? iaFull(e) : iaUnlocked.has(e.no)) ? &#x27;🔒&#x27; : &#x27;&#x27;}&lt;/em&gt;`;
       d.onclick = () =&gt; { if (!e.ok) return showToast(&#x27;该集暂未上线&#x27;); document.getElementById(&#x27;iaEpsSheet&#x27;).classList.remove(&#x27;on&#x27;); iaStart(k); };
       g.appendChild(d);
     });
@@ -2916,7 +2968,9 @@ body.clean .ia-mark { outline: none !important; }
     // 信息
     document.getElementById(&#x27;iaT1&#x27;).textContent = `${IA.drama} - 第${ep.no}集`;
     document.getElementById(&#x27;iaT2&#x27;).textContent = `本集标题：${ep.title}`;
-    const st = ep.price === 0 ? &#x27;免费&#x27; : iaLocked() ? &#x27;未付费&#x27; : &#x27;已付费&#x27;;
+    const st = ep.type === &#x27;ia&#x27;
+      ? (!(+ep.price) ? &#x27;免费&#x27; : iaFull(ep) ? &#x27;已付费&#x27; : iaUnlocked.has(ep.no) ? &#x27;已解锁开场&#x27; : &#x27;未付费&#x27;)
+      : (ep.price === 0 ? &#x27;免费&#x27; : iaLocked() ? &#x27;未付费&#x27; : &#x27;已付费&#x27;);
     document.getElementById(&#x27;iaTags&#x27;).innerHTML = `&lt;span&gt;全${IA.eps.length}集&lt;/span&gt;&lt;span&gt;${ep.type === &#x27;nm&#x27; ? &#x27;普通剧集&#x27; : &#x27;互动剧集&#x27;}&lt;/span&gt;&lt;span class=&quot;${st === &#x27;未付费&#x27; ? &#x27;pink&#x27; : &#x27;&#x27;}&quot;&gt;${st}&lt;/span&gt;`;
     const pay = document.getElementById(&#x27;iaPay&#x27;);
     if (iaLocked()) {
@@ -2952,7 +3006,11 @@ body.clean .ia-mark { outline: none !important; }
     if (!document.getElementById(&#x27;page-ia-play&#x27;).classList.contains(&#x27;active&#x27;)) return;
     iaT += 0.1 * iaSpeed;
     const ep = iaEp();
-    if (iaLocked() &amp;&amp; iaT &gt;= ep.free) { iaT = ep.free; iaPlaying = false; iaRender(); return; }
+    if (iaLocked() &amp;&amp; iaT &gt;= ep.free) {
+      iaT = ep.free; iaPlaying = false; iaRender();
+      if (!iaTrialAsked) { iaTrialAsked = true; iaPay(); }   // 试看结束自动弹一次付费窗；取消后显示「去付费」
+      return;
+    }
     const end = segEnd(iaLast());
     if (iaT &gt;= end) { iaT = end; iaHasNext() ? iaShowChoice() : iaShowEnd(); return; }
     iaRender();
@@ -3035,7 +3093,7 @@ body.clean .ia-mark { outline: none !important; }
             <li>标题栏（返回、AI短剧、搜索、我的短剧）下、广告横幅上方展示二级分类：「全部」+ 总后台短剧分类，按后台排序，横向滑动；分类下没有上架短剧时不展示。原「短剧 / 互动剧」切换取消。</li>
             <li>默认「全部」；点某个分类只展示该分类的短剧，普通短剧和互动剧混合展示。分类在总后台修改后前端同步。</li>
             <li>互动剧封面左上角「互动」角标；右上角仍为后台标签或付费状态，底部「更新至 X 集 / 全 Y 集」不变。</li>
-            <li>搜索结果、我的短剧、收藏记录、浏览记录中的互动剧同样带角标；我的短剧中互动剧的「已解锁」显示「开场 X 集 · 场景 Y 个」，合计消费含场景。</li>
+            <li>搜索结果、我的短剧、收藏记录、浏览记录中的互动剧同样带角标；我的短剧中互动剧的「已解锁」分别显示集数、开场集数和场景个数，合计消费含开场、本集、场景。</li>
           </ul>
         </div>
         <div class="note">
@@ -3100,9 +3158,9 @@ body.clean .ia-mark { outline: none !important; }
         <div class="note">
           <div class="note-title"><span class="mk">5</span>收费与其他</div>
           <ul>
-            <li>开场：试看只对开场片段，到时暂停并弹出现有「解锁剧集」弹窗，文案为「解锁第 N 集开场（场景另计）」「解锁全剧（含全部场景）」；取消后显示「试看结束，观看完整视频请 去付费」。</li>
-            <li>余额不足：解锁剧集弹窗显示「本次需支付 X，还差 Y」、按钮「余额不足，去充值」；解锁场景弹窗显示「还差 ¥Y」；场景自动解锁余额不足时提示「余额不足，自动解锁未成功」并弹出解锁场景弹窗。充值返回后弹窗保留，需再次确认。</li>
-            <li>场景：选择浮层每格右上角显示「免费 / ¥X / 已解锁」；点收费场景弹出「解锁场景」弹窗（与解锁剧集弹窗同一样式）：解锁本场景 / 解锁全剧（含全部场景）两个选项、余额、说明文案、本剧后续付费场景自动解锁（仅选本场景时显示），确认后扣费播放。已解锁场景永久有效，回到选择点或重看不再扣费；打码折扣同样适用：达标时价格标签显示折扣价，解锁弹窗显示折扣价并划线原价；未达标时弹窗显示「打码达标价 ¥X」和「去游戏」。</li>
+            <li>进入互动剧集：开场收费且未解锁时，进入即弹出「解锁剧集」弹窗，选择解锁开场 / 解锁本集（含全部场景）/ 解锁全剧（含全部场景），不自动扣费；开场免费或已买开场直接播放，不弹窗。取消后按免费时长试看开场，试看结束自动再弹一次，再取消显示「去付费」。互动剧没有自动解锁。</li>
+            <li>余额不足：解锁剧集弹窗显示「本次需支付 X，还差 Y」、按钮「余额不足，去充值」；解锁场景弹窗同样显示还差多少。充值返回后弹窗保留，需再次确认。</li>
+            <li>场景：选择浮层每格右上角显示「免费 / ¥X / 已解锁」；每次点收费且未解锁的场景都弹出「解锁场景」弹窗（与解锁剧集弹窗同一样式）：解锁本场景 / 解锁本集（含全部场景）/ 解锁全剧（含全部场景）三个选项、余额、说明文案，确认后扣费播放，没有自动解锁。已解锁场景永久有效，回到选择点或重看不再扣费；打码折扣同样适用：达标时价格标签显示折扣价，解锁弹窗显示折扣价并划线原价；未达标时弹窗显示「打码达标价 ¥X」和「去游戏」。</li>
             <li>收藏、静音、选集（剧集宫格 + 锁标）、推广入口、上下滑切集与普通短剧一致。</li>
             <li>互动剧中的普通剧集按普通短剧播放（无剧情选择）；选集宫格中互动剧集带「互动」标识。</li>
             <li>新剧频道中互动剧按分类展示；纯净模式下剧情选择浮层和进度条不隐藏。</li>
@@ -3160,7 +3218,7 @@ body.clean .ia-mark { outline: none !important; }
           <div class="note-title"><span class="mk">2</span>剧集列表弹窗</div>
           <ul>
             <li>现有：集数、标题、价格、免费时长。</li>
-            <li>互动剧集的「价格」= 开场价格 + 该集全部场景价格之和，下方显示「开场 X + 场景 Y」。</li>
+            <li>互动剧集的「价格」= 单集价格（剧集管理中的「收费金额」，含开场和全部场景），下方显示「含全部场景」。</li>
             <li>互动剧：标题旁显示「互动剧」，新增「剧集类型」列（普通剧集 / 互动剧集）和「剧情信息」列（互动剧集显示整集时长 · 选择点数 · 路径数，普通剧集显示「-」），只读。</li>
             <li>只展示已开启的剧集。</li>
           </ul>
@@ -3171,7 +3229,7 @@ body.clean .ia-mark { outline: none !important; }
             <li>流程不变：商户、用户 ID、选择短剧、全集 / 指定剧集、备注、谷歌验证码。</li>
             <li>选「指定剧集」时出现「指定剧集」下拉（必填，可多选）：列出所选短剧已上线的剧集「第 N 集 标题」及单集价格，选中后以标签展示，可点 × 移除；切换短剧时清空已选。</li>
             <li>选择短剧下拉中互动剧名称前带「【互动】」。</li>
-            <li><b>下单价格</b>：互动剧集的单集价格 = 开场价格 + 该集全部场景价格之和（各层场景都算），剧集下拉中显示「X 元（开场 A + 场景 B）」；普通剧集同现网。</li>
+            <li><b>下单价格</b>：互动剧集按单集价格（剧集管理中的「收费金额」，含开场和全部场景）下单，剧集下拉中显示「X 元（含全部场景）」；普通剧集同现网。</li>
             <li><b>下单金额</b>：弹窗新增只读「下单金额」，随选择实时计算。全集：短剧支持整部购买时按整部价格（含全部开场和场景），否则按全部已上线剧集价格合计；指定剧集：按所选剧集价格合计。扣款方式同现网。</li>
             <li>下单后，所选互动剧集的开场和<b>全部场景一并解锁</b>，用户可自由选择剧情。用户之前已自行解锁的部分场景不退款、不抵扣。</li>
             <li>购买记录：记录下单金额，购买方式同现网商户下单。商户下单按原价，不适用打码折扣（折扣显示「-」）。</li>
@@ -3472,7 +3530,7 @@ body.clean .ia-mark { outline: none !important; }
                 <div class="f hl" style="padding:2px 6px;"><span class="mk abs">5</span><span>短剧类型</span>
                   <select class="ipt" id="fDTypeA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option>普通短剧</option><option>互动剧</option></select></div>
                 <div class="f hl" style="padding:2px 6px;"><span class="mk abs">4</span><span>购买类型</span>
-                  <select class="ipt" id="fTypeA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option>单集</option><option>整部</option><option>场景</option></select></div>
+                  <select class="ipt" id="fTypeA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option>单集</option><option>整部</option><option>开场</option><option>场景</option></select></div>
                 <div class="f hl old" style="padding:2px 6px;"><span class="mk abs old">3</span><span>是否折扣</span>
                   <select class="ipt" id="fDiscA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
                 <div class="f"><span>购买时间</span><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
@@ -3523,10 +3581,10 @@ body.clean .ia-mark { outline: none !important; }
         <div class="note">
           <div class="note-title"><span class="mk">4</span>互动剧购买（本期新增）</div>
           <ul>
-            <li>购买类型新增「<b>场景</b>」：用户解锁收费场景的订单，一个场景一条记录。互动剧集的开场购买，购买类型仍为「单集」。</li>
-            <li>新增「<b>场景</b>」列：场景订单显示场景名称；互动剧集开场订单显示「开场」；普通短剧和整部订单显示「-」。</li>
-            <li>新增筛选「购买类型」：全部 / 单集 / 整部 / 场景。</li>
-            <li>打码折扣规则对开场、场景同样适用：每笔记录原价、折扣、购买价格（实付），分成金额按实付计算，统计口径不变。</li>
+            <li>购买类型新增「<b>开场</b>」「<b>场景</b>」：「开场」为用户只解锁互动剧集开场的订单；「场景」为用户解锁收费场景的订单，一个场景一条记录。互动剧集买本集（含全部场景）的订单，购买类型为「单集」。</li>
+            <li>新增「<b>场景</b>」列：场景订单显示场景名称；开场订单显示「开场」；互动剧集的单集订单显示「本集全部」；普通短剧和整部订单显示「-」。</li>
+            <li>新增筛选「购买类型」：全部 / 单集 / 整部 / 开场 / 场景。</li>
+            <li>打码折扣规则对开场、本集、场景同样适用：每笔记录原价、折扣、购买价格（实付），分成金额按实付计算，统计口径不变。</li>
           </ul>
         </div>
         <div class="note">
@@ -3535,7 +3593,7 @@ body.clean .ia-mark { outline: none !important; }
             <li>新增「<b>短剧类型</b>」列：普通短剧 / 互动剧，互动剧用标签突出，样式与短剧管理一致。</li>
             <li>新增筛选「短剧类型」：全部 / 普通短剧 / 互动剧，可与商户、购买类型、是否折扣组合筛选；统计行随筛选变化。</li>
             <li>导出：Excel 同步新增「短剧类型」「场景」列。</li>
-            <li>商户下单的订单同样显示短剧类型；互动剧集的下单金额 = 该集开场价格 + 全部场景价格之和。</li>
+            <li>商户下单的订单同样显示短剧类型；互动剧集的下单金额 = 该集单集价格（含开场和全部场景）。</li>
           </ul>
         </div>
       </aside>
@@ -3563,7 +3621,7 @@ body.clean .ia-mark { outline: none !important; }
                 <div class="f hl" style="padding:2px 6px;"><span class="mk abs">5</span><span>短剧类型</span>
                   <select class="ipt" id="fDTypeB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option>普通短剧</option><option>互动剧</option></select></div>
                 <div class="f hl" style="padding:2px 6px;"><span class="mk abs">4</span><span>购买类型</span>
-                  <select class="ipt" id="fTypeB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option>单集</option><option>整部</option><option>场景</option></select></div>
+                  <select class="ipt" id="fTypeB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option>单集</option><option>整部</option><option>开场</option><option>场景</option></select></div>
                 <div class="f hl old" style="padding:2px 6px;"><span class="mk abs old">3</span><span>是否折扣</span>
                   <select class="ipt" id="fDiscB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
                 <div class="f"><span>购买时间</span><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
@@ -3609,10 +3667,10 @@ body.clean .ia-mark { outline: none !important; }
         <div class="note">
           <div class="note-title"><span class="mk">4</span>互动剧购买（本期新增）</div>
           <ul>
-            <li>购买类型新增「<b>场景</b>」：用户解锁收费场景的订单，一个场景一条记录。互动剧集的开场购买，购买类型仍为「单集」。</li>
-            <li>新增「<b>场景</b>」列：场景订单显示场景名称；互动剧集开场订单显示「开场」；普通短剧和整部订单显示「-」。</li>
-            <li>新增筛选「购买类型」：全部 / 单集 / 整部 / 场景。</li>
-            <li>打码折扣规则对开场、场景同样适用：每笔记录原价、折扣、购买价格（实付），分成金额按实付计算，统计口径不变。</li>
+            <li>购买类型新增「<b>开场</b>」「<b>场景</b>」：「开场」为用户只解锁互动剧集开场的订单；「场景」为用户解锁收费场景的订单，一个场景一条记录。互动剧集买本集（含全部场景）的订单，购买类型为「单集」。</li>
+            <li>新增「<b>场景</b>」列：场景订单显示场景名称；开场订单显示「开场」；互动剧集的单集订单显示「本集全部」；普通短剧和整部订单显示「-」。</li>
+            <li>新增筛选「购买类型」：全部 / 单集 / 整部 / 开场 / 场景。</li>
+            <li>打码折扣规则对开场、本集、场景同样适用：每笔记录原价、折扣、购买价格（实付），分成金额按实付计算，统计口径不变。</li>
           </ul>
         </div>
         <div class="note">
@@ -3620,7 +3678,7 @@ body.clean .ia-mark { outline: none !important; }
           <ul>
             <li>新增「<b>短剧类型</b>」列：普通短剧 / 互动剧，互动剧用标签突出，样式与短剧管理一致。</li>
             <li>新增筛选「短剧类型」：全部 / 普通短剧 / 互动剧，可与购买类型、是否折扣组合筛选；统计行随筛选变化。</li>
-            <li>商户下单的订单同样显示短剧类型；互动剧集的下单金额 = 该集开场价格 + 全部场景价格之和。</li>
+            <li>商户下单的订单同样显示短剧类型；互动剧集的下单金额 = 该集单集价格（含开场和全部场景）。</li>
           </ul>
         </div>
       </aside>
@@ -3660,7 +3718,7 @@ body.clean .ia-mark { outline: none !important; }
       <div><label class="radio"><input type="radio" name="det" value="nm" onchange="deTypeChange()"> 普通剧集</label><label class="radio"><input type="radio" name="det" value="ia" onchange="deTypeChange()"> 互动剧集</label></div></div>
     <div class="fr" id="deUrlRow"><label>播放地址</label><input class="ipt" id="deUrl" placeholder="请输入播放地址"></div>
     <div class="fr" id="deIaRow"><label>剧集视频<span class="qtip">?<span class="pop">互动剧没有单一播放地址。保存分集后，在剧集管理列表点「剧情配置」设置开场片段和各场景视频。</span></span></label><span class="ro">在「剧情配置」中设置</span></div>
-    <div class="fr"><label>收费金额<span class="qtip">?<span class="pop">单位元，0 表示免费。<br>互动剧集：此处为开场片段价格，与剧情配置中的「开场价格」是同一个值；各场景价格在剧情配置中单独设置。</span></span></label><input class="ipt" id="dePrice"></div>
+    <div class="fr"><label>收费金额<span class="qtip">?<span class="pop">单位元，0 表示免费。<br>互动剧集：此处为单集价格，即解锁本集开场和全部场景的价格。开场价格、各场景价格在剧情配置中单独设置，与此处无关联。</span></span></label><input class="ipt" id="dePrice"></div>
     <div class="fr"><label>免费时长<span class="qtip">?<span class="pop">未付费用户可免费观看的秒数。互动剧集只对开场片段生效，不能超过开场片段时长；场景没有试看。</span></span></label><input class="ipt" id="deFree"></div>
   </div>
   <div class="dlg-f"><span class="btn plain" onclick="closeDlg('dlgEp')">取消</span><span class="btn" onclick="saveEp()">保存</span></div>
@@ -3693,7 +3751,7 @@ body.clean .ia-mark { outline: none !important; }
         <div class="msel-box" onclick="agToggleDrop(event)"><div class="msel-tags" id="agTags"><span class="msel-ph">请选择剧集，可多选</span></div><span class="msel-arr">⌄</span></div>
         <div class="msel-drop" id="agDrop"></div>
       </div></div>
-    <div class="fr hl"><label>下单金额<span class="qtip">?<span class="pop">全集：短剧支持整部购买时按整部价格，否则按全部剧集价格合计。<br>指定剧集：按所选剧集价格合计。<br>互动剧集的价格 = 开场价格 + 该集全部场景价格之和。<br>商户下单按原价计算，不适用打码折扣。<br>扣款方式同现网。</span></span></label><div id="agTotal" style="line-height:32px"></div></div>
+    <div class="fr hl"><label>下单金额<span class="qtip">?<span class="pop">全集：短剧支持整部购买时按整部价格，否则按全部剧集价格合计。<br>指定剧集：按所选剧集价格合计。<br>互动剧集的价格 = 该集单集价格（含开场和全部场景）。<br>商户下单按原价计算，不适用打码折扣。<br>扣款方式同现网。</span></span></label><div id="agTotal" style="line-height:32px"></div></div>
     <div class="fr" style="align-items:start"><label><i class="req">*</i>备注</label><textarea class="ipt" id="agNote" maxlength="100" rows="3" placeholder="请输入备注" style="height:auto;padding:8px 10px;resize:vertical"></textarea></div>
     <div class="fr"><label><i class="req">*</i>谷歌验证码</label><input class="ipt" id="agCode" placeholder="请输入谷歌验证码"></div>
   </div>
@@ -3761,10 +3819,11 @@ body.clean .ia-mark { outline: none !important; }
 
   // ---------- 购买记录数据（参照现有截图） ----------
   const ROWS = [
+    ['test渠道', 496, 100039788, '抉择之夜', '第4集', '单集', 8, 80, 30, '2026-12-14 09:30:12', '本集全部'],
     ['test渠道', 495, 100039788, '抉择之夜', '第1集', '场景', 5, 80, 30, '2026-12-11 10:26:40', '赴约'],
     ['test渠道', 494, 100039788, '抉择之夜', '第1集', '场景', 3, 80, 30, '2026-12-11 10:25:12', '接听'],
     ['test渠道', 493, 110795713, '抉择之夜', '第3集', '场景', 3, 100, 30, '2026-12-11 10:18:05', '报警'],
-    ['test渠道', 492, 110795713, '抉择之夜', '第3集', '单集', 10, 100, 30, '2026-12-11 10:16:47', '开场'],
+    ['test渠道', 492, 110795713, '抉择之夜', '第3集', '开场', 10, 100, 30, '2026-12-11 10:16:47', '开场'],
     ['huziA', 491, 100041468, '抉择之夜', '-', '整部', 30, 80, 80, '2026-12-11 09:58:31', '-'],
     ['test渠道', 484, 110799990, '这是一部每集收费不一样…', '第1集', '单集', 5, 80, 30, '2026-10-28 01:03:43'],
     ['test渠道', 483, 110795713, '迪迦新剧', '第2集', '单集', 20, 80, 30, '2026-10-27 23:20:35'],
@@ -3894,19 +3953,19 @@ body.clean .ia-mark { outline: none !important; }
     { id: 13, sort: 20, name: '5犬夜叉', cat: '激情2', vendor: '测试厂商1', type: 'nm', eps: 4, up: 1, paid: false, price: 0, rev: 0, fav: 15, buyers: 0, on: true, op: 'yase', ct: '2026-10-01 11:25:45', mt: '2026-12-04 12:43:43' },
   ];
   const IA_EPS = [
-    { no: 1, type: 'ia', title: '雨夜来电', total: 76, price: 0, free: 0, fav: 320, on: true, done: true,
+    { no: 1, type: 'ia', title: '雨夜来电', total: 76, price: 6, op: 0, free: 0, fav: 320, on: true, done: true,
       tree: sc('开场片段', '抉择之夜-E01-开场.mp4', 'choice', '深夜来电，她要不要接？', [
         sc('接听', '抉择之夜-E01-接听.mp4', 'choice', '对方约她见面，去不去？', [sc('赴约', '抉择之夜-E01-赴约.mp4'), sc('拒绝', '抉择之夜-E01-拒绝.mp4')]),
         sc('挂断', '抉择之夜-E01-挂断.mp4')]) },
     { no: 2, type: 'nm', title: '暗流涌动', url: '/20261205/Kx3pQ8aT', dur: 60, total: '', price: 15, free: 15, fav: 180, on: true, done: true, tree: null },
-    { no: 3, type: 'ia', title: '不速之客', total: 68, price: 10, free: 15, fav: 210, on: true, done: true,
+    { no: 3, type: 'ia', title: '不速之客', total: 68, price: 15, op: 10, free: 15, fav: 210, on: true, done: true,
       tree: sc('开场片段', '抉择之夜-E02-开场.mp4', 'choice', '陌生人转身离开，她要怎么做？', [sc('追上去', '抉择之夜-E02-追上去.mp4'), sc('原地等待', '抉择之夜-E02-原地等待.mp4'), sc('报警', '抉择之夜-E02-报警.mp4')]) },
-    { no: 4, type: 'ia', title: '真相浮出', total: 64, price: 0, free: 0, fav: 96, on: true, done: true,
+    { no: 4, type: 'ia', title: '真相浮出', total: 64, price: 8, op: 0, free: 0, fav: 96, on: true, done: true,
       tree: sc('开场片段', '抉择之夜-E03-开场.mp4', 'choice', '真相就在眼前，她会怎么做？', [sc('坦白', '抉择之夜-E03-坦白.mp4'), sc('隐瞒', '抉择之夜-E03-隐瞒.mp4'), sc('离开', '抉择之夜-E03-离开.mp4'), sc('另寻证据', '抉择之夜-E03-另寻证据.mp4')]) },
-    { no: 5, type: 'ia', title: '尘埃落定', total: '', price: 15, free: 15, fav: 0, on: false, done: false, tree: sc('开场片段', null) },
-    { no: 6, type: 'ia', title: '六处藏身', total: 45, price: 0, free: 0, fav: 40, on: true, done: true,
+    { no: 5, type: 'ia', title: '尘埃落定', total: '', price: 20, op: 15, free: 15, fav: 0, on: false, done: false, tree: sc('开场片段', null) },
+    { no: 6, type: 'ia', title: '六处藏身', total: 45, price: 5, op: 0, free: 0, fav: 40, on: true, done: true,
       tree: sc('开场片段', '抉择之夜-E06-开场.mp4', 'choice', '他藏在了哪里？去搜哪一处？', ['天台', '地下室', '书房', '车库', '花园', '阁楼'].map(x => sc(x, '抉择之夜-E06-' + x + '.mp4'))) },
-    { no: 7, type: 'ia', title: '八名嫌疑人', total: 44, price: 0, free: 0, fav: 35, on: true, done: true,
+    { no: 7, type: 'ia', title: '八名嫌疑人', total: 44, price: 8, op: 0, free: 0, fav: 35, on: true, done: true,
       tree: sc('开场片段', '抉择之夜-E07-开场.mp4', 'choice', '凶手是谁？指认一名嫌疑人', ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map(x => sc('嫌疑人' + x, '抉择之夜-E07-嫌疑人' + x + '.mp4'))) },
   ];
   const NM_EPS = ['牛家村惊变', '大漠少年', '驯马显身手', '初识黄蓉', '南下寻仇'].map((t, i) => ({ no: i + 1, title: t, url: ['/20261002/9GdA202z', '/20260930/F18ZnZ93', '/20260930/6J2o6Mws', '/20260928/Fs9UAo6j', '/20260928/Q6ArIXzx'][i], price: i, free: i % 2 ? 0 : 5, on: true }));
@@ -3939,7 +3998,7 @@ body.clean .ia-mark { outline: none !important; }
     (function walk(seg, parent, idx) {
       const label = parent ? `场景「${seg.name || '未命名'}」` : '开场片段';
       if (!seg.mat) { errs.push(`${label} 未取得有效播放地址及时长`); bad.add(seg.id); }
-      { const pr = parent ? seg.price : ep.price; if (!(pr >= 0) || Math.round(pr * 100) !== pr * 100) { errs.push(`${parent ? label + ' 场景价格' : '开场价格'}需为 0 或正数，最多 2 位小数`); bad.add(seg.id); } }
+      { const pr = parent ? seg.price : (ep.op ?? 0); if (!(pr >= 0) || Math.round(pr * 100) !== pr * 100) { errs.push(`${parent ? label + ' 场景价格' : '开场价格'}需为 0 或正数，最多 2 位小数`); bad.add(seg.id); } }
       if (parent && !seg.imageUrl?.trim()) { errs.push(`${label} 未填写图片路径`); bad.add(seg.id); }
       if (parent && !seg.name.trim()) { errs.push(`第 ${idx + 1} 个场景未填写场景名称`); bad.add(seg.id); }
       if (seg.end === 'choice') {
@@ -3953,9 +4012,9 @@ body.clean .ia-mark { outline: none !important; }
     return { errs, bad };
   }
   const scSum = tree => { let t = 0; (function w(g, root) { if (!root) t += +g.price || 0; (g.opts || []).forEach(o => w(o, false)); })(tree, true); return Math.round(t * 100) / 100; };
-  const epFull = e => e.type === 'ia' ? Math.round(((+e.price || 0) + scSum(e.tree)) * 100) / 100 : (+e.price || 0);
+  const epFull = e => +e.price || 0;   // 互动剧集：单集价格（含开场和全部场景），与开场价格分开配置
   const scPaidCnt = tree => { let n = 0; (function w(g, root) { if (!root && +g.price > 0) n++; (g.opts || []).forEach(o => w(o, false)); })(tree, true); return n; };
-  const priceTxt = e => e.type !== 'ia' ? (e.price || '免费') : `开场 ${e.price ? e.price : '免费'}<br><span class="muted">${scPaidCnt(e.tree) ? scPaidCnt(e.tree) + ' 个场景收费' : '场景均免费'}</span>`;
+  const priceTxt = e => e.type !== 'ia' ? (e.price || '免费') : `单集 ${e.price ? e.price : '免费'}<br><span class="muted">开场 ${e.op ? e.op : '免费'} · ${scPaidCnt(e.tree) ? scPaidCnt(e.tree) + ' 个场景收费' : '场景均免费'}</span>`;
   const structTxt = ep => { const a = analyze(ep.tree); return `${a.nodes}个选择点 · ${a.paths.length}条路径<br><span class="muted">最深${a.maxL}层</span>`; };
 
   // ---------- 短剧管理 ----------
@@ -4057,7 +4116,7 @@ body.clean .ia-mark { outline: none !important; }
         if (type === 'nm') EDIT_EP.url = url;
       } else if (iaD) {
         const no = IA_EPS.length + 1;
-        IA_EPS.push(type === 'ia' ? { no, type, title, total: '', price, free, fav: 0, on: false, done: false, tree: sc('开场片段', null) }
+        IA_EPS.push(type === 'ia' ? { no, type, title, total: '', price, op: 0, free, fav: 0, on: false, done: false, tree: sc('开场片段', null) }
                                   : { no, type, title, url, dur: 60, total: '', price, free, fav: 0, on, done: true, tree: null });
       }
       const fi = IA_EPS.findIndex(e => e.type === 'ia');
@@ -4086,7 +4145,7 @@ body.clean .ia-mark { outline: none !important; }
   function segHTML(seg, layer, start, parent, idx) {
     const d = seg.mat ? seg.mat.d : 0, end = start + d, root = !parent;
     let h = `<div class="tn ${SEL === seg.id ? 'sel' : ''} ${BAD.has(seg.id) ? 'bad' : ''}" onclick="selSeg(${seg.id})">
-      <div class="tn-h"><span class="tn-k ${root ? 'root' : 'sc'}">${root ? '开场片段' : '场景 ' + ABCD[idx]}</span><b>${root ? '开场片段' : esc(seg.name || '未命名场景')}</b>${(() => { const pr = root ? +brEp().price : +seg.price; return `<span class="tn-pr ${pr ? '' : 'free'}">${pr ? (root ? '开场 ' : '') + pr + ' 元' : '免费'}</span>`; })()}<span class="tn-t">${seg.mat ? fmtT(start) + ' – ' + fmtT(end) : '--:--'}</span></div>
+      <div class="tn-h"><span class="tn-k ${root ? 'root' : 'sc'}">${root ? '开场片段' : '场景 ' + ABCD[idx]}</span><b>${root ? '开场片段' : esc(seg.name || '未命名场景')}</b>${(() => { const pr = root ? +(brEp().op || 0) : +seg.price; return `<span class="tn-pr ${pr ? '' : 'free'}">${pr ? (root ? '开场 ' : '') + pr + ' 元' : '免费'}</span>`; })()}<span class="tn-t">${seg.mat ? fmtT(start) + ' – ' + fmtT(end) : '--:--'}</span></div>
       <div class="tn-m">${seg.mat ? '播放地址：' + esc(seg.mat.n) + ' · ' + d + '秒' : '<span class="red">未取得片段时长</span>'} ｜ 结束后：${seg.end === 'choice' ? '进入剧情选择' : '本集结束'}</div></div>`;
     if (seg.end === 'choice') {
       h += `<div class="tn-node"><span class="dia"></span>选择点 · 第${layer}层 · 出现时间 ${seg.mat ? fmtT(end) : '--:--'}${seg.prompt ? ' · 「' + esc(seg.prompt) + '」' : ''} · ${seg.opts.length} 个场景${OK_N.includes(seg.opts.length) ? '' : ' <span class="red">（需为 2/3/4/6/8 个）</span>'}</div>
@@ -4097,9 +4156,9 @@ body.clean .ia-mark { outline: none !important; }
   function renderTree() {
     const ep = brEp(), a = analyze(ep.tree);
     document.getElementById('brTree').innerHTML = segHTML(ep.tree, 1, 0, null, 0);
-    document.getElementById('brStat').innerHTML = `选择点 <b>${a.nodes}</b> 个 · 最深 <b>${a.maxL}</b>/5 层 · 路径 <b>${a.paths.length}</b> 条 · 最长路径 <b>${a.longest}</b> 秒`;
+    document.getElementById('brStat').innerHTML = `选择点 <b>${a.nodes}</b> 个 · 最深 <b>${a.maxL}</b>/5 层 · 路径 <b>${a.paths.length}</b> 条 · 最长路径 <b>${a.longest}</b> 秒 ｜ 单集价格 <b>${+ep.price || 0}</b> 元 · 开场 + 全部场景合计 <b>${Math.round(((+ep.op || 0) + scSum(ep.tree)) * 100) / 100}</b> 元`;
   }
-  function pathPrice(ep, p) { return Math.round(((+ep.price || 0) + p.sp) * 100) / 100; }
+  function pathPrice(ep, p) { return Math.round(((+ep.op || 0) + p.sp) * 100) / 100; }
   function renderPaths() {
     const ep = brEp(), a = analyze(ep.tree);
     ep.total = a.longest;
@@ -4119,7 +4178,7 @@ body.clean .ia-mark { outline: none !important; }
       ${root ? '' : `<div class="fr"><label><i class="req">*</i>场景名称<span class="qtip">?<span class="pop">用于标识剧情路径，最多 10 字。同一选择点下不能重复。</span></span></label><input class="ipt" maxlength="10" value="${esc(seg.name)}" placeholder="如：接听" oninput="upd('name',this.value)"></div>`}
       ${root ? '' : `<div class="fr"><label>按钮上方标题</label><input class="ipt" value="${esc(seg.headline ?? '')}" placeholder="" oninput="upd('headline',this.value)"></div><div class="fr"><label>按钮上方说明</label><input class="ipt" value="${esc(seg.description ?? '')}" placeholder="" oninput="upd('description',this.value)"></div><div class="fr"><label>按钮文字</label><input class="ipt" value="${esc(seg.buttonText ?? '')}" placeholder="留空沿用场景名称" oninput="upd('buttonText',this.value)"></div>`}
       ${root ? '' : `<div class="fr"><label><i class="req">*</i>${posName(parent.opts.length, idx)}图片路径<span class="qtip">?<span class="pop">APP 剧情选择浮层中该场景格子展示的图片。<br>2 个场景：左 / 右；3 个场景：左 / 中 / 右；4 个场景：田字格；6 个场景：两列三行；8 个场景：两列四行。按场景 A–H 顺序从左到右、从上到下排列。</span></span></label><input class="ipt" value="${esc(seg.imageUrl || '')}" placeholder="场景图片地址" onchange="upd('imageUrl',this.value.trim())"></div>`}
-      <div class="fr hl"><label><i class="req">*</i>${root ? '开场价格' : '场景价格'}<span class="qtip">?<span class="pop">${root ? '用户观看本集开场片段需支付的金额，0 为免费。与剧集管理中该集的「收费金额」是同一个值。<br>未付费时按「免费时长」试看开场片段。' : '用户选择该场景时需额外支付的金额，0 为免费。<br>已解锁的场景永久有效，重看、回到选择点再次选择不再扣费。<br>购买整部短剧时包含全部场景。'}</span></span></label><div style="display:flex;align-items:center;gap:6px"><input class="ipt" style="width:120px" value="${root ? (brEp().price ?? 0) : (seg.price ?? 0)}" oninput="setPrice(this.value)"> 元</div></div>
+      <div class="fr hl"><label><i class="req">*</i>${root ? '开场价格' : '场景价格'}<span class="qtip">?<span class="pop">${root ? '用户只看本集开场片段需支付的金额，0 为免费。单独配置，与剧集管理中的「收费金额」（单集价格，含开场和全部场景）无关联。<br>未付费时按「免费时长」试看开场片段。' : '用户选择该场景时需额外支付的金额，0 为免费。<br>已解锁的场景永久有效，重看、回到选择点再次选择不再扣费。<br>购买本集或整部短剧时包含全部场景。'}</span></span></label><div style="display:flex;align-items:center;gap:6px"><input class="ipt" style="width:120px" value="${root ? (brEp().op ?? 0) : (seg.price ?? 0)}" oninput="setPrice(this.value)"> 元</div></div>
       <div class="fr"><label><i class="req">*</i>播放地址</label><div><input class="ipt" aria-label="播放地址" value="${esc(seg.url ?? seg.mat?.n ?? '')}" onchange="readAddress(this.value)" placeholder="/20261124/rE3cnGZT"><div>${seg.mat ? seg.mat.d + ' 秒' : esc(seg.status || '填写地址后获取时长')}</div></div></div>
       <div class="fr"><label>播放时间<span class="qtip">?<span class="pop">在整集时间轴上的播放区间，按前面片段的素材时长自动计算。</span></span></label><span class="ro">${seg.mat ? fmtT(start) + ' – ' + fmtT(end) : '取得片段时长后自动计算'}</span></div>
       <div class="fr"><label><i class="req">*</i>播放结束后<span class="qtip">?<span class="pop">本集结束：播完展示本集结束浮层。<br>进入剧情选择：播完弹出选项，用户选择后播放对应场景。${max ? '<br>已到第 5 层，不能再添加选择。' : ''}</span></span></label>
@@ -4132,7 +4191,7 @@ body.clean .ia-mark { outline: none !important; }
   }
   function setPrice(v) {
     const L = locate(brEp().tree, SEL); if (!L) return; const n = v.trim() === '' ? NaN : +v;
-    if (!L.parent) brEp().price = n; else L.seg.price = n;
+    if (!L.parent) brEp().op = n; else L.seg.price = n;
     renderTree(); renderPaths();
   }
   function selSeg(id) { SEL = id; renderTree(); renderEdit(); }
@@ -4185,7 +4244,7 @@ body.clean .ia-mark { outline: none !important; }
   // ---------- APP 联动 ----------
   window.IA_DATA = () => ({ drama: '抉择之夜', allPrice: (DRAMAS.find(d => d.id === 73) || {}).price || 0, eps: IA_EPS.map(e => e.type === 'nm'
     ? { no: e.no, type: 'nm', title: e.title, total: e.dur, price: e.price, free: e.free, ok: e.on, tree: { id: 9000 + e.no, name: '正片', mat: { n: '正片', d: e.dur }, end: 'finish', prompt: '', opts: [] } }
-    : { no: e.no, type: 'ia', title: e.title, total: +e.total, price: e.price, free: e.free, ok: e.on && e.done, tree: JSON.parse(JSON.stringify(e.tree)) }) });
+    : { no: e.no, type: 'ia', title: e.title, total: +e.total, price: e.price, op: +e.op || 0, free: e.free, ok: e.on && e.done, tree: JSON.parse(JSON.stringify(e.tree)) }) });
   function syncIa() { try { renderAgDrama(); } catch (e) {} try { frame.contentWindow.iaRefresh && frame.contentWindow.iaRefresh(); } catch (e) {} }
   function appCall(fn, arg) { try { frame.contentWindow[fn](arg); } catch (e) { toast('APP 未加载完成，请稍候', true); } }
   window.onIaState = s => {
@@ -4205,7 +4264,7 @@ body.clean .ia-mark { outline: none !important; }
     const d = DRAMAS.find(x => x.id === id), ia = d.type === 'ia';
     const list = ia ? (id === 73 ? IA_EPS.filter(e => e.on) : []) : NM_EPS;
     document.getElementById('agEpsT').innerHTML = `剧集列表 - ${esc(d.name)} ${ia ? '<span class="type-tag ia">互动剧</span>' : ''}`;
-    document.getElementById('tbAgEps').innerHTML = list.map(e => `<tr><td>第${e.no}集</td><td>${esc(e.title)}</td><td class="${e.type === 'ia' ? 'new' : ''}">${e.type === 'ia' ? (epFull(e) ? `<b>${epFull(e)}</b><br><span class="muted">开场 ${+e.price || 0} + 场景 ${scSum(e.tree)}</span>` : '免费') : (e.price || '免费')}</td><td>${e.free}</td>${!ia ? '<td>-</td><td>-</td>' : e.type === 'ia' ? `<td class="new"><span class="type-tag ia">互动剧集</span></td><td class="new">${e.total}秒 · ${structTxt(e).replace('<br>', ' · ')}</td>` : '<td class="new"><span class="type-tag nm">普通剧集</span></td><td class="new">-</td>'}</tr>`).join('') || '<tr><td colspan="6" class="muted">暂无已开启剧集</td></tr>';
+    document.getElementById('tbAgEps').innerHTML = list.map(e => `<tr><td>第${e.no}集</td><td>${esc(e.title)}</td><td class="${e.type === 'ia' ? 'new' : ''}">${e.type === 'ia' ? (epFull(e) ? `<b>${epFull(e)}</b><br><span class="muted">含全部场景</span>` : '免费') : (e.price || '免费')}</td><td>${e.free}</td>${!ia ? '<td>-</td><td>-</td>' : e.type === 'ia' ? `<td class="new"><span class="type-tag ia">互动剧集</span></td><td class="new">${e.total}秒 · ${structTxt(e).replace('<br>', ' · ')}</td>` : '<td class="new"><span class="type-tag nm">普通剧集</span></td><td class="new">-</td>'}</tr>`).join('') || '<tr><td colspan="6" class="muted">暂无已开启剧集</td></tr>';
     openDlg('dlgAgEps');
   }
   let AG_PICK = [];
@@ -4221,7 +4280,7 @@ body.clean .ia-mark { outline: none !important; }
     if (!pick && d.price) return { amt: d.price, txt: `整部价格 ${d.price} 元${d.type === 'ia' ? '（含全部剧集的开场和场景）' : ''}` };
     const eps = pick ? list.filter(e => AG_PICK.includes(e.no)) : list;
     const amt = Math.round(eps.reduce((a, e) => a + e.price, 0) * 100) / 100;
-    return { amt, txt: `${pick ? '所选 ' + eps.length + ' 集' : '全部 ' + eps.length + ' 集'}价格合计 ${amt} 元${d.type === 'ia' ? '（互动剧集 = 开场 + 全部场景）' : ''}` };
+    return { amt, txt: `${pick ? '所选 ' + eps.length + ' 集' : '全部 ' + eps.length + ' 集'}价格合计 ${amt} 元${d.type === 'ia' ? '（互动剧集按单集价格，含全部场景）' : ''}` };
   }
   function renderAgTotal() { const t = agTotal(); document.getElementById('agTotal').innerHTML = t ? `<b style="color:#f56c6c;font-size:16px">${t.amt}</b> 元 <span class="muted">${t.txt}</span>` : '<span class="muted">选择短剧和剧集后自动计算</span>'; }
   function agDramaChange() { AG_PICK = []; renderAgPick(); }
@@ -4232,7 +4291,7 @@ body.clean .ia-mark { outline: none !important; }
     const list = agEpList(), byNo = n => list.find(e => e.no === n);
     document.getElementById('agTags').innerHTML = AG_PICK.length ? AG_PICK.filter(byNo).map(n => `<span class="msel-tag">第${n}集 ${esc(byNo(n).title)}<i onclick="event.stopPropagation();agPick(${n})">×</i></span>`).join('') : '<span class="msel-ph">请选择剧集，可多选</span>';
     renderAgTotal();
-    document.getElementById('agDrop').innerHTML = list.length ? list.map(e => `<div class="msel-opt ${AG_PICK.includes(e.no) ? 'on' : ''}" onclick="agPick(${e.no})"><span>第${e.no}集 ${esc(e.title)}</span><span class="muted">${e.price ? e.price + '元' + (e.ia && e.sc ? `（开场 ${e.open} + 场景 ${e.sc}）` : '') : '免费'}${AG_PICK.includes(e.no) ? ' ✓' : ''}</span></div>`).join('') : '<div class="msel-empty">该短剧暂无已上线剧集</div>';
+    document.getElementById('agDrop').innerHTML = list.length ? list.map(e => `<div class="msel-opt ${AG_PICK.includes(e.no) ? 'on' : ''}" onclick="agPick(${e.no})"><span>第${e.no}集 ${esc(e.title)}</span><span class="muted">${e.price ? e.price + '元' + (e.ia ? '（含全部场景）' : '') : '免费'}${AG_PICK.includes(e.no) ? ' ✓' : ''}</span></div>`).join('') : '<div class="msel-empty">该短剧暂无已上线剧集</div>';
   }
   document.addEventListener('click', e => { const m = document.getElementById('agMsel'); if (m && e.target.isConnected && !m.contains(e.target)) m.classList.remove('open'); });
   function agOrder() {
