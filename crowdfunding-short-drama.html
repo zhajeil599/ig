@@ -210,7 +210,7 @@ body.clean .new{outline:none!important}
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.9 · 2026-12-12 · 播放器（短剧模块）</span>
+  <span class="ver">v3.10 · 2026-12-14 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -415,12 +415,12 @@ function pDetailPage(){
   <div class="cards new">
    <div class="card"><div class="k">众筹总金额</div><div class="v">${f0(p.total)}</div><div class="s">成功线 ${f0(p.lim)} · 分成比例 ${p.share}%</div></div>
    <div class="card"><div class="k">已认筹</div><div class="v">${f0(p.raised)}</div><div class="s">${pctOf(p)}% · ${f0(p.people)} 人</div></div>
-   <div class="card"><div class="k">累计平台抽成 ${q('分成期内该剧在所有商户的短剧销售中，平台抽成金额合计，即短剧购买记录的「分成金额」合计。\n按购买价格（实付，打码折扣后）× 分成比例计算。\n包含整部、单集、商户下单；互动剧还包含开场和场景解锁的收入。')}</div><div class="v">${f2(plat)}</div><div class="s">分成期已过 ${rows.length} / ${p.divDays} 天</div></div>
+   <div class="card"><div class="k">累计平台抽成 ${q('分成期内该剧在所有商户的短剧销售中，平台抽成金额合计，即短剧购买记录的「分成金额」合计。\n按购买价格（实付，打码折扣后）× 分成比例计算。\n包含整部、单集、商户下单；互动剧的单集即本集（含全部场景），另包含开场和场景解锁的收入。')}</div><div class="v">${f2(plat)}</div><div class="s">分成期已过 ${rows.length} / ${p.divDays} 天</div></div>
    <div class="card"><div class="k">累计分红池</div><div class="v">${f2(pool)}</div><div class="s">= 平台抽成 × ${p.share}%</div></div>
    <div class="card"><div class="k">累计已分红 ${q('实际发给认筹用户的金额。未认满部分对应的分红不发放，归平台。')}</div><div class="v red">${f2(paid)}</div><div class="s">未认部分归平台 ${f2(pool-paid)}</div></div>
   </div>
   <div class="dtabs">${[['day','每日分红汇总'],['mer','商户汇总']].map(([k,t])=>`<span class="${S.dtab===k?'on':''}" data-dt="${k}">${t}</span>`).join('')}</div>
-  ${S.dtab==='day'?`<div class="tbl new"><table><thead><tr><th>分红日期</th><th>该剧平台抽成 ${q('当天该剧在所有商户的平台抽成合计（按实付价格计算，打码折扣后）。\n互动剧包含开场和场景解锁的收入。')}</th><th>分成比例</th><th>分红池</th><th>已认筹占比</th><th>实际分红</th><th>未认部分（归平台）</th><th>分红人数</th><th>入账时间</th><th>操作</th></tr></thead><tbody>
+  ${S.dtab==='day'?`<div class="tbl new"><table><thead><tr><th>分红日期</th><th>该剧平台抽成 ${q('当天该剧在所有商户的平台抽成合计（按实付价格计算，打码折扣后）。\n互动剧包含开场、本集（含全部场景）和场景解锁的收入。')}</th><th>分成比例</th><th>分红池</th><th>已认筹占比</th><th>实际分红</th><th>未认部分（归平台）</th><th>分红人数</th><th>入账时间</th><th>操作</th></tr></thead><tbody>
    ${rows.length?rows.map(x=>`<tr><td>${x.d}</td><td>${f2(x.plat)}</td><td>${p.share}%</td><td>${f2(x.pool)}</td><td>${pctOf(p)}%</td><td class="red">${f2(x.paid)}</td><td>${f2(x.left)}</td><td>${f0(x.n)}</td><td>${fd(addD(pd(x.d),1),false)} 00:30</td><td><button class="btn txt" data-pdiv="${p.id}">分红明细</button></td></tr>`).join(''):`<tr><td class="empty" colspan="10">${s==='pre'||s==='ing'?'众筹成功后次日开始分红，暂无数据':'暂无数据'}</td></tr>`}
   </tbody></table></div>`:`<div class="tbl new"><table><thead><tr><th>商户</th><th>认筹人数</th><th>认筹金额 ${q('该商户会员的认筹金额合计，认筹时已从该商户额度中扣除。')}<small>已扣商户额度</small></th><th>累计分红 ${q('发给该商户会员的分红合计，分红时已给该商户加等额额度。')}<small>已加商户额度</small></th></tr></thead><tbody>
    ${mer.map(x=>`<tr><td>${x.m}</td><td>${f0(x.n)}</td><td class="red">-${f0(x.amt)}</td><td class="grn">+${f2(x.div)}</td></tr>`).join('')}</tbody></table></div>`}`;
@@ -595,7 +595,7 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <li><b>余额不足</b>：详情页余额低于起投时提前提示去充值；认筹金额超过余额时实时显示还差多少，按钮变「余额不足，去充值」，充值后需再次确认。</li>
 <li><b>免费观看</b>只在众筹成功后开通，避免认筹后看完剧再因失败退款白看。互动剧的免费范围包含全部剧集的开场和全部付费场景。</li>
 <li><b>兼容短剧打码折扣（已上线）</b>：折扣功能本身不改。参与门槛的累计打码和打码折扣是同一个数；平台抽成按折后实付计算，用户享折扣会让该剧分红减少；认筹金额本身不打折。</li>
-<li><b>互动剧</b>：普通短剧和互动剧都能开众筹。互动剧按「开场 + 场景」分开收费，分红用的平台抽成包含开场和场景解锁的收入，与普通短剧同一口径。</li>
+<li><b>互动剧</b>：普通短剧和互动剧都能开众筹。互动剧可按开场、本集（含全部场景）、场景、整部分别购买，分红用的平台抽成包含这几类收入，与普通短剧同一口径。</li>
 <li><b>商户开关</b>：商户关闭入口后前端隐藏众筹入口和众筹广告，会员不能认筹；已认筹的会员退款、分红、免费观看不受影响，仍可在「我的众筹」查看。</li>
 </ul>
 
@@ -711,7 +711,7 @@ function bindH5(){
   document.querySelectorAll('[data-pt]').forEach(e=>e.onclick=()=>{S.ptab=e.dataset.pt;go()});
   document.querySelectorAll('[data-pid]').forEach(e=>e.onclick=()=>{S.pid=+e.dataset.pid;PAGE='detail';go()});
   document.querySelectorAll('[data-my]').forEach(e=>e.onclick=()=>{S.pid=+e.dataset.my;PAGE='mydetail';go()});
-  document.querySelectorAll('[data-free]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();{const pp=P.find(x=>x.id==(e.closest('[data-pid]')||{dataset:{}}).dataset.pid);const ia=pp&&isIa(pp.name);ht(e.dataset.free==='0'?(ia?'进入互动剧播放页（开场和场景按互动剧规则付费，打码达标享折扣）':'进入短剧播放页（按普通短剧购买，打码达标享折扣）'):(ia?'进入互动剧播放页：全集开场和全部场景已解锁，选择场景不再扣费':'进入短剧播放页：众筹用户全集已解锁，无需购买'))}});
+  document.querySelectorAll('[data-free]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();{const pp=P.find(x=>x.id==(e.closest('[data-pid]')||{dataset:{}}).dataset.pid);const ia=pp&&isIa(pp.name);ht(e.dataset.free==='0'?(ia?'进入互动剧播放页（按互动剧规则付费：开场 / 本集 / 场景 / 全剧由用户在弹窗中选择，不自动扣费；打码达标享折扣）':'进入短剧播放页（按普通短剧购买，打码达标享折扣）'):(ia?'进入互动剧播放页：全集开场和全部场景已解锁，进入各集和选择场景都不弹付费窗、不扣费':'进入短剧播放页：众筹用户全集已解锁，无需购买'))}});
   document.querySelectorAll('[data-same5]').forEach(e=>e.onclick=()=>ht('现网页面'));
   document.querySelectorAll('[data-goth]').forEach(e=>e.onclick=()=>ht(e.dataset.goth==='rc'?'跳转充值页（现网）':'跳转游戏大厅（现网）'));
   $('shm').onclick=closeSheet;
@@ -762,7 +762,7 @@ function openConfirm(p,v){
        <ol><li>认筹金额从账户余额扣除，提交后不可撤回。</li>
        <li>众筹结束时已认筹金额达到成功线即众筹成功，认筹本金不退还；未达到则众筹失败，认筹金额全额退回账户余额。</li>
        <li>众筹成功后，每天按「该剧前一天平台抽成 × 分红比例 × 我的认筹金额 ÷ 众筹总金额」计算分红，次日发放到账户余额。分红取决于该剧实际收益，不保证收益。</li>
-       <li>众筹成功后，可免费观看该剧全集${isIa(p.name)?'（互动剧含全部剧集的开场和全部付费场景）':''}。众筹成功前已自行付费购买的剧集或场景不退款。</li>
+       <li>众筹成功后，可免费观看该剧全集${isIa(p.name)?'（互动剧含全部剧集的开场和全部付费场景）':''}。众筹成功前已自行付费购买的剧集、开场、本集或场景不退款。</li>
        <li>认筹、退款、分红结果以平台实际处理为准。</li></ol></div><div class="ok" id="agOk">${ag?'我知道了':'我已阅读并同意'}</div></div>`;
       $('pdlg').classList.add('on');$('agOk').onclick=()=>{$('pdlg').classList.remove('on');$('agree').checked=true}};
     $('cOk').onclick=()=>{const e=checkAmt(p,v);if(e){ht(e);return}if(v>ME.bal){ht('跳转充值页（现网）；充值成功返回本页，认筹弹层保留，需再次点确认认筹');return}if(!$('agree').checked){ht('请先阅读并同意《认筹协议》');return}
@@ -839,7 +839,7 @@ const NF=()=>({
   <li>展示众筹成功的短剧（分红中、已结束），即已上线可看的剧：已筹金额、认筹人数、累计分红。</li>
   <li>互动剧在剧名后显示「互动剧」标识，点「免费看全集 / 去看片」进入互动剧播放页。</li>
   <li>未认筹用户「去看片」按短剧购买规则付费，打码达标时同样享受短剧打码折扣。</li>
-  <li>当前会员认筹过的剧显示「我已认筹 X · 累计分红 Y」，按钮「免费看全集」直接进入播放页且全集已解锁（互动剧含全部场景）；未认筹的按钮「去看片」，按普通短剧购买观看。点卡片进入详情。</li></ul>
+  <li>当前会员认筹过的剧显示「我已认筹 X · 累计分红 Y」，按钮「免费看全集」直接进入播放页且全集已解锁（互动剧含全部场景）；未认筹的按钮「去看片」，按现网规则购买观看（互动剧按互动剧付费规则）。点卡片进入详情。</li></ul>
   <h4>收益</h4><ul>
   <li>即「我的众筹」：累计分红、昨日分红、认筹本金（不含已退款）、参与项目数；我的项目；每日分红。右上「交易记录」跳到交易记录的「众筹」标签。</li></ul>${DEMOF()}`,
  'h:detail':`<h4>详情页结构</h4><ul><li>海报、状态、剧名、标签、集数、简介（取自短剧管理）→ 倒计时 → 认筹进度（含成功线）→ 项目收益榜 → 认筹条件 → 我的认筹（已认筹时）→ 众筹说明 → 底部认筹栏。</li><li>不提供「进群交流」。</li></ul>
@@ -859,8 +859,8 @@ const NF=()=>({
   <li>有门槛时逐项展示门槛进度（累计充值、累计打码流水，配置了几项展示几项，两项时标注「需同时满足」）：当前累计 / 门槛金额，未达成显示差额和「去充值 / 去游戏」。未达门槛时底部按钮为「去完成门槛」。</li></ul>
   <h4>免费观看全集</h4><ul>
   <li>众筹成功后，该项目的认筹用户可免费观看本剧全集（含之后新上传的剧集），播放时不再弹出购买。众筹中不开通（避免众筹失败全额退款后用户已看完全集），众筹失败不享受。</li>
-  <li><b>互动剧</b>：免费范围包含全部剧集的开场和全部付费场景（含之后新增的场景），剧情选择浮层中场景显示「已解锁」，选择任意场景都不扣费。</li>
-  <li>众筹成功前用户已自行购买的剧集、开场或场景不退款。</li>
+  <li><b>互动剧</b>：免费范围包含全部剧集的开场和全部付费场景（含之后新增的场景），进入各集不弹付费弹窗，剧情选择浮层中场景显示「已解锁」，选择任意场景都不扣费。</li>
+  <li>众筹成功前用户已自行购买的剧集、开场、本集或场景不退款。</li>
   <li>入口：详情页「我的认筹」、我的众筹详情中的「免费看全集」按钮，也可直接在短剧频道观看。</li></ul>
   <h4>认筹规则</h4><ul>
   <li>底部输入认筹金额（± 每次 10 元，可直接输入整数），点「立即认筹」弹出确认层：快捷金额（最低、+100、+500、最大）、应付合计、账户余额、认筹后分红占比、同意《众筹说明》勾选。</li>
@@ -947,7 +947,7 @@ const RULES=`<details open><summary>资金与分红规则</summary><ul>
  <li><b>成功线</b>：众筹结束（认满、到期或后台提前结束）时，已认筹 ≥ 最低众筹金额即众筹成功，本金不退；否则众筹失败。</li>
  <li><b>失败退款</b>：众筹失败时立即把每个用户的认筹金额全额退回余额（账变「众筹退款」），并给商户加回等额额度（资金类型「众筹退款」）。不分红，无观影权益。</li>
  <li><b>分红来源</b>：只来自该剧的<b>平台抽成</b>（短剧购买的平台分成金额，全部商户合计）。其余销售金额归商户，视为推广成本。</li>
- <li><b>互动剧的收入</b>：互动剧按「开场 + 场景」分开收费，该剧的平台抽成包含整部、单集（开场）、场景解锁、商户下单的全部收入，按短剧购买记录统计，与普通短剧同一口径。</li>
+ <li><b>互动剧的收入</b>：互动剧可按开场、本集（含全部场景）、场景、整部分别购买，该剧的平台抽成包含整部、单集（本集）、开场、场景、商户下单的全部收入，按短剧购买记录统计，与普通短剧同一口径。</li>
  <li><b>兼容短剧打码折扣（已上线）</b>：平台抽成按每笔购买的<b>购买价格（实付）× 分成比例</b>计算，即短剧购买记录中的「分成金额」。用户享受短剧打码折扣时，该笔的平台抽成按折后实付计算，分红池随之减少，不按原价补算。</li>
  <li><b>每日分红池</b> = 该剧当天平台抽成 × 分成比例；<b>用户当日分红</b> = 分红池 × 用户认筹金额合计 ÷ 众筹总金额，保留两位小数、舍去多余位数。未认满部分对应的分红归平台。</li>
  <li><b>发放</b>：分成期内每天凌晨结算前一天，分红直接发到用户余额（账变「众筹分红」），同时给用户所属商户加等额额度（资金类型「众筹分红」）。</li>
