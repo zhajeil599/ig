@@ -111,6 +111,7 @@
   .app-stage { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
   .phone { width: 375px; height: 812px; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.18); flex-shrink: 0; background: #121318; }
   .phone iframe { width: 375px; height: 812px; border: 0; display: block; }
+  .phone.land, .phone.land iframe { width: 812px; height: 375px; }
   .ctrl { width: 300px; background: #fff; border-radius: 6px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 13px; }
   .ctrl h4 { font-size: 14px; margin-bottom: 4px; }
   .ctrl p { color: var(--text3); font-size: 12px; margin-bottom: 12px; line-height: 1.6; }
@@ -238,6 +239,16 @@
   .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text2); margin: 6px 0 10px; }
   .legend i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
   .ctrl .sep { border-top: 1px solid var(--line); margin: 14px 0 12px; }
+  .land-demo { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 10px; }
+  .land-demo > div { text-align: center; font-size: 12px; color: var(--text3); }
+  .land-demo .f { width: 116px; height: 66px; background: #2a1a2e; border-radius: 5px; padding: 14px 6px 6px; box-sizing: border-box; display: grid; gap: 3px; margin: 0 auto 4px; position: relative; }
+  .land-demo .f::before { content: '剧情选择'; position: absolute; top: 2px; left: 0; right: 0; font-size: 8px; color: #f6a; }
+  .land-demo .f i { background: #8a3a6c; border-radius: 2px; color: #fff; font-style: normal; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+  .land-demo .l2 { grid-template-columns: repeat(2, 1fr); } .land-demo .l3 { grid-template-columns: repeat(3, 1fr); } .land-demo .l4 { grid-template-columns: repeat(4, 1fr); }
+  .land-demo .l6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; } .land-demo .l8 { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; }
+  .land-demo .pay { width: 116px; height: 66px; border-radius: 5px; margin: 0 auto 4px; display: flex; overflow: hidden; background: linear-gradient(90deg,#3a2a40,#2a1a2e); }
+  .land-demo .pay b { flex: 1; } .land-demo .pay span { width: 45%; background: #1f1f24; border-left: 1px solid #444; display: flex; flex-direction: column; gap: 3px; padding: 5px; box-sizing: border-box; }
+  .land-demo .pay span em { height: 9px; border-radius: 2px; background: #444; } .land-demo .pay span em.a { background: #8a3a6c; } .land-demo .pay span em.btn { margin-top: auto; background: #ff3b6b; }
   .lay-demo { display: flex; gap: 14px; margin: 8px 0 10px; }
   .lay-demo > div { text-align: center; font-size: 12px; color: var(--text3); }
   .lay-demo .g { width: 58px; height: 88px; background: #2a1a2e; border-radius: 5px; padding: 4px; display: grid; gap: 3px; margin: 0 auto 4px; }
@@ -329,7 +340,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.23 · 2026-12-14<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.25 · 2026-12-14<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -359,7 +370,7 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.23 &nbsp;|&nbsp; 2026-12-14 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.25 &nbsp;|&nbsp; 2026-12-14 &nbsp;|&nbsp; 需求来源：自来也</div>
 
           <div class="chglog">
             <div class="chglog-h">修改日志（2026-12-14）</div>
@@ -372,6 +383,7 @@
               <tr><td>试看</td><td>未付费时，开场<b>试看结束自动弹出一次</b>解锁剧集弹窗，再取消后显示「去付费」。互动剧中的普通剧集同样处理。</td></tr>
               <tr><td>商户下单</td><td>互动剧集的下单价格由「开场 + 全部场景之和」改为该集的单集价格。</td></tr>
               <tr><td>购买记录</td><td>购买类型新增「开场」（只买开场）；互动剧集买本集记为「单集」，场景列显示「本集全部」；购买类型筛选新增「开场」。</td></tr>
+              <tr><td>横屏播放</td><td>新增横屏规则：横版视频的互动剧进入横屏后，<b>剧情选择浮层和付费弹窗都在横屏里直接弹出</b>，不退出横屏。选择浮层场景按横屏排列（2 / 3 / 4 个一行，6 个 3 × 2，8 个 4 × 2）；付费弹窗以右侧侧边栏展示，内容与竖屏一致。</td></tr>
               <tr><td>我的短剧 / 付费流程</td><td>我的短剧「已解锁」改为分别显示集数、开场集数、场景个数；付费流程图 1 按新规则重画，删除自动解锁相关说明。</td></tr>
             </table>
           </div>
@@ -507,6 +519,14 @@
                 <li>普通剧集的余额不足处理同现网。商户后台下单的余额校验同现网。</li>
               </ul>
             </li>
+            <li><b>横屏播放：</b>横版视频的互动剧可点「全屏观看」进入横屏，规则同现网；竖版视频的互动剧没有横屏。同一部互动剧的开场和场景视频画幅需一致（都为横版或都为竖版）。横屏下：
+              <ul>
+                <li><b>剧情选择浮层</b>：播到选择点自动暂停，<b>不退出横屏，直接在横屏里弹出</b>。内容与竖屏一致（「剧情选择」标签、主标题、中间提示、场景图文、价格标签 免费 / ¥X / 已解锁），场景排列按横屏调整：2、3、4 个排成一行，6 个排成 3 列 × 2 行，8 个排成 4 列 × 2 行。浮层左上角「返回」为退回竖屏（同现网横屏返回），退回后竖屏继续显示选择浮层；浮层不设关闭按钮。</li>
+                <li><b>付费弹窗</b>（解锁剧集 / 解锁场景）：<b>在横屏里直接弹出</b>，不退出横屏。以右侧侧边栏展示（占屏幕宽度约 45%、全高），左侧画面虚化；选项、价格、打码激励条、余额、还差金额、说明文案、取消 / 确认支付与竖屏一致，内容超出高度时侧边栏内上下滑动。支付成功后继续横屏播放；取消后回到选择浮层或「去付费」状态，仍在横屏。</li>
+                <li>试看结束自动弹窗、余额不足提示、「去付费」等规则与竖屏一致。</li>
+                <li>进度条、选择点圆点、「回到选择点」等互动控件放在横屏播放控件中，随控件一起显示 / 隐藏；结束浮层（下一集 / 回到上个选择点 / 重看本集）在横屏里直接展示。</li>
+              </ul>
+            </li>
             <li><b>旧版 APP：</b>未更新的 APP 不展示互动剧，避免无法选择剧情。</li>
           </ol>
 
@@ -531,7 +551,7 @@
             <tr><td>H5 / APP</td><td>抖阴页</td><td>顶部新增「推荐」「互动剧」标签</td></tr>
             <tr><td>H5 / APP</td><td>剧情选择浮层 / 付费弹窗</td><td>场景价格标签；进入互动剧集弹窗选择解锁开场 / 本集 / 全剧；「解锁场景」弹窗选择本场景 / 本集 / 全剧；互动剧不自动扣费（无自动解锁下一集、无场景自动解锁）</td></tr>
             <tr><td>总后台 / 代理后台</td><td>短剧购买记录</td><td>新增购买类型「开场」「场景」、「场景」列和购买类型筛选；两个后台都新增「短剧类型」列和筛选；原价 / 折扣 / 购买价格口径不变</td></tr>
-            <tr><td>H5 / APP</td><td>互动剧播放页</td><td>新增：剧情选择浮层（2 / 3 / 4 / 6 / 8 个场景分屏）、分段进度条（常驻时间）、重新选择、结束浮层；普通剧集按原方式播放</td></tr>
+            <tr><td>H5 / APP</td><td>互动剧播放页</td><td>新增：剧情选择浮层（2 / 3 / 4 / 6 / 8 个场景分屏）、分段进度条（常驻时间）、重新选择、结束浮层；横屏下剧情选择浮层和付费弹窗直接在横屏弹出；普通剧集按原方式播放</td></tr>
             <tr><td>—</td><td>购买记录、厂商、解锁剧集弹窗</td><td>不变，互动剧沿用</td></tr>
           </table>
 
@@ -1221,6 +1241,39 @@
 .ia-epgrid em { position: absolute; top: 2px; right: 4px; font-style: normal; font-size: 10px; }
 
 body.clean .ia-mark { outline: none !important; }
+body.land #app { width: 812px; height: 375px; min-width: 812px; min-height: 375px; }
+/* ===== 横版互动剧：竖屏半屏播放 + 全屏观看；横屏下选择浮层、付费弹窗直接在横屏弹出 ===== */
+.ia-wrap.half .ia-video { inset: 200px 0 auto; height: 211px; background: #000; }
+.ia-full-btn { display: none; position: absolute; top: 426px; left: 50%; transform: translateX(-50%); z-index: 25; padding: 7px 16px; border: 1px solid rgba(255,255,255,.5); border-radius: 18px; font-size: 13px; background: rgba(0,0,0,.4); cursor: pointer; white-space: nowrap; }
+.ia-wrap.half .ia-full-btn { display: block; }
+body.land #page-ia-play .status-bar, body.land #page-ia-play .right-action-bar, body.land .ia-badge, body.land .ia-full-btn, body.land .ia-info .t2, body.land .ia-info .tags { display: none !important; }
+body.land .ia-wrap .ia-video { inset: 0; height: auto; }
+body.land .ia-back { top: 10px; left: 10px; }
+body.land .ia-info { left: 56px; right: auto; top: 14px; bottom: auto; }
+body.land .ia-info .t1 { font-size: 14px; }
+body.land .ia-info .ia-pay { position: fixed; left: 16px; bottom: 52px; }
+body.land .ia-ctl { padding: 10px 24px 12px; }
+body.land .ia-layer { inset: 0 0 40px; }
+body.land #iaChoice { padding-top: 8px; }
+body.land #iaChoice .ia-q { margin-bottom: 6px; }
+body.land #iaOpts { background: none; grid-template-rows: 1fr; margin-top: 0; }
+body.land #iaOpts.n2 { grid-template-columns: repeat(2, 1fr); }
+body.land #iaOpts.n3 { grid-template-columns: repeat(3, 1fr); }
+body.land #iaOpts.n4 { grid-template-columns: repeat(4, 1fr); }
+body.land #iaOpts.n6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; margin-top: 18px; }
+body.land #iaOpts.n8 { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; margin-top: 18px; }
+body.land #iaOpts .ia-scene { border-left: 1px solid rgba(179,125,148,.45); border-top: 0; }
+body.land #iaOpts:is(.n6,.n8) .ia-scene { border-top: 1px solid rgba(179,125,148,.45); }
+body.land #iaOpts .ia-scene img { top: 5%; height: 56%; }
+body.land #iaOpts .ia-scene-copy small { display: none; }
+body.land #iaOpts:is(.n6,.n8) .ia-scene img { top: 4%; height: 46%; }
+body.land #iaOpts.n4[data-hint]:not([data-hint=&quot;&quot;])::after { top: 2%; transform: translate(-50%, 0); }
+body.land .modal-overlay { flex-direction: row; justify-content: flex-end; }
+body.land .modal-overlay .modal-content { width: 45%; height: 100%; max-height: none; border-radius: 0; overflow-y: auto; box-sizing: border-box; padding: 14px 16px; animation: slideLeft .3s ease; border-top: 0; border-left: 1px solid #333; }
+@keyframes slideLeft { from { transform: translateX(100%); } to { transform: none; } }
+body.land .ia-sheet-mask { justify-content: flex-end; align-items: stretch; }
+body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
+
 
 &lt;/style&gt;
 &lt;/head&gt;
@@ -1307,6 +1360,12 @@ body.clean .ia-mark { outline: none !important; }
             &lt;span class=&quot;tag-ia ia-mark&quot;&gt;互动&lt;/span&gt;&lt;span class=&quot;drama-tag tag-paid&quot;&gt;未付费&lt;/span&gt;&lt;span class=&quot;drama-eps&quot;&gt;全7集&lt;/span&gt;
           &lt;/div&gt;
           &lt;div class=&quot;drama-info&quot;&gt;&lt;div class=&quot;drama-name&quot;&gt;抉择之夜&lt;/div&gt;&lt;div class=&quot;ia-sub&quot;&gt;部分剧集可选择剧情&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;drama-card ia-card anim-item&quot; data-cat=&quot;都市&quot; onclick=&quot;iaStart(0, true)&quot;&gt;
+          &lt;div class=&quot;drama-cover&quot; style=&quot;background-image:linear-gradient(160deg,#0f9b8e,#10243e)&quot;&gt;
+            &lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;span class=&quot;drama-tag tag-paid&quot;&gt;未付费&lt;/span&gt;&lt;span class=&quot;drama-eps&quot;&gt;全7集&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;drama-info&quot;&gt;&lt;div class=&quot;drama-name&quot;&gt;暗巷追踪&lt;/div&gt;&lt;div class=&quot;ia-sub&quot;&gt;横版 · 可全屏观看&lt;/div&gt;&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;drama-card ia-card anim-item&quot; data-cat=&quot;重生&quot; onclick=&quot;showToast(&#x27;原型仅演示《抉择之夜》&#x27;)&quot;&gt;
           &lt;div class=&quot;drama-cover&quot; style=&quot;background-image:linear-gradient(160deg,#ff5f6d,#3a0d2e)&quot;&gt;
@@ -1770,6 +1829,7 @@ body.clean .ia-mark { outline: none !important; }
   &lt;div id=&quot;page-ia-play&quot; class=&quot;page&quot;&gt;
     &lt;div class=&quot;ia-wrap&quot;&gt;
       &lt;div class=&quot;ia-video&quot; id=&quot;iaVideo&quot;&gt;&lt;div class=&quot;ia-vlabel&quot; id=&quot;iaVLabel&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;ia-full-btn&quot; id=&quot;iaFullBtn&quot; onclick=&quot;iaSetLand(true)&quot;&gt;⛶ 全屏观看&lt;/div&gt;
       &lt;div class=&quot;status-bar&quot; style=&quot;position:absolute;top:0;width:100%;z-index:30;&quot;&gt;&lt;span style=&quot;margin-left:10px;&quot;&gt;9:41&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;ia-back&quot; onclick=&quot;iaExit()&quot;&gt;&lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;polyline points=&quot;15 18 9 12 15 6&quot;&gt;&lt;/polyline&gt;&lt;/svg&gt;&lt;/div&gt;
       &lt;div class=&quot;ia-badge&quot;&gt;互动剧&lt;/div&gt;
@@ -1831,7 +1891,7 @@ body.clean .ia-mark { outline: none !important; }
       &lt;!-- 选集 --&gt;
       &lt;div class=&quot;ia-sheet-mask&quot; id=&quot;iaEpsSheet&quot; onclick=&quot;if(event.target===this)this.classList.remove(&#x27;on&#x27;)&quot;&gt;
         &lt;div class=&quot;ia-sheet&quot;&gt;
-          &lt;h4&gt;抉择之夜 · 选集&lt;/h4&gt;
+          &lt;h4 id=&quot;iaEpsTitle&quot;&gt;抉择之夜 · 选集&lt;/h4&gt;
           &lt;p style=&quot;margin-bottom:12px&quot;&gt;带「互动」的剧集可选择剧情，其余为普通剧集&lt;/p&gt;
           &lt;div class=&quot;ia-epgrid&quot; id=&quot;iaEpGrid&quot;&gt;&lt;/div&gt;
         &lt;/div&gt;
@@ -2687,7 +2747,7 @@ body.clean .ia-mark { outline: none !important; }
     // 模拟搜索结果的实时渲染
     const resultList = document.getElementById(&#x27;searchResultList&#x27;);
     const iaHit = &#x27;抉择之夜&#x27;.includes(val.trim()) || val.includes(&#x27;抉择&#x27;);
-    resultList.innerHTML = (iaHit ? `&lt;div class=&quot;my-drama-card&quot; style=&quot;cursor:pointer;&quot; onclick=&quot;closeSearchPage();IA_BACK=&#x27;page-drama-list&#x27;;iaStart(0)&quot;&gt;&lt;div class=&quot;my-cover-wrap&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;%237b2ff7&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;%232a0845&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;&lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-info&quot;&gt;&lt;div class=&quot;my-drama-title&quot;&gt;抉择之夜&lt;/div&gt;&lt;div class=&quot;my-drama-meta&quot;&gt;&lt;span&gt;全7集 · 部分剧集可选择剧情&lt;/span&gt;&lt;span&gt;已解锁：1 集 · 开场 1 集 · 场景 3 个&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-bottom&quot;&gt;&lt;span class=&quot;my-drama-cost&quot;&gt;已付费&lt;/span&gt;&lt;div class=&quot;my-drama-btn&quot;&gt;立即播放&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;` : &#x27;&#x27;) + `
+    resultList.innerHTML = (iaHit ? `&lt;div class=&quot;my-drama-card&quot; style=&quot;cursor:pointer;&quot; onclick=&quot;closeSearchPage();IA_BACK=&#x27;page-drama-list&#x27;;iaStart(0)&quot;&gt;&lt;div class=&quot;my-cover-wrap&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;%237b2ff7&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;%232a0845&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;&lt;span class=&quot;tag-ia&quot;&gt;互动&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-info&quot;&gt;&lt;div class=&quot;my-drama-title&quot;&gt;抉择之夜&lt;/div&gt;&lt;div class=&quot;my-drama-meta&quot;&gt;&lt;span&gt;全7集&lt;/span&gt;&lt;span&gt;已付费&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;my-drama-bottom&quot;&gt;&lt;span class=&quot;my-drama-cost&quot;&gt;已付费&lt;/span&gt;&lt;div class=&quot;my-drama-btn&quot;&gt;立即播放&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;` : &#x27;&#x27;) + `
       &lt;div class=&quot;my-drama-card&quot; style=&quot;cursor:pointer;&quot; onclick=&quot;closeSearchPage(); playSpecificDrama(&#x27;${val}的逆袭&#x27;);&quot;&gt;
         &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;220&#x27;%3E%3Cdefs%3E%3ClinearGradient id=&#x27;g&#x27; x1=&#x27;0&#x27; y1=&#x27;0&#x27; x2=&#x27;1&#x27; y2=&#x27;1&#x27;%3E%3Cstop offset=&#x27;0&#x27; stop-color=&#x27;hsl(319,40%,48%)&#x27;/%3E%3Cstop offset=&#x27;1&#x27; stop-color=&#x27;hsl(359,45%,18%)&#x27;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#x27;100%&#x27; height=&#x27;100%&#x27; fill=&#x27;url(%23g)&#x27;/%3E%3C/svg%3E&quot; class=&quot;my-drama-cover&quot;&gt;
         &lt;div class=&quot;my-drama-info&quot;&gt;
@@ -2775,8 +2835,26 @@ body.clean .ia-mark { outline: none !important; }
 
   window.iaRefresh = function () { if (document.getElementById(&#x27;page-ia-play&#x27;).classList.contains(&#x27;active&#x27;)) return; IA = iaData(); };
   window.iaSetSpeed = v =&gt; { iaSpeed = v; };
-  window.iaStart = function (i) {
+  // 横版互动剧演示：《暗巷追踪》复用《抉择之夜》的剧情配置，购买状态与《抉择之夜》分开
+  let IA_LAND = false; const IA_STATE = {};
+  function iaSwapDrama(land) {
+    if (IA_LAND === land) return;
+    IA_STATE[IA_LAND] = { u: [...iaUnlocked], s: [...iaScUnlocked], e: [...iaEpAll], a: iaAllDrama };
+    const t = IA_STATE[land] || { u: [], s: [], e: [], a: false };
+    iaUnlocked.clear(); t.u.forEach(x =&gt; iaUnlocked.add(x));
+    iaScUnlocked.clear(); t.s.forEach(x =&gt; iaScUnlocked.add(x));
+    iaEpAll.clear(); t.e.forEach(x =&gt; iaEpAll.add(x));
+    iaAllDrama = t.a; IA_LAND = land;
+  }
+  window.iaSetLand = function (on) {
+    document.body.classList.toggle(&#x27;land&#x27;, on);
+    try { window.parent.setPhoneLand(on); } catch (e) {}
+    document.querySelector(&#x27;#page-ia-play .ia-wrap&#x27;).classList.toggle(&#x27;half&#x27;, IA_LAND &amp;&amp; !on);
+  };
+  window.iaStart = function (i, land) {
+    if (!document.getElementById(&#x27;page-ia-play&#x27;).classList.contains(&#x27;active&#x27;)) { iaSwapDrama(!!land); if (document.body.classList.contains(&#x27;land&#x27;)) iaSetLand(false); }
     IA = iaData();
+    if (IA_LAND) IA = Object.assign({}, IA, { drama: &#x27;暗巷追踪&#x27; });
     const playable = IA.eps.filter(e =&gt; e.ok);
     if (!playable.length) { showToast(&#x27;暂无可播放剧集&#x27;); return; }
     const ep = IA.eps[i];
@@ -2786,6 +2864,7 @@ body.clean .ia-mark { outline: none !important; }
     document.querySelectorAll(&#x27;.ia-sheet-mask&#x27;).forEach(m =&gt; m.classList.remove(&#x27;on&#x27;));
     closeModal(&#x27;paymentModal&#x27;); closeModal(&#x27;iaScSheet&#x27;);
     if (!document.getElementById(&#x27;page-ia-play&#x27;).classList.contains(&#x27;active&#x27;)) switchPage(&#x27;page-ia-play&#x27;);
+    document.querySelector(&#x27;#page-ia-play .ia-wrap&#x27;).classList.toggle(&#x27;half&#x27;, IA_LAND &amp;&amp; !document.body.classList.contains(&#x27;land&#x27;));
     iaRender();
     iaTrialAsked = false;
     // 互动剧集开场收费且未解锁：进入即弹窗让用户选择（开场 / 本集 / 全剧），不自动扣费；开场免费或已买开场直接播放
@@ -2798,7 +2877,10 @@ body.clean .ia-mark { outline: none !important; }
     if (iaLocked() &amp;&amp; iaT &gt;= iaEp().free) { iaT = Math.max(0, iaEp().free - 3); }
     iaHideLayers(); iaMode = &#x27;play&#x27;; iaPlaying = true; iaRender();
   };
-  function iaExit() { iaPlaying = false; switchPage(IA_BACK); IA_BACK = &#x27;page-drama-list&#x27;; }
+  function iaExit() {
+    if (document.body.classList.contains(&#x27;land&#x27;)) { iaSetLand(false); return; }   // 横屏「返回」= 退回竖屏
+    iaPlaying = false; switchPage(IA_BACK); IA_BACK = &#x27;page-drama-list&#x27;;
+  }
   function iaHideLayers() { document.getElementById(&#x27;iaChoice&#x27;).classList.remove(&#x27;on&#x27;); document.getElementById(&#x27;iaEnd&#x27;).classList.remove(&#x27;on&#x27;); }
 
   function iaShowChoice() {
@@ -2939,6 +3021,7 @@ body.clean .ia-mark { outline: none !important; }
     iaRender();
   };
   function iaOpenEps() {
+    document.getElementById(&#x27;iaEpsTitle&#x27;).textContent = `${IA.drama} · 选集`;
     const g = document.getElementById(&#x27;iaEpGrid&#x27;);
     g.innerHTML = &#x27;&#x27;;
     IA.eps.forEach((e, k) =&gt; {
@@ -3093,7 +3176,7 @@ body.clean .ia-mark { outline: none !important; }
             <li>标题栏（返回、AI短剧、搜索、我的短剧）下、广告横幅上方展示二级分类：「全部」+ 总后台短剧分类，按后台排序，横向滑动；分类下没有上架短剧时不展示。原「短剧 / 互动剧」切换取消。</li>
             <li>默认「全部」；点某个分类只展示该分类的短剧，普通短剧和互动剧混合展示。分类在总后台修改后前端同步。</li>
             <li>互动剧封面左上角「互动」角标；右上角仍为后台标签或付费状态，底部「更新至 X 集 / 全 Y 集」不变。</li>
-            <li>搜索结果、我的短剧、收藏记录、浏览记录中的互动剧同样带角标；我的短剧中互动剧的「已解锁」分别显示集数、开场集数和场景个数，合计消费含开场、本集、场景。</li>
+            <li>搜索结果、我的短剧、收藏记录、浏览记录中的互动剧同样带角标。搜索结果卡片的字段与普通短剧一致、同现网（集数、付费状态、立即播放），互动剧只多「互动」角标，不展示已解锁或购买次数；我的短剧中互动剧的「已解锁」分别显示集数、开场集数和场景个数，合计消费含开场、本集、场景。</li>
           </ul>
         </div>
         <div class="note">
@@ -3107,6 +3190,15 @@ body.clean .ia-mark { outline: none !important; }
             <div><div class="g g4"><i>A</i><i>B</i><i>C</i><i>D</i></div>4 个 · 田字格</div>
             <div><div class="g g6"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>6 个 · 两列三行</div>
             <div><div class="g g8"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i><i>G</i><i>H</i></div>8 个 · 两列四行</div>
+          </div>
+          <ul><li><b>横屏</b>：剧情选择浮层和付费弹窗都在横屏里直接弹出，不退出横屏；场景排列如下，付费弹窗为右侧侧边栏。</li><li><b>演示</b>：AI短剧列表中的《暗巷追踪》为横版互动剧示例（剧情和价格复用《抉择之夜》，购买状态分开），竖屏为半屏播放，点「全屏观看」进入横屏，左上角「返回」退回竖屏。</li></ul>
+          <div class="land-demo">
+            <div><div class="f l2"><i>A</i><i>B</i></div>2 个 · 一行</div>
+            <div><div class="f l3"><i>A</i><i>B</i><i>C</i></div>3 个 · 一行</div>
+            <div><div class="f l4"><i>A</i><i>B</i><i>C</i><i>D</i></div>4 个 · 一行</div>
+            <div><div class="f l6"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>6 个 · 3 × 2</div>
+            <div><div class="f l8"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i><i>G</i><i>H</i></div>8 个 · 4 × 2</div>
+            <div><div class="pay"><b></b><span><em></em><em class="a"></em><em></em><em></em><em class="btn"></em></span></div>付费弹窗 · 右侧侧边栏</div>
           </div>
           <ul>
             <li>鼠标移入（手机端为按下）：该格图片点亮并放大，按钮高亮，其他格压暗。</li>
@@ -3781,6 +3873,7 @@ body.clean .ia-mark { outline: none !important; }
 
 <div class="toast" id="toast"></div>
 
+<script>window.setPhoneLand = on => { const f = document.getElementById("appFrame"); if (f) f.parentElement.classList.toggle("land", !!on); };</script>
 <script>
   // ---------- 目录切换 ----------
   document.querySelectorAll('.toc-item').forEach(el => el.addEventListener('click', () => {
