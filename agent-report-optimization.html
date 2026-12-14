@@ -214,7 +214,7 @@ body.clean .new{outline:none!important}
 <body>
 <div class="top">
   <h1>代理报表优化 · 交互原型</h1>
-  <span class="ver">v2.1 · 2026-12-09 · 播放器（综合盘共用）</span>
+  <span class="ver">v2.2 · 2026-12-14 · 播放器（综合盘共用）</span>
   <div class="ends" id="ends"></div>
   <span class="ver anno">红色虚线框/编号 = 本期新增或调整，编号对应右侧说明</span><label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
 </div>
@@ -793,7 +793,7 @@ function renderH5(){
   const subSheet=(id,t)=>{const v=[[['分成比例','70%'],['团队人数','12'],['新增人数','1'],['绑定手机','0'],['充值人数','1'],['团队充值','300.00'],['团队投注','2,100.00']],[['TA的贡献','6.20'],['分成比例','70%'],['TA产生总佣金','8.86'],['团队人数','12'],['新增人数','2'],['绑定手机','1'],['充值人数','3'],['团队充值','1,200.00'],['团队投注','8,600.00']],[['TA的贡献','96.40'],['分成比例','70%'],['TA产生总佣金','137.71'],['团队人数','12'],['新增人数','9'],['绑定手机','5'],['充值人数','8'],['团队充值','9,800.00'],['团队投注','86,300.00']],[['TA的贡献','120.30'],['分成比例','70%'],['TA产生总佣金','171.86'],['团队人数','10'],['新增人数','6'],['绑定手机','4'],['充值人数','7'],['团队充值','12,100.00'],['团队投注','103,500.00']]][t];
     sheet(`<b>下级 ${id}</b><div class="htabs" style="margin-top:10px">${['今日','昨日','本月','上月'].map((x,i)=>`<span class="${i===t?'on':''}" data-st="${i}">${x}</span>`).join('')}</div><div class="sg">${v.map(([a,b])=>`<div class="sc"><div class="t">${a}</div><div class="v">${b}</div></div>`).join('')}</div>`);
     document.querySelectorAll('[data-st]').forEach(s=>s.onclick=()=>subSheet(id,+s.dataset.st))};
-  document.querySelectorAll('[data-hs]').forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains('hset')){sheet(`<b>下级分成</b><div class="hl2"><span>游戏佣金分成(%)</span><span>70</span></div><div class="hl2"><span class="s">可设置 30%–100%。该比例决定 TA 从其下级打码佣金中先拿走多少，剩余的才归你</span></div><button class="hset" style="width:100%;margin-top:12px;padding:8px">确认</button>`);return}subSheet(e.dataset.hs,0)});
+  document.querySelectorAll('[data-hs]').forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains('hset')){sheet(`<b>下级分成</b><div class="hl2"><span>游戏佣金分成(%)</span><span>70</span></div><div class="hl2"><span class="s">可设置 30%–100%。该比例决定 TA 从其下级打码佣金中先拿走多少，剩余的才归你</span></div><button class="hset" style="width:100%;margin-top:12px;padding:8px">确认</button>`);return}subSheet(e.dataset.hs,1)});
   document.querySelectorAll('[data-hc]').forEach(e=>e.onclick=()=>{const x=MYREC[+e.dataset.hc],c=x.c;const ups=c.dist;
     sheet(`<b>佣金来源 ${x.src} · ${x.d}</b>${c.rows.map(r=>`<div class="hl2"><span>${r.p}<br><span class="s">有效投注 ${f2(r.b)} × ${(r.real*100).toFixed(2)}%</span></span><span>${f2(r.c)}</span></div>`).join('')}<div class="hl2"><span>产生总佣金</span><b>${f2(c.total)}</b></div>${ups.map((d,i)=>`<div class="hl2"><span>${'①②③④⑤'[i]} ${d.id===ME?'我（顶级代理）':d.id}${i===0?'（TA的直属上级）':''} ${d.isTop?'拿剩余全部':`拿 ${f2(d.base)} × ${d.share}%`}</span>${d.id===ME?`<b style="color:#ff6b7a">${f2(d.amt)}</b>`:`<span>${f2(d.amt)}</span>`}</div>`).join('')}`)});
   const sh=$('shm');sh.onclick=()=>{sh.classList.remove('on');$('sheet').classList.remove('on')};
@@ -949,7 +949,7 @@ const N={
   <li>数据区可切换<b>今日 / 昨日 / 本月 / 上月</b>，展示：我的佣金、团队人数、直属人数、新增人数、绑定手机、充值人数、团队充值、团队提现、团队投注、团队输赢。</li>
   <li>佣金次日结算，选「今日」时<b>不展示「我的佣金」</b>；其余数据（新增、充值、提现、投注等）今日可实时查看。</li>
   <li>非佣金数据每 10 分钟更新一次，底部提示「如数据未刷新，请稍后查看」。</li><li>数据区「今日」标签文字右侧新增感叹号图标，点击弹出提示「<b>今日数据更新存在10分钟左右延迟</b>」，点击其他位置收起。</li></ul>`,
- 'h:team':`<h4>成员管理</h4><ul><li>支持输入下级ID搜索，直属和非直属都能搜到。</li><li>直属卡片展示 TA的贡献、分成比例、团队人数、团队充值；可「设置」分成比例。</li><li>非直属卡片展示层级和<b>上级线</b>（我 › … › 该会员），方便代理知道这个人是哪条线带来的；</li><li>点卡片查看该下级的数据（今日 / 昨日 / 本月 / 上月，今日不展示 TA的贡献、TA产生总佣金）：TA的贡献、分成比例、TA产生总佣金、团队人数、新增、绑定手机、充值人数、团队充值、团队投注。</li></ul>`,
+ 'h:team':`<h4>成员管理</h4><ul><li>支持输入下级ID搜索，直属和非直属都能搜到。</li><li>直属卡片展示 TA的贡献、分成比例、团队人数、团队充值；可「设置」分成比例。</li><li><b>列表统计时间</b>：列表不提供时间筛选，卡片中的 <b>TA的贡献、团队充值默认统计昨日</b>（前一自然日 00:00:00–23:59:59，按平台时区；佣金次日结算）；团队人数、分成比例取实时数据。</li><li>非直属卡片展示层级和<b>上级线</b>（我 › … › 该会员），方便代理知道这个人是哪条线带来的；</li><li>点卡片查看该下级的数据（今日 / 昨日 / 本月 / 上月，<b>默认昨日</b>；今日不展示 TA的贡献、TA产生总佣金）：TA的贡献、分成比例、TA产生总佣金、团队人数、新增、绑定手机、充值人数、团队充值、团队投注。</li></ul>`,
  'h:report':`<h4>佣金报表</h4><ul>
   <li>顶部时间快捷标签：<b>昨日、近7天、本月、上月、自定义</b>，默认本月，单手可点；当前时间范围显示在下方，点「修改 ›」或「自定义」从底部弹出日期选择。</li>
   <li>日期选择：上方切换「开始日期 / 结束日期」，下方年/月/日滚轮选择，点「确定」生效。最长可选 3 个月；结束日期最晚为昨日（今日佣金次日结算）；开始晚于结束、超过 3 个月时在弹窗内提示，不关闭弹窗。</li>
@@ -1020,6 +1020,7 @@ const DEF={
  团队输赢H5:'所选时间段内团队成员的派彩−投注，正数为团队赢，负数为团队输。',
  TA的贡献:'所选时间段内，该下级及其团队打码产生的佣金中，分给我的金额。今日不展示该项。',
  TA产生总佣金:'所选时间段内，该下级及其团队打码产生的总佣金（分配前）。',
+ 成员列表时间:'团队列表卡片上的 TA的贡献、团队充值默认统计昨日（前一自然日整天），列表无时间筛选；团队人数、分成比例为实时数据。',
  时间段:'今日＝今天0点至今；昨日＝昨天整天；本月＝本月1日至今；上月＝上个自然月。佣金类数据统计到昨日为止（今日佣金次日结算）。',
  累计佣金:'历史至今我作为获佣人的全部佣金（待发放＋已发放），每天凌晨结算后更新。累计佣金＝佣金报表中全部佣金来源「我获得」之和；昨日佣金、本月佣金分别等于佣金报表选「昨日」「本月」时的合计佣金；待发放为其中状态为待发放的部分。',
  会员金流:'同现网：充值（含人工存款，划转单独标注）、提现（已出款）、客损＝充值−提现、打赏 / 消费金额。',
@@ -1041,7 +1042,7 @@ const PDEF={
  'a:src':['产生总佣金','该代理获得','分成比例'],
  'p:channel':['商户编码'],
  'h:home':['时间段','累计佣金','我的佣金H5','团队人数H5','新增人数H5','绑定手机H5','充值人数H5','团队充值H5','团队提现H5','团队投注H5','团队输赢H5'],
- 'h:team':['时间段','TA的贡献','分成比例','团队人数H5','团队充值H5','TA产生总佣金','新增人数H5','绑定手机H5','充值人数H5','团队投注H5'],
+ 'h:team':['成员列表时间','时间段','TA的贡献','分成比例','团队人数H5','团队充值H5','TA产生总佣金','新增人数H5','绑定手机H5','充值人数H5','团队投注H5'],
  'h:report':['产生总佣金','我的佣金H5']
 };
 const defsHtml=k=>{const ks=PDEF[k];if(!ks)return'';return `<details open><summary>本页数据口径</summary><ul>${ks.map(x=>`<li><b>${x.replace('H5','')}</b>：${DEF[x]}</li>`).join('')}</ul></details>`};
