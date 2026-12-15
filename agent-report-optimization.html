@@ -357,15 +357,16 @@ const PS=20;
 function treeHtml(rootId){
   const root=[...SPECIAL,ORD].find(x=>x.id===rootId)||SPECIAL[0];
   return `<div class="tip new"><span class="mk" style="margin:0">3</span><b>团队成员</b>：点 ▸ 展开该代理的直属下级，每页 20 个，可翻页、跳页。<span class="mut">${esc(root.id)} 共 ${f0(root.direct)} 个直属下级、团队 ${f0(root.team)} 人</span></div>
+  <div class="bar new">${timeBar()}</div>
   <div class="bar"><label>查找成员</label><input class="in" id="trSearch" placeholder="输入团队内会员ID" value="${esc(S.teamSearch)}"><button class="btn p" id="trGo">定位</button><label>下级排序</label><select class="sel" style="width:150px"><option>团队人数从多到少</option><option>团队充值从多到少</option><option>团队投注从多到少</option><option>注册时间从新到旧</option></select><label style="font-weight:400"><input type="checkbox"> 只看有下级的代理</label></div>
   <div id="trFound"></div>
-  <div class="tbl"><table><thead><tr><th style="min-width:210px">会员ID</th><th>层级 ${q('相对当前顶级代理的层级。代理线最多到顶级代理的下5级，下5级会员不能再发展下级。')}</th><th>分成比例 ${q('上级为该会员设置的游戏佣金分成比例。顶级代理拿剩余全部，视为100%。')}</th><th>直属下级数</th><th>团队人数</th><th>新增团队<small>今日/7天/30天</small></th><th>绑定手机<small>7天/累计</small></th><th>团队充值</th><th class="new">团队提现</th><th class="new">个人充值</th><th class="new">个人提现</th><th>团队有效投注</th><th>团队输赢</th><th>代理佣金</th><th>注册时间</th><th>操作</th></tr></thead><tbody id="trRows"></tbody></table></div>`;
+  <div class="tbl"><table><thead><tr><th style="min-width:210px">会员ID</th><th>层级 ${q('相对当前顶级代理的层级。代理线最多到顶级代理的下5级，下5级会员不能再发展下级。')}</th><th>分成比例 ${q('上级为该会员设置的游戏佣金分成比例。顶级代理拿剩余全部，视为100%。')}</th><th>直属下级数</th><th>团队人数</th><th>新增团队<small>今日/7天/30天</small></th><th>绑定手机<small>7天/累计</small></th><th>团队充值</th><th class="new">团队提现</th><th class="new">个人充值</th><th class="new">个人提现</th><th>团队有效投注</th><th>团队输赢</th><th class="new">代理佣金 ${q('该成员作为获佣人，在所选时间内获得的佣金：待发放 / 已发放。佣金次日结算，时间含今天时统计到昨日为止。')}<small>待发 / 已发</small></th><th>注册时间</th><th>操作</th></tr></thead><tbody id="trRows"></tbody></table></div>`;
 }
 function treeRows(rootId){
   const r0=[...SPECIAL,ORD].find(x=>x.id===rootId)||SPECIAL[0];const out=[];
   const row=(n,isRoot)=>{
     const exp=S.expanded[n.id];const can=n.direct>0;const d=n.depth;
-    out.push(`<tr class="${S.hl===n.id?'hl':''}"><td class="l" style="padding-left:${8+d*18}px">${can?`<span class="tg" data-tg="${n.id}">${exp?'▾':'▸'}</span>`:'<span class="tg"></span>'}${esc(n.id)}${isRoot?' <span class="tag t-sp">顶级</span>':''}</td><td>${isRoot?'顶级':'下'+d+'级'}${d===5?' <span class="tag t-gray">末级</span>':''}</td><td>${isRoot?'100%':n.share+'%'}</td><td>${f0(n.direct)}</td><td>${f0(n.team)}</td><td>${n.nw.join(' / ')}</td><td>${n.bd[1]} / ${f0(n.bd[3])}</td><td>${f2(n.rc[0])}</td><td>${f2(n.wd[0])}</td><td>${f2(n.pr||0)}</td><td>${f2(n.pw||0)}</td><td>${f2(n.bet)}</td><td>${wl(n.win)}</td><td>${f2(isRoot?n.cm[1]:n.cm)}</td><td>${n.reg}</td><td><button class="btn txt" data-team="${n.id}">团队数据</button>${isRoot?'':`<button class="btn txt" data-chain="${n.id}">代理线</button>`}</td></tr>`);
+    out.push(`<tr class="${S.hl===n.id?'hl':''}"><td class="l" style="padding-left:${8+d*18}px">${can?`<span class="tg" data-tg="${n.id}">${exp?'▾':'▸'}</span>`:'<span class="tg"></span>'}${esc(n.id)}${isRoot?' <span class="tag t-sp">顶级</span>':''}</td><td>${isRoot?'顶级':'下'+d+'级'}${d===5?' <span class="tag t-gray">末级</span>':''}</td><td>${isRoot?'100%':n.share+'%'}</td><td>${f0(n.direct)}</td><td>${f0(n.team)}</td><td>${n.nw.join(' / ')}</td><td>${n.bd[1]} / ${f0(n.bd[3])}</td><td>${f2(n.rc[0])}</td><td>${f2(n.wd[0])}</td><td>${f2(n.pr||0)}</td><td>${f2(n.pw||0)}</td><td>${f2(n.bet)}</td><td>${wl(n.win)}</td><td>${(()=>{const p=isRoot?n.cm[0]:Math.round(n.cm*.12*100)/100,d=isRoot?n.cm[1]:Math.round((n.cm-p)*100)/100;return `<span class="org">${f2(p)}</span> / <span class="grn">${f2(d)}</span>`})()}</td><td>${n.reg}</td><td><button class="btn txt" data-team="${n.id}">团队数据</button>${isRoot?'':`<button class="btn txt" data-chain="${n.id}">代理线</button>`}</td></tr>`);
     if(exp&&can){const pages=Math.ceil(n.direct/PS);const pg=Math.min(exp.page,pages);
       for(let i=(pg-1)*PS;i<Math.min(n.direct,pg*PS);i++)row(kidAt(n,i),false);
       if(pages>1)out.push(`<tr class="more"><td colspan="16" class="l" style="padding-left:${28+d*18}px;color:#303133">${esc(n.id)} 的直属下级共 ${f0(n.direct)} 个 · 第 ${pg} / ${f0(pages)} 页　<button class="btn sm" data-pg2="${n.id}" data-dir="-1" ${pg<=1?'disabled':''}>上一页</button> <button class="btn sm" data-pg2="${n.id}" data-dir="1" ${pg>=pages?'disabled':''}>下一页</button>　跳至 <input class="in" style="width:64px;height:26px" data-jump="${n.id}" placeholder="${pg}"> 页</td></tr>`)}
@@ -864,6 +865,8 @@ const N={
   <li>层级列显示相对当前顶级代理的「下N级」。代理线最多到顶级代理的<b>下5级</b>，下5级会员标「末级」，不能再展开。</li>
   <li>每个成员展示团队充值、<b>团队提现</b>，以及该成员本人的<b>个人充值、个人提现</b>。</li>
   <li>每一行展示该成员的分成比例、直属下级数、团队人数、新增、绑定手机、充值、投注、输赢、佣金，可继续往下展开。</li>
+  <li><b>统计时间</b>：页面顶部新增时间筛选（今天 / 昨天 / 近7天 / 本月 / 上月 / 自定义），默认沿用进入前【顶级代理】列表所选的时间。团队充值、团队提现、个人充值、个人提现、团队有效投注、团队输赢、代理佣金按所选时间统计；新增团队、绑定手机按列头标明的固定口径统计；直属下级数、团队人数、分成比例为实时数据。</li>
+  <li><b>代理佣金</b>：与【顶级代理】列表一致，展示「待发放 / 已发放」两个金额，顶级代理行与下级行口径相同。佣金次日结算，所选时间含今天时统计到昨日为止。</li>
   <li>支持<b>输入团队内会员ID定位</b>：显示其完整代理线，并自动逐级展开、高亮该会员。</li></ul>
   <h4>团队数据详情</h4><ul>
   <li>顶部汇总：人数、新增、绑定手机、充值（金额/人数/首充）、提现、有效投注（直属/非直属）、输赢、佣金。</li>
@@ -913,7 +916,7 @@ const N={
   <li>数据范围为本代理整个团队（所有层级）。</li>
   <li>顶部卡片：团队人数、今日新增、今日充值、今日团队有效投注与输赢、我的佣金。</li>
   <li>汇总表按<b>今日 / 近7天 / 近30天 / 累计</b>展示：新增团队人数、绑定手机人数、充值人数/首充人数、充值金额、提现金额、团队有效投注、团队输赢、优惠金额、消费金额、活跃人数、我的佣金。</li><li>顶部新增<b>累计获得佣金</b>卡片（含昨日佣金、待发放）；汇总表「我的佣金」今日显示「次日结算」，近7天、近30天统计到昨日。</li></ul>`,
- 'a:team':`<h4>团队成员</h4><ul><li>与商户后台【顶级代理-团队成员】一致：可展开列表、加载更多、输入会员ID定位并显示代理线。</li><li>只能看到自己团队内的会员；看不到会员手机号、真实姓名等隐私信息。</li></ul>`,
+ 'a:team':`<h4>团队成员</h4><ul><li>与商户后台【顶级代理-团队成员】一致（含顶部时间筛选、代理佣金展示「待发 / 已发」）：可展开列表、加载更多、输入会员ID定位并显示代理线。</li><li>只能看到自己团队内的会员；看不到会员手机号、真实姓名等隐私信息。</li></ul>`,
  'a:recharge':`<h4>充值记录</h4><ul><li>展示团队内会员的充值订单：时间、会员ID、代理线、直属/非直属、充值方式、金额、是否首充、状态。</li><li>可按会员ID、<b>下级代理线</b>（只看某个下级代理整条线）、关系、状态、时间筛选；顶部显示当前条件合计；支持导出。</li></ul>`,
  'a:game':`<h4>游戏记录</h4><ul><li>展示团队内会员的注单：投注时间、会员ID、代理线、游戏平台、游戏名称、注单号、投注金额、有效投注、会员输赢。</li><li>可按会员ID、下级代理线、游戏平台、时间筛选；顶部显示合计；支持导出。</li></ul>`,
  'a:daily':`<h4>每日数据</h4><ul><li>内容与商户后台【每日数据】一致；数据范围可选整个团队、直属下级或指定某个下级代理。</li><li>列表上方新增提示「<b>今日数据更新存在10分钟左右延迟</b>」。</li></ul>`,
