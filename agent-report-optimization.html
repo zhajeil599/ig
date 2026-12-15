@@ -381,10 +381,14 @@ function bindTree(){
   tb.querySelectorAll('[data-jump]').forEach(e=>e.onkeydown=ev=>{if(ev.key==='Enter'){const v=parseInt(e.value);if(v>0){S.expanded[e.dataset.jump].page=v;bindTree()}}});
   bindCommon(tb);
   $('trGo').onclick=()=>{
-    const id=$('trSearch').value.trim();S.teamSearch=id;if(!id){$('trFound').innerHTML='';return}
-    const target=DEEP_PATH.includes(id)&&id!==DEEP_PATH[0]?id:'100039733';const path=chainOf(target);
-    S.expanded={};path.slice(0,-1).forEach(x=>S.expanded[x]={page:1});S.hl=target;const dep=path.length-1;
-    $('trFound').innerHTML=`<div class="tip">找到会员 <b>${esc(target)}</b>：代理线 ${chainHtml(path,true)} · 位于顶级代理的<b>下${dep}级</b>${dep===5?'（末级，不能再发展下级）':''}${DEEP_PATH.includes(id)?'':' <span class="mut demo">（演示：未匹配的ID定位到示例会员）</span>'}</div>`;
+    const id=$('trSearch').value.trim();S.teamSearch=id;const root=END==='a'?'100039429':S.treeRoot;
+    if(!id){S.hl=null;S.expanded={[root]:{page:1}};$('trFound').innerHTML='';bindTree();return}
+    if(id===root){S.expanded={[root]:{page:1}};S.hl=root;
+      $('trFound').innerHTML=`<div class="tip new"><b>${esc(id)}</b> 为当前顶级代理本人，已定位到首行</div>`;bindTree();return}
+    const inTeam=(DEEP_PATH.includes(id)||PARENT[id])&&chainOf(id)[0]===root;
+    if(!inTeam){S.hl=null;$('trFound').innerHTML=`<div class="tip new" style="background:#fdf6ec;border-color:#f5dab1;color:#7a4f0c">未找到该会员，或该会员不在当前顶级代理团队内 <span class="mut demo">（演示：可输入 100039733、100039601 或列表中已展开的会员ID）</span></div>`;bindTree();return}
+    const path=chainOf(id);S.expanded={};path.slice(0,-1).forEach(x=>S.expanded[x]={page:1});S.hl=id;const dep=path.length-1;
+    $('trFound').innerHTML=`<div class="tip new">找到会员 <b>${esc(id)}</b>：代理线 ${chainHtml(path,true)} · 位于顶级代理的<b>下${dep}级</b>${dep===5?'（末级，不能再发展下级）':''}</div>`;
     bindTree();
   };
 }
@@ -867,7 +871,7 @@ const N={
   <li>每一行展示该成员的分成比例、直属下级数、团队人数、新增、绑定手机、充值、投注、输赢、佣金，可继续往下展开。</li>
   <li><b>统计时间</b>：页面顶部新增时间筛选（今天 / 昨天 / 近7天 / 本月 / 上月 / 自定义），默认沿用进入前【顶级代理】列表所选的时间。团队充值、团队提现、个人充值、个人提现、团队有效投注、团队输赢、代理佣金按所选时间统计；新增团队、绑定手机按列头标明的固定口径统计；直属下级数、团队人数、分成比例为实时数据。</li>
   <li><b>代理佣金</b>：与【顶级代理】列表一致，展示「待发放 / 已发放」两个金额，顶级代理行与下级行口径相同。佣金次日结算，所选时间含今天时统计到昨日为止。</li>
-  <li>支持<b>输入团队内会员ID定位</b>：显示其完整代理线，并自动逐级展开、高亮该会员。</li></ul>
+  <li><b>查找成员</b>：输入会员ID点【定位】——<br>① 输入的是当前顶级代理本人：提示「XXX 为当前顶级代理本人，已定位到首行」，收起已展开的下级，高亮首行；<br>② 团队内的下级：提示「找到会员 XXX：代理线 A › B › C · 位于顶级代理的下N级」（下5级另提示「末级，不能再发展下级」），自动逐级展开到该会员并高亮；<br>③ 不在当前团队或不存在：提示「未找到该会员，或该会员不在当前顶级代理团队内」，列表不变，不透露该会员属于哪个团队；<br>④ 清空输入框后点定位：提示消失，取消高亮，恢复默认展开状态。</li></ul>
   <h4>团队数据详情</h4><ul>
   <li>顶部汇总：人数、新增、绑定手机、充值（金额/人数/首充）、提现、有效投注（直属/非直属）、输赢、佣金。</li>
   <li>成员明细<b>支持搜索会员ID</b>，可按直属/非直属、是否充值、是否绑定手机筛选，可导出；每个成员可查看代理线和佣金来源。</li>
@@ -916,7 +920,7 @@ const N={
   <li>数据范围为本代理整个团队（所有层级）。</li>
   <li>顶部卡片：团队人数、今日新增、今日充值、今日团队有效投注与输赢、我的佣金。</li>
   <li>汇总表按<b>今日 / 近7天 / 近30天 / 累计</b>展示：新增团队人数、绑定手机人数、充值人数/首充人数、充值金额、提现金额、团队有效投注、团队输赢、优惠金额、消费金额、活跃人数、我的佣金。</li><li>顶部新增<b>累计获得佣金</b>卡片（含昨日佣金、待发放）；汇总表「我的佣金」今日显示「次日结算」，近7天、近30天统计到昨日。</li></ul>`,
- 'a:team':`<h4>团队成员</h4><ul><li>与商户后台【顶级代理-团队成员】一致（含顶部时间筛选、代理佣金展示「待发 / 已发」）：可展开列表、加载更多、输入会员ID定位并显示代理线。</li><li>只能看到自己团队内的会员；看不到会员手机号、真实姓名等隐私信息。</li></ul>`,
+ 'a:team':`<h4>团队成员</h4><ul><li>与商户后台【顶级代理-团队成员】一致（含顶部时间筛选、代理佣金展示「待发 / 已发」、查找成员的定位与提示规则）：可展开列表、加载更多、输入会员ID定位并显示代理线。</li><li>只能看到自己团队内的会员；看不到会员手机号、真实姓名等隐私信息。</li></ul>`,
  'a:recharge':`<h4>充值记录</h4><ul><li>展示团队内会员的充值订单：时间、会员ID、代理线、直属/非直属、充值方式、金额、是否首充、状态。</li><li>可按会员ID、<b>下级代理线</b>（只看某个下级代理整条线）、关系、状态、时间筛选；顶部显示当前条件合计；支持导出。</li></ul>`,
  'a:game':`<h4>游戏记录</h4><ul><li>展示团队内会员的注单：投注时间、会员ID、代理线、游戏平台、游戏名称、注单号、投注金额、有效投注、会员输赢。</li><li>可按会员ID、下级代理线、游戏平台、时间筛选；顶部显示合计；支持导出。</li></ul>`,
  'a:daily':`<h4>每日数据</h4><ul><li>内容与商户后台【每日数据】一致；数据范围可选整个团队、直属下级或指定某个下级代理。</li><li>列表上方新增提示「<b>今日数据更新存在10分钟左右延迟</b>」。</li></ul>`,
