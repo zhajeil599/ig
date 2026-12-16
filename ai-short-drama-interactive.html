@@ -129,6 +129,7 @@
   .doc { max-width: 900px; background: #fff; border-radius: 6px; padding: 28px 36px 40px; box-shadow: 0 1px 4px rgba(0,0,0,.08); line-height: 1.8; color: var(--text2); }
   .doc h2 { color: var(--text); font-size: 20px; margin-bottom: 6px; }
   .doc .meta { font-size: 12px; color: var(--text3); margin-bottom: 20px; }
+  .rf-box{background:#fafafa;border:1px solid #f0f0f0;border-radius:4px;padding:10px 14px;margin-bottom:14px}.rf-kv{display:flex;gap:10px;font-size:13px;line-height:26px}.rf-kv span{width:96px;color:#888;flex:none;text-align:right}.rf-kv b{font-weight:500;color:#333}.rf-kv em{font-style:normal;color:#999;font-size:12px;margin-left:8px}.rf-sep{border-top:1px dashed #e5e5e5;margin:6px 0}
   .chglog { border: 1px solid #ffd591; background: #fffbe6; border-radius: 6px; padding: 12px 16px; margin: 14px 0 6px; }
   .chglog-h { font-weight: 700; color: #ad6800; font-size: 15px; margin-bottom: 4px; }
   .chglog-p { color: #8c6d1f; font-size: 12px; margin: 0 0 8px; }
@@ -340,7 +341,7 @@
   <aside class="toc">
     <div class="toc-head">
       <h1>AI短剧 · 互动剧</h1>
-      <p>需求原型 v2.28 · 2026-12-15<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+      <p>需求原型 v2.29 · 2026-12-16<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
       <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
     </div>
     <div class="toc-list">
@@ -370,7 +371,21 @@
       <div class="stage">
         <div class="doc">
           <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.28 &nbsp;|&nbsp; 2026-12-15 &nbsp;|&nbsp; 需求来源：自来也</div>
+          <div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.29 &nbsp;|&nbsp; 2026-12-16 &nbsp;|&nbsp; 需求来源：自来也</div>
+
+          <div class="chglog">
+            <div class="chglog-h">修改日志（2026-12-16）</div>
+            <p class="chglog-p">新增短剧订单退款，正文已按以下规则更新。</p>
+            <table>
+              <tr><th style="width:150px">模块</th><th>修改内容</th></tr>
+              <tr><td>总后台-短剧购买记录</td><td>新增「<b>退款</b>」操作：按订单整单退，同一订单只能退一次，不可撤销；普通短剧和互动剧都适用。退款弹窗先展示订单ID、商户、用户ID、购买时间、购买内容、购买方式、原价与折扣、实付金额、<b>用户退款金额</b>、<b>商户返还金额</b>和退款后收回的观看权限，再填谷歌验证码和退款备注（均必填）。</td></tr>
+              <tr><td>退款金额</td><td>用户退款金额 = 实付金额，退回余额（后台购买的订单为 0）；商户返还金额 = 平台分成金额，退回商户额度；厂商分成同时冲回。用户账变、商户额度变动记「短剧退款」。</td></tr>
+              <tr><td>权限收回</td><td>只收回该订单解锁的内容（单集 / 开场 / 场景 / 整部），其他有效订单解锁的内容不受影响。</td></tr>
+              <tr><td>列表与统计</td><td>总后台新增订单状态列和筛选，以及退款时间、退款操作人、退款备注列；代理后台新增订单状态、退款时间、退款金额列和导出，只能查看。购买记录列表的累计金额和购买人数不统计已退款订单。</td></tr>
+              <tr><td>报表 / 月账单</td><td>退款算在退款当月，不改历史月份：变化分析报表在退款当月体现短剧退款；渠道月账单短剧金额 = 本月金额 − 本月退款金额。</td></tr>
+              <tr><td>客户端</td><td>交易明细新增「短剧退款」记录；退款后对应内容需重新购买才能观看；我的短剧中该剧无其他有效订单时不再展示。</td></tr>
+            </table>
+          </div>
 
           <div class="chglog">
             <div class="chglog-h">修改日志（2026-12-14）</div>
@@ -473,6 +488,18 @@
             <li><b>保存校验：</b>所有片段已填播放地址且成功取得时长；场景名称、图片路径已填且场景名称同一选择点下不重复；每个选择点的场景数为 2、3、4、6、8 个之一。不通过时列出原因并标红对应片段。</li>
             <li><b>开启条件：</b>互动剧集剧情配置校验通过后才能开启；普通剧集与普通短剧一致。已开启剧集修改剧情配置，保存后对之后进入播放的用户生效。</li>
             <li><b>购买记录 / 分成：</b>互动剧可按开场、按本集（含全部场景）、按场景、按整部购买。总后台、代理后台短剧购买记录新增购买类型「开场」「场景」、新增「场景」列和购买类型筛选：互动剧集买本集记为「单集」（场景列显示「本集全部」），只买开场记为「开场」，买场景记为「场景」（场景列显示场景名称）；每条记录照常记录原价、折扣、购买价格，平台和厂商分成按实付计算，与普通短剧一致。</li>
+            <li><b>订单退款：</b>总后台短剧购买记录每条未退款的订单可「退款」，普通短剧和互动剧都适用，按订单整单退，不支持部分退款，同一订单只能退一次，退款后不可撤销。
+              <ul>
+                <li><b>退款弹窗</b>先展示订单信息供核对：订单ID、商户、用户ID、购买时间、购买内容（短剧名、集号、单集 / 本集含全部场景 / 开场 / 场景名 / 整部）、购买方式（用户购买或后台购买）、原价与折扣、实付金额、用户退款金额、商户返还金额，以及退款后用户会失去的观看权限；再填写谷歌验证码和退款备注（均必填，备注最多 100 字），确认后退款。</li>
+                <li><b>用户退款金额</b> = 实付金额（打折订单按折后实付），退回用户余额，用户账变记「短剧退款」。后台购买（商户下单）的订单用户没有付款，用户退款金额为 0。</li>
+                <li><b>商户返还金额</b> = 该订单的平台分成金额，退回商户额度，额度变动记「短剧退款」；该订单的厂商分成同时冲回。</li>
+                <li><b>权限收回：</b>只收回这笔订单解锁的内容：单集 → 本集（互动剧集为本集开场和全部场景）；开场 → 本集开场；场景 → 该场景；整部 → 整部剧。用户通过其他有效订单解锁的内容不受影响，例如先买了开场、再买了本集，只退本集订单时开场仍可看。收回后再观看需重新付费；正在观看的用户，下次进入或到达选择点时按未解锁处理。</li>
+                <li><b>记录：</b>订单保留，新增「订单状态」列（正常 / 已退款）和筛选，已退款订单显示退款时间、退款操作人、退款备注，操作列不再显示「退款」；购买记录列表的累计原价、购买、分成金额和购买人数不统计已退款订单。代理后台购买记录同步显示订单状态、退款时间、退款金额，代理后台不能退款。</li>
+                <li><b>报表 / 月账单：</b>退款<b>算在退款发生的月份</b>，不改历史月份的数据。变化分析报表在退款当月体现短剧退款；渠道月账单的短剧金额 = 本月短剧金额 − 本月退款金额。例：11 月的订单在 12 月退款，11 月报表和账单不变，退款金额从 12 月扣除。</li>
+                <li><b>客户端：</b>交易明细新增「短剧退款」记录；退款后对应内容不能再看，需要重新购买；我的短剧按剩余有效订单展示，该剧没有其他有效订单时从我的短剧中移除（见六、H5 / APP 规则）。</li>
+                <li>退款不影响用户的累计打码和打码折扣资格。</li>
+              </ul>
+            </li>
             <li><b>短剧分类：</b>页面同现网（分类名称、是否推荐、排序、关联短剧数量、操作人）。普通短剧和互动剧共用分类，新增 / 编辑短剧都必选分类，关联短剧数量两类都计入。本期扩展分类在前端的用法：
               <ul>
                 <li><b>排序</b>决定 APP AI短剧列表页二级分类的顺序（数字越小越靠前，相同按 ID）。</li>
@@ -485,11 +512,18 @@
           <ol>
             <li><b>短剧管理：</b>列表新增「短剧类型」列；互动剧的剧集列表新增「剧集类型」，互动剧集额外展示「剧情信息」（整集时长、选择点数、路径数），方便客服解答用户问题。</li>
             <li><b>下单短剧：</b>互动剧集按该集的单集价格（剧集管理中的「收费金额」，含开场和全部场景）计算下单金额，弹窗新增只读「下单金额」（全集优先按整部价格）。选择短剧下拉中互动剧带「互动」标识；为用户下单互动剧的全集或指定剧集后，所选互动剧集的开场和全部场景一并解锁，用户可自由选择剧情。</li>
-            <li><b>短剧购买记录：</b>不变。</li>
+            <li><b>短剧购买记录：</b>新增「订单状态」列和筛选（正常 / 已退款），已退款订单显示退款时间、退款金额（用户退款金额），统计不含已退款订单；新增导出。代理后台只能查看，不能退款。</li>
           </ol>
 
           <h3>六、H5 / APP 规则</h3>
           <ol>
+            <li><b>短剧退款（12-16 新增）：</b>
+              <ul>
+                <li><b>交易明细：</b>新增类型「短剧退款」，金额为用户退款金额（正数，加回余额），显示短剧名称、集号和退款内容（单集 / 本集含全部场景 / 开场 / 场景名 / 整部），时间为退款时间；类型筛选新增「短剧退款」。原购买记录保留，不删除。后台购买（商户下单）的订单退款金额为 0，不生成交易明细。</li>
+                <li><b>观看权限：</b>退款后该订单解锁的内容恢复为未解锁，用户需要重新购买才能观看：选集重新显示锁，播放时按未解锁处理（弹解锁剧集 / 解锁场景弹窗，有试看的先试看）。正在观看的用户，下次进入该集或到达选择点时生效。</li>
+                <li><b>我的短剧（已购短剧）：</b>该剧没有其他有效订单时，从我的短剧中移除；还有其他有效订单时继续展示，「已解锁」「合计消费」按剩余有效订单重新计算。</li>
+              </ul>
+            </li>
             <li><b>AI短剧列表二级分类：</b>视频 › AI短剧 列表页标题栏下（广告横幅之上）展示二级分类：「全部」+ 后台短剧分类（按后台排序，分类下没有上架短剧时不展示），默认「全部」，横向可滑动。点分类只展示该分类的短剧，普通短剧和互动剧混合展示，排序同现网。原「短剧 / 互动剧」切换取消。</li>
             <li><b>互动角标：</b>互动剧（含部分剧集互动的短剧）封面<b>左上角</b>加「互动」角标，右上角保留现有标签 / 付费状态。出现互动剧封面的地方都要加：AI短剧列表、搜索结果、我的短剧、收藏记录（短剧）、浏览记录（短剧）。</li>
             <li><b>我的短剧：</b>互动剧的「已解锁」显示「X 集 · 开场 Y 集 · 场景 Z 个」，分开统计：X 为整集已解锁的集数（普通剧集已买的集、互动剧集已买本集的集、商户下单的集；免费的集不计，同现网）；Y 为只买了开场的互动剧集数；Z 为单独购买的收费场景个数（整集已解锁的集内场景不重复计，免费场景不计）。哪一项为 0 就不显示该项，例如只买了场景显示「已解锁：场景 3 个」。合计消费包含开场、本集、场景、整部的实付金额，有折扣时后附划线原价（同现网）。整部已购显示「全剧」。收藏、浏览记录的付费状态：买过开场、本集、场景或整部任一项即为「已付费」。</li>
@@ -554,6 +588,9 @@
             <tr><td>H5 / APP</td><td>剧情选择浮层 / 付费弹窗</td><td>场景价格标签；进入互动剧集弹窗选择解锁开场 / 本集 / 全剧；「解锁场景」弹窗选择本场景 / 本集 / 全剧；互动剧不自动扣费（无自动解锁下一集、无场景自动解锁）</td></tr>
             <tr><td>总后台 / 代理后台</td><td>短剧购买记录</td><td>新增购买类型「开场」「场景」、「场景」列和购买类型筛选；两个后台都新增「短剧类型」列和筛选；原价 / 折扣 / 购买价格口径不变</td></tr>
             <tr><td>H5 / APP</td><td>互动剧播放页</td><td>新增：剧情选择浮层（2 / 3 / 4 / 6 / 8 个场景分屏）、分段进度条（常驻时间）、重新选择、结束浮层；横屏下剧情选择浮层和付费弹窗直接在横屏弹出；普通剧集按原方式播放</td></tr>
+            <tr><td>H5 / APP</td><td>交易明细 / 我的短剧 / 播放页</td><td>交易明细新增「短剧退款」类型；退款后内容恢复未解锁、需重新购买；我的短剧按剩余有效订单展示，无有效订单时移除</td></tr>
+            <tr><td>总后台 / 代理后台</td><td>变化分析报表 / 渠道月账单</td><td>短剧退款算在退款当月；月账单短剧金额 = 本月金额 − 本月退款金额，不改历史月份</td></tr>
+            <tr><td>总后台 / 代理后台</td><td>短剧购买记录 · 退款</td><td>总后台新增订单退款（弹窗核对订单信息与退款金额，谷歌验证码 + 备注）；两个后台新增订单状态列和筛选、退款信息列；统计不含已退款订单</td></tr>
             <tr><td>—</td><td>购买记录、厂商、解锁剧集弹窗</td><td>不变，互动剧沿用</td></tr>
           </table>
 
@@ -3627,6 +3664,8 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
                   <select class="ipt" id="fTypeA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option>单集</option><option>整部</option><option>开场</option><option>场景</option></select></div>
                 <div class="f hl old" style="padding:2px 6px;"><span class="mk abs old">3</span><span>是否折扣</span>
                   <select class="ipt" id="fDiscA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
+                <div class="f hl" style="padding:2px 6px;"><span class="mk abs">6</span><span>订单状态</span>
+                  <select class="ipt" id="fStA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option value="ok">正常</option><option value="rf">已退款</option></select></div>
                 <div class="f"><span>购买时间</span><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
                 <span class="btn">查询</span><span class="btn">导出</span><span class="btn plain">重置</span>
               </div>
@@ -3639,6 +3678,7 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
                     <th class="old">折扣</th>
                     <th class="old">购买价格（元）</th>
                     <th>分成比例（%）</th><th>分成金额（元）<span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">2</span></th><th>购买时间</th>
+                    <th class="new">订单状态 <span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">6</span></th><th class="new">退款时间</th><th class="new">退款操作人</th><th class="new">退款备注</th><th class="new" style="position:sticky;right:0;background:#fafafa">操作</th>
                   </tr></thead>
                   <tbody id="tbAdmin"></tbody>
                 </table>
@@ -3650,7 +3690,7 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
       </div>
       <aside class="notes">
         <h3>总后台 - 短剧购买记录</h3>
-        <div class="sub">路径：总后台 › 视频管理 › 短剧购买记录。灰色 1–3 为短剧打码折扣（已上线）的内容，本期不改；红色 4、5 为本期新增</div>
+        <div class="sub">路径：总后台 › 视频管理 › 短剧购买记录。灰色 1–3 为短剧打码折扣（已上线）的内容，本期不改；红色 4、5 为本期新增；6 为 12-16 新增的退款</div>
         <div class="note">
           <div class="note-title"><span class="mk old">1</span>列表调整</div>
           <ul>
@@ -3690,6 +3730,18 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
             <li>商户下单的订单同样显示短剧类型；互动剧集的下单金额 = 该集单集价格（含开场和全部场景）。</li>
           </ul>
         </div>
+              <div class="note">
+          <div class="note-title"><span class="mk">6</span>订单退款（12-16 新增）</div>
+          <ul>
+            <li>未退款的订单显示「退款」，按订单整单退，同一订单只能退一次，不可撤销。演示：点任一「退款」，验证码填 6 位数字。</li>
+            <li>弹窗先展示订单信息核对：订单ID、商户、用户ID、购买时间、购买内容、购买方式、原价 / 折扣、实付金额、<b>用户退款金额</b>、<b>商户返还金额</b>、退款后收回的权限；谷歌验证码、退款备注必填（备注 ≤ 100 字）。</li>
+            <li>用户退款金额 = 实付金额，退回余额；后台购买（商户下单）的订单为 0（演示订单 491）。</li>
+            <li>商户返还金额 = 平台分成金额，退回商户额度；厂商分成同时冲回。用户账变、商户额度变动类型「短剧退款」。</li>
+            <li>只收回该订单解锁的内容，其他有效订单解锁的不受影响；客户端交易明细新增「短剧退款」，我的短剧中该剧无其他有效订单时移除。</li>
+            <li>变化分析报表、渠道月账单：退款算在退款当月，月账单短剧金额 = 本月金额 − 本月退款金额，不改历史月份。</li>
+            <li>新增「订单状态」列与筛选（正常 / 已退款），退款时间、退款操作人、退款备注列；已退款订单置灰，不统计进累计金额和购买人数。演示：订单 494 已退款。</li>
+          </ul>
+        </div>
       </aside>
     </section>
     <!-- ================= 代理后台-短剧购买记录 ================= -->
@@ -3718,8 +3770,10 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
                   <select class="ipt" id="fTypeB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option>单集</option><option>整部</option><option>开场</option><option>场景</option></select></div>
                 <div class="f hl old" style="padding:2px 6px;"><span class="mk abs old">3</span><span>是否折扣</span>
                   <select class="ipt" id="fDiscB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
+                <div class="f hl" style="padding:2px 6px;"><span class="mk abs">6</span><span>订单状态</span>
+                  <select class="ipt" id="fStB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option value="ok">正常</option><option value="rf">已退款</option></select></div>
                 <div class="f"><span>购买时间</span><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
-                <span class="btn">查询</span><span class="btn plain">重置</span>
+                <span class="btn">查询</span><span class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</span><span class="btn plain">重置</span>
               </div>
               <div class="summary hl old" style="display:inline-flex;padding:2px 8px;" id="sumAgent"></div>
               <div class="tbl-wrap">
@@ -3729,7 +3783,7 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
                     <th class="old">原价 <span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">1</span></th>
                     <th class="old">折扣</th>
                     <th class="old">购买价格 <span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">2</span></th>
-                    <th>购买时间</th>
+                    <th>购买时间</th><th class="new">订单状态 <span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">6</span></th><th class="new">退款时间</th><th class="new">退款金额</th>
                   </tr></thead>
                   <tbody id="tbAgentRec"></tbody>
                 </table>
@@ -3773,6 +3827,14 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
             <li>新增「<b>短剧类型</b>」列：普通短剧 / 互动剧，互动剧用标签突出，样式与短剧管理一致。</li>
             <li>新增筛选「短剧类型」：全部 / 普通短剧 / 互动剧，可与购买类型、是否折扣组合筛选；统计行随筛选变化。</li>
             <li>商户下单的订单同样显示短剧类型；互动剧集的下单金额 = 该集单集价格（含开场和全部场景）。</li>
+          </ul>
+        </div>
+              <div class="note">
+          <div class="note-title"><span class="mk">6</span>退款订单展示（12-16 新增）</div>
+          <ul>
+            <li>新增「订单状态」列与筛选（正常 / 已退款），以及「退款时间」「退款金额」（用户退款金额）列；代理后台只能查看，不能退款。</li>
+            <li>累计金额和购买人数不统计已退款订单。</li>
+            <li>新增「导出」，按当前筛选条件导出。</li>
           </ul>
         </div>
       </aside>
@@ -3819,6 +3881,16 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
 </div></div>
 
 <!-- 弹窗：二次确认 -->
+<div class="mask" id="dlgRefund"><div class="dlg" style="width:600px">
+  <div class="dlg-h"><b>退款</b><span onclick="closeDlg('dlgRefund')">×</span></div>
+  <div class="dlg-b">
+    <div class="rf-box" id="rfInfo"></div>
+    <div class="fr"><label><i class="req">*</i>谷歌验证码</label><input class="ipt" id="rfCode" maxlength="6" placeholder="请输入谷歌验证码"></div>
+    <div class="fr" style="align-items:flex-start"><label><i class="req">*</i>退款备注<span class="qtip">?<span class="pop">填写退款原因，例如用户误购、内容问题、客服处理单号，最多 100 字。会显示在购买记录的「退款备注」列。</span></span></label><textarea class="ipt" id="rfNote" maxlength="100" style="height:64px;width:100%" placeholder="请输入退款原因"></textarea></div>
+    <div style="color:#ad6800;font-size:12px;margin-left:110px">退款后不可撤销，同一订单只能退一次。</div>
+  </div>
+  <div class="dlg-f"><span class="btn plain" onclick="closeDlg('dlgRefund')">取消</span><span class="btn" onclick="doRefund()">确认退款</span></div>
+</div></div>
 <div class="mask" id="dlgAsk"><div class="dlg" style="width:420px">
   <div class="dlg-h"><b>提示</b><span onclick="closeDlg('dlgAsk')">×</span></div>
   <div class="dlg-b"><p id="askMsg" style="font-size:14px;line-height:1.7;color:var(--text2);margin-bottom:14px"></p></div>
@@ -3916,10 +3988,10 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
   const ROWS = [
     ['test渠道', 496, 100039788, '抉择之夜', '第4集', '单集', 8, 80, 30, '2026-12-14 09:30:12', '本集全部'],
     ['test渠道', 495, 100039788, '抉择之夜', '第1集', '场景', 5, 80, 30, '2026-12-11 10:26:40', '赴约'],
-    ['test渠道', 494, 100039788, '抉择之夜', '第1集', '场景', 3, 80, 30, '2026-12-11 10:25:12', '接听'],
+    ['test渠道', 494, 100039788, '抉择之夜', '第1集', '场景', 3, 80, 30, '2026-12-11 10:25:12', '接听', 'u', { t: '2026-12-11 11:02:36', by: 'xiaozhi', note: '用户误点场景，客服申请退款' }],
     ['test渠道', 493, 110795713, '抉择之夜', '第3集', '场景', 3, 100, 30, '2026-12-11 10:18:05', '报警'],
     ['test渠道', 492, 110795713, '抉择之夜', '第3集', '开场', 10, 100, 30, '2026-12-11 10:16:47', '开场'],
-    ['huziA', 491, 100041468, '抉择之夜', '-', '整部', 30, 80, 80, '2026-12-11 09:58:31', '-'],
+    ['huziA', 491, 100041468, '抉择之夜', '-', '整部', 30, 100, 80, '2026-12-11 09:58:31', '-', 'm'],
     ['test渠道', 484, 110799990, '这是一部每集收费不一样…', '第1集', '单集', 5, 80, 30, '2026-10-28 01:03:43'],
     ['test渠道', 483, 110795713, '迪迦新剧', '第2集', '单集', 20, 80, 30, '2026-10-27 23:20:35'],
     ['test渠道', 482, 110798538, '迪迦测试人数12', '第2集', '单集', 66, 100, 30, '2026-10-27 23:19:49'],
@@ -3939,7 +4011,38 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
 
   function filterRows(sel) {
     const v = document.getElementById(sel).value, t = (document.getElementById(sel === 'fDiscA' ? 'fTypeA' : 'fTypeB') || {}).value || '';
-    return ROWS.filter(r => (v === '' || (v === '1' ? r[7] < 100 : r[7] >= 100)) && (!t || r[5] === t));
+    const st = (document.getElementById(sel === 'fDiscA' ? 'fStA' : 'fStB') || {}).value || '';
+    return ROWS.filter(r => (v === '' || (v === '1' ? r[7] < 100 : r[7] >= 100)) && (!t || r[5] === t) && (!st || (st === 'rf') === !!r[12]));
+  }
+  // ---------- 退款 ----------
+  const isM = r => r[11] === 'm';
+  const payOf = r => r[7] < 100 ? disc(r[6], r[7]) : r[6];
+  const feeOf = r => r2(payOf(r) * r[8] / 100);
+  const userBack = r => isM(r) ? 0 : payOf(r);
+  const buyWhat = r => `${r[3]}${r[4] !== '-' ? ' ' + r[4] : ''}${r[5] === '整部' ? ' · 整部' : r[5] === '单集' ? (dType(r) === '互动剧' ? ' · 本集（含全部场景）' : ' · 单集') : r[5] === '开场' ? ' · 开场' : ' · 场景「' + r[10] + '」'}`;
+  const lostTxt = r => r[5] === '整部' ? '整部剧（含全部开场和场景）' : r[5] === '单集' ? (dType(r) === '互动剧' ? '本集的开场和全部场景' : '本集') : r[5] === '开场' ? '本集开场' : '场景「' + r[10] + '」';
+  const stCell = r => r[12] ? '<td class="new"><span style="color:#999;border:1px solid #d9d9d9;background:#f5f5f5;border-radius:3px;padding:0 6px;font-size:12px">已退款</span></td>' : '<td class="new"><span style="color:#389e0d">正常</span></td>';
+  let RF_ROW = null;
+  function openRefund(id) {
+    const r = ROWS.find(x => x[1] === id); RF_ROW = r; const pay = payOf(r);
+    const kv = (k, v) => `<div class="rf-kv"><span>${k}</span><b>${v}</b></div>`;
+    document.getElementById('rfInfo').innerHTML =
+      kv('订单ID', r[1]) + kv('商户', r[0]) + kv('用户ID', r[2]) + kv('购买时间', r[9]) +
+      kv('购买内容', buyWhat(r)) + kv('购买方式', (isM(r) ? '后台购买（商户下单）' : '用户购买') + ' · ' + r[5]) +
+      kv('原价 / 折扣', `${fmt(r[6])} / ${r[7] < 100 ? zhe(r[7]) : '无'}`) + kv('实付金额', fmt(pay)) +
+      `<div class="rf-sep"></div>` +
+      kv('用户退款金额', `<span style="color:#cf1322">${fmt(userBack(r))}</span>${isM(r) ? '<em>商户下单，用户未付款，不退用户</em>' : '<em>退回用户余额</em>'}`) +
+      kv('商户返还金额', `<span style="color:#cf1322">${fmt(feeOf(r))}</span><em>= 平台分成金额，返还商户额度</em>`) +
+      kv('退款后', `用户失去「${lostTxt(r)}」的观看权限${dType(r) === '互动剧' && r[5] !== '整部' ? '；已通过其他订单解锁的内容不受影响' : ''}`);
+    document.getElementById('rfCode').value = ''; document.getElementById('rfNote').value = '';
+    openDlg('dlgRefund');
+  }
+  function doRefund() {
+    const c = document.getElementById('rfCode').value.trim(), n = document.getElementById('rfNote').value.trim();
+    if (!/^\d{6}$/.test(c)) return toast('请输入 6 位谷歌验证码', true);
+    if (!n) return toast('请输入退款备注', true);
+    RF_ROW[12] = { t: '2026-12-16 14:05:21', by: 'ben', note: n };
+    closeDlg('dlgRefund'); renderAdmin(); renderAgent(); toast(`订单 ${RF_ROW[1]} 已退款`);
   }
   const scCell = r => `<td class="new">${r[10] || '-'}</td>`;
   const IA_NAMES = ['抉择之夜', '雨夜迷局'];
@@ -3953,9 +4056,9 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
     const dtA = document.getElementById('fDTypeA').value;
     const rows = filterRows('fDiscA').filter(r => !dtA || dType(r) === dtA); let so = 0, sp = 0, sf = 0; const users = new Set();
     document.getElementById('tbAdmin').innerHTML = rows.map(r => {
-      const p = priceCells(r), fee = r2(p.pay * r[8] / 100);
-      so += p.orig; sp += p.pay; sf += fee; users.add(r[2]);
-      return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td>${dTypeCell(r)}<td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[8]}</td><td>${fmt(fee)}</td><td>${r[9]}</td></tr>`;
+      const p = priceCells(r), fee = r2(p.pay * r[8] / 100), f = r[12];
+      if (!f) { so += p.orig; sp += p.pay; sf += fee; users.add(r[2]); }
+      return `<tr style="${f ? 'color:#999' : ''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td>${dTypeCell(r)}<td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[8]}</td><td>${fmt(fee)}</td><td>${r[9]}</td>${stCell(r)}<td class="new">${f ? f.t : '-'}</td><td class="new">${f ? f.by : '-'}</td><td class="new" style="max-width:160px;white-space:normal">${f ? f.note : '-'}</td><td class="new" style="position:sticky;right:0;background:#fff">${f ? '-' : `<span class="btn" style="background:#ff4d4f;border-color:#ff4d4f;padding:2px 10px" onclick="openRefund(${r[1]})">退款</span>`}</td></tr>`;
     }).join('');
     document.getElementById('sumAdmin').innerHTML = `<span class="mk abs old">3</span><span>累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计分成金额：<b>${fmt(r2(sf))}</b></span><span>累计购买人数：<b>${users.size}</b></span>`;
     document.getElementById('cntAdmin').textContent = rows.length;
@@ -3964,8 +4067,8 @@ body.land .ia-sheet { width: 45%; border-radius: 0; overflow-y: auto; }
     const dt = document.getElementById('fDTypeB').value;
     const rows = filterRows('fDiscB').filter(r => r[0] === 'test渠道' && (!dt || dType(r) === dt)); let so = 0, sp = 0; const users = new Set();
     document.getElementById("tbAgentRec").innerHTML = rows.map(r => {
-      const p = priceCells(r); so += p.orig; sp += p.pay; users.add(r[2]);
-      return `<tr><td>${r[0]}</td><td>官方渠道</td><td>${r[2]}</td><td>${r[3]}</td>${dTypeCell(r)}<td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[9]}</td></tr>`;
+      const p = priceCells(r), f = r[12]; if (!f) { so += p.orig; sp += p.pay; users.add(r[2]); }
+      return `<tr style="${f ? 'color:#999' : ''}"><td>${r[0]}</td><td>官方渠道</td><td>${r[2]}</td><td>${r[3]}</td>${dTypeCell(r)}<td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[9]}</td>${stCell(r)}<td class="new">${f ? f.t : '-'}</td><td class="new">${f ? fmt(userBack(r)) : '-'}</td></tr>`;
     }).join('');
     document.getElementById('sumAgent').innerHTML = `<span class="mk abs old">3</span><span>累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计购买人数：<b>${users.size}</b></span>`;
     document.getElementById('cntAgent').textContent = rows.length;
