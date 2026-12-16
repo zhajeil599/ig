@@ -670,7 +670,7 @@ function agentDash(){
 }
 function recPage(){
   const r=rnd(7);
-  return `<div class="bar">${timeBar()}<label>会员ID</label><input class="in" placeholder="团队内会员ID"><label>下级代理线 ${q('输入某个下级代理ID，只看他整条线下的记录')}</label><input class="in" placeholder="下级代理ID"><label>关系</label><select class="sel"><option>全部</option><option>直属</option><option>非直属</option></select><label>状态</label><select class="sel"><option>全部</option><option>成功</option><option>处理中</option><option>失败</option></select><button class="btn p">查询</button><button class="btn">导出</button></div>
+  return `${filt('<label>状态</label><select class="sel"><option>全部</option><option>成功</option><option>处理中</option><option>失败</option></select>')}
   <div class="tip new"><span>当前条件合计：充值成功 <b>186,520.00</b> · 642 人 · 首充 96 人</span></div>
   <div class="tbl new"><table><thead><tr><th>订单时间</th><th>会员ID</th><th>代理线</th><th>关系</th><th>充值方式</th><th>充值金额</th><th>是否首充</th><th>状态</th></tr></thead><tbody>
   ${[...Array(8)].map((_,i)=>`<tr><td>2026-11-30 ${String(20-i).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}:11</td><td>1107${String(80000+Math.floor(r()*9999))}</td><td class="l">${chainHtml(i<3?['100039429']:['100039429','100039500'],false)}</td><td>${i<3?'直属':'非直属'}</td><td>${['USDT','支付宝','微信','银行卡'][i%4]}</td><td>${f2(Math.round(r()*3000+100))}</td><td>${i%3===0?'<span class="tag t-run">首充</span>':'-'}</td><td><span class="tag ${i===5?'t-run':'t-ok'}">${i===5?'处理中':'成功'}</span></td></tr>`).join('')}
@@ -678,14 +678,17 @@ function recPage(){
 }
 function gamePage(){
   const r=rnd(11);
-  return `<div class="bar">${timeBar()}<label>会员ID</label><input class="in" placeholder="团队内会员ID"><label>下级代理线</label><input class="in" placeholder="下级代理ID"><label>游戏平台</label><select class="sel"><option>全部</option>${PLAT.map(p=>`<option>${p.p}</option>`).join('')}</select><button class="btn p">查询</button><button class="btn">导出</button></div>
+  return `${filt(`<label>游戏平台</label><select class="sel"><option>全部</option>${PLAT.map(p=>`<option>${p.p}</option>`).join('')}</select>`)}
   <div class="tip new"><span>当前条件合计：投注 <b>1,312,880.00</b> · 有效投注 <b>1,286,400.00</b> · 会员输赢 ${wl(35210)}</span></div>
   <div class="tbl new"><table><thead><tr><th>投注时间</th><th>会员ID</th><th>代理线</th><th>游戏平台</th><th>游戏名称</th><th>注单号</th><th>投注金额</th><th>有效投注</th><th>会员输赢</th></tr></thead><tbody>
   ${[...Array(8)].map((_,i)=>{const b=Math.round(r()*800+20);const w=Math.round((r()-.55)*b*1.6);return `<tr><td>2026-11-30 ${String(21-i).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}:42</td><td>1107${String(80000+Math.floor(r()*9999))}</td><td class="l">${chainHtml(i<4?['100039429']:['100039429','100039500','100039601'],false)}</td><td>${PLAT[i%4].p}</td><td>${['抢庄牛牛','麻将胡了','一分快三','足球滚球'][i%4]}</td><td>${'PG'+(2611300000+Math.floor(r()*99999))}</td><td>${f2(b)}</td><td>${f2(b)}</td><td>${wl(w)}</td></tr>`}).join('')}
   </tbody></table></div><div class="pg"><span>共 18,620 条</span><span class="b on">1</span><span class="b">2</span><span class="b">…</span></div>`;
 }
 
-const filt=(extra='')=>`<div class="bar">${timeBar()}<label>会员ID</label><input class="in" placeholder="团队内会员ID"><label>下级代理线 ${q('输入某个下级代理ID，只看他整条线下的记录')}</label><input class="in" placeholder="下级代理ID">${extra}<button class="btn p">查询</button><button class="btn">导出</button></div>`;
+const Q_MID='只查该会员本人的记录，不含其下级。须为你团队内的会员，否则无数据。要查某人带来的整条线，请用「下级代理线」。';
+const Q_LINE='输入某个下级代理ID，查该代理本人及其下面所有层级的记录。';
+const Q_REL='相对你本人判断：直属＝直属上级是你的会员（下1级）；非直属＝下2级至下5级。';
+const filt=(extra='')=>`<div class="bar">${timeBar()}<span style="display:inline-flex;align-items:center;gap:8px"><label>会员ID ${q(Q_MID)}</label><input class="in" placeholder="团队内会员ID"></span><span style="display:inline-flex;align-items:center;gap:8px"><label>下级代理线 ${q(Q_LINE)}</label><input class="in" placeholder="下级代理ID"></span><span class="new" style="display:inline-flex;align-items:center;gap:8px"><label>关系 ${q(Q_REL)}</label><select class="sel"><option>全部</option><option>直属</option><option>非直属</option></select></span>${extra}<button class="btn p">查询</button><button class="btn">导出</button></div>`;
 const rid=r=>'1107'+String(80000+Math.floor(r()*9999));
 const tm=(r,i)=>`2026-11-30 ${String(21-i).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}:${String(Math.floor(r()*60)).padStart(2,'0')}`;
 function wdPage(){const r=rnd(21);
@@ -965,6 +968,13 @@ const N={
   <li>点开展示计算过程：各平台有效投注 × 返点比例 → 产生总佣金 → 从TA的直属上级起逐级分配 → 我获得的金额。i>
   </ul>`
 };
+const FLT_NOTE=`<h4>筛选规则（充值 / 提现 / 游戏 / 优惠 / 消费记录通用）</h4><ul>
+  <li><b>数据范围</b>：只查本代理的团队成员（下1级至下5级所有下级），不含代理本人；代理本人的充提见商户后台的「个人充值 / 个人提现」。</li>
+  <li><b>关系</b>：始终相对登录的代理本人判断。全部＝整个团队；直属＝直属上级是本人的会员（下1级）；非直属＝下2级至下5级，即排除直属后的全部。</li>
+  <li><b>会员ID</b>：只查该会员本人的记录，不含其下级；不在本团队内时列表显示「暂无数据」。</li>
+  <li><b>下级代理线</b>：查该代理本人及其下面所有层级的记录，用于查看某个下级带来的整条线。</li>
+  <li>多个条件同时生效，取交集。如下级代理线填 A、关系选直属：线上只有 A 本人可能是直属，结果只有 A 本人的记录（A 为下1级时）；选非直属则为 A 下面的成员。会员ID 不在所填代理线上时结果为空。</li></ul>`;
+['a:recharge','a:withdraw','a:game','a:promo','a:consume'].forEach(k=>N[k]+=FLT_NOTE);
 const RULES=`<details id="rulesBox"><summary>返佣计算规则（含5级限制）</summary>
  <h4>一、什么时候产生佣金</h4><ul>
  <li>只有<b>下级</b>（代理或玩家）打码才产生佣金，佣金分给其上级。自己打码，自己不拿佣金。</li>
