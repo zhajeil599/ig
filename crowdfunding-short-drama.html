@@ -54,7 +54,7 @@ td small{display:block;color:#73767a;font-size:12px}
 .q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid #8c9097;color:#5a5e66;font-size:10px;cursor:help;position:relative;margin-left:3px;font-weight:400;vertical-align:middle;font-style:normal}
 .q:hover::after{content:attr(data-t);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#303133;color:#fff;font-size:12px;line-height:1.6;padding:7px 10px;border-radius:4px;width:260px;white-space:pre-line;text-align:left;z-index:40;font-weight:400}
 .tag{display:inline-block;border-radius:3px;padding:0 6px;font-size:12px;line-height:20px;white-space:nowrap}
-.t-pre{background:#d9ecff;color:#1f6fd1}.t-fail{background:#fde2e2;color:#c83b3b}.t-ing{background:#faecd8;color:#a86a12}.t-div{background:#e1f3d8;color:#3d8a1e}.t-done{background:#e9e9eb;color:#4a4d52}.t-red{background:#fde2e2;color:#c83b3b}
+.t-pre{background:#d9ecff;color:#1f6fd1}.t-fail{background:#fde2e2;color:#c83b3b}.t-ing{background:#faecd8;color:#a86a12}.t-div{background:#e1f3d8;color:#3d8a1e}.t-wait{background:#ede7fb;color:#6b4bc4}.st.wait{background:#6b4bc4}.t-done{background:#e9e9eb;color:#4a4d52}.t-red{background:#fde2e2;color:#c83b3b}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:12px}
 .card{border:1px solid #ebeef5;border-radius:4px;padding:10px 12px;background:#fafbfc}
 .card .k{font-size:12px;color:#5a5e66}.card .v{font-size:18px;font-weight:700;margin-top:2px}.card .s{font-size:12px;color:#5a5e66;margin-top:2px}
@@ -210,7 +210,7 @@ body.clean .new{outline:none!important}
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.11 · 2026-12-15 · 播放器（短剧模块）</span>
+  <span class="ver">v3.12 · 2026-12-16 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -241,31 +241,32 @@ const now=()=>new Date(NOW0.getTime()+(Date.now()-T0));
 const cdTxt=ms=>{if(ms<=0)return'00:00:00';const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;return(d?d+'天 ':'')+`${pad(h)}:${pad(m)}:${pad(ss)}`};
 const mask=id=>id.slice(0,2)+'****'+id.slice(-2);
 const MERS=['test渠道','金沙娱乐','威尼斯人'];
-const MSH={'test渠道':{d:50,cf:30},'金沙娱乐':{d:40,cf:30},'威尼斯人':{d:50,cf:25}};   // 渠道商配置：短剧分成（现网）/ 众筹短剧分成（新增），单位 %
-const cfR=m=>(MSH[m]||{cf:0}).cf/100;const qv=(m,a)=>Math.round(a*cfR(m)*100)/100;
 
 /* ================= mock data ================= */
 const P=[
- {id:1001,name:'雨夜迷局',ia:1,hue:330,tags:['悬疑','都市'],eps:24,intro:'暴雨夜，一通陌生来电把她卷进二十年前的旧案。每一个选择都可能改写结局。',total:20000,lim:16000,min:50,max:2000,th:{rc:200,bet:5000},share:50,start:'2026-12-08 20:00',days:7,divDays:90,raised:12350,people:86,tagsL:['热门','高分成']},
- {id:1002,name:'重生之我是首富',hue:30,tags:['逆袭','都市'],eps:60,intro:'破产当天重生回到十年前，这一次他要把错过的一切都拿回来。',total:30000,lim:24000,min:100,max:3000,th:{rc:500,bet:0},share:40,start:'2026-12-12 20:00',days:5,divDays:60,raised:0,people:0,tagsL:['即将开抢']},
- {id:1003,name:'盛开的百合',hue:290,tags:['校园','甜宠'],eps:36,intro:'开朗的尚伊在大学遇见高冷学姐林晚，一段校园里的双向奔赴。',total:20000,lim:16000,min:50,max:2000,th:{rc:0,bet:3000},share:60,start:'2026-11-18 20:00',days:7,divDays:90,raised:20000,people:132,fullAt:'2026-11-19 21:36',tagsL:['已满额']},
+ {id:1001,name:'雨夜迷局',ia:1,hue:330,tags:['悬疑','都市'],eps:24,intro:'暴雨夜，一通陌生来电把她卷进二十年前的旧案。每一个选择都可能改写结局。',total:20000,lim:16000,min:50,max:2000,th:{rc:200,bet:5000,reg:7},share:50,start:'2026-12-08 20:00',days:7,divDays:90,raised:12350,people:86,tagsL:['热门','高分成']},
+ {id:1002,name:'重生之我是首富',hue:30,tags:['逆袭','都市'],eps:60,intro:'破产当天重生回到十年前，这一次他要把错过的一切都拿回来。',total:30000,lim:24000,min:100,max:3000,th:{rc:500,bet:0,reg:30},share:40,start:'2026-12-12 20:00',days:5,divDays:60,raised:0,people:0,tagsL:['即将开抢']},
+ {id:1003,name:'盛开的百合',hue:290,tags:['校园','甜宠'],eps:36,intro:'开朗的尚伊在大学遇见高冷学姐林晚，一段校园里的双向奔赴。',total:20000,lim:16000,min:50,max:2000,th:{rc:0,bet:3000},share:60,start:'2026-11-18 20:00',days:7,divDays:90,raised:20000,people:132,fullAt:'2026-11-19 21:36',online:'2026-11-28 10:00',drama:'盛开的百合',tagsL:['已满额']},
  {id:1004,name:'锦衣夜行',ia:1,hue:20,tags:['古装','权谋'],eps:48,intro:'锦衣卫千户夜查京城血案，牵出朝堂最深的秘密。',total:20000,lim:15000,min:50,max:2000,th:{rc:0,bet:0},share:50,start:'2026-11-25 20:00',days:7,divDays:60,raised:16200,people:104,tagsL:[]},
- {id:1005,name:'旧梦',hue:200,tags:['民国','虐恋'],eps:30,intro:'民国乱世，一纸婚约，两个人的半生纠缠。',total:10000,lim:8000,min:50,max:1000,th:{rc:0,bet:2000},share:50,start:'2026-09-01 20:00',days:7,divDays:60,raised:10000,people:77,fullAt:'2026-09-03 12:10',tagsL:[]},
+ {id:1005,name:'旧梦',hue:200,tags:['民国','虐恋'],eps:30,intro:'民国乱世，一纸婚约，两个人的半生纠缠。',total:10000,lim:8000,min:50,max:1000,th:{rc:0,bet:2000},share:50,start:'2026-09-01 20:00',days:7,divDays:60,raised:10000,people:77,fullAt:'2026-09-03 12:10',online:'2026-09-20 10:00',drama:'旧梦',tagsL:[]},
  {id:1006,name:'都市狂少归来',hue:250,tags:['都市','爽文'],eps:40,intro:'被逐出家门的少爷五年后归来，所有看不起他的人都要付出代价。',total:20000,lim:16000,min:50,max:2000,th:{rc:0,bet:3000},share:50,start:'2026-11-28 20:00',days:7,divDays:60,raised:9800,people:61,tagsL:[]}
 ];
-const DRAMAS=['雨夜迷局','重生之我是首富','盛开的百合','锦衣夜行','旧梦','黄总和他的女人们','抉择之夜','病娇女友杀我九次','都市狂少归来','闪婚后大佬每天都在宠我'];
+const DRAMAS=['盛开的百合','锦衣夜行','旧梦','黄总和他的女人们','抉择之夜','病娇女友杀我九次','都市狂少归来','闪婚后大佬每天都在宠我'];
 const IA_D=['雨夜迷局','锦衣夜行','抉择之夜'];const isIa=n=>IA_D.includes(n);const iaTag=n=>isIa(n)?'<span class="iatag">互动剧</span>':'';
-const ME={id:'100039788',mer:'test渠道',bal:1280,bet:3200,rc:1500,rec:{1003:[[100,'2026-11-18 20:00:05'],[100,'2026-11-19 10:12:40']],1004:[[100,'2026-11-25 20:01:18']],1006:[[100,'2026-11-28 20:00:30']]}};
+const ME={id:'100039788',mer:'test渠道',bal:1280,bet:3200,rc:1500,reg:45,rec:{1003:[[100,'2026-11-18 20:00:05'],[100,'2026-11-19 10:12:40']],1004:[[100,'2026-11-25 20:01:18']],1006:[[100,'2026-11-28 20:00:30']]}};
+// 短剧管理：关联众筹项目（演示数据）。on=已上架；pid=关联的众筹项目
+const DR=DRAMAS.map(n=>({n,on:n!=='锦衣夜行',pid:n==='盛开的百合'?1003:n==='旧梦'?1005:null,eps:n==='锦衣夜行'?48:30}));
 const held=pid=>(ME.rec[pid]||[]).reduce((a,x)=>a+x[0],0);
 
 /* 时间与状态 */
 const endAt=p=>{const e=addD(pd(p.start),p.days);return p.fullAt&&pd(p.fullAt)<e?pd(p.fullAt):p.endEarly?pd(p.endEarly):e};
-const divStart=p=>addD(day0(endAt(p)),1);
+const divStart=p=>p.online?day0(pd(p.online)):addD(day0(endAt(p)),1);   // 分成期从关联短剧正式上线当天起算
 const divEnd=p=>addD(divStart(p),p.divDays-1);
-function stOf(p){const n=now();if(n<pd(p.start))return'pre';if(n<endAt(p)&&p.raised<p.total)return'ing';if(p.raised<p.lim)return'fail';if(n<addD(divEnd(p),1))return'div';return'done'}
-const ST={pre:['未开始','t-pre','即将开抢'],ing:['众筹中','t-ing','众筹中'],div:['分红中','t-div','分红中'],done:['已结束','t-done','已结束'],fail:['众筹失败','t-fail','众筹失败']};
+function stOf(p){const n=now();if(n<pd(p.start))return'pre';if(n<endAt(p)&&p.raised<p.total)return'ing';if(p.raised<p.lim)return'fail';if(!p.online)return'wait';if(n<addD(divEnd(p),1))return'div';return'done'}
+const divTxt=p=>{const s=stOf(p);return s==='pre'||s==='ing'?'众筹成功后，关联短剧上线当天起 '+p.divDays+' 天':s==='wait'?'待关联短剧上线，上线当天起 '+p.divDays+' 天':s==='fail'?'众筹失败，不分红':fd(divStart(p),false)+' ~ '+fd(divEnd(p),false)};
+const ST={pre:['未开始','t-pre','即将开抢'],ing:['众筹中','t-ing','众筹中'],wait:['待上线','t-wait','待上线'],div:['分红中','t-div','分红中'],done:['已结束','t-done','已结束'],fail:['众筹失败','t-fail','众筹失败']};
 /* 每日分红数据：分成期首日起，到昨日为止（且不超过分成期末日） */
-function divDays(p){const s=stOf(p);if(s==='pre'||s==='ing'||s==='fail')return[];const out=[];const r=rnd(p.id*7);const y=addD(day0(now()),-1);const last=divEnd(p)<y?divEnd(p):y;
+function divDays(p){const s=stOf(p);if(s==='pre'||s==='ing'||s==='fail'||s==='wait')return[];const out=[];const r=rnd(p.id*7);const y=addD(day0(now()),-1);const last=divEnd(p)<y?divEnd(p):y;
   for(let d=divStart(p);d<=last;d=addD(d,1)){const plat=Math.round((300+r()*700)*(p.total/20000)*100)/100;const pool=Math.round(plat*p.share)/100;const paid=Math.floor(pool*p.raised/p.total*100)/100;out.push({d:fd(d,false),plat,pool,paid,left:Math.round((pool-paid)*100)/100,n:p.people})}
   return out.reverse()}
 const myDiv=(p,row)=>Math.floor(row.pool*held(p.id)/p.total*100)/100;
@@ -293,7 +294,7 @@ const jumpTxt=a=>a.jump==='指定众筹项目'?`众筹详情《${(P.find(x=>x.id
 const ENDS={
  o:{name:'需求概述',pages:{ov:'需求背景与目标'}},
  h:{name:'客户端（H5 / APP）',pages:{video:'视频首页',list:'众筹短剧',detail:'众筹详情',mydetail:'我的众筹详情',trade:'交易记录'}},
- p:{name:'总后台',pages:{proj:'众筹项目',pdetail:'项目详情',sub:'认筹记录',div:'分红记录',mch:'渠道商列表',bal:'余额管理'}},
+ p:{name:'总后台',pages:{drama:'短剧管理',proj:'众筹项目',pdetail:'项目详情',sub:'认筹记录',div:'分红记录',bal:'余额管理'}},
  m:{name:'商户后台（代理后台）',pages:{rec:'众筹记录',funds:'资金明细',quota:'额度管理',cfg:'渠道配置',ad:'广告列表'}}
 };
 function renderEnds(){
@@ -311,78 +312,111 @@ function shell(o){
 const timeBar=()=>`<label>时间</label><input class="in" style="width:220px" value="2026-12-01 ~ 2026-12-09"><span style="display:inline-flex;border:1px solid #dcdfe6;border-radius:4px;overflow:hidden;font-size:12px">${['今天','昨天','近7天','本月','上月'].map((t,i)=>`<span style="padding:5px 10px;border-right:1px solid #dcdfe6;${i===3?'background:#409eff;color:#fff':''}">${t}</span>`).join('')}</span>`;
 const cover=(p,w=34,h=46)=>`<div class="dcover" style="width:${w}px;height:${h}px;background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,18%))">${esc(p.name.slice(0,2))}</div>`;
 const stTag=p=>{const s=ST[stOf(p)];return `<span class="tag ${s[1]}">${s[0]}</span>`};
-const thItems=p=>[['rc','累计充值',ME.rc,p.th.rc],['bet','累计打码流水',ME.bet,p.th.bet]].filter(x=>x[3]>0);
-const thTxt=p=>{const a=[];if(p.th.rc)a.push(`累计充值 ≥ ${f0(p.th.rc)}`);if(p.th.bet)a.push(`累计打码 ≥ ${f0(p.th.bet)}`);return a.length?a.join('<br>'):'不限'};
+const thItems=p=>[['reg','注册天数',ME.reg,p.th.reg||0],['rc','累计充值',ME.rc,p.th.rc],['bet','累计打码流水',ME.bet,p.th.bet]].filter(x=>x[3]>0);
+const thTxt=p=>{const a=[];if(p.th.reg)a.push(`注册满 ${p.th.reg} 天`);if(p.th.rc)a.push(`累计充值 ≥ ${f0(p.th.rc)}`);if(p.th.bet)a.push(`累计打码 ≥ ${f0(p.th.bet)}`);return a.length?a.join('<br>'):'不限'};
 const pctOf=p=>Math.round(p.raised/p.total*1000)/10;
 
 /* ================= 总后台 ================= */
 function renderP(){
   let body='';
   if(PAGE==='proj')body=projPage();
+  if(PAGE==='drama')body=dramaPage();
   if(PAGE==='pdetail')body=pDetailPage();
   if(PAGE==='sub')body=subPage('p');
   if(PAGE==='div')body=divPage('p');
   if(PAGE==='bal')body=balPage();
-  if(PAGE==='mch')body=mchPage();
-  $('stage').innerHTML=shell({logo:'播放器-总后台',groups:[{t:'视频管理',items:[['_a','视频列表'],['_b','短剧管理'],['_c','短剧购买记录'],['proj','众筹项目','新'],['sub','认筹记录','新'],['div','分红记录','新']]},{t:'渠道商管理',items:[['mch','渠道商列表','改'],['bal','余额管理','改']]}],
-    nav:'<span>☰</span><span style="flex:1"></span><span>ben</span>',crumb:`首页 / ${PAGE==='bal'||PAGE==='mch'?'渠道商管理':'视频管理'} / ${PAGE==='pdetail'?'众筹项目 / 项目详情':ENDS.p.pages[PAGE]}`,body});
+  $('stage').innerHTML=shell({logo:'播放器-总后台',groups:[{t:'视频管理',items:[['_a','视频列表'],['drama','短剧管理','改'],['_c','短剧购买记录'],['proj','众筹项目','新'],['sub','认筹记录','新'],['div','分红记录','新']]},{t:'渠道商管理',items:[['_d','渠道商列表'],['bal','余额管理','改']]}],
+    nav:'<span>☰</span><span style="flex:1"></span><span>ben</span>',crumb:`首页 / ${PAGE==='bal'?'渠道商管理':'视频管理'} / ${PAGE==='pdetail'?'众筹项目 / 项目详情':ENDS.p.pages[PAGE]}`,body});
   if(PAGE==='proj')bindProj();
-  if(PAGE==='mch')bindMch();
+  if(PAGE==='drama')bindDrama();
 }
+function dramaPage(){
+  return `<div class="bar"><label>短剧名称</label><input class="in" placeholder="请输入短剧名称"><label>上架状态</label><select class="sel"><option>全部</option><option>已上架</option><option>已下架</option></select><label>关联众筹项目</label><select class="sel new"><option>全部</option><option>已关联</option><option>未关联</option></select><button class="btn p">查询</button><button class="btn">重置</button><button class="btn new" data-exp>导出</button><button class="btn p">＋ 新增短剧</button></div>
+  <div class="tip new"><span>新增「关联众筹项目」：众筹成功的项目，等短剧制作完成后在这里关联。关联的短剧<b>首次上架即为正式上线</b>，项目从「待上线」进入「分红中」，认筹用户开始免费看全集。</span></div>
+  <div class="tbl"><table class="op"><thead><tr><th>ID</th><th>短剧</th><th>集数</th><th>价格</th><th class="new">关联众筹项目 ${q('关联后，该剧的平台抽成用于该众筹项目的每日分红，认筹用户可免费观看该剧全集。')}</th><th>上架状态</th><th>操作</th></tr></thead><tbody>
+  ${DR.map((d,i)=>{const p=P.find(x=>x.id===d.pid);return `<tr><td>${2001+i}</td><td>${esc(d.n)}${isIa(d.n)?' <span style="font-size:11px;padding:0 4px;border:1px solid #f0b3d0;color:#d63384;background:#fdf0f6;border-radius:3px">互动剧</span>':''}</td><td>${d.eps}</td><td>单集 2 / 整部 39</td><td class="new">${p?`${p.id} ${esc(p.name)} ${stTag(p)}`:'<span class="mut">-</span>'}</td><td><label class="sw ${d.on?'on':''}" data-don="${i}"><b></b><span>${d.on?'已上架':'已下架'}</span></label></td><td><button class="btn txt" data-dedit="${i}">编辑</button></td></tr>`}).join('')}
+  </tbody></table></div><div class="pg"><span>共 ${DR.length} 条</span><span class="b on">1</span></div>`}
+function dramaGoOnline(d){const p=P.find(x=>x.id===d.pid);if(p&&!p.online){const t=fd(now());p.online=t;p.drama=d.n;return p}return null}
+function bindDrama(){
+  document.querySelectorAll('[data-dedit]').forEach(b=>b.onclick=()=>{const d=DR[+b.dataset.dedit];const cur=P.find(x=>x.id===d.pid);const lock=cur&&cur.online;
+    const opts=P.filter(p=>stOf(p)==='wait'&&!DR.some(x=>x!==d&&x.pid===p.id));
+    gDlg('编辑短剧',`<div class="form"><div class="fr"><span><i class="r">*</i>短剧名称</span><input class="in" value="${esc(d.n)}"></div><div class="fr"><span><i class="r">*</i>集数</span><div class="ro">${d.eps} 集（剧集、价格等配置同现网）</div></div>
+    <div class="new" style="padding:10px 0;border-radius:4px"><div class="fr"><span>关联众筹项目 ${q('可选「待上线」状态的众筹项目：众筹已成功、还没有关联短剧的项目。\n一部短剧只能关联一个众筹项目，一个众筹项目也只能被一部短剧关联。\n短剧上线后（已开始分红）不能再修改关联。')}</span>${lock?`<div class="ro">${cur.id} ${esc(cur.name)}（${cur.online} 已上线，不可修改）</div>`:`<select class="sel" id="dP" style="width:300px"><option value="">不关联</option>${cur?`<option value="${cur.id}" selected>${cur.id} ${esc(cur.name)}</option>`:''}${opts.filter(p=>p!==cur).map(p=>`<option value="${p.id}">${p.id} ${esc(p.name)}（已筹 ${f0(p.raised)}）</option>`).join('')}</select>`}</div>
+    ${lock?'':`<div class="mut" style="font-size:12px;margin-left:130px">${d.on?'该短剧当前已上架：保存关联后即视为正式上线，项目当天开始分红。':'该短剧当前未上架：首次上架时视为正式上线，项目当天开始分红。'}</div>`}</div></div>`,
+    `<button class="btn" data-close>取消</button><button class="btn p" id="gOk">确定</button>`);
+    $('gOk').onclick=()=>{if(!lock){const v=$('dP').value;if(cur&&cur.id!=+v){cur.drama=null}d.pid=v?+v:null;const p=P.find(x=>x.id===d.pid);if(p){p.drama=d.n;if(d.on){dramaGoOnline(d);closeG();toast(`已关联，《${d.n}》已上架，项目「${p.name}」今天开始分红`);go();return}}}closeG();toast('已保存');go()}});
+  document.querySelectorAll('[data-don]').forEach(b=>b.onclick=()=>{const d=DR[+b.dataset.don];const p=P.find(x=>x.id===d.pid);
+    if(!d.on&&p&&!p.online){gDlg('上架短剧',`<div style="line-height:1.9">《${esc(d.n)}》已关联众筹项目「${esc(p.name)}」，本次是首次上架，上架后：<br>· 视为短剧<b>正式上线</b>，项目从「待上线」变为「分红中」<br>· 分成期从今天起算，共 ${p.divDays} 天，每天凌晨结算前一天的分红<br>· ${f0(p.people)} 位认筹用户可免费观看全集</div>`,`<button class="btn" data-close>取消</button><button class="btn p" id="gOk">确定上架</button>`);
+      $('gOk').onclick=()=>{d.on=true;dramaGoOnline(d);closeG();toast(`已上架，「${p.name}」开始分红`);go()};return}
+    if(d.on&&p&&p.online){gDlg('下架短剧',`<div style="line-height:1.9">《${esc(d.n)}》关联的众筹项目「${esc(p.name)}」正在分成期。下架后前端不再展示该剧，没有新的购买，当天平台抽成为 0，对应分红为 0；分成期<b>不暂停、不顺延</b>。确定下架？</div>`,`<button class="btn" data-close>取消</button><button class="btn p" id="gOk">确定下架</button>`);
+      $('gOk').onclick=()=>{d.on=false;closeG();toast('已下架');go()};return}
+    d.on=!d.on;toast(d.on?'已上架':'已下架');go()});
+}
+
 function projPage(){
   const list=P.filter(p=>S.pflt?stOf(p)===S.pflt:true);
-  return `<div class="bar"><label>短剧名称</label><input class="in" placeholder="请输入短剧名称"><label>状态</label><select class="sel" id="pFlt"><option value="">全部</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${S.pflt===k?'selected':''}>${v[0]}</option>`).join('')}</select><label>开始时间</label><input class="in" style="width:220px" placeholder="开始日期 ~ 结束日期"><button class="btn p">查询</button><button class="btn">重置</button><button class="btn p new" id="pAdd">＋ 新增众筹项目</button><span class="mk">1</span></div>
-  <div class="tbl new"><table class="op"><thead><tr><th>项目ID</th><th>短剧</th><th>众筹总金额 / 最低众筹金额 ${q('众筹总金额：本次众筹的目标金额，认满即停止认筹。\n最低众筹金额：众筹结束时已认筹达到此金额即众筹成功；未达到则众筹失败，全额退款。')}</th><th>已认筹 / 进度</th><th>认筹人数</th><th>认筹金额限制<small>最低 / 单人最高</small></th><th>参与门槛</th><th>分成比例 ${q('该剧每天的平台抽成中，拿出多少比例分给认筹用户。')}</th><th>众筹时间<small>开始 ~ 截止</small></th><th>分成期</th><th>累计分红</th><th>状态 <span class="mk">2</span></th><th>操作</th></tr></thead><tbody>
-  ${list.map(p=>{const s=stOf(p);return `<tr><td>${p.id}</td><td><div class="dname">${cover(p)}<div>${esc(p.name)}${isIa(p.name)?' <span style="font-size:11px;padding:0 4px;border:1px solid #f0b3d0;color:#d63384;background:#fdf0f6;border-radius:3px">互动剧</span>':''}<small>共 ${p.eps} 集</small></div></div></td><td>${f0(p.total)}<small>成功线 ${f0(p.lim)}</small></td><td>${f0(p.raised)}<div class="prog"><i style="width:${pctOf(p)}%"></i></div><small>${pctOf(p)}%</small></td><td>${f0(p.people)}</td><td>${f0(p.min)} / ${f0(p.max)}</td><td>${thTxt(p)}</td><td>${p.share}%</td><td>${p.start}<small>~ ${fd(endAt(p))}${p.fullAt?' <span class="org">(认满)</span>':''}</small></td><td>${p.divDays} 天<small>${s==='pre'||s==='ing'?'众筹成功次日开始':s==='fail'?'众筹失败，不分红':fd(divStart(p),false)+' ~ '+fd(divEnd(p),false)}</small></td><td>${s==='pre'||s==='ing'||s==='fail'?'-':f2(sumDiv(p))}</td><td>${stTag(p)}</td>
-  <td><button class="btn txt" data-pd="${p.id}">详情</button><button class="btn txt" data-pe="${p.id}">${s==='pre'||s==='ing'?'编辑':'查看'}</button>${s==='ing'?`<button class="btn txt red" data-pend="${p.id}">提前结束</button>`:''}${s==='pre'?`<button class="btn txt red" data-pdel="${p.id}">删除</button>`:''}<br><button class="btn txt" data-psub="${p.id}">认筹记录</button>${s==='fail'?'':`<button class="btn txt" data-pdiv="${p.id}">分红记录</button>`}</td></tr>`}).join('')||'<tr><td class="empty" colspan="13">暂无数据</td></tr>'}
+  return `<div class="bar"><label>项目名称</label><input class="in" placeholder="请输入项目名称"><label>状态</label><select class="sel" id="pFlt"><option value="">全部</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${S.pflt===k?'selected':''}>${v[0]}</option>`).join('')}</select><label>开始时间</label><input class="in" style="width:220px" placeholder="开始日期 ~ 结束日期"><button class="btn p">查询</button><button class="btn">重置</button><button class="btn new" data-exp>导出</button><button class="btn p new" id="pAdd">＋ 新增众筹项目</button><span class="mk">1</span></div>
+  <div class="tbl new"><table class="op"><thead><tr><th>项目ID</th><th>项目名称 / 关联短剧 ${q('关联短剧在「短剧管理」中设置，众筹成功后短剧制作完成再关联。')}</th><th>众筹总金额 / 最低众筹金额 ${q('众筹总金额：本次众筹的目标金额，认满即停止认筹。\n最低众筹金额：众筹结束时已认筹达到此金额即众筹成功；未达到则众筹失败，全额退款。')}</th><th>已认筹 / 进度</th><th>认筹人数</th><th>认筹金额限制<small>最低 / 单人最高</small></th><th>参与门槛</th><th>分成比例 ${q('该剧每天的平台抽成中，拿出多少比例分给认筹用户。')}</th><th>众筹时间<small>开始 ~ 截止</small></th><th>分成期</th><th>累计分红</th><th>状态 <span class="mk">2</span></th><th>操作</th></tr></thead><tbody>
+  ${list.map(p=>{const s=stOf(p);return `<tr><td>${p.id}</td><td><div class="dname">${cover(p)}<div>${esc(p.name)}${isIa(p.name)?' <span style="font-size:11px;padding:0 4px;border:1px solid #f0b3d0;color:#d63384;background:#fdf0f6;border-radius:3px">互动剧</span>':''}<small>预计 ${p.eps} 集 · 关联短剧：${p.drama?esc(p.drama):'未关联'}</small></div></div></td><td>${f0(p.total)}<small>成功线 ${f0(p.lim)}</small></td><td>${f0(p.raised)}<div class="prog"><i style="width:${pctOf(p)}%"></i></div><small>${pctOf(p)}%</small></td><td>${f0(p.people)}</td><td>${f0(p.min)} / ${f0(p.max)}</td><td>${thTxt(p)}</td><td>${p.share}%</td><td>${p.start}<small>~ ${fd(endAt(p))}${p.fullAt?' <span class="org">(认满)</span>':''}</small></td><td>${p.divDays} 天<small>${divTxt(p)}</small></td><td>${s==='pre'||s==='ing'||s==='fail'||s==='wait'?'-':f2(sumDiv(p))}</td><td>${stTag(p)}</td>
+  <td><button class="btn txt" data-pd="${p.id}">详情</button><button class="btn txt" data-pe="${p.id}">${s==='pre'||s==='ing'?'编辑':'查看'}</button>${s==='ing'?`<button class="btn txt red" data-pend="${p.id}">提前结束</button>`:''}${s==='pre'?`<button class="btn txt red" data-pdel="${p.id}">删除</button>`:''}<br><button class="btn txt" data-psub="${p.id}">认筹记录</button>${s==='fail'||s==='wait'?'':`<button class="btn txt" data-pdiv="${p.id}">分红记录</button>`}</td></tr>`}).join('')||'<tr><td class="empty" colspan="13">暂无数据</td></tr>'}
   </tbody></table></div><div class="pg"><span>共 ${list.length} 条</span><span class="b on">1</span><span class="b">20条/页</span></div>`;
 }
 function projForm(p){
-  const s=p?stOf(p):'pre',lock=p&&s!=='pre',ro=p&&(s==='div'||s==='done'||s==='fail');
+  const s=p?stOf(p):'pre',lock=p&&s!=='pre',ro=p&&(s==='div'||s==='done'||s==='fail'||s==='wait');
   const dis=lock?'disabled':'',dis2=ro?'disabled':'';
   const used=P.filter(x=>x!==p).map(x=>x.name);
-  return `${lock&&!ro?'<div class="warnbox">项目已开始众筹，众筹规则不能修改，仅可修改展示信息（列表标签、众筹说明、排序）。</div>':''}${ro?`<div class="warnbox">${s==='fail'?'项目众筹失败，已全额退款，仅可查看。':'项目已进入分红期，仅可查看。'}</div>`:''}
+  return `${lock&&!ro?'<div class="warnbox">项目已开始众筹，众筹规则不能修改，仅可修改展示信息（列表标签、众筹说明、排序）。</div>':''}${ro?`<div class="warnbox">${s==='fail'?'项目众筹失败，已全额退款，仅可查看。':s==='wait'?'项目已众筹成功，等待关联短剧上线，仅可查看。':'项目已进入分红期，仅可查看。'}</div>`:''}
   <div class="fsec">基础信息</div>
-  <div class="fr"><span><i class="r">*</i>关联短剧 ${q('选择已上架的短剧（普通短剧或互动剧均可），互动剧名称前带「【互动】」。\n一部短剧只能创建一个众筹项目，已创建过的短剧不能再选。\n众筹成功后认筹用户免费观看全集；互动剧包含全部剧集的开场和全部付费场景。')}</span><select class="sel" id="fD" ${dis}>${p?`<option>${esc(p.name)}</option>`:'<option value="">请选择短剧</option>'+DRAMAS.map(d=>`<option ${used.includes(d)?'disabled':''}>${isIa(d)?'【互动】':''}${d}${used.includes(d)?'（已有众筹项目）':''}</option>`).join('')}</select></div>
+  <div class="new" style="padding:10px 0 0;border-radius:4px;margin-bottom:10px">
+  <div class="fr"><span><i class="r">*</i>项目名称 ${q('即众筹的剧名，展示在前端众筹列表和详情。\n众筹时短剧可能还在制作中，不需要关联短剧；短剧制作完成后，在「短剧管理」中编辑该短剧，选择关联本项目。\n项目名称不能重复。')}</span><input class="in" id="fN" value="${p?esc(p.name):''}" placeholder="最多 20 字" maxlength="20" ${dis}></div>
+  <div class="fr"><span><i class="r">*</i>题材标签 ${q('用逗号分隔，最多 3 个，展示在前端众筹详情。')}</span><input class="in" id="fTg" value="${p?esc(p.tags.join('，')):''}" placeholder="如：悬疑，都市" ${dis}></div>
+  <div class="fr"><span><i class="r">*</i>预计集数 ${q('短剧计划的总集数，展示在前端众筹详情，仅作展示。')}</span><div class="unit"><input class="in" id="fEp" value="${p?p.eps:''}" placeholder="请输入整数" ${dis}>集</div></div>
+  <div class="fr" style="align-items:start"><span><i class="r">*</i>剧情简介 ${q('展示在前端众筹详情。')}</span><textarea class="in" id="fIn" style="height:64px" maxlength="200" ${dis}>${p?esc(p.intro):''}</textarea></div>
+  <div class="fr"><span>关联短剧 ${q('只读。在「短剧管理」中编辑短剧时选择关联本项目；关联的短剧正式上线后开始分红，认筹用户可免费观看该短剧全集。')}</span><div class="ro">${p&&p.drama?esc(p.drama)+(p.online?`（${p.online} 上线）`:'（未上线）'):'未关联'}</div></div></div>
   <div class="fsec">众筹规则</div>
   <div class="fr"><span><i class="r">*</i>众筹总金额 ${q('整部剧本次众筹的目标金额。全部认满即停止认筹，提前进入分红期。\n用户分红占比 = 用户认筹金额 ÷ 众筹总金额。')}</span><div class="unit"><input class="in" id="fTot" value="${p?p.total:''}" placeholder="请输入整数" ${dis}>元</div></div>
-  <div class="fr"><span><i class="r">*</i>最低众筹金额 ${q('众筹的成功线。\n众筹结束（到期或提前结束）时，已认筹金额达到此金额：众筹成功，认筹本金不退，次日起开始分红；\n未达到：众筹失败，所有认筹金额立即原路退回用户余额，不分红。\n认满一定成功。')}</span><div class="unit"><input class="in" id="fLim" value="${p?p.lim:''}" placeholder="请输入整数，不能大于众筹总金额" ${dis}>元</div></div>
+  <div class="fr"><span><i class="r">*</i>最低众筹金额 ${q('众筹的成功线。\n众筹结束（到期或提前结束）时，已认筹金额达到此金额：众筹成功，认筹本金不退，等关联短剧正式上线后开始分红；\n未达到：众筹失败，所有认筹金额立即原路退回用户余额，不分红。\n认满一定成功。')}</span><div class="unit"><input class="in" id="fLim" value="${p?p.lim:''}" placeholder="请输入整数，不能大于众筹总金额" ${dis}>元</div></div>
   <div class="fr"><span><i class="r">*</i>最低认筹金额 ${q('用户每次认筹不能低于此金额。\n剩余可认额度低于此金额时，用户可一次认完剩余额度。')}</span><div class="unit"><input class="in" id="fMin" value="${p?p.min:''}" placeholder="请输入整数" ${dis}>元</div></div>
   <div class="fr"><span><i class="r">*</i>单用户最大认筹金额 ${q('同一用户在本项目中累计认筹的上限（可多次认筹，合计不超过此金额）。')}</span><div class="unit"><input class="in" id="fMax" value="${p?p.max:''}" placeholder="请输入整数" ${dis}>元</div></div>
-  <div class="fr"><span><i class="r">*</i>参与门槛 ${q('达到门槛的用户才能认筹。\n累计充值：用户注册至今充值成功的金额合计。\n累计打码流水：用户注册至今的全部有效打码（含所有游戏类型），与短剧打码折扣的累计打码是同一个数。\n填 0 表示该项不限；两项都大于 0 时需同时满足；都填 0 即不限门槛。\n门槛只在用户认筹时校验，认筹后门槛变化不影响已认筹份额。')}</span><div><div class="unit"><span style="width:96px;font-size:13px">累计充值 ≥</span><input class="in" id="fThR" value="${p?p.th.rc:'0'}" placeholder="0 = 不限" ${dis}>元</div><div class="unit" style="margin-top:6px"><span style="width:96px;font-size:13px">累计打码流水 ≥</span><input class="in" id="fThB" value="${p?p.th.bet:'0'}" placeholder="0 = 不限" ${dis}>元</div></div></div>
+  <div class="fr"><span><i class="r">*</i>参与门槛 ${q('达到门槛的用户才能认筹。\n注册天数：用户注册满多少天才能认筹，按注册当天算第 1 天。\n累计充值：用户注册至今充值成功的金额合计。\n累计打码流水：用户注册至今的全部有效打码（含所有游戏类型），与短剧打码折扣的累计打码是同一个数。\n填 0 表示该项不限；多项大于 0 时需同时满足；都填 0 即不限门槛。\n门槛只在用户认筹时校验，认筹后门槛变化不影响已认筹份额。')}</span><div><div class="unit new"><span style="width:96px;font-size:13px">注册满</span><input class="in" id="fThD" value="${p?(p.th.reg||0):'0'}" placeholder="0 = 不限" ${dis}>天</div><div class="unit" style="margin-top:6px"><span style="width:96px;font-size:13px">累计充值 ≥</span><input class="in" id="fThR" value="${p?p.th.rc:'0'}" placeholder="0 = 不限" ${dis}>元</div><div class="unit" style="margin-top:6px"><span style="width:96px;font-size:13px">累计打码流水 ≥</span><input class="in" id="fThB" value="${p?p.th.bet:'0'}" placeholder="0 = 不限" ${dis}>元</div></div></div>
   <div class="fr"><span><i class="r">*</i>分成比例 ${q('该剧每天的平台抽成中，拿出多少比例作为当天的分红池，分给认筹用户。\n例：当天平台抽成 800、分成比例 50%，分红池 = 400。')}</span><div class="unit"><input class="in" id="fSh" value="${p?p.share:''}" placeholder="1-100" ${dis}>%</div></div>
   <div class="fr"><span><i class="r">*</i>开始众筹时间 ${q('到点后前端开放认筹。开始前前端展示「距开抢」倒计时。\n需晚于当前时间。')}</span><input class="in" id="fSt" value="${p?p.start:''}" placeholder="yyyy-MM-dd HH:mm" ${dis}></div>
   <div class="fr"><span><i class="r">*</i>众筹天数 ${q('从开始众筹时间起算。到期或认满时（以先到者为准）众筹结束。')}</span><div class="unit"><input class="in" id="fDays" value="${p?p.days:''}" placeholder="请输入整数" ${dis}>天</div></div>
-  <div class="fr"><span><i class="r">*</i>分成天数 ${q('众筹结束次日起算，共计多少天按天给认筹用户分红。\n分成期结束后项目结束，不再分红。')}</span><div class="unit"><input class="in" id="fDiv" value="${p?p.divDays:''}" placeholder="请输入整数" ${dis}>天</div></div>
+  <div class="fr"><span><i class="r">*</i>分成天数 ${q('从关联短剧正式上线当天起算，共计多少天按天给认筹用户分红。\n众筹成功后短剧可能还在制作，上线前不分红。\n分成期结束后项目结束，不再分红。')}</span><div class="unit"><input class="in" id="fDiv" value="${p?p.divDays:''}" placeholder="请输入整数" ${dis}>天</div></div>
   <div class="fr"><span>时间预览</span><div class="ro" id="fPrev"></div></div>
   <div class="fsec">前端展示</div>
   <div class="new" style="padding:10px 0 0;border-radius:4px;margin-bottom:10px">
-  <div class="fr"><span>列表横图 ${q('投剧、成片列表卡片顶部的横图。\n推荐尺寸 710×240px。\n不上传时使用关联短剧的封面图自动裁切展示。')}</span><div class="imgup"><div class="bx">${p&&p.img?'已上传':'710×240'}</div><button class="btn sm">上传图片</button></div></div>
-  <div class="fr"><span>详情头图 ${q('众筹详情、我的众筹详情顶部的大图。\n推荐尺寸 750×420px。\n不上传时使用关联短剧的封面图自动裁切展示。')}</span><div class="imgup"><div class="bx">${p&&p.img?'已上传':'750×420'}</div><button class="btn sm">上传图片</button></div></div>
-  <div class="fr"><span>竖版封面 ${q('收益页「我的项目」卡片左侧的小图。\n推荐尺寸 240×320px。\n不上传时使用关联短剧的封面图。')}</span><div class="imgup"><div class="bx v">${p&&p.img?'已上传':'3:4'}</div><button class="btn sm">上传图片</button></div></div></div>
+  <div class="fr"><span><i class="r">*</i>列表横图 ${q('投剧、成片列表卡片顶部的横图。\n推荐尺寸 710×240px。')}</span><div class="imgup"><div class="bx">${p?'已上传':'710×240'}</div><button class="btn sm">上传图片</button></div></div>
+  <div class="fr"><span><i class="r">*</i>详情头图 ${q('众筹详情、我的众筹详情顶部的大图。\n推荐尺寸 750×420px。')}</span><div class="imgup"><div class="bx">${p?'已上传':'750×420'}</div><button class="btn sm">上传图片</button></div></div>
+  <div class="fr"><span><i class="r">*</i>竖版封面 ${q('收益页「我的项目」卡片左侧的小图。\n推荐尺寸 240×320px。')}</span><div class="imgup"><div class="bx v">${p?'已上传':'3:4'}</div><button class="btn sm">上传图片</button></div></div></div>
   <div class="fr"><span>列表标签 ${q('选填，最多 3 个，用逗号分隔，展示在前端众筹卡片上。')}</span><input class="in" id="fTag" value="${p?esc(p.tagsL.join('，')):''}" placeholder="如：热门，高分成" ${dis2}></div>
   <div class="fr"><span>排序 ${q('数字越小越靠前；相同排序按开始众筹时间倒序。')}</span><input class="in" style="width:120px" value="${p?p.id%100:''}" placeholder="0" ${dis2}></div>
   <div class="fr" style="align-items:start"><span>众筹说明 ${q('展示在前端众筹详情页底部。默认带出通用说明模板，可按剧修改。')}</span><textarea class="in" style="height:120px" ${dis2}>1. 认筹后不可撤回。众筹结束时达到最低众筹金额即成功，本金不退还；未达到则全额退回账户余额。
-2. 众筹成功后，认筹用户可免费观看本剧全集。
-3. 分成期内，每天凌晨按前一天该剧平台抽成 × 分成比例计算分红池，再按「你的认筹金额 ÷ 众筹总金额」分配，分红直接发放到账户余额。
+2. 众筹成功后短剧进入制作，正式上线后认筹用户可免费观看本剧全集。
+3. 分成期从短剧正式上线当天起算。分成期内，每天凌晨按前一天该剧平台抽成 × 分成比例计算分红池，再按「你的认筹金额 ÷ 众筹总金额」分配，分红直接发放到账户余额；分红需完成 1 倍打码量后才能提现。
 4. 分红多少取决于该剧的实际销售情况，不保证收益。</textarea></div>`;
 }
-function bindForm(){
+function bindForm(){document.querySelectorAll('.imgup .btn').forEach(b=>b.onclick=()=>{b.previousElementSibling.textContent='已上传'});
   const prev=()=>{const st=$('fSt').value.trim(),d=+$('fDays').value,dv=+$('fDiv').value;
     if(!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(st)||!d||!dv){$('fPrev').innerHTML='<span class="mut">填写开始时间、众筹天数、分成天数后自动计算</span>';return}
     const e=addD(pd(st),d),ds=addD(day0(e),1),de=addD(ds,dv-1);
-    $('fPrev').innerHTML=`众筹截止：<b>${fd(e)}</b>（认满则提前结束）<br>众筹成功时的分成期：<b>${fd(ds,false)} ~ ${fd(de,false)}</b>（认满提前结束时随之提前）`};
+    $('fPrev').innerHTML=`众筹截止：<b>${fd(e)}</b>（认满则提前结束）<br>众筹成功后的分成期：关联短剧正式上线当天起 <b>${dv}</b> 天`};
   ['fSt','fDays','fDiv'].forEach(i=>$(i).oninput=prev);prev();
 }
 function validate(){
   const n=i=>$(i).value.trim();const isInt=v=>/^\d+$/.test(v)&&+v>0;
-  if(!$('fD').value)return'请选择关联短剧';
+  if(!n('fN'))return'请填写项目名称';
+  if(P.some(x=>x.name===n('fN')&&x.id!==(window.EDIT_P||0)))return'项目名称已存在';
+  if(!n('fTg'))return'请填写题材标签';
+  if(!isInt(n('fEp')))return'预计集数请输入正整数';
+  if(!n('fIn'))return'请填写剧情简介';
+  if([...document.querySelectorAll('.imgup .bx')].some(x=>x.textContent!=='已上传'))return'请上传 3 张宣传图';
   for(const [i,t] of [['fTot','众筹总金额'],['fMin','最低认筹金额'],['fMax','单用户最大认筹金额'],['fDays','众筹天数'],['fDiv','分成天数']])if(!isInt(n(i)))return`${t}请输入正整数`;
   if(+n('fMin')>+n('fMax'))return'最低认筹金额不能大于单用户最大认筹金额';
   if(+n('fMax')>+n('fTot'))return'单用户最大认筹金额不能大于众筹总金额';
   if(!isInt(n('fLim')))return'最低众筹金额请输入正整数';
   if(+n('fLim')>+n('fTot'))return'最低众筹金额不能大于众筹总金额';
-  if(!/^\d+$/.test(n('fThR'))||!/^\d+$/.test(n('fThB')))return'参与门槛请输入整数，0 表示不限';
+  if(!/^\d+$/.test(n('fThD'))||!/^\d+$/.test(n('fThR'))||!/^\d+$/.test(n('fThB')))return'参与门槛请输入整数，0 表示不限';
   if(!isInt(n('fSh'))||+n('fSh')>100)return'分成比例请输入 1-100 的整数';
   if(!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(n('fSt')))return'请填写开始众筹时间';
   if(pd(n('fSt'))<=now())return'开始众筹时间需晚于当前时间';
@@ -390,18 +424,18 @@ function validate(){
 }
 function bindProj(){
   $('pFlt').onchange=()=>{S.pflt=$('pFlt').value;go()};
-  $('pAdd').onclick=()=>{gDlg('新增众筹项目',projForm(null),'<button class="btn" data-close>取消</button><button class="btn p" id="gOk">保存</button>');bindForm();
+  $('pAdd').onclick=()=>{window.EDIT_P=0;gDlg('新增众筹项目',projForm(null),'<button class="btn" data-close>取消</button><button class="btn p" id="gOk">保存</button>');bindForm();
     $('gOk').onclick=()=>{const e=validate();if(e){toast(e,1);return}
-      P.unshift({id:1000+P.length+1,name:$('fD').value,hue:Math.round(Math.random()*360),tags:['新剧'],eps:40,intro:'（短剧简介，取自短剧管理）',total:+$('fTot').value,lim:+$('fLim').value,min:+$('fMin').value,max:+$('fMax').value,th:{rc:+$('fThR').value||0,bet:+$('fThB').value||0},share:+$('fSh').value,start:$('fSt').value.trim(),days:+$('fDays').value,divDays:+$('fDiv').value,raised:0,people:0,tagsL:$('fTag').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).slice(0,3)});
+      P.unshift({id:1000+P.length+1,name:$('fN').value.trim(),hue:Math.round(Math.random()*360),tags:$('fTg').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).slice(0,3),eps:+$('fEp').value,intro:$('fIn').value.trim(),total:+$('fTot').value,lim:+$('fLim').value,min:+$('fMin').value,max:+$('fMax').value,th:{rc:+$('fThR').value||0,bet:+$('fThB').value||0,reg:+$('fThD').value||0},share:+$('fSh').value,start:$('fSt').value.trim(),days:+$('fDays').value,divDays:+$('fDiv').value,raised:0,people:0,tagsL:$('fTag').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).slice(0,3)});
       closeG();toast('保存成功');go()}};
-  document.querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>{const p=P.find(x=>x.id==b.dataset.pe);const s=stOf(p);const ro=s==='div'||s==='done'||s==='fail';
+  document.querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>{const p=P.find(x=>x.id==b.dataset.pe);window.EDIT_P=p.id;const s=stOf(p);const ro=s==='div'||s==='done'||s==='fail'||s==='wait';
     gDlg((ro?'查看':'编辑')+'众筹项目 · '+p.name,projForm(p),ro?'<button class="btn" data-close>关闭</button>':'<button class="btn" data-close>取消</button><button class="btn p" id="gOk">保存</button>');bindForm();
-    if($('gOk'))$('gOk').onclick=()=>{if(s==='pre'){const e=validate();if(e&&e!=='请选择关联短剧'){toast(e,1);return}
-      Object.assign(p,{total:+$('fTot').value,lim:+$('fLim').value,min:+$('fMin').value,max:+$('fMax').value,th:{rc:+$('fThR').value||0,bet:+$('fThB').value||0},share:+$('fSh').value,start:$('fSt').value.trim(),days:+$('fDays').value,divDays:+$('fDiv').value})}
+    if($('gOk'))$('gOk').onclick=()=>{if(s==='pre'){const e=validate();if(e){toast(e,1);return}
+      Object.assign(p,{name:$('fN').value.trim(),tags:$('fTg').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).slice(0,3),eps:+$('fEp').value,intro:$('fIn').value.trim(),total:+$('fTot').value,lim:+$('fLim').value,min:+$('fMin').value,max:+$('fMax').value,th:{rc:+$('fThR').value||0,bet:+$('fThB').value||0,reg:+$('fThD').value||0},share:+$('fSh').value,start:$('fSt').value.trim(),days:+$('fDays').value,divDays:+$('fDiv').value})}
       p.tagsL=$('fTag').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).slice(0,3);closeG();toast('保存成功');go()}});
   document.querySelectorAll('[data-pend]').forEach(b=>b.onclick=()=>{const p=P.find(x=>x.id==b.dataset.pend);
-    gDlg('提前结束众筹',`确定提前结束《${esc(p.name)}》的众筹？<div class="ro" style="margin-top:10px">当前已认筹 <b>${f0(p.raised)}</b> / ${f0(p.total)}（${pctOf(p)}%），${f0(p.people)} 人；最低众筹金额 ${f0(p.lim)}。<br>${p.raised>=p.lim?'<span class="grn">已达到最低众筹金额：结束后判定众筹成功，次日起进入分成期；未认满部分对应的分红归平台。</span>':'<span class="red">未达到最低众筹金额：结束后判定众筹失败，所有认筹金额立即全额退回用户余额。</span>'}</div><div class="fr" style="margin-top:12px"><span><i class="r">*</i>谷歌验证码</span><input class="in" id="gG" placeholder="请输入谷歌验证码"></div>`,'<button class="btn" data-close>取消</button><button class="btn d" id="gOk">确定结束</button>');
-    $('gOk').onclick=()=>{if(!$('gG').value.trim()){toast('请输入谷歌验证码',1);return}p.endEarly=fd(now());closeG();toast(p.raised>=p.lim?'已结束众筹，次日开始分红':'已结束众筹，未达成功线，已全额退款');go()}});
+    gDlg('提前结束众筹',`确定提前结束《${esc(p.name)}》的众筹？<div class="ro" style="margin-top:10px">当前已认筹 <b>${f0(p.raised)}</b> / ${f0(p.total)}（${pctOf(p)}%），${f0(p.people)} 人；最低众筹金额 ${f0(p.lim)}。<br>${p.raised>=p.lim?'<span class="grn">已达到最低众筹金额：结束后判定众筹成功，关联短剧正式上线后进入分成期；未认满部分对应的分红归平台。</span>':'<span class="red">未达到最低众筹金额：结束后判定众筹失败，所有认筹金额立即全额退回用户余额。</span>'}</div><div class="fr" style="margin-top:12px"><span><i class="r">*</i>谷歌验证码</span><input class="in" id="gG" placeholder="请输入谷歌验证码"></div>`,'<button class="btn" data-close>取消</button><button class="btn d" id="gOk">确定结束</button>');
+    $('gOk').onclick=()=>{if(!$('gG').value.trim()){toast('请输入谷歌验证码',1);return}p.endEarly=fd(now());closeG();toast(p.raised>=p.lim?'已结束众筹，众筹成功，等待短剧上线后开始分红':'已结束众筹，未达成功线，已全额退款');go()}});
   document.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{const p=P.find(x=>x.id==b.dataset.pdel);
     gDlg('删除众筹项目',`确定删除《${esc(p.name)}》的众筹项目？删除后前端不再展示，该短剧可重新创建众筹项目。`,'<button class="btn" data-close>取消</button><button class="btn d" id="gOk">确定删除</button>');
     $('gOk').onclick=()=>{P.splice(P.indexOf(p),1);closeG();toast('删除成功');go()}});
@@ -415,7 +449,7 @@ function pDetailPage(){
    <div class="tbl new"><table><thead><tr><th>商户</th><th>退款人数</th><th>退款金额<small>已加回商户额度</small></th><th>退款时间</th></tr></thead><tbody>${mer.map(x=>`<tr><td>${x.m}</td><td>${f0(x.n)}</td><td class="grn">+${f0(x.amt)}</td><td>${fd(endAt(p))}</td></tr>`).join('')}</tbody></table></div>`}
   const plat=rows.reduce((a,x)=>a+x.plat,0),pool=rows.reduce((a,x)=>a+x.pool,0),paid=rows.reduce((a,x)=>a+x.paid,0);
   const mer=MERS.map((m,i)=>{const r=[.52,.31,.17][i];return{m,n:Math.round(p.people*r),amt:Math.round(p.raised*r),div:Math.round(paid*r*100)/100}});
-  return `<div class="bar"><button class="btn" data-pg="proj">‹ 返回众筹项目</button><div class="dname">${cover(p)}<div><b style="font-size:15px">${esc(p.name)}</b> ${stTag(p)}<small class="mut">项目ID ${p.id} · 众筹 ${p.start} ~ ${fd(endAt(p))} · 分成期 ${s==='pre'||s==='ing'?'众筹结束次日起 '+p.divDays+' 天':fd(divStart(p),false)+' ~ '+fd(divEnd(p),false)}</small></div></div></div>
+  return `<div class="bar"><button class="btn" data-pg="proj">‹ 返回众筹项目</button><div class="dname">${cover(p)}<div><b style="font-size:15px">${esc(p.name)}</b> ${stTag(p)}<small class="mut">项目ID ${p.id} · 众筹 ${p.start} ~ ${fd(endAt(p))} · 关联短剧 ${p.drama?esc(p.drama)+(p.online?'（'+p.online+' 上线）':'（未上线）'):'未关联'} · 分成期 ${divTxt(p)}</small></div></div></div>
   <div class="cards new">
    <div class="card"><div class="k">众筹总金额</div><div class="v">${f0(p.total)}</div><div class="s">成功线 ${f0(p.lim)} · 分成比例 ${p.share}%</div></div>
    <div class="card"><div class="k">已认筹</div><div class="v">${f0(p.raised)}</div><div class="s">${pctOf(p)}% · ${f0(p.people)} 人</div></div>
@@ -423,21 +457,12 @@ function pDetailPage(){
    <div class="card"><div class="k">累计分红池</div><div class="v">${f2(pool)}</div><div class="s">= 平台抽成 × ${p.share}%</div></div>
    <div class="card"><div class="k">累计已分红 ${q('实际发给认筹用户的金额。未认满部分对应的分红不发放，归平台。')}</div><div class="v red">${f2(paid)}</div><div class="s">未认部分归平台 ${f2(pool-paid)}</div></div>
   </div>
-  <div class="dtabs">${[['day','每日分红汇总'],['mer','商户汇总']].map(([k,t])=>`<span class="${S.dtab===k?'on':''}" data-dt="${k}">${t}</span>`).join('')}</div>
+  <div class="dtabs">${[['day','每日分红汇总'],['mer','商户汇总']].map(([k,t])=>`<span class="${S.dtab===k?'on':''}" data-dt="${k}">${t}</span>`).join('')}<button class="btn new" data-exp style="margin-left:auto">导出</button></div>
   ${S.dtab==='day'?`<div class="tbl new"><table><thead><tr><th>分红日期</th><th>该剧平台抽成 ${q('当天该剧在所有商户的平台抽成合计（按实付价格计算，打码折扣后）。\n互动剧包含开场、本集（含全部场景）和场景解锁的收入。')}</th><th>分成比例</th><th>分红池</th><th>已认筹占比</th><th>实际分红</th><th>未认部分（归平台）</th><th>分红人数</th><th>入账时间</th><th>操作</th></tr></thead><tbody>
-   ${rows.length?rows.map(x=>`<tr><td>${x.d}</td><td>${f2(x.plat)}</td><td>${p.share}%</td><td>${f2(x.pool)}</td><td>${pctOf(p)}%</td><td class="red">${f2(x.paid)}</td><td>${f2(x.left)}</td><td>${f0(x.n)}</td><td>${fd(addD(pd(x.d),1),false)} 00:30</td><td><button class="btn txt" data-pdiv="${p.id}">分红明细</button></td></tr>`).join(''):`<tr><td class="empty" colspan="10">${s==='pre'||s==='ing'?'众筹成功后次日开始分红，暂无数据':'暂无数据'}</td></tr>`}
-  </tbody></table></div>`:`<div class="tbl new"><table><thead><tr><th>商户</th><th>认筹人数</th><th>认筹金额 ${q('该商户会员的认筹金额合计。')}</th><th>平台分成 ${q('认筹金额 × 该商户的众筹短剧分成比例，认筹时已从该商户额度中扣除。')}<small>已扣商户额度</small></th><th>累计分红 ${q('发给该商户会员的分红合计，分红时已给该商户加等额额度。')}<small>已加商户额度</small></th></tr></thead><tbody>
-   ${mer.map(x=>`<tr><td>${x.m}</td><td>${f0(x.n)}</td><td>${f0(x.amt)}</td><td class="red">-${f2(qv(x.m,x.amt))}</td><td class="grn">+${f2(x.div)}</td></tr>`).join('')}</tbody></table></div>`}`;
+   ${rows.length?rows.map(x=>`<tr><td>${x.d}</td><td>${f2(x.plat)}</td><td>${p.share}%</td><td>${f2(x.pool)}</td><td>${pctOf(p)}%</td><td class="red">${f2(x.paid)}</td><td>${f2(x.left)}</td><td>${f0(x.n)}</td><td>${fd(addD(pd(x.d),1),false)} 00:30</td><td><button class="btn txt" data-pdiv="${p.id}">分红明细</button></td></tr>`).join(''):`<tr><td class="empty" colspan="10">${s==='pre'||s==='ing'?'众筹成功、关联短剧上线后开始分红，暂无数据':s==='wait'?'等待关联短剧上线，上线当天起计算分红，暂无数据':'暂无数据'}</td></tr>`}
+  </tbody></table></div>`:`<div class="tbl new"><table><thead><tr><th>商户</th><th>认筹人数</th><th>认筹金额 ${q('该商户会员的认筹金额合计，认筹时已从该商户额度中扣除。')}<small>已扣商户额度</small></th><th>累计分红 ${q('发给该商户会员的分红合计，分红时已给该商户加等额额度。')}<small>已加商户额度</small></th></tr></thead><tbody>
+   ${mer.map(x=>`<tr><td>${x.m}</td><td>${f0(x.n)}</td><td class="red">-${f0(x.amt)}</td><td class="grn">+${f2(x.div)}</td></tr>`).join('')}</tbody></table></div>`}`;
 }
-function mchPage(){return `<div class="bar"><label>渠道商名称</label><input class="in" placeholder="请输入"><button class="btn p">查询</button><button class="btn">重置</button></div>
-  <div class="tbl"><table><thead><tr><th>渠道商</th><th>现网列</th><th>短剧分成</th><th class="new">众筹短剧分成 ${q('会员认筹时，平台从该渠道商获得的分成比例：认筹金额 × 此比例，从渠道商额度中扣除。')}</th><th>操作</th></tr></thead><tbody>
-  ${MERS.map(m=>`<tr><td>${m}</td><td class="mut">现网</td><td>${MSH[m].d}%</td><td>${MSH[m].cf}%</td><td><span class="mut">现网操作</span>　<button class="btn txt" data-mcfg="${m}">配置</button></td></tr>`).join('')}</tbody></table></div>`}
-function bindMch(){document.querySelectorAll('[data-mcfg]').forEach(b=>b.onclick=()=>{const m=b.dataset.mcfg;
-  gDlg('配置 · '+m,`<div class="fr"><span>现网配置项：</span><span class="mut">现网配置项</span></div>
-   <div class="fr"><span>短剧分成：</span><div><input class="in" style="width:100px" value="${MSH[m].d}"> %</div></div>
-   <div class="fr new"><span>* 众筹短剧分成：${q('会员认筹时，平台从该渠道商获得的分成比例。\n平台分成 = 认筹金额 × 此比例，认筹时从渠道商额度中扣除；众筹失败退款时同额加回。\n修改后对之后的认筹生效，已有认筹不变。')}</span><div><input class="in" id="mcf" style="width:100px" value="${MSH[m].cf}"> %</div></div>`,
-   '<button class="btn" data-close>取消</button><button class="btn p" id="gOk">保存</button>');
-  $('gOk').onclick=()=>{const v=+$('mcf').value;if(!Number.isInteger(v)||v<0||v>100){toast('众筹短剧分成请输入 0-100 的整数');return}MSH[m].cf=v;$('mG').classList.remove('on');toast('保存成功');go()}})}
 function subRows(scope){const r=rnd(19),out=[];const ps=P.filter(p=>p.raised>0&&(!S.qpid||p.id===S.qpid));
   ps.forEach(p=>{const n=Math.min(6,p.people);for(let i=0;i<n;i++){const amt=Math.max(p.min,Math.round((r()*p.max*.4)/10)*10);const el=Math.max(0.01,Math.min(p.days,(Math.min(now(),endAt(p))-pd(p.start))/864e5));const t=new Date(pd(p.start).getTime()+r()*el*864e5*0.98);out.push({p,t:fd(t)+':'+pad(Math.floor(r()*60)),mer:MERS[Math.floor(r()*3)],uid:String(1000400+Math.floor(r()*90000)),amt,ord:'ZC'+fd(t).replace(/\D/g,'').slice(2)+pad(Math.floor(r()*99))})}});
   Object.entries(ME.rec).forEach(([pid,arr])=>{const p=P.find(x=>x.id==pid);if(!p||(S.qpid&&S.qpid!==p.id))return;arr.forEach(([a,t])=>out.push({p,t,mer:'test渠道',uid:ME.id,amt:a,ord:'ZC'+t.replace(/\D/g,'').slice(2,14)}))});
@@ -445,20 +470,20 @@ function subRows(scope){const r=rnd(19),out=[];const ps=P.filter(p=>p.raised>0&&
 function projSel(){return `<select class="sel" id="qP" style="width:170px"><option value="">全部项目</option>${P.map(p=>`<option value="${p.id}" ${S.qpid===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`}
 const subSt=p=>{const s=stOf(p);return s==='fail'?'<span class="tag t-fail">已退款</span>':s==='ing'?'<span class="tag t-ing">众筹中</span>':'<span class="tag t-div">已生效</span>'};
 function subPage(scope){const rows=subRows(scope);const sum=rows.reduce((a,x)=>a+x.amt,0),ref=rows.filter(x=>stOf(x.p)==='fail').reduce((a,x)=>a+x.amt,0);
-  return `<div class="bar">${timeBar()}<label>众筹项目</label>${projSel()}${scope==='p'?`<label>商户</label><select class="sel"><option>全部商户</option>${MERS.map(m=>`<option>${m}</option>`).join('')}</select>`:''}<label>用户ID</label><input class="in" placeholder="请输入用户ID"><button class="btn p" id="qGo">查询</button><button class="btn">重置</button><button class="btn">导出</button></div>
-  <div class="tip new"><span>当前条件合计：认筹 <b>${f0(sum)}</b> 元 · ${rows.length} 笔　其中已退款 <b>${f0(ref)}</b> 元</span><span class="mut">平台分成 = 认筹金额 × 渠道商的众筹短剧分成，认筹时从商户额度扣除；众筹失败退款时加回</span></div>
-  <div class="tbl new"><table><thead><tr><th>认筹时间</th><th>认筹单号</th><th>众筹项目</th>${scope==='p'?'<th>商户</th>':''}<th>用户ID</th><th>认筹金额</th><th>认筹占比 ${q('本笔认筹金额 ÷ 众筹总金额。')}</th><th class="new">平台分成 ${q('认筹金额 × 用户所属渠道商的众筹短剧分成比例（渠道商列表 › 配置），认筹时从该渠道商额度中扣除；众筹失败时加回。')}</th><th>认筹状态 ${q('众筹中：项目还在众筹；已生效：众筹成功，本金不退；已退款：众筹失败，已全额退回用户余额。')}</th><th>项目状态</th></tr></thead><tbody>
-  ${rows.map(x=>`<tr><td>${x.t}</td><td>${x.ord}</td><td>${esc(x.p.name)}</td>${scope==='p'?`<td>${x.mer}</td>`:''}<td>${x.uid}</td><td>${f0(x.amt)}</td><td>${(x.amt/x.p.total*100).toFixed(2)}%</td><td class="red">${f2(qv(x.mer,x.amt))}</td><td>${subSt(x.p)}</td><td>${stTag(x.p)}</td></tr>`).join('')||'<tr><td class="empty" colspan="10">暂无数据</td></tr>'}
+  return `<div class="bar">${timeBar()}<label>众筹项目</label>${projSel()}${scope==='p'?`<label>商户</label><select class="sel"><option>全部商户</option>${MERS.map(m=>`<option>${m}</option>`).join('')}</select>`:''}<label>用户ID</label><input class="in" placeholder="请输入用户ID"><button class="btn p" id="qGo">查询</button><button class="btn">重置</button><button class="btn" data-exp>导出</button></div>
+  <div class="tip new"><span>当前条件合计：认筹 <b>${f0(sum)}</b> 元 · ${rows.length} 笔　其中已退款 <b>${f0(ref)}</b> 元</span>${scope==='m'?'<span class="mut">认筹时从本商户额度全额扣除；众筹失败退款时加回</span>':''}</div>
+  <div class="tbl new"><table><thead><tr><th>认筹时间</th><th>认筹单号</th><th>众筹项目</th>${scope==='p'?'<th>商户</th>':''}<th>用户ID</th><th>认筹金额</th><th>认筹占比 ${q('本笔认筹金额 ÷ 众筹总金额。')}</th>${scope==='m'?'<th>扣除商户额度</th>':''}<th>认筹状态 ${q('众筹中：项目还在众筹；已生效：众筹成功，本金不退；已退款：众筹失败，已全额退回用户余额。')}</th><th>项目状态</th></tr></thead><tbody>
+  ${rows.map(x=>`<tr><td>${x.t}</td><td>${x.ord}</td><td>${esc(x.p.name)}</td>${scope==='p'?`<td>${x.mer}</td>`:''}<td>${x.uid}</td><td>${f0(x.amt)}</td><td>${(x.amt/x.p.total*100).toFixed(2)}%</td>${scope==='m'?`<td class="red">-${f0(x.amt)}</td>`:''}<td>${subSt(x.p)}</td><td>${stTag(x.p)}</td></tr>`).join('')||'<tr><td class="empty" colspan="10">暂无数据</td></tr>'}
   </tbody></table></div><div class="pg"><span>共 ${rows.length} 条</span><span class="b on">1</span></div>`}
 function divRows(scope){const out=[];const r=rnd(5);P.filter(p=>!S.qpid||p.id===S.qpid).forEach(p=>{const rows=divDays(p).slice(0,3);rows.forEach(d=>{
    if(held(p.id))out.push({p,d:d.d,mer:'test渠道',uid:ME.id,amt:held(p.id),pool:d.pool,v:myDiv(p,d)});
    for(let i=0;i<4;i++){const amt=Math.max(p.min,Math.round(r()*p.max*.3/10)*10);out.push({p,d:d.d,mer:MERS[i%3],uid:String(1000400+Math.floor(r()*90000)),amt,pool:d.pool,v:Math.floor(d.pool*amt/p.total*100)/100})}})});
   return out.filter(x=>scope==='m'?x.mer==='test渠道':true).sort((a,b)=>b.d.localeCompare(a.d))}
 function divPage(scope){const rows=divRows(scope);const sum=rows.reduce((a,x)=>a+x.v,0);
-  return `<div class="bar">${timeBar()}<label>众筹项目</label>${projSel()}${scope==='p'?`<label>商户</label><select class="sel"><option>全部商户</option>${MERS.map(m=>`<option>${m}</option>`).join('')}</select>`:''}<label>用户ID</label><input class="in" placeholder="请输入用户ID"><button class="btn p" id="qGo">查询</button><button class="btn">重置</button><button class="btn">导出</button></div>
+  return `<div class="bar">${timeBar()}<label>众筹项目</label>${projSel()}${scope==='p'?`<label>商户</label><select class="sel"><option>全部商户</option>${MERS.map(m=>`<option>${m}</option>`).join('')}</select>`:''}<label>用户ID</label><input class="in" placeholder="请输入用户ID"><button class="btn p" id="qGo">查询</button><button class="btn">重置</button><button class="btn" data-exp>导出</button></div>
   <div class="tip new"><span>当前条件合计：分红 <b class="red">${f2(sum)}</b> 元 · ${rows.length} 笔</span>${scope==='m'?'<span class="mut">分红发放到会员余额时，平台已给本商户加等额额度</span>':'<span class="mut">每笔分红发放到用户余额，同时给用户所属商户加等额额度</span>'}</div>
-  <div class="tbl new"><table><thead><tr><th>分红日期</th><th>众筹项目</th>${scope==='p'?'<th>商户</th>':''}<th>用户ID</th><th>认筹金额</th><th>分红占比 ${q('用户在本项目的认筹金额合计 ÷ 众筹总金额。')}</th><th>当日分红池</th><th>分红金额</th>${scope==='m'?'<th>增加商户额度</th>':''}<th>入账时间</th><th>状态</th></tr></thead><tbody>
-  ${rows.map(x=>`<tr><td>${x.d}</td><td>${esc(x.p.name)}</td>${scope==='p'?`<td>${x.mer}</td>`:''}<td>${x.uid}</td><td>${f0(x.amt)}</td><td>${(x.amt/x.p.total*100).toFixed(2)}%</td><td>${f2(x.pool)}</td><td class="red">${f2(x.v)}</td>${scope==='m'?`<td class="grn">+${f2(x.v)}</td>`:''}<td>${fd(addD(pd(x.d),1),false)} 00:30</td><td><span class="tag t-div">已入账</span></td></tr>`).join('')||'<tr><td class="empty" colspan="11">暂无数据</td></tr>'}
+  <div class="tbl new"><table><thead><tr><th>分红日期</th><th>众筹项目</th>${scope==='p'?'<th>商户</th>':''}<th>用户ID</th><th>认筹金额</th><th>分红占比 ${q('用户在本项目的认筹金额合计 ÷ 众筹总金额。')}</th><th>当日分红池</th><th>分红金额</th><th class="new">打码量 ${q('每笔分红都要求 1 倍打码量（= 分红金额 × 1），分红入账时加到会员的提现打码要求中，完成后才能提现。')}</th>${scope==='m'?'<th>增加商户额度</th>':''}<th>入账时间</th><th>状态</th></tr></thead><tbody>
+  ${rows.map(x=>`<tr><td>${x.d}</td><td>${esc(x.p.name)}</td>${scope==='p'?`<td>${x.mer}</td>`:''}<td>${x.uid}</td><td>${f0(x.amt)}</td><td>${(x.amt/x.p.total*100).toFixed(2)}%</td><td>${f2(x.pool)}</td><td class="red">${f2(x.v)}</td><td class="new">${f2(x.v)}</td>${scope==='m'?`<td class="grn">+${f2(x.v)}</td>`:''}<td>${fd(addD(pd(x.d),1),false)} 00:30</td><td><span class="tag t-div">已入账</span></td></tr>`).join('')||'<tr><td class="empty" colspan="12">暂无数据</td></tr>'}
   </tbody></table></div><div class="pg"><span>共 ${rows.length} 条</span><span class="b on">1</span></div>`}
 
 
@@ -473,35 +498,33 @@ function fundEv(scope){const q0=S.qpid;S.qpid=null;const ev=[];
     sub.filter(x=>stOf(x.p)==='fail').forEach(x=>ev.push({t:fd(endAt(x.p))+':00',uid:x.uid,mer:x.mer,kind:'众筹退款',io:'入款',amt:x.amt,ord:'ZT'+x.ord.slice(2),desc:`众筹退款：《${x.p.name}》未达最低众筹金额，认筹金额全额退回`}));
     divRows('p').filter(x=>x.uid!==ME.id).slice(0,8).forEach((x,i)=>ev.push({t:fd(addD(pd(x.d),1),false)+' 00:30:'+pad(20+i),uid:x.uid,mer:x.mer,kind:'众筹分红',io:'入款',amt:x.v,ord:'FH'+x.d.replace(/\D/g,'').slice(2)+x.uid.slice(-4),desc:`众筹分红：《${x.p.name}》${x.d}`}))}
   S.qpid=q0;
-  ev.forEach(e=>{e.q=e.kind==='众筹分红'?e.amt:Math.round(e.amt*cfR(e.mer)*100)/100});
   return ev.filter(e=>scope==='m'||scope==='h'?e.mer==='test渠道'&&(scope!=='h'||e.uid===ME.id):true).sort((a,b)=>b.t.localeCompare(a.t))}
 const kTag=k=>`<span class="tag ${k==='众筹认筹'?'t-red':k==='众筹退款'?'t-pre':'t-div'}">${k}</span>`;
 const sg2=n=>(n>0?'+':'')+f2(n);
 function runBal(ev,key,start){const b={};return ev.map(e=>{const k=e[key];if(b[k]==null)b[k]=start(k);const after=b[k],before=Math.round((after-e.amt)*100)/100;b[k]=before;return{...e,before,after}})}
 const NEWK=`<option>众筹认筹</option><option>众筹退款</option><option>众筹分红</option>`;
 function fundsPage(){const ev=runBal(fundEv('m'),'uid',u=>u===ME.id?ME.bal:1000+(+u.slice(-4))*1.37);
-  return `<div class="bar"><label>商户</label><select class="sel"><option>test渠道</option></select><label>用户ID</label><input class="in" placeholder="用户ID"><label>类型</label><select class="sel"><option>选择类型</option><option>入款</option><option>出款</option></select><label>账变类型</label><select class="sel new" style="width:150px"><option>选择账变类型</option>${NEWK}<option disabled>（其余类型同现网）</option></select><span class="mk">1</span><label>备注</label><input class="in" placeholder="备注"><label>起止时间</label><input class="in" style="width:220px" value="2026-11-01 ~ 2026-12-09"><button class="btn p">查询</button><button class="btn">重置</button></div>
+  return `<div class="bar"><label>商户</label><select class="sel"><option>test渠道</option></select><label>用户ID</label><input class="in" placeholder="用户ID"><label>类型</label><select class="sel"><option>选择类型</option><option>入款</option><option>出款</option></select><label>账变类型</label><select class="sel new" style="width:150px"><option>选择账变类型</option>${NEWK}<option disabled>（其余类型同现网）</option></select><span class="mk">1</span><label>备注</label><input class="in" placeholder="备注"><label>起止时间</label><input class="in" style="width:220px" value="2026-11-01 ~ 2026-12-09"><button class="btn p">查询</button><button class="btn">重置</button><button class="btn new" data-exp>导出</button></div>
   <div class="tip new"><span>新增账变类型：<b>众筹认筹</b>（出款）、<b>众筹退款</b>（入款）、<b>众筹分红</b>（入款）。列表列、筛选、导出同现网。</span></div>
   <div class="tbl"><table><thead><tr><th>ID</th><th>订单号</th><th>用户ID</th><th>类型</th><th>账变类型</th><th>账变前金额</th><th>账变金额</th><th>账变后金额</th><th>账变时间</th><th>备注</th></tr></thead><tbody>
   ${ev.map((e,i)=>`<tr><td>${124050-i}</td><td>${e.ord}</td><td>${e.uid}</td><td>${e.io}</td><td>${kTag(e.kind)}</td><td>${f2(e.before)}</td><td class="${e.amt<0?'red':'grn'}">${sg2(e.amt)}</td><td>${f2(e.after)}</td><td>${e.t}</td><td class="l">${esc(e.desc)}</td></tr>`).join('')}
   <tr class="mut"><td>123889</td><td>SD20261209143606d0952c</td><td>110805893</td><td>出款</td><td>购买短剧</td><td>1374.03</td><td>-8.93</td><td>1365.10</td><td>2026-12-09 14:36:06</td><td class="l">（现网类型示例）购买短剧：第3集</td></tr></tbody></table></div>`}
 const MSTART={'test渠道':420688.41,'金沙娱乐':158320.5,'威尼斯人':87789.92};
-const qEv=scope=>fundEv(scope).map(e=>({...e,uamt:e.amt,amt:e.q,desc:e.kind==='众筹分红'?e.desc:`${e.desc}（${e.kind==='众筹认筹'?'认筹':'退款'} ${f0(Math.abs(e.uamt??e.amt))} × 众筹短剧分成 ${MSH[e.mer].cf}%）`}));
-function quotaPage(){const ev=runBal(qEv('m'),'mer',m=>MSTART[m]);
+function quotaPage(){const ev=runBal(fundEv('m'),'mer',m=>MSTART[m]);
   return `<div class="ph" style="height:64px;margin-bottom:12px;font-size:13px">商户余额 / 各业务费用卡片（同现网）</div>
-  <div class="bar"><label>商户</label><select class="sel"><option>test渠道</option></select><label>类型</label><select class="sel"><option>选择类型</option><option>入款</option><option>出款</option></select><label>资金类型</label><select class="sel new" style="width:150px"><option>资金类型</option>${NEWK}<option disabled>（其余类型同现网）</option></select><span class="mk">2</span><label>起止时间</label><input class="in" style="width:220px" value="2026-11-01 ~ 2026-12-09"><button class="btn p">查询</button><button class="btn">商户余额提醒</button><button class="btn">重置</button></div>
-  <div class="tip new"><span>新增资金类型：<b>众筹认筹</b>（出款，认筹金额 × 众筹短剧分成，为平台分成）、<b>众筹退款</b>（入款，众筹失败时加回该笔平台分成）、<b>众筹分红</b>（入款，平台补给商户的分红额度）。</span></div>
+  <div class="bar"><label>商户</label><select class="sel"><option>test渠道</option></select><label>类型</label><select class="sel"><option>选择类型</option><option>入款</option><option>出款</option></select><label>资金类型</label><select class="sel new" style="width:150px"><option>资金类型</option>${NEWK}<option disabled>（其余类型同现网）</option></select><span class="mk">2</span><label>起止时间</label><input class="in" style="width:220px" value="2026-11-01 ~ 2026-12-09"><button class="btn p">查询</button><button class="btn">商户余额提醒</button><button class="btn">重置</button><button class="btn new" data-exp>导出</button></div>
+  <div class="tip new"><span>新增资金类型：<b>众筹认筹</b>（出款，认筹金额全额归平台）、<b>众筹退款</b>（入款，众筹失败退回）、<b>众筹分红</b>（入款，平台补给商户的分红额度）。</span></div>
   <div class="tbl"><table><thead><tr><th>类型</th><th>资金类型</th><th>变动前余额</th><th>变动金额</th><th>变动后余额</th><th>备注</th><th>创建时间</th></tr></thead><tbody>
   ${ev.map(e=>`<tr><td>${e.io}</td><td>${kTag(e.kind)}</td><td>${f2(e.before)}</td><td class="${e.amt<0?'red':'grn'}">${sg2(e.amt)}</td><td>${f2(e.after)}</td><td class="l">${esc(e.desc)}，用户：${e.uid}，订单：${e.ord}</td><td>${e.t}</td></tr>`).join('')}
   <tr class="mut"><td>出款</td><td>短剧抽成</td><td>420693.87</td><td>-4.46</td><td>420689.41</td><td class="l">（现网类型示例）购买短剧：第3集，用户：110805893</td><td>2026-12-09 14:36:06</td></tr></tbody></table></div>`}
-function balPage(){const ev=runBal(qEv('p'),'mer',m=>MSTART[m]);
-  return `<div class="bar"><label>渠道商</label><select class="sel"><option>请选择</option>${MERS.map(m=>`<option>${m}</option>`).join('')}</select><label>类型</label><select class="sel"><option>选择类型</option><option>入款</option><option>出款</option></select><label>资金类型</label><select class="sel new" style="width:150px"><option>选择资金类型</option>${NEWK}<option disabled>（其余类型同现网）</option></select><label>时间</label><input class="in" style="width:220px" value="2026-11-01 ~ 2026-12-09"><button class="btn p">查询</button><button class="btn p">新增</button><button class="btn">重置</button></div>
+function balPage(){const ev=runBal(fundEv('p'),'mer',m=>MSTART[m]);
+  return `<div class="bar"><label>渠道商</label><select class="sel"><option>请选择</option>${MERS.map(m=>`<option>${m}</option>`).join('')}</select><label>类型</label><select class="sel"><option>选择类型</option><option>入款</option><option>出款</option></select><label>资金类型</label><select class="sel new" style="width:150px"><option>选择资金类型</option>${NEWK}<option disabled>（其余类型同现网）</option></select><label>时间</label><input class="in" style="width:220px" value="2026-11-01 ~ 2026-12-09"><button class="btn p">查询</button><button class="btn p">新增</button><button class="btn">重置</button><button class="btn new" data-exp>导出</button></div>
   <div class="tip new"><span>新增资金类型：<b>众筹认筹</b>（出款）、<b>众筹退款</b>（入款）、<b>众筹分红</b>（入款），系统自动记录，操作人为空。与商户后台「额度管理」同一份数据。</span></div>
   <div class="tbl"><table><thead><tr><th>渠道名称</th><th>资金类型</th><th>类型</th><th>变动前余额</th><th>变动金额</th><th>变动后余额</th><th>备注</th><th>创建时间</th><th>操作人</th></tr></thead><tbody>
   ${ev.map(e=>`<tr><td>${e.mer}</td><td>${kTag(e.kind)}</td><td>${e.io}</td><td>${f2(e.before)}</td><td class="${e.amt<0?'red':'grn'}">${sg2(e.amt)}</td><td>${f2(e.after)}</td><td class="l">${esc(e.desc)}，用户：${e.uid}，订单：${e.ord}</td><td>${e.t}</td><td></td></tr>`).join('')}</tbody></table></div>`}
 function adPage(){const f=S.adf||'';const allPos=[...OLDPOS.map(x=>[x,x]),...NEWPOS.map(x=>[x[0],x[1]])];
   const list=ADS.filter(a=>!f||a.pos===f);
-  return `<div class="bar"><label>广告位置</label><select class="sel new" id="adF"><option value="">请选择</option>${allPos.map(([k,t])=>`<option value="${k}" ${f===k?'selected':''}>${t}</option>`).join('')}</select><button class="btn p" id="adQ">查询</button><button class="btn p" id="adAdd">新增</button><button class="btn p" id="adSz">推荐尺寸</button><span style="flex:1"></span><button class="btn p" id="adR">重置</button></div>
+  return `<div class="bar"><label>广告位置</label><select class="sel new" id="adF"><option value="">请选择</option>${allPos.map(([k,t])=>`<option value="${k}" ${f===k?'selected':''}>${t}</option>`).join('')}</select><button class="btn p" id="adQ">查询</button><button class="btn p" id="adAdd">新增</button><button class="btn p" id="adSz">推荐尺寸</button><button class="btn new" data-exp>导出</button><span style="flex:1"></span><button class="btn p" id="adR">重置</button></div>
   <div class="tip new"><span>广告位置新增：${NEWPOS.map(x=>`<b>${x[1]}</b>`).join('、')}；跳转位置新增：<b>众筹短剧</b>、<b>指定众筹项目</b>。</span></div>
   <div class="tbl"><table class="op"><thead><tr><th>ID</th><th>名称</th><th>图片</th><th>广告位置</th><th>跳转位置</th><th>排序</th><th>状态</th><th>创建时间</th><th>更新时间</th><th>操作</th></tr></thead><tbody>
   ${list.map(a=>`<tr><td>${a.id}</td><td>${esc(a.name)}</td><td><div class="adth" style="background:linear-gradient(120deg,hsl(${a.hue},55%,45%),hsl(${a.hue+40},50%,22%))">图片</div></td><td>${PN(a.pos)}</td><td>${a.jump==='指定众筹项目'?`指定众筹项目<br><span class="mut">《${esc((P.find(x=>x.id===a.pid)||{name:'-'}).name)}》</span>`:a.jump}</td><td>${a.sort}</td><td>${a.on?'启用':'<span class="mut">禁用</span>'}</td><td>${a.ct}</td><td>${a.ut}</td><td><button class="btn p sm" data-ade="${a.id}">修改</button> <button class="btn d sm" data-add="${a.id}">删除</button></td></tr>`).join('')||'<tr><td colspan="10" class="mut">暂无数据</td></tr>'}
@@ -523,7 +546,7 @@ function cfgPage(){return `<div class="etabs">${['页面布局','内置客服','
 function renderM(){
   let body='';
   if(PAGE==='rec'){const sub=subRows('m'),dv=divRows('m');const ref=sub.filter(x=>stOf(x.p)==='fail').reduce((a,x)=>a+x.amt,0);
-    body=`<div class="cards new"><div class="card"><div class="k">会员认筹合计 ${q('本商户会员在所选时间内的认筹金额合计。认筹时按众筹短剧分成比例计算平台分成，从本商户额度中扣除。')}</div><div class="v red">${f0(sub.reduce((a,x)=>a+x.amt,0))}</div><div class="s">平台分成 ${f2(sub.reduce((a,x)=>a+qv(x.mer,x.amt),0))}（众筹短剧分成 ${MSH['test渠道'].cf}%）已扣商户额度 · ${sub.length} 笔</div></div><div class="card"><div class="k">众筹退款合计 ${q('众筹失败时退回会员的认筹金额合计；对应的平台分成已加回本商户额度。')}</div><div class="v blu">${f0(ref)}</div><div class="s">平台分成 ${f2(qv('test渠道',ref))} 已加回商户额度</div></div><div class="card"><div class="k">会员分红合计 ${q('本商户会员在所选时间内收到的众筹分红合计，平台已给本商户加等额额度。')}</div><div class="v grn">${f2(dv.reduce((a,x)=>a+x.v,0))}</div><div class="s">已加商户额度 · ${dv.length} 笔</div></div></div>
+    body=`<div class="cards new"><div class="card"><div class="k">会员认筹合计 ${q('本商户会员在所选时间内的认筹金额合计，认筹时已从本商户额度中全额扣除。')}</div><div class="v red">${f0(sub.reduce((a,x)=>a+x.amt,0))}</div><div class="s">已扣商户额度 · ${sub.length} 笔</div></div><div class="card"><div class="k">众筹退款合计 ${q('众筹失败时退回会员的认筹金额合计，已加回本商户额度。')}</div><div class="v blu">${f0(ref)}</div><div class="s">已加回商户额度</div></div><div class="card"><div class="k">会员分红合计 ${q('本商户会员在所选时间内收到的众筹分红合计，平台已给本商户加等额额度。')}</div><div class="v grn">${f2(dv.reduce((a,x)=>a+x.v,0))}</div><div class="s">已加商户额度 · ${dv.length} 笔</div></div></div>
     <div class="dtabs">${[['sub','认筹记录'],['div','分红记录']].map(([k,t])=>`<span class="${S.mtab===k?'on':''}" data-mt="${k}">${t}</span>`).join('')}</div>${S.mtab==='sub'?subPage('m'):divPage('m')}`}
   if(PAGE==='funds')body=fundsPage();
   if(PAGE==='quota')body=quotaPage();
@@ -575,33 +598,34 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <p style="margin-top:10px">上线后重点关注：参与认筹人数和认筹金额、为达门槛而首充 / 产生打码的人数、参与用户的打码流水变化、众筹成功率、参与用户在分红期内的活跃情况。</p>
 
 <h2>三、玩法一句话说明</h2>
-<div class="callout">平台给一部短剧开众筹 → 会员达到门槛后到点抢购认筹 → 众筹结束时达到成功线就成功，否则全额退款 → 成功后次日起，每天把该剧前一天的「平台抽成 × 分成比例」按认筹占比分给认筹用户，并开通全集免费观看 → 分成天数到期后结束。</div>
+<div class="callout">平台给一部短剧开众筹 → 会员达到门槛后到点抢购认筹 → 众筹结束时达到成功线就成功，否则全额退款 → 成功后短剧进入制作，在「短剧管理」关联该项目，<b>短剧正式上线当天起</b>，每天把该剧前一天的「平台抽成 × 分成比例」按认筹占比分给认筹用户（分红需 1 倍打码量），并开通全集免费观看 → 分成天数到期后结束。</div>
 
 <h2>四、核心流程</h2>
 <div class="flow">
-<div class="st"><b>总后台配置项目</b>选短剧，配置众筹金额、成功线、起投 / 上限、门槛、分成比例、开始时间、众筹天数、分成天数、宣传图</div><div class="ar">→</div>
+<div class="st"><b>总后台配置项目</b>填项目名称（剧名）与简介，配置众筹金额、成功线、起投 / 上限、门槛、分成比例、开始时间、众筹天数、分成天数、宣传图</div><div class="ar">→</div>
 <div class="st"><b>即将开抢</b>前端预告 + 倒计时，到点自动开放认筹</div><div class="ar">→</div>
 <div class="st"><b>众筹中</b>会员认筹，扣余额；认满或到期或后台提前结束即停止</div><div class="ar">→</div>
-<div class="st ok"><b>众筹成功（达到成功线）</b>本金不退，次日起进入分红期，认筹用户免费看全集</div><div class="ar">→</div>
-<div class="st ok"><b>分红中 → 已结束</b>每天发放分红，分成天数走完后结束</div>
+<div class="st ok"><b>众筹成功 · 待上线</b>本金不退；短剧制作中，暂不分红</div><div class="ar">→</div>
+<div class="st ok new"><b>短剧管理关联并上线</b>短剧做好后关联该项目，首次上架即正式上线：当天进入分红期，认筹用户免费看全集</div><div class="ar">→</div>
+<div class="st ok"><b>分红中 → 已结束</b>每天发放分红（1 倍打码量），分成天数走完后结束</div>
 </div>
 <div class="flow"><div class="st bad" style="flex:0 1 520px"><b>众筹失败（结束时未达到成功线）</b>立即把每个用户的认筹金额全额退回余额，不分红，不开通免费观看</div></div>
 
 <h2>五、资金规则</h2>
 <table><thead><tr><th style="width:110px">环节</th><th>会员</th><th>商户</th><th>平台（包网）</th></tr></thead><tbody>
-<tr><td>认筹</td><td>扣余额，账变「众筹认筹」</td><td>扣平台分成额度（认筹金额 × 众筹短剧分成），资金类型「众筹认筹」</td><td>获得平台分成</td></tr>
-<tr><td>众筹失败退款</td><td>全额退回余额，账变「众筹退款」</td><td>加回该笔平台分成额度，资金类型「众筹退款」</td><td>退回平台分成</td></tr>
-<tr><td>每日分红</td><td>按占比发到余额，账变「众筹分红」</td><td>加等额额度，资金类型「众筹分红」（商户不承担分红）</td><td>分红来自该剧平台抽成 × 分成比例；未认满部分对应的分红归平台</td></tr>
+<tr><td>认筹</td><td>扣余额，账变「众筹认筹」</td><td>扣等额额度，资金类型「众筹认筹」</td><td>认筹款全额归平台</td></tr>
+<tr><td>众筹失败退款</td><td>全额退回余额，账变「众筹退款」</td><td>加回等额额度，资金类型「众筹退款」</td><td>退回认筹款</td></tr>
+<tr><td>每日分红</td><td>按占比发到余额，账变「众筹分红」；<b>每笔分红附加 1 倍打码量</b>，完成后才能提现</td><td>加等额额度，资金类型「众筹分红」（商户不承担分红）</td><td>分红来自该剧平台抽成 × 分成比例；未认满部分对应的分红归平台</td></tr>
 </tbody></table>
-<p>众筹短剧分成：在总后台「渠道商管理 › 渠道商列表 › 配置」中、原「短剧分成」下面配置，按渠道商设置，单位 %（0–100 的整数）。会员认筹时，平台分成 = 认筹金额 × 该会员所属渠道商的众筹短剧分成比例，从渠道商额度中扣除；众筹失败退款时，同额加回。修改比例只影响之后的认筹。</p>
-<p>用户每日分红 = 该剧前一天平台抽成 × 分成比例 × 用户认筹金额 ÷ 众筹总金额。每天凌晨结算前一天，直接发到余额。平台抽成取短剧购买记录的分成金额（按实付价格计算，用户享打码折扣时按折后金额）。</p>
+<p>用户每日分红 = 该剧前一天平台抽成 × 分成比例 × 用户认筹金额 ÷ 众筹总金额。分成期从关联短剧正式上线当天起算；每天凌晨结算前一天，直接发到余额。平台抽成取短剧购买记录的分成金额（按实付价格计算，用户享打码折扣时按折后金额）。</p>
 
 <h2>六、本期范围</h2>
 <table><thead><tr><th style="width:150px">端</th><th>改动</th></tr></thead><tbody>
 <tr><td>客户端 H5 / APP</td><td>视频首页频道栏「AI短剧」右侧新增「众筹短剧」入口；众筹短剧页（投剧 / 成片 / 收益 三个页签）；众筹详情（倒计时抢购、进度与成功线、前 5 名收益榜、门槛进度、认筹弹层与认筹协议）；我的众筹详情；交易记录新增「众筹」；4 个众筹广告位展示。</td></tr>
-<tr><td>总后台</td><td>众筹项目（新增 / 编辑 / 提前结束 / 删除，含宣传图配置）、认筹记录、分红记录；余额管理新增 3 种资金类型。</td></tr>
+<tr><td>总后台</td><td>众筹项目（新增 / 编辑 / 提前结束 / 删除，含宣传图配置）、认筹记录、分红记录；<b>短剧管理新增「关联众筹项目」</b>；余额管理新增 3 种资金类型。</td></tr>
 <tr><td>商户后台</td><td>众筹记录（本商户会员的认筹 / 分红）；资金明细、额度管理新增 3 种类型；渠道配置新增「众筹短剧入口」开关；广告列表新增 4 个众筹广告位和 2 个跳转位置。</td></tr>
 </tbody></table>
+<p><b>导出：</b>本需求涉及的所有后台列表（众筹项目、项目详情、认筹记录、分红记录、短剧管理、众筹记录、资金明细、额度管理、余额管理、广告列表）都支持导出，按当前筛选条件导出 Excel，导出列与列表一致。</p>
 
 <h2>七、关键规则</h2>
 <ul>
@@ -624,8 +648,8 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 function btnState(p){
   const s=stOf(p),h=held(p.id),left=p.total-p.raised,room=Math.min(p.max-h,left);
   if(s==='pre')return{dis:1,t:'即将开抢'};
-  if(s==='div'||s==='done'||s==='fail')return{dis:1,t:'众筹已结束',hide:1};
-  if(!thOk(p))return{t:'去完成门槛',go:thMiss(p)[0][0]==='rc'?'充值':'游戏'};
+  if(s==='wait'||s==='div'||s==='done'||s==='fail')return{dis:1,t:'众筹已结束',hide:1};
+  if(!thOk(p)){const m=thMiss(p);if(m.some(x=>x[0]==='reg')&&m.length===1){const x=m[0];return{dis:1,t:`注册满 ${x[3]} 天可认筹`}}const g=m.find(x=>x[0]!=='reg');return{t:'去完成门槛',go:g[0]==='rc'?'充值':'游戏'}}
   if(room<=0)return{dis:1,t:h>=p.max?'已达认筹上限':'已认满'};
   return{t:'立即认筹'};
 }
@@ -633,7 +657,7 @@ const thOk=p=>thItems(p).every(x=>x[2]>=x[3]);
 const thMiss=p=>thItems(p).filter(x=>x[2]<x[3]);
 function hd(t,back,rt){return `<div class="ph-hd">${back?`<button class="bk" data-h="${back}">‹</button>`:''}${t}${rt||''}</div>`}
 function pcard(p){const s=stOf(p),b=btnState(p),n=now();
-  const cd=s==='pre'?`<div class="cdline" data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">距开抢 --</div>`:s==='ing'?`<div class="cdline" data-cd="${endAt(p).getTime()}" data-pre="距截止 ">距截止 --</div>`:s==='div'?`<div class="cdline" style="color:#6fdc8c">分红中 · 剩余 ${Math.round((addD(divEnd(p),1)-day0(n))/864e5)} 天</div>`:s==='fail'?'<div class="cdline" style="color:#ff8a8a">未达最低众筹金额 · 已全额退款</div>':'<div class="cdline" style="color:#888">分成期已结束</div>';
+  const cd=s==='pre'?`<div class="cdline" data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">距开抢 --</div>`:s==='ing'?`<div class="cdline" data-cd="${endAt(p).getTime()}" data-pre="距截止 ">距截止 --</div>`:s==='div'?`<div class="cdline" style="color:#6fdc8c">分红中 · 剩余 ${Math.round((addD(divEnd(p),1)-day0(n))/864e5)} 天</div>`:s==='fail'?'<div class="cdline" style="color:#ff8a8a">未达最低众筹金额 · 已全额退款</div>':s==='wait'?'<div class="cdline" style="color:#b9a3ff">众筹成功 · 短剧制作中，上线后开始分红</div>':'<div class="cdline" style="color:#888">分成期已结束</div>';
   return `<div class="pcard" data-pid="${p.id}"><div class="pcv" style="background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))">${esc(p.name)}</div><div class="pinfo"><div class="tt"><span>《${esc(p.name)}》${iaTag(p.name)}</span><span class="st ${s}">${ST[s][2]}</span></div>
    <div>${p.tagsL.concat(p.tags).slice(0,3).map(t=>`<span class="htag">${esc(t)}</span>`).join('')}</div>
    <div style="display:flex;justify-content:space-between"><span style="color:#ff6b7a;font-weight:700">已筹 ${pctOf(p)}%</span><span class="mut" style="color:#999">分红比例 ${p.share}%</span></div><div class="hbar"><i style="width:${pctOf(p)}%"></i></div>
@@ -647,9 +671,9 @@ function renderH5(){
      <div class="ph-bd"><div class="ph" style="border-color:#333;color:#777;height:520px;font-size:13px">视频首页内容（同现网）</div></div>
      <div class="bnav">${[['📺','视频',1],['🎵','抖阴'],['💬','聊天'],['🏀','体育'],['🎮','游戏'],['👤','我的']].map(([i,t,on])=>`<div class="${on?'on':''}" ${t==='我的'?'data-my0="1"':''}><i>${i}</i>${t}</div>`).join('')}</div>`}
   if(PAGE==='list'&&S.cft!=='earn'){const head=cfHead();
-    if(S.cft==='invest'){const fl=S.flt;const base=P.filter(p=>['pre','ing','fail'].includes(stOf(p)));const list=base.filter(p=>fl==='all'||stOf(p)===fl);
+    if(S.cft==='invest'){const fl=S.flt;const base=P.filter(p=>['pre','ing','wait','fail'].includes(stOf(p)));const list=base.filter(p=>fl==='all'||stOf(p)===fl);
       inner=head+`<div class="ph-bd">${adBanner('cfb','<div class="hero"><b>短剧众筹 · 一起投好剧</b><p>认筹热门短剧，众筹成功后免费看全集，按认筹占比每天分红</p></div>')}
-       <div class="ftabs">${[['all','全部'],['pre','即将开抢'],['ing','众筹中'],['fail','众筹失败']].map(([k,t])=>`<span class="${fl===k?'on':''}" data-flt="${k}">${t}</span>`).join('')}</div>
+       <div class="ftabs">${[['all','全部'],['pre','即将开抢'],['ing','众筹中'],['wait','待上线'],['fail','众筹失败']].map(([k,t])=>`<span class="${fl===k?'on':''}" data-flt="${k}">${t}</span>`).join('')}</div>
        <div class="new" style="border-radius:12px">${list.length?withListAds(list.map(pcard)):'<div class="empty5">暂无项目</div>'}</div></div>${cfFloat()}`}
     if(S.cft==='films'){const list=P.filter(p=>['div','done'].includes(stOf(p)));
       inner=head+`<div class="ph-bd">${adBanner('cfb')}<div style="font-size:12px;color:#999;margin-bottom:10px">众筹成功的短剧 · 认筹用户免费看全集，分红期内每天分红</div>
@@ -666,19 +690,19 @@ function renderH5(){
      ${cdT?`<div class="blk cdbox new"><div class="lb">${s==='pre'?'距开抢':'距众筹截止'} <span class="mk">2</span></div><div class="cd" data-cd="${cdT.getTime()}">--</div><div class="sb">${s==='pre'?`${p.start} 准时开抢 · 额度有限，先到先得`:'认满即止 · 越早认筹越早锁定份额'}</div></div>`:''}
      <div class="blk"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="color:#ff6b7a">已筹 ${pctOf(p)}%</b>${s==="pre"||s==="ing"?`<span style="color:#bbb">剩余可认 <b style="color:#fff">${f0(left)}</b></span>`:""}</div><div class="hbar" style="margin:8px 0 2px"><i style="width:${pctOf(p)}%"></i></div><div class="limk new" style="margin-bottom:22px"><i style="left:${p.lim/p.total*100}%"></i><span style="left:${p.lim/p.total*100}%">成功线 ${f0(p.lim)}</span></div>
       <div class="kv3"><div><b>${f0(p.total)}</b>众筹总额</div><div><b>${f0(p.raised)}</b>已认筹</div><div><b>${f0(p.people)}</b>认筹人数</div></div>
-      <div style="font-size:11px;margin-top:8px;text-align:center;color:${s==='fail'?'#ff8a8a':'#ffcf5c'}">${s==='fail'?`众筹未成功：已筹 ${f0(p.raised)}，未达最低众筹金额 ${f0(p.lim)}，认筹金额已全额退回`:p.raised>=p.lim?`已达成功线 · 众筹结束后次日开始分红`:`已筹达到 ${f0(p.lim)} 即众筹成功；结束时未达到，认筹金额全额退回`}</div></div>
-     ${ranks.length?`<div class="blk new"><h5>项目收益榜 <span class="mk" style="margin:0">3</span><a data-h="names">认筹名单 ›</a></h5><div class="rank"><div id="rkIn">${ranks.map((r,i)=>`<div class="rk"><div class="no">#${i+1}</div><div><div class="nm">用户${r.u}</div><div class="sv">认筹：<b>${f0(r.a)}</b>　　${s==='div'||s==='done'?`累计分红：<b>${f2(r.d)}</b>`:'分红：众筹结束后开始'}</div></div></div>`).join('')}</div></div><div class="dots">${ranks.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div>`:''}
+      <div style="font-size:11px;margin-top:8px;text-align:center;color:${s==='fail'?'#ff8a8a':'#ffcf5c'}">${s==='fail'?`众筹未成功：已筹 ${f0(p.raised)}，未达最低众筹金额 ${f0(p.lim)}，认筹金额已全额退回`:s==='wait'?`众筹成功 · 短剧制作中，正式上线后开始分红并可免费看全集`:p.raised>=p.lim?`已达成功线 · 短剧正式上线后开始分红`:`已筹达到 ${f0(p.lim)} 即众筹成功；结束时未达到，认筹金额全额退回`}</div></div>
+     ${ranks.length?`<div class="blk new"><h5>项目收益榜 <span class="mk" style="margin:0">3</span><a data-h="names">认筹名单 ›</a></h5><div class="rank"><div id="rkIn">${ranks.map((r,i)=>`<div class="rk"><div class="no">#${i+1}</div><div><div class="nm">用户${r.u}</div><div class="sv">认筹：<b>${f0(r.a)}</b>　　${s==='div'||s==='done'?`累计分红：<b>${f2(r.d)}</b>`:(s==='wait'?'分红：短剧上线后开始':'分红：众筹成功、短剧上线后开始')}</div></div></div>`).join('')}</div></div><div class="dots">${ranks.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div>`:''}
      <div class="blk new"><h5>认筹条件 <span class="mk" style="margin:0">4</span></h5>
       <div class="irow"><span>起投金额</span><span>¥${f0(p.min)}</span></div>
       <div class="irow"><span>单人最多可认</span><span>¥${f0(p.max)}${h?`<span style="color:#ffcf5c">（已认 ${f0(h)}）</span>`:''}</span></div>
       <div class="irow"><span>最低众筹金额</span><span>¥${f0(p.lim)}（达到即成功）</span></div>
       <div class="irow"><span>分红比例</span><span>该剧每日平台分成的 ${p.share}%</span></div>
-      <div class="irow new"><span>观影权益</span><span>众筹成功后免费观看全集${isIa(p.name)?'（含全部场景）':''}</span></div>
+      <div class="irow new"><span>观影权益</span><span>众筹成功、短剧上线后免费观看全集${isIa(p.name)?'（含全部场景）':''}</span></div>
       <div class="irow"><span>众筹时间</span><span>${p.start} ~ ${fd(endAt(p))}${endAt(p)<addD(pd(p.start),p.days)?'（已提前结束）':''}</span></div>
-      <div class="irow"><span>分红期</span><span>${s==='pre'||s==='ing'?`众筹成功次日起 ${p.divDays} 天`:s==='fail'?'众筹失败，不分红':`${fd(divStart(p),false)} ~ ${fd(divEnd(p),false)}`}</span></div>
-      ${!thItems(p).length?'<div class="irow"><span>参与门槛</span><span>不限</span></div>':`<div class="thbox new" style="margin-top:8px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>参与门槛${thItems(p).length>1?'（需同时满足）':''}</span>${thOk(p)?'<span class="ok">✓ 已达成</span>':'<span class="no">未达成</span>'}</div>${thItems(p).map(([k,t,v,need])=>`<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;color:#ccc"><span>${t} ≥ ${f0(need)}</span><span>${v>=need?'<span class="ok">✓</span>':`<span style="color:#f3c56c;cursor:pointer" data-goth="${k}">还差 ${f0(need-v)}，去${k==='rc'?'充值':'游戏'} ›</span>`}</span></div><div class="hbar"><i style="width:${Math.min(100,v/need*100)}%"></i></div><div style="color:#888">当前 ${f0(v)} / ${f0(need)}</div></div>`).join('')}</div>`}</div>
+      <div class="irow"><span>分红期</span><span>${s==='pre'||s==='ing'?`短剧上线当天起 ${p.divDays} 天`:s==='wait'?`短剧制作中，上线当天起 ${p.divDays} 天`:s==='fail'?'众筹失败，不分红':`${fd(divStart(p),false)} ~ ${fd(divEnd(p),false)}`}</span></div>
+      ${!thItems(p).length?'<div class="irow"><span>参与门槛</span><span>不限</span></div>':`<div class="thbox new" style="margin-top:8px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>参与门槛${thItems(p).length>1?'（需同时满足）':''}</span>${thOk(p)?'<span class="ok">✓ 已达成</span>':'<span class="no">未达成</span>'}</div>${thItems(p).map(([k,t,v,need])=>`<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;color:#ccc"><span>${k==='reg'?`注册满 ${need} 天`:`${t} ≥ ${f0(need)}`}</span><span>${v>=need?'<span class="ok">✓</span>':k==='reg'?`<span style="color:#f3c56c">还差 ${need-v} 天</span>`:`<span style="color:#f3c56c;cursor:pointer" data-goth="${k}">还差 ${f0(need-v)}，去${k==='rc'?'充值':'游戏'} ›</span>`}</span></div><div class="hbar"><i style="width:${Math.min(100,v/need*100)}%"></i></div><div style="color:#888">${k==='reg'?`已注册 ${v} 天 / ${need} 天`:`当前 ${f0(v)} / ${f0(need)}`}</div></div>`).join('')}</div>`}</div>
      ${h?`<div class="blk"><h5>我的认筹 <a data-h="mydetail">${s==='fail'?'查看退款':'查看分红'} ›</a></h5><div class="kv3"><div><b style="color:#ffcf5c">${f0(h)}</b>我的认筹</div><div><b>${s==='fail'?'-':(h/p.total*100).toFixed(2)+'%'}</b>分红占比</div><div><b>${s==='fail'?'已退款':s==='div'||s==='done'?f2(mySum(p)):'-'}</b>${s==='fail'?'认筹金额':'累计分红'}</div></div>${s==='div'||s==='done'?'<button class="mainbtn new" style="width:100%;margin-top:10px;height:34px" data-free="1">免费看全集</button>':s==='fail'?'':'<div style="font-size:11px;color:#888;text-align:center;margin-top:8px">众筹成功后可免费观看全集</div>'}</div>`:''}
-     <div class="blk"><h5>众筹说明</h5><ol class="rules"><li>认筹后不可撤回。众筹到期或认满即结束：已认筹达到 <b>${f0(p.lim)}</b> 即众筹成功，<b>本金不退还</b>；未达到则众筹失败，<b>认筹金额全额退回账户余额</b>。</li><li>众筹成功后，认筹用户可<b>免费观看本剧全集</b>；次日起进入分红期，共 ${p.divDays} 天。</li><li>分红期内每天凌晨结算前一天：<b>分红池 = 该剧当天平台分成 × ${p.share}%</b>，你的分红 = 分红池 × 你的认筹金额 ÷ 众筹总额（${f0(p.total)}）。</li><li>分红直接发放到账户余额，可在「我的众筹」查看每天的分红。</li><li>分红多少取决于该剧实际销售情况，<b>不保证收益</b>。</li></ol></div></div>`;
+     <div class="blk"><h5>众筹说明</h5><ol class="rules"><li>认筹后不可撤回。众筹到期或认满即结束：已认筹达到 <b>${f0(p.lim)}</b> 即众筹成功，<b>本金不退还</b>；未达到则众筹失败，<b>认筹金额全额退回账户余额</b>。</li><li>众筹成功后短剧进入制作，<b>正式上线后</b>认筹用户可免费观看本剧全集，并从上线当天起进入分红期，共 ${p.divDays} 天。</li><li>分红期内每天凌晨结算前一天：<b>分红池 = 该剧当天平台分成 × ${p.share}%</b>，你的分红 = 分红池 × 你的认筹金额 ÷ 众筹总额（${f0(p.total)}）。</li><li>分红直接发放到账户余额，可在「我的众筹」查看每天的分红。每笔分红需完成 <b>1 倍打码量</b>后才能提现。</li><li>分红多少取决于该剧实际销售情况，<b>不保证收益</b>。</li></ol></div></div>`;
     if(!b.hide&&(s==='pre'||s==='ing')&&thOk(p)&&ME.bal<Math.min(p.min,p.total-p.raised))bottom+=`<div class="baltip new">当前余额 ¥${f2(ME.bal)}，不足起投 ¥${f0(Math.min(p.min,p.total-p.raised))}${s==='pre'?'，开抢前先充值，避免错过':''}<span id="goRc2">去充值 ›</span></div>`;
     if(!b.hide)bottom+=`<div class="bbar new"><div class="step"><button data-st="-1">−</button><input id="amt" value="${defAmt(p)}" inputmode="numeric"><button data-st="1">+</button></div><div class="bsum">认筹金额<b>¥${f0(defAmt(p))}</b></div><button class="mainbtn" id="buy" ${b.dis?'disabled':''}>${s==='pre'?`<span data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">即将开抢</span>`:b.t}</button></div>`}
   if(PAGE==='names'){const p=P.find(x=>x.id===S.pid);const list=rankOf(p,12).sort((a,b)=>b.t.localeCompare(a.t));
@@ -691,11 +715,11 @@ function renderH5(){
      ${S.ptab==='proj'?mine.map(p=>{const s=stOf(p);return `<div class="mcard" data-my="${p.id}"><div class="pcv" style="background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))"></div><div class="pinfo"><div class="tt"><span style="font-size:14px">《${esc(p.name)}》</span><span class="st ${s}">${ST[s][2]}</span></div><div class="kv3" style="margin-top:4px"><div><b style="color:#ffcf5c">${f0(held(p.id))}</b>我的认筹</div><div><b>${s==='fail'?'-':(held(p.id)/p.total*100).toFixed(2)+'%'}</b>占比</div><div><b>${s==='fail'?'已退款':s==='div'||s==='done'?f2(mySum(p)):'-'}</b>${s==='fail'?'认筹金额':'累计分红'}</div></div><div style="font-size:11px;color:${s==='fail'?'#ff8a8a':'#888'}">${s==='ing'?'众筹中 · 达到成功线后，众筹结束次日开始分红':s==='div'?`分红期 ${fd(divStart(p),false)} ~ ${fd(divEnd(p),false)} · 可免费看全集`:s==='done'?'分红已结束 · 可免费看全集':s==='fail'?`众筹未成功 · ${fd(endAt(p))} 已全额退回 ${f0(held(p.id))}`:''}</div></div></div>`}).join('')||'<div class="empty5">还没有参与众筹</div>'
       :Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30).map(([d,x])=>`<div class="drow"><div>${d}<div class="s">${x.n.map(n=>'《'+esc(n)+'》').join(' ')}</div></div><b style="color:#ffcf5c">+${f2(x.v)}</b></div>`).join('')||'<div class="empty5">暂无分红</div>'}</div>${cfFloat()}`}
   if(PAGE==='mydetail'){const p=P.find(x=>x.id===S.pid);const s=stOf(p);const rows=divDays(p);const h=held(p.id);
-    inner=hd('我的众筹详情','earn')+`<div class="ph-bd"><div class="blk" style="display:flex;gap:10px;align-items:center;cursor:pointer" data-pid="${p.id}"><div class="pcv" style="width:48px;height:64px;background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))"></div><div style="flex:1"><b style="color:#fff">《${esc(p.name)}》</b> <span class="st ${s}">${ST[s][2]}</span><div style="font-size:11px;color:#888;margin-top:4px">${s==='pre'||s==='ing'?'众筹成功后次日开始分红':s==='fail'?'众筹未成功，认筹金额已全额退回':`分红期 ${fd(divStart(p),false)} ~ ${fd(divEnd(p),false)}`}</div></div><span style="color:#888">›</span></div>
+    inner=hd('我的众筹详情','earn')+`<div class="ph-bd"><div class="blk" style="display:flex;gap:10px;align-items:center;cursor:pointer" data-pid="${p.id}"><div class="pcv" style="width:48px;height:64px;background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))"></div><div style="flex:1"><b style="color:#fff">《${esc(p.name)}》</b> <span class="st ${s}">${ST[s][2]}</span><div style="font-size:11px;color:#888;margin-top:4px">${s==='pre'||s==='ing'?'众筹成功、短剧上线后开始分红':s==='wait'?'众筹成功 · 短剧制作中，上线后开始分红':s==='fail'?'众筹未成功，认筹金额已全额退回':`分红期 ${fd(divStart(p),false)} ~ ${fd(divEnd(p),false)}`}</div></div><span style="color:#888">›</span></div>
      ${s==='fail'?`<div class="blk new"><div class="kv3"><div><b style="color:#ffcf5c;font-size:18px">${f0(h)}</b>我的认筹</div><div><b style="font-size:18px;color:#6fdc8c">+${f0(h)}</b>已退款</div></div><div style="font-size:11px;color:#777;margin-top:8px;text-align:center">众筹结束时已筹 ${f0(p.raised)}，未达最低众筹金额 ${f0(p.lim)}<br>${fd(endAt(p))} 已全额退回账户余额</div></div>`
-     :`<div class="blk new"><div class="kv3"><div><b style="color:#ffcf5c;font-size:18px">${f2(s==='div'||s==='done'?mySum(p):0)}</b>累计分红</div><div><b style="font-size:18px">${f0(h)}</b>我的认筹</div><div><b style="font-size:18px">${(h/p.total*100).toFixed(2)}%</b>分红占比</div></div><div style="font-size:11px;color:#777;margin-top:8px;text-align:center">分红占比 = 我的认筹 ÷ 众筹总额 ${f0(p.total)}</div>${s==='div'||s==='done'?'<button class="mainbtn" style="width:100%;margin-top:10px;height:34px" data-free="1">免费看全集</button>':'<div style="font-size:11px;color:#888;text-align:center;margin-top:6px">众筹成功后可免费观看全集</div>'}</div>`}
+     :`<div class="blk new"><div class="kv3"><div><b style="color:#ffcf5c;font-size:18px">${f2(s==='div'||s==='done'?mySum(p):0)}</b>累计分红</div><div><b style="font-size:18px">${f0(h)}</b>我的认筹</div><div><b style="font-size:18px">${(h/p.total*100).toFixed(2)}%</b>分红占比</div></div><div style="font-size:11px;color:#777;margin-top:8px;text-align:center">分红占比 = 我的认筹 ÷ 众筹总额 ${f0(p.total)}</div>${s==='div'||s==='done'?'<button class="mainbtn" style="width:100%;margin-top:10px;height:34px" data-free="1">免费看全集</button>':`<div style="font-size:11px;color:#888;text-align:center;margin-top:6px">${s==='wait'?'短剧制作中，正式上线后可免费观看全集':'众筹成功、短剧上线后可免费观看全集'}</div>`}</div>`}
      <div class="blk"><h5>认筹记录</h5>${(ME.rec[p.id]||[]).map(([a,t])=>`<div class="drow"><span>${t}</span><span>认筹 -${f0(a)}</span></div>`).join('')}${s==='fail'?`<div class="drow"><span>${fd(endAt(p))}:00</span><span style="color:#6fdc8c">众筹退款 +${f0(h)}</span></div>`:''}</div>
-     ${s==='fail'?'':`<div class="blk new"><h5>每日分红</h5>${rows.length?rows.map(r=>`<div class="drow"><div>${r.d}<div class="s">当日分红池 ${f2(r.pool)} × ${(h/p.total*100).toFixed(2)}%</div></div><b style="color:#ffcf5c">+${f2(myDiv(p,r))}</b></div>`).join(''):'<div class="empty5">众筹成功后次日开始分红</div>'}</div>`}</div>`}
+     ${s==='fail'?'':`<div class="blk new"><h5>每日分红</h5>${rows.length?rows.map(r=>`<div class="drow"><div>${r.d}<div class="s">当日分红池 ${f2(r.pool)} × ${(h/p.total*100).toFixed(2)}% · 打码量 ×1</div></div><b style="color:#ffcf5c">+${f2(myDiv(p,r))}</b></div>`).join(''):`<div class="empty5">${s==='wait'?'短剧制作中，上线当天起开始分红':'众筹成功、短剧上线后开始分红'}</div>`}</div>`}</div>`}
   if(PAGE==='trade'){const ev=fundEv('h');
     inner=hd('交易记录','earn')+`<div class="ph-bd"><div style="display:flex;justify-content:space-between;font-size:13px;color:#aaa;margin:-4px -4px 10px">${['充值','提现','消费','场馆','活动','主播','划转','众筹'].map(t=>`<span style="cursor:pointer;padding:4px 3px;${t==='众筹'?'color:#ff4757;font-weight:700;border-bottom:2px solid #ff4757':''}" class="${t==='众筹'?'new':''}" ${t==='众筹'?'':'data-same5'}>${t}</span>`).join('')}</div><div style="font-size:12px;color:#999;margin-bottom:8px">全部 ▾　时间 ▾</div>
      ${ev.map(e=>`<div class="tcard"><div class="r1"><span>${e.kind}</span><span class="ok">成功</span></div><div style="display:flex;justify-content:space-between"><span>订单号：${e.ord}</span><span class="amt" style="color:${e.amt<0?'#ff6b7a':'#6fdc8c'}">${e.amt<0?'':'+'}${f2(e.amt)}</span></div><div>时间：${e.t}</div><div>${esc(e.desc)}</div></div>`).join('')}<div class="empty5">没有更多了</div></div>`}
@@ -741,7 +765,7 @@ function bindH5(){
 }
 function checkAmt(p,v){const h=held(p.id),left=p.total-p.raised,room=Math.min(p.max-h,left);
   if(stOf(p)!=='ing')return'当前不在众筹时间内';
-  if(!thOk(p))return'未达到参与门槛：'+thMiss(p).map(x=>`${x[1]}需达到 ${f0(x[3])}`).join('，');
+  if(!thOk(p))return'未达到参与门槛：'+thMiss(p).map(x=>x[0]==='reg'?`注册需满 ${x[3]} 天`:`${x[1]}需达到 ${f0(x[3])}`).join('，');
   if(left<=0)return'额度已被认满';
   if(h>=p.max)return`已达单人认筹上限 ${f0(p.max)}`;
   if(!Number.isInteger(v)||v<=0)return'请输入认筹金额';
@@ -774,11 +798,11 @@ function openConfirm(p,v){
        <div class="kv"><span>认筹截止时间</span><b>${fd(de)}:00</b></div>
        <div class="kv"><span>成功线</span><b>¥${f0(p.lim)}</b></div>
        <div class="kv"><span>分红比例</span><b>该剧平台抽成的 ${p.share}%</b></div>
-       <div class="kv"><span>分红期</span><b>众筹成功次日起 ${p.divDays} 天</b></div>
+       <div class="kv"><span>分红期</span><b>短剧正式上线当天起 ${p.divDays} 天</b></div>
        <ol><li>认筹金额从账户余额扣除，提交后不可撤回。</li>
        <li>众筹结束时已认筹金额达到成功线即众筹成功，认筹本金不退还；未达到则众筹失败，认筹金额全额退回账户余额。</li>
-       <li>众筹成功后，每天按「该剧前一天平台抽成 × 分红比例 × 我的认筹金额 ÷ 众筹总金额」计算分红，次日发放到账户余额。分红取决于该剧实际收益，不保证收益。</li>
-       <li>众筹成功后，可免费观看该剧全集${isIa(p.name)?'（互动剧含全部剧集的开场和全部付费场景）':''}。众筹成功前已自行付费购买的剧集、开场、本集或场景不退款。</li>
+       <li>众筹成功后，每天按「该剧前一天平台抽成 × 分红比例 × 我的认筹金额 ÷ 众筹总金额」计算分红，次日凌晨发放到账户余额，每笔分红需完成 1 倍打码量后才能提现。众筹成功后短剧还需制作，正式上线后才开始分红。分红取决于该剧实际收益，不保证收益。</li>
+       <li>短剧正式上线后，可免费观看该剧全集${isIa(p.name)?'（互动剧含全部剧集的开场和全部付费场景）':''}。众筹成功前已自行付费购买的剧集、开场、本集或场景不退款。</li>
        <li>认筹、退款、分红结果以平台实际处理为准。</li></ol></div><div class="ok" id="agOk">${ag?'我知道了':'我已阅读并同意'}</div></div>`;
       $('pdlg').classList.add('on');$('agOk').onclick=()=>{$('pdlg').classList.remove('on');$('agree').checked=true}};
     $('cOk').onclick=()=>{const e=checkAmt(p,v);if(e){ht(e);return}if(v>ME.bal){ht('跳转充值页（现网）；充值成功返回本页，认筹弹层保留，需再次点确认认筹');return}if(!$('agree').checked){ht('请先阅读并同意《认筹协议》');return}
@@ -795,6 +819,7 @@ function closeG(){$('mG').classList.remove('on')}
 function bindClose(){document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.mask').classList.remove('on'))}
 function bindCommon(){
   bindClose();
+  document.querySelectorAll('[data-exp]').forEach(e=>e.onclick=()=>toast('已按当前筛选条件导出 Excel（演示）'));
   document.querySelectorAll('[data-pg]').forEach(e=>e.onclick=()=>{if(e.dataset.pg.startsWith('_')){toast('现网页面，本期不改');return}PAGE=e.dataset.pg;if(PAGE==='sub'||PAGE==='div')S.qpid=null;go()});
   document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{S.pid=+b.dataset.pd;S.dtab='day';PAGE='pdetail';go()});
   document.querySelectorAll('[data-psub]').forEach(b=>b.onclick=()=>{S.qpid=+b.dataset.psub;PAGE='sub';go()});
@@ -852,7 +877,7 @@ const NF=()=>({
   <li>投剧列表：众筹短剧列表广告，插在第 2 个项目之后，多条时每隔 3 个项目插入一条。</li>
   <li>三个页签右下角：众筹短剧悬浮广告，可关闭。广告点击按后台配置的跳转位置跳转。</li></ul>
   <h4>成片</h4><ul>
-  <li>展示众筹成功的短剧（分红中、已结束），即已上线可看的剧：已筹金额、认筹人数、累计分红。</li>
+  <li>展示关联短剧已正式上线的项目（分红中、已结束），即已上线可看的剧（众筹成功但短剧还没上线的「待上线」项目留在「投剧」页签）：已筹金额、认筹人数、累计分红。</li>
   <li>互动剧在剧名后显示「互动剧」标识，点「免费看全集 / 去看片」进入互动剧播放页。</li>
   <li>未认筹用户「去看片」按短剧购买规则付费，打码达标时同样享受短剧打码折扣。</li>
   <li>当前会员认筹过的剧显示「我已认筹 X · 累计分红 Y」，按钮「免费看全集」直接进入播放页且全集已解锁（互动剧含全部场景）；未认筹的按钮「去看片」，按现网规则购买观看（互动剧按互动剧付费规则）。点卡片进入详情。</li></ul>
@@ -865,14 +890,14 @@ const NF=()=>({
   <li>开抢时会有大量用户同时提交：按提交先后成交，总认筹金额不会超过众筹总金额；额度不足时提示实际还能认多少。</li></ul>
   <h4>成功线与退款</h4><ul>
   <li>进度条上标出「成功线」（最低众筹金额），下方提示是否已达成功线。</li>
-  <li>众筹结束时已认筹 ≥ 最低众筹金额：众筹成功，认筹本金不退，次日起分红，认筹用户可免费观看全集。认满一定成功。</li>
+  <li>众筹结束时已认筹 ≥ 最低众筹金额：众筹成功，认筹本金不退；关联短剧正式上线当天起分红，认筹用户同时可免费观看全集。认满一定成功。</li>
   <li>众筹结束时已认筹 &lt; 最低众筹金额：众筹失败，结束时立即把每个用户的认筹金额全额退回余额（账变「众筹退款」），不分红、无观影权益。详情页显示失败原因和退款说明（示例：《都市狂少归来》）。</li></ul>
   <h4><span class="mk">3</span>项目收益榜（前 5 名滚动）</h4><ul>
   <li>展示该项目前 5 名认筹用户，每 3 秒向上滚动一条。众筹期按认筹金额排序；分红期按累计分红排序。用户名脱敏。众筹失败的项目不展示。</li>
   <li>右上「认筹名单」查看全部认筹用户（按认筹时间倒序，分页加载）。</li></ul>
   <h4><span class="mk">4</span>认筹条件与门槛</h4><ul>
   <li>展示起投金额、单人最多可认（已认时显示已认金额）、最低众筹金额、分红比例、<b>观影权益</b>、众筹时间、分红期。</li>
-  <li>有门槛时逐项展示门槛进度（累计充值、累计打码流水，配置了几项展示几项，两项时标注「需同时满足」）：当前累计 / 门槛金额，未达成显示差额和「去充值 / 去游戏」。未达门槛时底部按钮为「去完成门槛」。</li></ul>
+  <li>有门槛时逐项展示门槛进度（注册天数、累计充值、累计打码流水，配置了几项展示几项，多项时标注「需同时满足」）：当前 / 门槛，未达成显示差额和「去充值 / 去游戏」；注册天数未满只显示还差几天。未达门槛时底部按钮为「去完成门槛」，只差注册天数时按钮为「注册满 N 天可认筹」（不可点）。</li></ul>
   <h4>免费观看全集</h4><ul>
   <li>众筹成功后，该项目的认筹用户可免费观看本剧全集（含之后新上传的剧集），播放时不再弹出购买。众筹中不开通（避免众筹失败全额退款后用户已看完全集），众筹失败不享受。</li>
   <li><b>互动剧</b>：免费范围包含全部剧集的开场和全部付费场景（含之后新增的场景），进入各集不弹付费弹窗，剧情选择浮层中场景显示「已解锁」，选择任意场景都不扣费。</li>
@@ -883,7 +908,7 @@ const NF=()=>({
   <li>提交时依次校验，不通过在弹层内提示、不关闭弹层：①不在众筹时间内；②未达参与门槛；③额度已认满；④已达单人上限；⑤超出剩余额度（提示最多可认）；⑥超出单人上限（提示最多还可认）；⑦低于最低认筹金额；⑧余额不足（显示「去充值」）。</li>
   <li>剩余额度低于最低认筹金额时，允许一次认完剩余额度。同一用户可多次认筹，累计不超过单人上限。</li>
   <li>认筹协议：确认认筹弹层勾选项中的《认筹协议》可点击，弹窗展示协议：项目、起投、个人累计上限、认筹截止时间、成功线、分红比例、分红期（取自项目配置），以及认筹不可撤回、成功 / 失败处理、分红计算方式、免费观看、以平台处理结果为准等固定条款。点「我已阅读并同意」关闭弹窗并自动勾选；未勾选不能提交。</li>
-  <li>认筹成功：扣余额，账变「众筹认筹」；按用户所属渠道商的众筹短剧分成比例计算平台分成，从商户额度中扣除。认筹后不可撤回。</li></ul>${DEMOF()}<h4>余额不足</h4><ul>
+  <li>认筹成功：扣余额，账变「众筹认筹」；认筹金额全额归平台（从用户所属商户额度中扣除）。认筹后不可撤回。</li></ul>${DEMOF()}<h4>余额不足</h4><ul>
   <li>余额判断按认筹金额（认筹不打折）。</li>
   <li><b>详情页</b>：未开抢或众筹中、已满足门槛、但余额低于起投（剩余额度不足起投时按剩余额度）时，底部按钮上方常驻提示「当前余额 ¥X，不足起投 ¥Y」，未开抢时追加「开抢前先充值，避免错过」，右侧「去充值」。</li>
   <li><b>确认认筹弹层</b>：认筹金额大于余额时，账户余额后实时显示红字「还差 ¥Z」，主按钮变为「余额不足，去充值」；调低金额到余额以内后恢复「确认认筹」。</li>
@@ -898,41 +923,41 @@ const NF=()=>({
   <li><b>每日分红</b>：按天展示我当天收到的分红合计和来源项目。分红每天凌晨结算前一天的数据。</li></ul>${DEMOF()}`,
  'h:mydetail':`<h4>我的众筹详情</h4><ul>
   <li>众筹成功：累计分红、我的认筹、分红占比，「免费看全集」按钮，认筹记录，每日分红（日期、当日分红池 × 我的占比、我的分红）。</li>
-  <li>众筹中：显示「众筹成功后次日开始分红」「众筹成功后可免费观看全集」。</li>
+  <li>众筹中：显示「众筹成功、短剧上线后开始分红」「众筹成功、短剧上线后可免费观看全集」。</li><li>待上线：显示「短剧制作中，上线后开始分红」，每日分红为空。</li>
   <li>众筹失败：显示我的认筹、已退款金额和退款时间；认筹记录中同时列出认筹和退款两条。</li></ul>`,
  'h:trade':`<h4>交易记录（现网页面，新增「众筹」标签）</h4><ul>
   <li>位置：我的 › 交易记录，在「划转」后新增「众筹」标签，其余标签同现网。</li>
   <li>展示三种记录，卡片样式同现网：<b>众筹认筹</b>（负数）、<b>众筹退款</b>（正数，众筹失败时）、<b>众筹分红</b>（正数，每天一条/每个项目）。</li>
   <li>每条展示：类型、状态、订单号、金额、时间、说明（项目名；分红注明分红日期）。支持现网的时间筛选。</li></ul>`,
+ 'p:drama':`<h4>短剧管理（现网页面，新增关联众筹项目）</h4><ul><li>列表新增「关联众筹项目」列，显示项目ID、名称和状态；筛选新增已关联 / 未关联；支持导出。</li><li>编辑短剧新增「关联众筹项目」：可选「待上线」的项目（众筹已成功、还没关联短剧）。一部短剧关联一个项目，一个项目只能被一部短剧关联；不关联可不选。</li><li><b>正式上线</b>：已关联的短剧首次上架即正式上线（关联时短剧已上架的，保存关联即上线）。上线后项目进入「分红中」，当天起算分成期，认筹用户可免费观看全集；上线后关联不可修改。</li><li>上线后下架：前端不展示、没有新购买，当天平台抽成为 0，分红为 0；分成期不暂停、不顺延。</li><li>演示：编辑「锦衣夜行」关联「锦衣夜行」项目，再打开上架开关。</li></ul>`,
  'p:proj':`<h4><span class="mk">1</span>众筹项目列表</h4><ul>
-  <li>位置：总后台 › 视频管理 › 众筹项目（新增），同时新增「认筹记录」「分红记录」两个页面。</li>
-  <li>列表：项目ID、短剧、众筹总金额 / 最低众筹金额、已认筹/进度、认筹人数、最低/单人最高、参与门槛、分成比例、众筹时间（认满会标注）、分成期、累计分红、状态。</li>
+  <li>位置：总后台 › 视频管理 › 众筹项目（新增），同时新增「认筹记录」「分红记录」两个页面。列表支持按当前筛选条件导出。</li>
+  <li>列表：项目ID、项目名称 / 关联短剧、众筹总金额 / 最低众筹金额、已认筹/进度、认筹人数、最低/单人最高、参与门槛、分成比例、众筹时间（认满会标注）、分成期、累计分红、状态。</li>
   <li>操作：详情、编辑/查看、提前结束（众筹中）、删除（未开始）、认筹记录、分红记录（众筹失败的项目没有）。</li></ul>
   <h4>新增 / 编辑</h4><ul>
-  <li>宣传图：前端各处尺寸不同，项目单独配置 3 张宣传图——列表横图（710×240，投剧 / 成片卡片）、详情头图（750×420，众筹详情 / 我的众筹详情）、竖版封面（240×320，收益-我的项目）。均选填，不上传时使用关联短剧的封面图自动裁切；未开始、众筹中都可修改（与列表标签一样不受众筹规则锁定），修改后前端立即生效。</li>
-  <li>字段：关联短剧、众筹总金额、<b>最低众筹金额</b>、最低认筹金额、单用户最大认筹金额、参与门槛（累计充值、累计打码流水两项可同时配置，填 0 为该项不限，两项均大于 0 时需同时满足）、分成比例、开始众筹时间、众筹天数、分成天数；展示类：列表标签、排序、众筹说明。</li>
-  <li>保存时自动算出众筹截止时间和成功时的分成期。</li>
-  <li>校验：金额、天数为正整数；最低认筹 ≤ 单人最高 ≤ 众筹总金额；最低众筹金额 ≤ 众筹总金额；分成比例 1-100；开始时间晚于当前时间；一部短剧只能有一个众筹项目。</li>
-  <li><b>未开始</b>：全部可改、可删除。<b>众筹中</b>：众筹规则锁定，只能改列表标签、排序、众筹说明；可「提前结束」（需谷歌验证码，弹窗提示结束后是成功还是失败退款）。<b>分红中 / 已结束 / 众筹失败</b>：只读。</li></ul>
+  <li>宣传图：前端各处尺寸不同，项目单独配置 3 张宣传图——列表横图（710×240，投剧 / 成片卡片）、详情头图（750×420，众筹详情 / 我的众筹详情）、竖版封面（240×320，收益-我的项目）。均必填（众筹时短剧可能还没做好，没有封面可用）；未开始、众筹中都可修改（与列表标签一样不受众筹规则锁定），修改后前端立即生效。</li>
+  <li>字段：项目名称（剧名，不可重复）、题材标签、预计集数、剧情简介、众筹总金额、<b>最低众筹金额</b>、最低认筹金额、单用户最大认筹金额、参与门槛（注册满 N 天、累计充值、累计打码流水三项可同时配置，填 0 为该项不限，多项大于 0 时需同时满足）、分成比例、开始众筹时间、众筹天数、分成天数；展示类：列表标签、排序、众筹说明。</li>
+  <li>保存时自动算出众筹截止时间。关联短剧不在这里选：众筹成功后在「短剧管理」编辑短剧时关联，这里只读展示。</li>
+  <li>校验：金额、天数为正整数；最低认筹 ≤ 单人最高 ≤ 众筹总金额；最低众筹金额 ≤ 众筹总金额；分成比例 1-100；开始时间晚于当前时间；项目名称不重复。</li>
+  <li><b>未开始</b>：全部可改、可删除。<b>众筹中</b>：众筹规则锁定，只能改列表标签、排序、众筹说明；可「提前结束」（需谷歌验证码，弹窗提示结束后是成功还是失败退款）。<b>待上线 / 分红中 / 已结束 / 众筹失败</b>：只读。</li></ul>
   <h4><span class="mk">2</span>状态</h4><ul>
   <li>未开始 → 众筹中（到开始时间）→ 众筹结束（认满、到期或提前结束）：</li>
-  <li>已认筹 ≥ 最低众筹金额 → <b>分红中</b>（次日起）→ <b>已结束</b>（分成天数走完）；未认满部分对应的分红归平台。</li>
+  <li>已认筹 ≥ 最低众筹金额 → <b>待上线</b>（短剧制作中，不分红）→ 关联短剧正式上线 → <b>分红中</b>（上线当天起）→ <b>已结束</b>（分成天数走完）；未认满部分对应的分红归平台。</li>
   <li>已认筹 &lt; 最低众筹金额 → <b>众筹失败</b>：结束时立即全额退款给所有认筹用户，并给各商户加回等额额度。</li></ul>`,
  'p:pdetail':`<h4>项目详情</h4><ul>
   <li>汇总：众筹总金额（含成功线、分成比例）、已认筹（占比、人数）、累计平台抽成、累计分红池、累计已分红（含未认部分归平台的金额）。</li>
   <li><b>每日分红汇总</b>：每天一行——该剧平台抽成、分成比例、分红池、已认筹占比、实际分红、未认部分、分红人数、入账时间，可跳转分红明细。</li>
-  <li><b>商户汇总</b>：按商户展示认筹人数、认筹金额、平台分成（认筹金额 × 该商户众筹短剧分成，已扣商户额度）、累计分红（已加商户额度）。</li>
+  <li><b>商户汇总</b>：按商户展示认筹人数、认筹金额（已扣商户额度）、累计分红（已加商户额度）。</li>
   <li>众筹失败的项目：显示失败原因和退款时间，按商户展示退款人数、退款金额（已加回商户额度）。</li></ul>`,
- 'p:mch':`<h4>渠道商列表 › 配置（现网页面，修改）</h4><ul><li>「配置」弹窗中原「短剧分成」下面新增<b>众筹短剧分成</b>，单位 %，0–100 的整数；列表同步显示。</li><li>会员认筹时：平台分成 = 认筹金额 × 该会员所属渠道商的众筹短剧分成比例，从渠道商额度中扣除（资金类型「众筹认筹」）；众筹失败退款时同额加回（资金类型「众筹退款」）。</li><li>修改后只影响之后的认筹，已有认筹不变。</li><li>原型中修改比例后，认筹记录、余额管理、商户额度管理的金额同步变化。</li></ul>`,
- 'p:sub':`<h4>认筹记录</h4><ul><li>所有商户用户的每一笔认筹：认筹时间、认筹单号、项目、商户、用户ID、认筹金额、本笔占比、<b>平台分成</b>（认筹金额 × 渠道商众筹短剧分成）、<b>认筹状态</b>（众筹中 / 已生效 / 已退款）、项目状态。</li><li>可按时间、项目、商户、用户ID查询，顶部显示合计与其中已退款金额，可导出。</li></ul>`,
- 'p:div':`<h4>分红记录</h4><ul><li>每个用户每天一条：分红日期、项目、商户、用户ID、认筹金额、分红占比、当日分红池、分红金额、入账时间、状态。</li><li>可按时间、项目、商户、用户ID查询，顶部显示合计，可导出。</li></ul>`,
+ 'p:sub':`<h4>认筹记录</h4><ul><li>所有商户用户的每一笔认筹：认筹时间、认筹单号、项目、商户、用户ID、认筹金额、本笔占比、<b>认筹状态</b>（众筹中 / 已生效 / 已退款）、项目状态。</li><li>可按时间、项目、商户、用户ID查询，顶部显示合计与其中已退款金额，可导出。</li></ul>`,
+ 'p:div':`<h4>分红记录</h4><ul><li>每个用户每天一条：分红日期、项目、商户、用户ID、认筹金额、分红占比、当日分红池、分红金额、<b>打码量</b>、入账时间、状态。</li><li>打码量：每笔分红固定 1 倍（= 分红金额），入账时加到会员的提现打码要求中。</li><li>可按时间、项目、商户、用户ID查询，顶部显示合计，可导出。</li></ul>`,
  'p:bal':`<h4>余额管理（现网页面，新增资金类型）</h4><ul>
   <li>位置：渠道商管理 › 余额管理，记录各商户（渠道商）额度变动。</li>
-  <li>新增 3 种资金类型，系统自动记录、操作人为空：<br><b>众筹认筹</b>（出款）：会员认筹，按认筹金额 × 众筹短剧分成计算平台分成，扣商户额度；<br><b>众筹退款</b>（入款）：众筹失败，把该笔平台分成加回商户额度；<br><b>众筹分红</b>（入款）：每天给会员发分红时，给商户加等额额度。</li>
+  <li>新增 3 种资金类型，系统自动记录、操作人为空：<br><b>众筹认筹</b>（出款）：会员认筹，认筹金额全额归平台，扣商户额度；<br><b>众筹退款</b>（入款）：众筹失败，退回会员的金额加回商户额度；<br><b>众筹分红</b>（入款）：每天给会员发分红时，给商户加等额额度。</li>
   <li>备注格式：众筹类型：《项目名》，用户：ID，订单：单号。资金类型筛选增加这 3 项，其余同现网。</li></ul>`,
  'm:rec':`<h4>众筹记录（商户后台新增）</h4><ul>
   <li>位置：视频管理 › 众筹记录。只看本商户会员的数据，众筹项目由总后台统一创建。</li>
-  <li>顶部：会员认筹合计及对应平台分成（已扣商户额度）、众筹退款合计及对应平台分成（已加回）、会员分红合计（已加商户额度）。</li>
+  <li>顶部：会员认筹合计（已扣商户额度）、众筹退款合计（已加回）、会员分红合计（已加商户额度）。</li>
   <li><b>认筹记录</b>：认筹时间、单号、项目、用户ID、认筹金额、占比、扣除商户额度、认筹状态、项目状态。</li>
   <li><b>分红记录</b>：分红日期、项目、用户ID、认筹金额、占比、当日分红池、分红金额、增加商户额度、入账时间。</li></ul>`,
  'm:funds':`<h4><span class="mk">1</span>资金明细（会员账变，现网页面）</h4><ul>
@@ -942,7 +967,7 @@ const NF=()=>({
   <li>列、筛选、导出同现网；账变类型筛选增加这 3 项。</li></ul>`,
  'm:quota':`<h4><span class="mk">2</span>额度管理（商户资金明细，现网页面）</h4><ul>
   <li>位置：额度管理。资金类型新增：<b>众筹认筹</b>（出款）、<b>众筹退款</b>（入款）、<b>众筹分红</b>（入款），与会员资金明细一一对应。</li>
-  <li>认筹：按认筹金额 × 众筹短剧分成计算平台分成，扣商户额度。退款：众筹失败时把该笔平台分成加回商户额度。分红：分红从会员余额发出，平台给商户加等额额度。</li>
+  <li>认筹：认筹金额全额归平台，扣商户额度。退款：众筹失败退给会员的金额，加回商户额度。分红：分红从会员余额发出，平台给商户加等额额度。</li>
   <li>备注格式同现网：众筹类型：《项目名》，用户：ID，订单：单号。顶部卡片、商户余额提醒同现网。</li></ul>`,
  'm:ad':`<h4>广告位（广告位管理 › 广告列表，现网页面）</h4><ul>
   <li>「显示位置」新增 4 个众筹短剧广告位，新增 / 修改表单、列表、筛选同现网：</li></ul>
@@ -960,15 +985,15 @@ const NF=()=>({
   <li>修改写入操作日志（同现网）。</li></ul>`
 });
 const RULES=`<details open><summary>资金与分红规则</summary><ul>
- <li><b>认筹</b>：扣用户余额（账变「众筹认筹」）；平台分成 = 认筹金额 × 用户所属渠道商的众筹短剧分成比例，从该商户额度中扣除（资金类型「众筹认筹」）。</li>
+ <li><b>认筹</b>：扣用户余额（账变「众筹认筹」），认筹金额全额归包网，同时扣用户所属商户等额额度（资金类型「众筹认筹」）。</li>
  <li><b>成功线</b>：众筹结束（认满、到期或后台提前结束）时，已认筹 ≥ 最低众筹金额即众筹成功，本金不退；否则众筹失败。</li>
- <li><b>失败退款</b>：众筹失败时立即把每个用户的认筹金额全额退回余额（账变「众筹退款」），并给商户加回该笔平台分成额度（资金类型「众筹退款」）。不分红，无观影权益。</li>
+ <li><b>失败退款</b>：众筹失败时立即把每个用户的认筹金额全额退回余额（账变「众筹退款」），并给商户加回等额额度（资金类型「众筹退款」）。不分红，无观影权益。</li>
  <li><b>分红来源</b>：只来自该剧的<b>平台抽成</b>（短剧购买的平台分成金额，全部商户合计）。其余销售金额归商户，视为推广成本。</li>
  <li><b>互动剧的收入</b>：互动剧可按开场、本集（含全部场景）、场景、整部分别购买，该剧的平台抽成包含整部、单集（本集）、开场、场景、商户下单的全部收入，按短剧购买记录统计，与普通短剧同一口径。</li>
  <li><b>兼容短剧打码折扣（已上线）</b>：平台抽成按每笔购买的<b>购买价格（实付）× 分成比例</b>计算，即短剧购买记录中的「分成金额」。用户享受短剧打码折扣时，该笔的平台抽成按折后实付计算，分红池随之减少，不按原价补算。</li>
  <li><b>每日分红池</b> = 该剧当天平台抽成 × 分成比例；<b>用户当日分红</b> = 分红池 × 用户认筹金额合计 ÷ 众筹总金额，保留两位小数、舍去多余位数。未认满部分对应的分红归平台。</li>
- <li><b>发放</b>：分成期内每天凌晨结算前一天，分红直接发到用户余额（账变「众筹分红」），同时给用户所属商户加等额额度（资金类型「众筹分红」）。</li>
- <li><b>分成期</b>：众筹成功后，从众筹结束次日起算，共「分成天数」天。</li>
+ <li><b>发放</b>：分成期内每天凌晨结算前一天，分红直接发到用户余额（账变「众筹分红」），同时给用户所属商户加等额额度（资金类型「众筹分红」）。<b>每笔分红附加 1 倍打码量</b>（= 分红金额），计入会员提现打码要求。</li>
+ <li><b>分成期</b>：众筹成功后，从关联短剧正式上线（短剧管理中首次上架）当天起算，共「分成天数」天。上线前为「待上线」，不分红。</li>
  <li><b>认筹金额不打折</b>：认筹不是短剧购买，不适用短剧打码折扣，按用户填写的认筹金额扣款。</li>
  <li><b>余额不足</b>：详情页余额低于起投时常驻提示并提供「去充值」（未开抢时提醒提前充值）；确认认筹弹层金额超过余额时实时显示「还差 ¥Z」，按钮变「余额不足，去充值」。充值后回到原页面，需用户再次确认，不自动认筹。</li>
  <li><b>观影权益</b>：众筹成功后，认筹用户免费观看该剧全集；互动剧包含全部剧集的开场和全部付费场景。众筹期间不开通，避免众筹失败全额退款后用户已看完全集。众筹成功前已自行购买的部分不退款。</li>
@@ -988,7 +1013,7 @@ const RULES=`<details open><summary>资金与分红规则</summary><ul>
  <tr><td>每部剧定义分成比例、众筹金额、单用户最大、门槛、分成天数、众筹天数、开始时间、最低认筹</td><td>总后台新增/编辑众筹项目，字段一一对应</td></tr>
  <tr><td>最低众筹门槛，达到不退款，否则退款</td><td>新增「最低众筹金额」；未达到全额退款，新增退款账变与商户额度记录</td></tr>
  <tr><td>资金记录要做进原型</td><td>商户后台资金明细、额度管理，总后台余额管理，前端交易记录新增众筹类型</td></tr>
- <tr><td>众筹用户免费看全集</td><td>众筹成功后免费观看全集；互动剧含全部开场和付费场景</td></tr>
+ <tr><td>众筹用户免费看全集</td><td>众筹成功且关联短剧正式上线后免费观看全集；互动剧含全部开场和付费场景</td></tr>
  <tr><td>商户开关</td><td>商户后台渠道配置新增「众筹短剧入口」开关</td></tr>
  <tr><td>开抢会有抢购</td><td>开抢倒计时、到点自动开放；按提交先后成交、不超卖</td></tr>
  <tr><td>促进转化为游戏用户</td><td>门槛支持累计打码流水，详情页显示门槛进度和「去游戏」</td></tr>
