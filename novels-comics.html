@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小说 · 漫画 需求原型</title>
+<style>
+:root{--pri:#409eff;--red:#f56c6c;--text:#303133;--text2:#606266;--text3:#909399;--line:#e4e7ed;--bg:#f5f7fa;--pink:#ff3b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:#eef0f4;font-size:14px}
+.layout{display:flex;height:100vh}
+.toc{width:230px;flex:none;background:#fff;border-right:1px solid var(--line);overflow-y:auto}
+.toc .hd{padding:18px 16px 12px;border-bottom:1px solid var(--line)}
+.toc .hd b{font-size:16px}.toc .hd div{font-size:12px;color:var(--text3);margin-top:6px;line-height:1.6}
+.toc .grp{font-size:12px;color:var(--text3);padding:14px 16px 6px}
+.toc-item{padding:9px 16px 9px 24px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px}
+.toc-item:hover{background:#f2f6fc}.toc-item.on{background:#ecf5ff;color:var(--pri);border-right:3px solid var(--pri)}
+.tg{font-size:10px;padding:0 5px;border-radius:3px;line-height:16px;color:#fff}
+.tg.new{background:#f56c6c}.tg.mod{background:#e6a23c}.tg.keep{background:#c0c4cc}
+.main{flex:1;display:flex;overflow:hidden}
+.stage{flex:1;overflow:auto;padding:20px}
+.notes{width:340px;flex:none;background:#fff;border-left:1px solid var(--line);overflow-y:auto;padding:16px 18px;font-size:13px;line-height:1.75;color:var(--text2)}
+.notes h4{margin:14px 0 6px;color:var(--text);font-size:14px}.notes h4:first-child{margin-top:0}
+.notes ul{margin:0;padding-left:18px}.notes li{margin:3px 0}
+.notes .path{font-size:12px;color:var(--text3);margin-bottom:8px}
+.mk{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;background:#f56c6c;color:#fff;font-size:11px;margin-right:4px}
+/* doc */
+.doc{max-width:980px;background:#fff;border-radius:6px;padding:28px 36px;margin:0 auto;line-height:1.85;color:var(--text2)}
+.doc h2{color:var(--text);margin:0 0 4px}.doc .meta{font-size:12px;color:var(--text3);margin-bottom:18px}
+.doc h3{color:var(--text);border-left:4px solid var(--pri);padding-left:10px;margin:26px 0 10px;font-size:16px}
+.doc h5{color:var(--text);margin:14px 0 4px;font-size:14px}
+.doc ul{padding-left:20px;margin:4px 0}.doc li{margin:4px 0}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+.doc th,.doc td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.doc th{background:#f5f7fa;color:var(--text)}
+.doc b{color:var(--text)}
+.q{background:#fdf6ec;border:1px solid #faecd8;border-radius:6px;padding:10px 16px;margin-top:8px}
+/* admin chrome */
+.adm{display:flex;min-width:1080px;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);min-height:760px}
+.adm-side{width:190px;flex:none;background:#304156;color:#bfcbd9;font-size:13px}
+.adm-side .logo{height:50px;line-height:50px;text-align:center;color:#fff;font-weight:700;background:#2b3a4d}
+.adm-side .m{padding:12px 20px;color:#bfcbd9}.adm-side .m.g{color:#fff}
+.adm-side .s{padding:11px 20px 11px 40px;background:#1f2d3d;cursor:pointer}.adm-side .s.on{color:var(--pri)}
+.adm-side .s .tg{margin-left:4px}
+.adm-body{flex:1;display:flex;flex-direction:column;min-width:0}
+.adm-top{height:50px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:10px;color:var(--text3);font-size:13px}
+.adm-tabs{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;padding:0 10px;gap:2px;font-size:13px}
+.adm-tabs span{padding:8px 14px;color:var(--text2)}.adm-tabs span.on{color:var(--pri);border-bottom:2px solid var(--pri)}
+.adm-main{padding:16px;flex:1;overflow:auto}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:12px;align-items:center}
+.filters label{font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px}
+.ipt,.sel{height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:0 10px;font-size:13px;color:var(--text);background:#fff;min-width:150px}
+textarea.ipt{height:70px;padding:6px 10px;width:100%}
+.btn{height:32px;padding:0 15px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;color:var(--text2);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.dan{color:var(--red);border-color:#fbc4c4;background:#fef0f0}
+.btn.sm{height:26px;padding:0 9px;font-size:12px}.btn.link{border:0;background:none;color:var(--pri);padding:0 4px;height:auto}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{background:#f5f7fa;color:var(--text);font-weight:600;padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+table.t td{padding:9px 8px;border-bottom:1px solid #ebeef5;text-align:center;color:var(--text2);white-space:nowrap}
+table.t td.l{text-align:left}
+.muted{color:var(--text3);font-size:12px}
+.cover{width:40px;height:54px;border-radius:3px;margin:auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px}
+.sw{width:40px;height:20px;border-radius:10px;background:#dcdfe6;position:relative;cursor:pointer;display:inline-block;vertical-align:middle;transition:.2s}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--pri)}.sw.on::after{left:22px}
+.pill{display:inline-block;padding:0 7px;border-radius:3px;font-size:12px;line-height:20px}
+.pill.c{background:#fdf2f8;color:#c026d3;border:1px solid #f5d0fe}.pill.n{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe}
+.pill.ok{background:#f0f9eb;color:#67c23a}.pill.off{background:#f4f4f5;color:#909399}.pill.warn{background:#fdf6ec;color:#e6a23c}.pill.err{background:#fef0f0;color:#f56c6c}
+.qt{display:inline-flex;width:14px;height:14px;border-radius:50%;border:1px solid #c0c4cc;color:#909399;font-size:10px;align-items:center;justify-content:center;margin-left:4px;position:relative;cursor:help;font-style:normal}
+.qt .pop{display:none;position:absolute;left:18px;top:-6px;width:260px;background:#303133;color:#fff;font-size:12px;line-height:1.6;padding:8px 10px;border-radius:4px;z-index:50;text-align:left;font-weight:normal;white-space:normal}
+.qt:hover .pop{display:block}
+.summary{font-size:13px;color:var(--text2);margin:6px 0 10px;display:flex;gap:18px;flex-wrap:wrap}.summary b{color:var(--text)}
+.pager{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--text3)}
+.newmk{outline:2px dashed #f56c6c;outline-offset:2px}
+body.clean .newmk{outline:none}
+/* dialog */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:100}
+.mask.on{display:flex}
+.dlg{background:#fff;border-radius:6px;width:620px;max-height:88vh;display:flex;flex-direction:column}
+.dlg .dh{padding:16px 20px;font-size:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.dlg .dh i{cursor:pointer;font-style:normal;color:var(--text3)}
+.dlg .db{padding:18px 24px;overflow:auto}
+.dlg .df{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}
+.fr{display:flex;align-items:flex-start;margin-bottom:14px;gap:10px}
+.fr>label{width:130px;flex:none;text-align:right;line-height:32px;color:var(--text2);font-size:13px}
+.fr>label .req{color:var(--red);margin-right:3px;font-style:normal}
+.fr .fv{flex:1;min-height:32px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.radio{display:inline-flex;align-items:center;gap:4px;margin-right:12px;cursor:pointer;font-size:13px}
+.chk{display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:13px;cursor:pointer}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#f0f9eb;color:#67c23a;border:1px solid #e1f3d8;padding:9px 18px;border-radius:4px;z-index:300;font-size:13px}
+.toast.err{background:#fef0f0;color:#f56c6c;border-color:#fde2e2}
+/* resource backend */
+.rs{min-width:1060px;background:#f0f2f5;border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);min-height:760px}
+.rs-top{height:54px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:24px}
+.rs-top .lg{font-weight:700;font-size:16px;color:#1f2937;display:flex;align-items:center;gap:8px}
+.rs-top .lg i{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#6366f1,#ec4899);display:inline-block}
+.rs-top .nav span{margin-right:22px;cursor:pointer;color:var(--text2)}.rs-top .nav span.on{color:#6366f1;font-weight:600}
+.rs-top .me{margin-left:auto;font-size:13px;color:var(--text3)}
+.rs-body{padding:18px 22px}
+.card{background:#fff;border-radius:6px;padding:16px 18px}
+.login{height:760px;background:linear-gradient(135deg,#1e1b4b,#4c1d95 55%,#831843);display:flex;align-items:center;justify-content:center;border-radius:6px;min-width:1060px}
+.login .box{width:380px;background:#fff;border-radius:10px;padding:32px 34px}
+.login h3{margin:0 0 4px;font-size:20px}.login .sub{color:var(--text3);font-size:13px;margin-bottom:22px}
+.login .ipt{width:100%;height:40px;margin-bottom:14px}
+.rt{border:1px solid var(--line,#dcdfe6);border-radius:6px;overflow:hidden}.rt-bar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:6px 8px;background:#f7f8fa;border-bottom:1px solid #e4e7ed}.rt-bar button,.rt-bar select{height:28px;min-width:30px;border:1px solid transparent;background:none;border-radius:4px;cursor:pointer;font-size:13px;color:#303133}.rt-bar button:hover{background:#e8eaf0}.rt-bar .sep{width:1px;height:18px;background:#dcdfe6;margin:0 6px}.rt-ed{min-height:260px;max-height:420px;overflow:auto;padding:14px 16px;line-height:1.9;font-size:14px;outline:none}.rt-ed p{margin:0 0 10px}.rt-ed.cm{background:#fafafa;text-align:center}.rt-img{display:block;margin:0 auto 6px;width:220px;height:300px;border-radius:4px;color:#fff;font-size:12px;line-height:300px;text-align:center;user-select:none}.rt-ed.cm .rt-img{width:260px}.rt-foot{display:flex;justify-content:space-between;padding:6px 10px;border-top:1px solid #e4e7ed;font-size:12px;color:#909399;background:#fff}
+.drop{border:2px dashed #c7d2fe;border-radius:8px;background:#f8faff;padding:22px;text-align:center;color:var(--text3);font-size:13px}
+.prog{height:6px;background:#ebeef5;border-radius:3px;overflow:hidden;width:120px;display:inline-block;vertical-align:middle}
+.prog i{display:block;height:100%;background:#6366f1}
+.stepbar{display:flex;gap:8px;margin-bottom:14px;font-size:13px}
+.stepbar span{padding:4px 12px;border-radius:14px;background:#f4f4f5;color:var(--text3)}.stepbar span.on{background:#eef2ff;color:#6366f1}
+/* H5 phone */
+.h5wrap{display:flex;gap:18px;align-items:flex-start}
+.phone{width:375px;height:812px;flex:none;background:#111318;border-radius:28px;overflow:hidden;position:relative;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.25);font-size:13px}
+.ctrl{width:280px;flex:none;background:#fff;border-radius:6px;padding:14px 16px;font-size:13px;color:var(--text2)}
+.ctrl h5{margin:0 0 8px;font-size:14px;color:var(--text)}
+.ctrl .row{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.ctrl .btn{margin:3px 4px 3px 0}
+.pg{position:absolute;inset:0;display:none;flex-direction:column;background:#111318}
+.pg.on{display:flex}
+.sbar{height:40px;flex:none;display:flex;align-items:center;padding:0 22px;font-weight:600;font-size:14px}
+.vhd{height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;flex:none}.vhd .av{width:28px;height:28px;border-radius:6px;background:#555}.vhd .sr{flex:1;height:32px;border-radius:16px;background:#222a38;color:#999;font-size:13px;display:flex;align-items:center;padding:0 14px}
+.vtabs{display:flex;gap:14px;align-items:center;padding:6px 14px 10px;font-size:15px;color:#aaa;white-space:nowrap;overflow-x:auto;flex:none;scrollbar-width:none}.vtabs::-webkit-scrollbar{display:none}.vtabs span{cursor:pointer;flex:none}.vtabs .on{color:#ff2d55;font-weight:700;border-bottom:3px solid #ff2d55;padding-bottom:2px}
+.vtabs .p1{border:1px solid #c2185b;background:#3a1020;color:#ff4d7a;border-radius:16px;padding:3px 12px;font-weight:700}.vtabs .p2{border:1px solid #d4a017;background:#3a2a08;color:#ffcf5c;border-radius:16px;padding:3px 12px;font-weight:700}
+.vtabs .p3{border:1px solid #7c3aed;background:#21123d;color:#c4b5fd;border-radius:16px;padding:3px 12px;font-weight:700}.vtabs .p4{border:1px solid #0e9f6e;background:#0b2a20;color:#6ee7b7;border-radius:16px;padding:3px 12px;font-weight:700}
+.vbody{flex:1;margin:0 14px 70px;border:1px dashed #333;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#777;font-size:13px}
+.rgs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none;flex:none}.rgs::-webkit-scrollbar{display:none}
+.rgs span{flex:none;font-size:12px;padding:4px 12px;border-radius:14px;border:1px solid #34384a;color:#aeb3bf;cursor:pointer}.rgs span.on{border-color:var(--pink);color:var(--pink);background:rgba(255,59,107,.08)}
+.more{text-align:center;color:#6b7080;font-size:12px;padding:6px 0 90px}
+.ch-tabs{display:flex;gap:18px;padding:4px 16px 8px;font-size:16px;align-items:flex-end;flex:none}
+.ch-tabs span{color:#9aa0ad;cursor:pointer}.ch-tabs span.on{color:#fff;font-weight:700;font-size:18px;position:relative}
+.ch-tabs span.on::after{content:'';position:absolute;left:30%;right:30%;bottom:-6px;height:3px;border-radius:2px;background:var(--pink)}
+.ch-tabs .old{opacity:.55}
+.subbar{display:flex;align-items:center;padding:6px 12px 6px 16px;gap:4px;flex:none}
+.cats{display:flex;gap:16px;overflow-x:auto;flex:1;font-size:13px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats span{color:#9aa0ad;white-space:nowrap;cursor:pointer;padding:4px 0}.cats span.on{color:var(--pink);font-weight:600;border-bottom:2px solid var(--pink)}
+.icon-btn{width:30px;height:30px;border-radius:8px;background:#1f222b;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex:none}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;padding:6px 12px 80px}
+.cc{cursor:pointer}
+.cc .cv{aspect-ratio:3/4;border-radius:8px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:11px}
+.cc .cv .b1{position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.55);font-size:10px;padding:1px 5px;border-radius:3px}
+.cc .cv .b2{position:absolute;right:5px;bottom:5px;background:#16a34a;font-size:10px;padding:1px 5px;border-radius:3px}
+.cc .cv .b3{position:absolute;left:0;top:0;background:var(--pink);font-size:10px;padding:1px 6px;border-radius:0 0 6px 0}
+.cc .nm{font-size:12.5px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .au{font-size:11px;color:#8b909c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nl{padding:4px 14px 80px}
+.nrow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #1f222b;cursor:pointer}
+.nrow .cv{width:72px;height:96px;border-radius:6px;flex:none;position:relative;display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,.7)}
+.nrow .cv .b3{position:absolute;left:0;top:0;background:var(--pink);font-size:10px;padding:1px 6px;border-radius:6px 0 6px 0}
+.nrow .nm{font-size:15px;font-weight:600}.nrow .ds{font-size:12px;color:#9aa0ad;margin:5px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.nrow .mt{font-size:11px;color:#7b808c;display:flex;gap:8px;flex-wrap:wrap}
+.nrow .mt span{background:#1f222b;padding:1px 6px;border-radius:3px}
+.bnav{position:absolute;left:0;right:0;bottom:0;height:58px;background:#16181e;border-top:1px solid #23262f;display:flex;z-index:20}
+.bnav span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:#8b909c;gap:2px}
+.bnav span b{font-size:17px;font-weight:normal}.bnav span.on{color:var(--pink)}
+.float-ad{position:absolute;right:10px;bottom:120px;width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;line-height:1.3;z-index:25;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.float-ad i{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.7);font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}
+.navbar{height:46px;flex:none;display:flex;align-items:center;padding:0 12px;gap:10px;font-size:16px;font-weight:600}
+.navbar .bk{width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;font-weight:400}
+.navbar .rt{margin-left:auto;font-size:13px;font-weight:400;color:var(--pink);cursor:pointer}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8b909c;gap:8px;font-size:13px}
+.empty .ic{width:70px;height:70px;border-radius:50%;background:#1f222b;display:flex;align-items:center;justify-content:center;font-size:28px}
+.dt-hd{position:relative;padding:0 16px 14px;flex:none}
+.dt-bg{position:absolute;inset:0;opacity:.45;filter:blur(18px)}
+.dt-top{position:relative;height:46px;display:flex;align-items:center;gap:10px}
+.dt-top .bk,.dt-top .fv{width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+.dt-top .fv{margin-left:auto}
+.dt-info{position:relative;display:flex;gap:12px;margin-top:6px}
+.dt-info .cv{width:96px;height:128px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(255,255,255,.75)}
+.dt-info .nm{font-size:17px;font-weight:700;line-height:1.35}
+.dt-info .au{color:#c4c8d2;font-size:12px;margin:6px 0}
+.dt-info .st{font-size:12px;color:#c4c8d2;display:flex;gap:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;flex:none}
+.tags span{font-size:11px;padding:2px 9px;border-radius:10px;background:rgba(255,59,107,.12);color:#ff7a9a;border:1px solid rgba(255,59,107,.3)}
+.desc{margin:10px 16px 0;background:#1a1d25;border-radius:8px;padding:10px 12px;font-size:12px;color:#aeb3bf;line-height:1.6;flex:none}
+.desc em{color:var(--pink);font-style:normal;cursor:pointer}
+.dt-tabs{display:flex;padding:10px 16px 0;gap:22px;font-size:14px;border-bottom:1px solid #23262f;flex:none}
+.dt-tabs span{padding-bottom:8px;color:#9aa0ad;cursor:pointer}.dt-tabs span.on{color:var(--pink);border-bottom:2px solid var(--pink);font-weight:600}
+.dt-tabs .rt{margin-left:auto;font-size:12px}
+.chl{padding:4px 16px 90px}
+.chr{display:flex;align-items:center;padding:11px 0;border-bottom:1px solid #1f222b;cursor:pointer;gap:8px}
+.chr .no{width:24px;height:24px;border-radius:6px;background:#23262f;display:flex;align-items:center;justify-content:center;font-size:11px;flex:none}
+.chr .tt{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chr .tt small{display:block;font-size:11px;color:#7b808c}
+.chr .pr{font-size:11px;flex:none}
+.pr.free{color:#4ade80}.pr.pay{color:#fbbf24}.pr.own{color:#9aa0ad}.pr.vip{color:#f472b6}
+.chr.read .tt{color:#7b808c}
+.dt-bot{position:absolute;left:0;right:0;bottom:0;padding:10px 16px 18px;background:linear-gradient(transparent,#111318 30%);display:flex;gap:10px;z-index:5}
+.btn-g{flex:1;height:44px;border-radius:22px;background:linear-gradient(90deg,#ff3b6b,#ff8a5b);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;cursor:pointer}
+.btn-o{height:44px;padding:0 16px;border-radius:22px;border:1px solid #ff6b8b;color:#ff8aa5;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;flex:none}
+/* reader */
+.rd{position:absolute;inset:0;display:flex;flex-direction:column}
+.rd-bar{position:absolute;left:0;right:0;z-index:15;background:rgba(17,19,24,.94);transition:.2s}
+.rd-top{top:0;height:84px;display:flex;align-items:flex-end;padding:0 12px 10px;gap:10px}
+.rd-top .bk{font-size:20px;cursor:pointer;width:28px}.rd-top .t{font-size:14px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-bot{bottom:0;height:64px;display:flex;align-items:center;justify-content:space-around;font-size:12px}
+.rd-bot span{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:#c4c8d2}.rd-bot span b{font-size:16px;font-weight:normal}
+.rd-bot span.dis{opacity:.35}
+.rd.hide .rd-bar{opacity:0;pointer-events:none}
+.cpage{width:100%;aspect-ratio:3/4.2;display:flex;align-items:center;justify-content:center;flex-direction:column;color:rgba(255,255,255,.75);font-size:12px;border-bottom:1px solid rgba(0,0,0,.25)}
+.adbox{margin:10px 12px;border-radius:8px;background:linear-gradient(135deg,#1e3a8a,#7c3aed);height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;color:#e0e7ff;position:relative;cursor:pointer}
+.adbox small{position:absolute;right:6px;top:4px;font-size:10px;opacity:.7}
+.ch-end{padding:14px 12px 90px;text-align:center}
+.ch-end .nx{display:flex;gap:10px;margin-top:12px}
+.ch-end .nx div{flex:1;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
+.ch-end .nx .a{border:1px solid #3a3e4a;color:#c4c8d2}.ch-end .nx .b{background:linear-gradient(90deg,#ff3b6b,#ff8a5b);font-weight:600}
+.ch-end .nx .dis{opacity:.35;pointer-events:none}
+.lockcv{position:relative}
+.lockcv .lk{position:absolute;inset:0;backdrop-filter:blur(10px);background:rgba(17,19,24,.55);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-size:13px}
+/* novel reader */
+.nv-txt{padding:94px 20px 30px;line-height:1.9;letter-spacing:.3px}
+.nv-txt h3{font-size:20px;margin:0 0 16px}
+.nv-txt p{margin:0 0 14px;text-indent:2em}
+.th-0{background:#f6f1e7;color:#2b2b2b}.th-1{background:#e3eedd;color:#253425}.th-2{background:#f3e6c9;color:#3b2f1e}.th-3{background:#141518;color:#8f939c}
+.th-0 .ch-end .nx .a,.th-1 .ch-end .nx .a,.th-2 .ch-end .nx .a{color:#555;border-color:#c9c2b4}
+.set-panel{position:absolute;left:0;right:0;bottom:64px;background:rgba(17,19,24,.97);padding:14px 18px;z-index:16;display:none;font-size:13px;color:#c4c8d2}
+.set-panel.on{display:block}
+.set-panel .r{display:flex;align-items:center;gap:12px;margin:8px 0}
+.set-panel .r>b{width:42px;font-weight:normal;color:#8b909c}
+.fs{display:flex;align-items:center;gap:10px}.fs span{width:44px;height:30px;border-radius:15px;background:#23262f;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ths span{width:32px;height:32px;border-radius:50%;display:inline-block;margin-right:10px;cursor:pointer;border:2px solid transparent}.ths span.on{border-color:var(--pink)}
+/* sheets */
+.sh-mask{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end}
+.sh-mask.on{display:flex}
+.sheet{width:100%;background:#1c1f27;border-radius:16px 16px 0 0;padding:18px 16px 24px;max-height:85%;overflow-y:auto}
+.sheet h4{margin:0 0 12px;font-size:16px;text-align:center;position:relative}
+.sheet h4 i{position:absolute;right:0;top:0;font-style:normal;color:#8b909c;cursor:pointer}
+.opt{border:1px solid #2f333d;border-radius:10px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:pointer}
+.opt.on{border-color:var(--pink);background:rgba(255,59,107,.08)}
+.opt .p{color:var(--pink);font-weight:700;font-size:16px}.opt small{display:block;color:#8b909c;font-size:11px;margin-top:2px;font-weight:normal}
+.vipbar{border-radius:10px;padding:11px 14px;background:linear-gradient(90deg,#3b2a12,#5a3b12);color:#fcd34d;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:pointer;font-size:13px}
+.bal{display:flex;justify-content:space-between;font-size:13px;color:#aeb3bf;margin:6px 2px}
+.bal .s{color:#f87171}
+.autob{display:flex;align-items:center;gap:6px;font-size:12px;color:#aeb3bf;margin:6px 2px 12px}
+.sh-btn{height:44px;border-radius:22px;background:linear-gradient(90deg,#ff3b6b,#ff8a5b);display:flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;font-size:15px}
+.hint{font-size:11px;color:#7b808c;margin-top:8px;line-height:1.6}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.catgrid span{height:40px;border-radius:8px;background:#262a33;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.catgrid span.on{background:linear-gradient(90deg,#ff3b6b,#ff8a5b)}
+.toc-drawer{position:absolute;inset:0;z-index:45;display:none}
+.toc-drawer.on{display:flex}
+.toc-drawer .pn{width:78%;background:#1c1f27;height:100%;display:flex;flex-direction:column}
+.toc-drawer .pn h4{margin:0;padding:50px 16px 12px;font-size:15px;display:flex;justify-content:space-between}
+.toc-drawer .pn h4 span{font-size:12px;color:var(--pink);cursor:pointer;font-weight:normal}
+.toc-drawer .ms{flex:1;background:rgba(0,0,0,.5)}
+.h5toast{position:absolute;top:90px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:9px 16px;border-radius:18px;font-size:12.5px;z-index:60;white-space:nowrap}
+.ph-holder{flex:1;display:flex;align-items:center;justify-content:center;color:#8b909c;font-size:15px}
+.srch{display:flex;align-items:center;gap:8px;padding:0 12px 8px;flex:none}
+.srch input{flex:1;height:34px;border-radius:17px;border:0;background:#1f222b;color:#fff;padding:0 14px;font-size:13px;outline:none}
+.hist-row{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid #1f222b;cursor:pointer}
+.hist-row .cv{width:56px;height:74px;border-radius:6px;flex:none}
+.hist-row .r{flex:1;font-size:12px;color:#9aa0ad;display:flex;flex-direction:column;gap:4px}
+.hist-row .r b{color:#fff;font-size:14px}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="toc">
+    <div class="hd"><b>小说 · 漫画</b><div>需求原型 v1.3 · 2026-12-16<br>红色虚线框为本期新增 / 改动点<br><span class="chk" style="margin-top:6px"><input type="checkbox" id="markChk" checked onchange="document.body.classList.toggle('clean',!this.checked)">标注</span></div></div>
+    <div id="tocList"></div>
+  </div>
+  <div class="main">
+    <div class="stage" id="stage"></div>
+    <div class="notes" id="notes"></div>
+  </div>
+</div>
+<div class="mask" id="mask"><div class="dlg" id="dlg"></div></div>
+
+<script>
+// ======================= 数据 =======================
+const TODAY = '2026-12-16';
+const VENDORS = ['星漫工作室', '墨香文化', '夜读传媒'];
+let CATS = {
+  c: [{ n: '全彩', s: 1, on: 1 }, { n: '恋爱', s: 2, on: 1 }, { n: '都市', s: 3, on: 1 }, { n: '奇幻', s: 4, on: 1 }, { n: '剧情', s: 5, on: 1 }, { n: '韩漫', s: 6, on: 1 }, { n: '日漫', s: 7, on: 1 }, { n: '短篇', s: 8, on: 0 }],
+  n: [{ n: '都市', s: 1, on: 1 }, { n: '言情', s: 2, on: 1 }, { n: '玄幻', s: 3, on: 1 }, { n: '悬疑', s: 4, on: 1 }, { n: '穿越', s: 5, on: 1 }, { n: '短篇', s: 6, on: 1 }]
+};
+function mkCh(type, n, start) {
+  const a = [];
+  for (let i = 1; i <= n; i++) a.push({ no: i, title: type === 'c' ? `第${i}话` : `第${i}章 ${['初遇', '夜色', '转机', '误会', '真相', '重逢', '抉择', '暗涌', '风波', '新生', '旧梦', '归途'][(i - 1) % 12]}`, size: type === 'c' ? 8 + (i * 3) % 7 : 2600 + (i * 371) % 1800, price: null, on: 1, up: start, st: 'ok' });
+  return a;
+}
+let WORKS = [
+  { id: 101, t: 'c', name: '夜色邻居', au: '白川', vd: 0, cats: ['全彩', '都市'], fin: 0, desc: '搬进新公寓的第一晚，隔壁传来的动静让他彻夜难眠。一段关于邻里之间的都市故事。', pay: { m: 'paid', free: 2, ch: 2, all: 30, vip: 1 }, on: 1, sort: 1, reads: 105230, favs: 1203, hue: 330, ch: mkCh('c', 64, '2026-12-10 14:20:11') },
+  { id: 102, t: 'c', name: '异世界旅店', au: '月野', vd: 0, cats: ['奇幻', '日漫'], fin: 1, desc: '意外穿越到异世界后，他接手了一家濒临倒闭的旅店，形形色色的客人陆续登门。', pay: { m: 'paid', free: 3, ch: 1.5, all: 15, vip: 1 }, on: 1, sort: 2, reads: 88210, favs: 990, hue: 200, ch: mkCh('c', 10, '2026-12-08 10:02:45') },
+  { id: 103, t: 'c', name: '契约恋人', au: '南风', vd: 2, cats: ['恋爱', '韩漫', '全彩'], fin: 0, desc: '一纸为期一年的契约，把两个完全不同世界的人绑在了一起。', pay: { m: 'paid', free: 1, ch: 3, all: 0, vip: 1 }, on: 1, sort: 3, reads: 66420, favs: 812, hue: 10, ch: mkCh('c', 8, '2026-12-12 21:11:05') },
+  { id: 104, t: 'c', name: '深夜便利店', au: '阿木', vd: 0, cats: ['剧情', '都市'], fin: 1, desc: '凌晨两点的便利店，总有些奇怪的客人和说不出口的故事。', pay: { m: 'free', free: 0, ch: 0, all: 0, vip: 1 }, on: 1, sort: 4, reads: 50110, favs: 420, hue: 140, ch: mkCh('c', 6, '2026-12-01 09:00:00') },
+  { id: 105, t: 'c', name: '雨夜来客', au: '青柠', vd: 2, cats: ['剧情', '全彩'], fin: 0, desc: '暴雨夜敲门的陌生人，带来了一个尘封多年的秘密。', pay: { m: 'paid', free: 2, ch: 2, all: 20, vip: 0 }, on: 1, sort: 5, reads: 30220, favs: 301, hue: 260, ch: mkCh('c', 9, '2026-12-14 16:40:22') },
+  { id: 106, t: 'c', name: '海岛假期', au: '夏目', vd: 0, cats: ['恋爱', '日漫'], fin: 0, desc: '一场说走就走的海岛旅行，一段意料之外的邂逅。', pay: { m: 'paid', free: 2, ch: 2, all: 18, vip: 1 }, on: 0, sort: 6, reads: 0, favs: 0, hue: 45, ch: mkCh('c', 5, '2026-12-15 11:20:00') },
+  { id: 201, t: 'n', name: '总裁的契约婚姻', au: '墨染', vd: 1, cats: ['言情', '都市'], fin: 1, desc: '为了家族，她嫁给了传闻中冷漠无情的总裁。婚后她才发现，一切远没有那么简单。', pay: { m: 'paid', free: 5, ch: 0.5, all: 20, vip: 1 }, on: 1, sort: 1, reads: 230110, favs: 5201, hue: 350, ch: mkCh('n', 20, '2026-12-05 12:00:00') },
+  { id: 202, t: 'n', name: '修仙从签到开始', au: '云中客', vd: 1, cats: ['玄幻'], fin: 0, desc: '获得签到系统的少年，每天签到就能获得奖励，一路从山村走向仙界。', pay: { m: 'paid', free: 10, ch: 0.3, all: 0, vip: 1 }, on: 1, sort: 2, reads: 190400, favs: 3820, hue: 160, ch: mkCh('n', 136, '2026-12-15 08:00:00') },
+  { id: 203, t: 'n', name: '迷城', au: '夜行者', vd: 1, cats: ['悬疑', '都市'], fin: 1, desc: '一座没有出口的城市，一个接一个消失的人。侦探林川必须在七天内找到真相。', pay: { m: 'paid', free: 3, ch: 0.5, all: 10, vip: 1 }, on: 1, sort: 3, reads: 98330, favs: 1730, hue: 220, ch: mkCh('n', 15, '2026-11-28 18:30:00') },
+  { id: 204, t: 'n', name: '离婚后她惊艳全城', au: '苏苏', vd: 2, cats: ['言情', '穿越'], fin: 0, desc: '离婚那天，所有人都等着看她的笑话，却没想到她转身就成了全城最耀眼的人。', pay: { m: 'paid', free: 5, ch: 0.5, all: 25, vip: 1 }, on: 1, sort: 4, reads: 120880, favs: 2910, hue: 300, ch: mkCh('n', 18, '2026-12-13 20:10:00') },
+  { id: 206, t: 'n', name: '夜航船', au: '江离', vd: 0, cats: ['悬疑', '都市'], fin: 0, desc: '一艘每晚零点出发的渡船，乘客上船时都带着一个秘密，下船时却少了一个人。', pay: { m: 'paid', free: 8, ch: 0.4, all: 18, vip: 1 }, on: 1, sort: 6, reads: 46210, favs: 980, hue: 195, ch: mkCh('n', 42, '2026-12-15 22:30:00') },
+  { id: 207, t: 'n', name: '她的第二人生', au: '林夏', vd: 0, cats: ['言情', '穿越'], fin: 1, desc: '一觉醒来回到十年前，她决定这一次，要换一种活法。', pay: { m: 'paid', free: 5, ch: 0.5, all: 15, vip: 1 }, on: 1, sort: 7, reads: 73560, favs: 1620, hue: 330, ch: mkCh('n', 30, '2026-12-09 15:10:00') },
+  { id: 208, t: 'n', name: '山海客栈', au: '老白', vd: 0, cats: ['玄幻'], fin: 0, desc: '深山里的一家客栈，只在月圆之夜营业，来往的客人都不是凡人。', pay: { m: 'free', free: 0, ch: 0, all: 0, vip: 1 }, on: 1, sort: 8, reads: 15880, favs: 340, hue: 110, ch: mkCh('n', 12, '2026-12-14 09:20:00') },
+  { id: 209, t: 'n', name: '城南旧事录', au: '周末', vd: 0, cats: ['都市', '短篇'], fin: 1, desc: '城南老街上几户人家的悲欢离合，一个个平凡又动人的故事。', pay: { m: 'paid', free: 3, ch: 0.3, all: 6, vip: 1 }, on: 0, everOn: 1, sort: 9, reads: 8800, favs: 120, hue: 25, ch: mkCh('n', 16, '2026-11-25 11:00:00') },
+  { id: 210, t: 'n', name: '雾都来信', au: '江离', vd: 0, cats: ['悬疑'], fin: 0, desc: '一封寄错地址的信，把两个素不相识的人卷进了一桩旧案。', pay: { m: '', free: 0, ch: 0, all: 0, vip: 1 }, on: 0, sort: 99, reads: 0, favs: 0, hue: 240, ch: mkCh('n', 4, '2026-12-16 00:05:00') },
+  { id: 205, t: 'n', name: '小镇往事', au: '老周', vd: 1, cats: ['短篇', '都市'], fin: 1, desc: '几个发生在南方小镇上的短故事，温暖又有点心酸。', pay: { m: 'free', free: 0, ch: 0, all: 0, vip: 1 }, on: 1, sort: 5, reads: 21000, favs: 260, hue: 30, ch: mkCh('n', 6, '2026-11-20 10:00:00') }
+];
+WORKS.forEach(w => { if (w.on) w.everOn = 1; });
+let ADS = [
+  { id: 1, name: '充值送彩金', pos: 'ncf', jump: '充值中心', sort: -1, on: 1 },
+  { id: 2, name: '每日福袋', pos: 'nrf', jump: '活动中心', sort: -1, on: 1 },
+  { id: 3, name: '新游上线', pos: 'cpg', jump: '游戏中心', sort: 1, on: 1 },
+  { id: 4, name: '开通会员免广告', pos: 'cend', jump: '视频会员卡', sort: 1, on: 1 },
+  { id: 5, name: '热门游戏推荐', pos: 'nend', jump: '跳转游戏', sort: 1, on: 1 },
+  { id: 6, name: '新作推荐', pos: 'dtb', jump: '指定漫画', sort: 1, on: 1 }
+];
+const AD_POS = [
+  ['ncf', '小说漫画列表悬浮广告', '110*110', '「漫画」「小说」列表页右下角悬浮，可关闭'],
+  ['dtb', '小说漫画详情横幅', '702*200', '作品详情页简介下方，多条轮播'],
+  ['nrf', '阅读页悬浮广告', '110*110', '漫画、小说阅读页右下角悬浮，可关闭'],
+  ['cpg', '漫画页间广告', '702*300', '漫画阅读页，每隔 5 页插入一条；本话不足 5 页不插入'],
+  ['cend', '漫画章节末广告', '702*300', '每话最后一页之后、「下一话」按钮上方'],
+  ['nend', '小说章节末广告', '702*300', '每章正文之后、「下一章」按钮上方']
+];
+let MCFG = { c: 1, n: 1 };
+let PURCHASES = [
+  { mch: 'test渠道', uid: 110795713, wid: 101, chs: '第4话', type: '单章', orig: 2, pay: 2, time: '2026-12-15 21:10:02' },
+  { mch: 'test渠道', uid: 100039788, wid: 201, chs: '-', type: '整本', orig: 20, pay: 20, time: '2026-12-15 20:41:33' },
+  { mch: 'test渠道', uid: 110784038, wid: 202, chs: '第11章 旧梦', type: '单章', orig: 0.3, pay: 0.3, time: '2026-12-15 19:02:11' },
+  { mch: '9号渠道', uid: 110799776, wid: 102, chs: '-', type: '整本', orig: 15, pay: 15, time: '2026-12-15 18:12:40' },
+  { mch: '9号渠道', uid: 100036988, wid: 203, chs: '第4章 误会', type: '单章', orig: 0.5, pay: 0.5, time: '2026-12-15 16:20:51' }
+];
+let MCH = [{ n: 'test渠道', d: 50, c: 50, nv: 50 }, { n: '9号渠道', d: 40, c: 45, nv: 40 }, { n: '星河渠道', d: 50, c: 50, nv: 50 }];   // 短剧分成（现网）/ 众筹短剧分成（众筹短剧需求）/ 漫画分成 / 小说分成，单位 %
+const mShare = (mch, t) => { const m = MCH.find(x => x.n === mch) || MCH[0]; return (t === 'c' ? m.c : m.nv) / 100; };
+const PAGE_SIZE = { c: 21, n: 20 }, CH_PAGE = 50;
+let RS_ACCTS = [{ vd: 0, acc: 'xingman01', on: 1 }, { vd: 1, acc: 'moxiang_up', on: 1 }, { vd: 2, acc: 'yedu2026', on: 1 }];
+const RS_ME = 0;   // 资源后台演示登录：星漫工作室
+
+// ======================= 工具 =======================
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => { n = Math.round(n * 100) / 100; return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, ''); };
+const W = id => WORKS.find(w => w.id === id);
+const TN = t => t === 'c' ? '漫画' : '小说';
+const CU = t => t === 'c' ? '话' : '章';
+const grad = h => `linear-gradient(160deg,hsl(${h},55%,48%),hsl(${(h + 40) % 360},45%,22%))`;
+function toast(m, err) { const d = document.createElement('div'); d.className = 'toast' + (err ? ' err' : ''); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+function qt(t) { return `<i class="qt">?<span class="pop">${t}</span></i>`; }
+function sw(on, js) { return `<span class="sw ${on ? 'on' : ''}" onclick="${js}"></span>`; }
+function openDlg(title, body, foot, w) { $('dlg').style.width = (w || 620) + 'px'; $('dlg').innerHTML = `<div class="dh">${title}<i onclick="closeDlg()">✕</i></div><div class="db">${body}</div><div class="df">${foot || ''}</div>`; $('mask').classList.add('on'); }
+function closeDlg() { $('mask').classList.remove('on'); }
+function chPrice(w, c) { if (w.pay.m === 'free') return 0; if (c.no <= w.pay.free) return 0; return c.price != null ? c.price : w.pay.ch; }
+function payTxt(w) { if (w.pay.m === 'free') return '免费'; return `前 ${w.pay.free} ${CU(w.t)}免费<br><span class="muted">单${CU(w.t)} ${fmt(w.pay.ch)} · 整本 ${w.pay.all ? fmt(w.pay.all) : '不支持'}</span>`; }
+const pubCh = w => w.ch.filter(c => c.on && c.st === 'ok');
+
+// ======================= 视图注册 =======================
+const VIEWS = [
+  { g: '需求说明' },
+  { k: 'doc', n: '小说漫画 · 需求说明', tg: 'new' },
+  { g: '资源后台（新，资源方使用）' },
+  { k: 'rs-login', n: '登录', tg: 'new' },
+  { k: 'rs-works', n: '作品列表 / 新建作品', tg: 'new' },
+  { k: 'rs-ch', n: '章节管理（富文本）', tg: 'new' },
+  { g: '总后台' },
+  { k: 'ad-works', n: '小说漫画-作品管理', tg: 'new' },
+  { k: 'ad-ch', n: '小说漫画-章节管理', tg: 'new' },
+  { k: 'ad-cats', n: '小说漫画-分类管理', tg: 'new' },
+  { k: 'ad-buy', n: '小说漫画-购买记录', tg: 'new' },
+  { k: 'ad-vd', n: '视频管理-厂商管理', tg: 'mod' },
+  { k: 'ad-mch', n: '渠道商管理-渠道商列表', tg: 'mod' },
+  { g: '商户后台' },
+  { k: 'm-ad', n: '广告位管理-广告列表', tg: 'mod' },
+  { k: 'm-cfg', n: '系统管理-渠道配置', tg: 'mod' },
+  { k: 'm-buy', n: '小说漫画购买记录 / 额度', tg: 'new' },
+  { g: 'H5 / APP' },
+  { k: 'h5', n: '漫画 / 小说频道', tg: 'new' }
+];
+let VIEW = 'doc';
+function renderToc() {
+  $('tocList').innerHTML = VIEWS.map(v => v.g ? `<div class="grp">${v.g}</div>` : `<div class="toc-item ${v.k === VIEW ? 'on' : ''}" onclick="go('${v.k}')">${v.n} <span class="tg ${v.tg}">${{ new: '新增', mod: '修改', keep: '不改' }[v.tg]}</span></div>`).join('');
+}
+function go(k) { VIEW = k; renderToc(); render(); $('stage').scrollTop = 0; }
+function render() {
+  const f = { doc: vDoc, 'rs-login': vRsLogin, 'rs-works': vRsWorks, 'rs-ch': vRsCh, 'ad-works': vAdWorks, 'ad-ch': vAdCh, 'ad-cats': vAdCats, 'ad-buy': vAdBuy, 'ad-vd': vAdVd, 'ad-mch': vAdMch, 'm-ad': vMAd, 'm-cfg': vMCfg, 'm-buy': vMBuy, h5: vH5 }[VIEW];
+  f();
+  $('notes').innerHTML = NOTES[VIEW] ? NOTES[VIEW]() : '';
+  $('notes').style.display = VIEW === 'doc' ? 'none' : '';
+}
+
+// ======================= 需求说明 =======================
+function vDoc() {
+  $('stage').innerHTML = `<div class="doc">
+  <h2>小说 · 漫画 需求说明</h2>
+  <div class="meta">需求原型 v1.3 · 2026-12-16 · 需求来源：自来也 · 产品：ben</div>
+
+  <h3>一、背景与目标</h3>
+  <ul>
+    <li><b>背景</b>：站点目前以视频、短剧为主。小说和漫画阅读时长长、复购高，适合做付费内容和广告位，补充站内的付费内容和流量变现。</li>
+    <li><b>目标</b>：
+      <ul>
+        <li>前端视频页顶部「众筹短剧」右边新增「漫画」「小说」入口，点击进入独立页面，提供分类、列表、详情、目录、阅读、收藏、阅读历史。</li>
+        <li>作品可配置免费或收费，收费方式与短剧一致：按章节付费、整本购买；<b>VIP 会员免费看</b>。</li>
+        <li>列表页、阅读页增加悬浮广告、页间广告、章节末（下一章 / 下一话位置）广告，由商户在广告位管理中配置。</li>
+        <li>新增独立的「资源后台」给资源方上传作品和章节，<b>每一章用富文本编辑器上传</b>（漫画一次可插入多张图片，小说直接编辑正文），保存后自动生成章节记录。总后台不上传资源，只负责定价、分类、上下架。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>二、角色与改动范围</h3>
+  <table>
+    <tr><th style="width:110px">端</th><th style="width:190px">页面</th><th>改动</th></tr>
+    <tr><td rowspan="3">资源后台（新）</td><td>登录</td><td>资源方账号登录，账号在总后台厂商管理中创建</td></tr>
+    <tr><td>作品列表 / 新建作品</td><td>维护自己的漫画、小说作品：名称、作者、封面、简介、分类、连载状态</td></tr>
+    <tr><td>章节管理</td><td>每一章用富文本编辑器新增 / 编辑：漫画插入图片（可多选），小说编辑正文（可插图）</td></tr>
+    <tr><td rowspan="6">总后台</td><td>小说漫画-作品管理（新）</td><td>所有作品列表；配置分类、排序、上下架、收费方式（免费 / 收费、前 N 章免费、单章价格、整本价格、VIP 免费）</td></tr>
+    <tr><td>小说漫画-章节管理（新）</td><td>查看章节、预览、单独修改某章价格、章节上下架</td></tr>
+    <tr><td>小说漫画-分类管理（新）</td><td>漫画分类、小说分类分开维护</td></tr>
+    <tr><td>小说漫画-购买记录（新）</td><td>用户购买章节 / 整本的记录，含平台分成</td></tr>
+    <tr><td>渠道商管理-渠道商列表（改）</td><td>「配置」中短剧分成下面新增「漫画分成」「小说分成」</td></tr>
+    <tr><td>厂商管理（改）</td><td>厂商新增「资源后台账号」</td></tr>
+    <tr><td rowspan="3">商户后台</td><td>广告位管理-广告列表（改）</td><td>新增 6 个小说漫画广告位；跳转位置新增漫画、小说、指定漫画、指定小说</td></tr>
+    <tr><td>渠道配置（改）</td><td>新增「漫画入口」「小说入口」开关</td></tr>
+    <tr><td>购买记录 / 额度（新 / 改）</td><td>新增小说漫画购买记录（只看本商户）；额度管理资金类型新增漫画购买、小说购买</td></tr>
+    <tr><td>H5 / APP</td><td>视频页（改）、漫画 / 小说页（新）</td><td>视频页顶部「众筹短剧」右边新增「漫画」「小说」入口；点击进入独立页面：分类、列表（分页加载）、搜索、收藏、阅读历史、详情、目录（分段加载）、阅读、解锁弹窗、广告；交易明细新增漫画购买、小说购买</td></tr>
+  </table>
+
+  <h3>三、资源后台（新）</h3>
+  <h5>1. 账号与登录</h5>
+  <ul>
+    <li>资源后台是独立后台，只给资源方使用。账号由总后台在「厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到、上传自己厂商的作品。</li>
+    <li>登录：账号 + 密码。密码错误提示「账号或密码错误」；账号被总后台停用时提示「账号已停用，请联系平台」。</li>
+  </ul>
+  <h5>2. 作品</h5>
+  <ul>
+    <li>作品列表：按类型（漫画 / 小说）、作品名称、连载状态、平台状态筛选；显示封面、作品名、类型、作者、分类、章节数、连载状态、平台状态（待上架 / 已上架 / 已下架，由总后台决定，只读）、最近更新时间。</li>
+    <li>新建作品：类型、作品名称、作者、封面、简介、分类（从总后台对应类型的分类中多选）、连载状态（连载中 / 已完结）。同一厂商下同类型作品名称不能重复。</li>
+    <li>编辑作品：可修改除「类型」以外的信息；作品创建后类型不能改。</li>
+    <li>新建的作品在总后台为「待上架」，需总后台配置收费方式并上架后，前端才可见。</li>
+    <li>资源后台只提供登录、作品、章节上传，不提供收益报表。</li>
+  </ul>
+  <h5>3. 章节上传（富文本编辑器，一章一章上传）</h5>
+  <ul>
+    <li>章节管理选择作品后，点「新增话 / 新增章」打开编辑弹窗：章节名称 + 富文本编辑器。序号自动接在已有章节之后。</li>
+    <li><b>漫画</b>：一话由多张图片组成。编辑器工具栏「插入图片」一次可多选图片，按文件名中的数字顺序插入；编辑器中从上到下的顺序就是前端阅读顺序，可拖动调整、删除单张。支持 jpg / png / webp，单张不超过 5MB，一话最多 200 张，至少 1 张。漫画只展示图片，输入的文字前端不显示。</li>
+    <li><b>小说</b>：正文在编辑器中直接输入或粘贴（粘贴时自动去掉网页格式），支持段落、小标题、加粗、斜体、下划线、对齐、插图。前端阅读页按此格式展示；字号、背景主题由读者自己调节，编辑器不提供字体颜色和字号。字数按正文文字统计，不含空格和图片。</li>
+    <li><b>批量</b>：漫画插图支持一次多选；新增时可点「保存并新增下一话 / 章」，保存后直接打开下一章的编辑弹窗，连续录入。</li>
+    <li>保存校验：章节名称必填、同一作品内不能重复（最多 30 字）；漫画至少 1 张图片，小说正文不能为空。</li>
+    <li>已有章节可「编辑」，章节号和价格不变；作品上架过的，保存后前端立即更新，已购买的用户不需要重新购买。未上架过的作品可删除章节；上架过的作品不能删除章节，需联系平台在总后台下架。</li>
+  </ul>
+  <h5>4. 与总后台的关系</h5>
+  <ul>
+    <li>章节保存后自动生成章节记录，总后台不需要配置资源地址。</li>
+    <li>已上架作品新增的章节：保存后自动上架，价格按该作品的收费方式自动计算，不需要总后台逐章处理。</li>
+  </ul>
+
+  <h3>四、总后台</h3>
+  <h5>1. 作品管理</h5>
+  <ul>
+    <li>列表：类型、作品名称、厂商、分类、收费方式、上架状态、连载状态筛选；显示封面、作品名、类型、厂商、作者、分类、章节数、连载状态、收费、VIP 免费、阅读数、收藏数、排序、上架开关、最近更新。</li>
+    <li>编辑：基础信息（名称、作者、封面、简介）由资源方维护，这里只读；总后台可修改分类、排序和收费方式。</li>
+    <li>上架：首次上架前必须已配置收费方式，且至少有 1 个章节。下架后前端列表、搜索不再展示；已收藏或在阅读历史里的作品显示「作品已下架」，不能再阅读。已购买的用户在作品重新上架后仍可阅读。</li>
+    <li>排序：数字越小越靠前，列表默认按排序、再按最近更新时间。</li>
+  </ul>
+  <h5>2. 收费方式（同短剧）</h5>
+  <ul>
+    <li><b>免费</b>：全部章节免费阅读。</li>
+    <li><b>收费</b>：
+      <ul>
+        <li>免费章节数：前 N 章（话）免费，0 表示从第 1 章开始收费。</li>
+        <li>单章价格：每章（话）的统一价格，大于 0。个别章节可在章节管理中单独改价。</li>
+        <li>整本价格：一次购买全部章节，<b>包含之后更新的章节</b>；填 0 表示不支持整本购买，前端不显示整本选项。</li>
+        <li>VIP 免费看：开启后，VIP 会员（即现网视频会员卡，有效期内）可免费阅读本作品全部章节；每部作品单独开关，默认开启。</li>
+      </ul>
+    </li>
+    <li>修改收费方式后立即生效；已购买的章节和整本不受影响，不退款。</li>
+    <li>小说漫画购买不参与短剧打码折扣，按原价购买。</li>
+  </ul>
+  <h5>3. 章节管理</h5>
+  <ul>
+    <li>显示章节序号、章节名、页数（漫画）/ 字数（小说）、价格、处理状态、上架开关、上传时间；可预览章节内容。</li>
+    <li>单独改价：输入价格覆盖作品的单章价格；清空则恢复跟随作品价格。免费章节（前 N 章）不能单独改价。</li>
+    <li>章节下架后，前端目录不显示该章，已购买的用户也不能再看；重新上架后恢复。</li>
+  </ul>
+  <h5>4. 分类管理、购买记录、厂商管理</h5>
+  <ul>
+    <li>分类管理：漫画、小说分类分开维护，字段为名称、排序、状态；停用的分类不在前端和资源后台显示。</li>
+    <li>购买记录：每次购买一条记录（单章、整本），显示商户、用户 ID、作品、类型、章节、购买方式、厂商、原价、购买价格、平台分成、购买时间；按商户、厂商、类型、作品名称、用户 ID、购买方式、时间筛选，可导出。</li>
+    <li>渠道商列表 › 配置：在「短剧分成」下面新增「漫画分成」「小说分成」（0–100 的整数，单位 %）。用户购买时，平台分成 = 购买价格 × 该渠道商对应类型的分成比例，从渠道商额度中扣除，规则同短剧分成。修改后对之后的购买生效，已产生的记录不变。</li>
+    <li>厂商管理：新增「资源后台账号」，可创建账号、重置密码、停用。</li>
+  </ul>
+
+  <h3>五、商户后台</h3>
+  <ul>
+    <li><b>渠道配置</b>：通用配置新增「漫画入口」「小说入口」两个开关，默认开启。关闭后前端隐藏对应标签和相关广告；已购买的内容保留，重新开启后可继续阅读。</li>
+    <li><b>广告位管理</b>：显示位置新增 6 个广告位，新增 / 修改表单、列表、筛选同现网；跳转位置新增「漫画」「小说」「指定漫画」「指定小说」。具体位置见下表；未配置则不展示，不占位。多条广告按排序展示，排序为 -1 的随机展示（同现网）。
+      <table>
+        <tr><th>广告位</th><th>推荐尺寸</th><th>前端位置与规则</th></tr>
+        ${AD_POS.map(p => `<tr><td>${p[1]}</td><td>${p[2]}px</td><td>${p[3]}</td></tr>`).join('')}
+      </table>
+      悬浮广告取排序第一条，点 × 关闭后本次不再展示，重新进入漫画 / 小说页或阅读页再次展示。VIP 会员同样展示广告。</li>
+    <li><b>购买记录</b>：新增小说漫画购买记录，只看本商户的记录，字段同总后台（不显示厂商分成）。</li>
+    <li><b>额度管理</b>：资金类型新增「漫画购买」「小说购买」，用户购买时按渠道商的漫画分成 / 小说分成比例计算平台分成并扣商户额度，规则同短剧购买。</li>
+  </ul>
+
+  <h3>六、H5 / APP</h3>
+  <h5>1. 入口与列表</h5>
+  <ul>
+    <li>视频页顶部标签栏在「众筹短剧」右边新增「漫画」「小说」两个入口，视频页其余内容不变；商户关闭入口后不显示。</li>
+    <li>点「漫画」或「小说」进入独立页面，左上角返回视频页，标题为「漫画」/「小说」，右上角为「搜索」「阅读历史」「我的收藏」。</li>
+    <li>标题下方为分类标签（全部 + 启用的分类，按排序），最右侧「全部分类」弹出分类宫格，选中后切换分类。</li>
+    <li>漫画：三列封面宫格，封面左下角显示「共 N 话」，右下角「完结」（连载中不显示），收费作品左上角无标记、免费作品显示「免费」；下方为作品名、作者。</li>
+    <li>小说：列表样式，封面 + 书名 + 简介（两行）+ 作者、分类、连载状态、章节数。</li>
+    <li>只展示已上架、且至少有 1 个可阅读章节的作品；排序同总后台。右下角为「小说漫画列表悬浮广告」。</li>
+    <li><b>分页</b>：列表分页加载，漫画每页 21 部（三列七行），小说每页 20 部；滑到底部自动加载下一页，底部显示「上拉加载更多」，全部加载完显示「没有更多了」。切换分类后从第一页重新加载。搜索结果、收藏、阅读历史同样按每页 20 条加载。</li>
+    <li>搜索：在当前标签（漫画 / 小说）内按作品名、作者搜索。</li>
+  </ul>
+  <h5>2. 详情与目录</h5>
+  <ul>
+    <li>头部：封面、作品名、作者、阅读数、收藏数；右上角收藏（再次点击取消收藏）。分类标签、简介（超过 3 行折叠，点「展开」）。简介下方为「小说漫画详情横幅」广告。</li>
+    <li>目录：显示共 N 章（话），每章显示序号、章节名、价格状态。价格状态：免费 / ¥X / 已购 / VIP 免费（当前用户是 VIP 且作品开启 VIP 免费时）；读过的章节置灰，上次读到的章节标「上次读到」。可切换正序 / 倒序。</li>
+    <li><b>目录分段</b>：每次加载 50 章（话）。超过 50 章时，目录上方显示分段标签（1-50、51-100……），点击切换；默认定位到上次读到的章节所在的分段，没读过则为第一段。倒序时分段和章节都倒过来。阅读页的目录抽屉规则相同。</li>
+    <li>本期详情页不做评论。</li>
+    <li>底部按钮：未读过为「开始阅读」（从第 1 章），读过为「继续阅读 第 N 章」；作品支持整本购买且未购买时，左侧显示「整本 ¥X」按钮。</li>
+  </ul>
+  <h5>3. 阅读</h5>
+  <ul>
+    <li><b>漫画</b>：上下滚动阅读，图片按页顺序拼接；点击屏幕显示 / 隐藏顶部（返回、章节名）和底部栏（上一话、目录、下一话）。每隔 5 页插入「漫画页间广告」；每话最后一页之后为「漫画章节末广告」和「上一话 / 下一话」按钮。</li>
+    <li><b>小说</b>：上下滚动阅读；底部栏为上一章、目录、设置、下一章；设置可调字号（5 档）和背景（默认、护眼、羊皮纸、夜间），设置记住在本机。每章正文之后为「小说章节末广告」和「上一章 / 下一章」按钮。</li>
+    <li>阅读页右下角为「阅读页悬浮广告」，可关闭。</li>
+    <li>阅读进度：记录每部作品最后阅读的章节，用于「继续阅读」和阅读历史。</li>
+  </ul>
+  <h5>4. 付费</h5>
+  <ul>
+    <li>进入未解锁的收费章节（从目录、上一章 / 下一章、继续阅读进入）时，<b>弹出「解锁章节」弹窗</b>，正文不显示（漫画显示第一页模糊图，小说显示标题和前两行）。</li>
+    <li>弹窗选项：<b>解锁本章</b>（单章价格）、<b>解锁整本</b>（整本价格，「含后续更新」；整本价格为 0 时不显示）；作品开启 VIP 免费时显示「开通 VIP，全站小说漫画免费看」，点击跳转视频会员卡页（现网）。</li>
+    <li>弹窗显示当前余额；余额不足时显示「还差 ¥X」，按钮变为「余额不足，去充值」跳转充值中心（现网）；充值返回后停留在该章节，需再次确认购买。</li>
+    <li>「自动购买下一章」勾选项：勾选后，阅读本作品时进入下一章未解锁的收费章节会自动扣费并提示「已自动购买第 N 章，扣 ¥X」；余额不足时不扣费，弹出解锁弹窗。勾选状态按作品记住，可在弹窗中取消。</li>
+    <li>VIP 会员：作品开启 VIP 免费时，VIP 有效期内可直接阅读全部章节，不弹窗、不扣费，目录显示「VIP 免费」。VIP 到期后，未购买的收费章节恢复收费。</li>
+    <li>已购买的章节、整本永久有效；整本包含之后更新的章节。</li>
+    <li>交易明细：新增类型「漫画购买」「小说购买」，显示作品名、章节（整本显示「整本」）、金额、时间。</li>
+  </ul>
+  <h5>5. 收藏与阅读历史</h5>
+  <ul>
+    <li>漫画、小说分开：在漫画标签里看到的是漫画的收藏和历史，小说同理。</li>
+    <li>阅读历史按最近阅读时间排序，显示作品名、读到第几章、阅读时间；右上角「清空」，需二次确认。收藏按收藏时间排序。</li>
+    <li>没有数据时显示空状态：「还没有收藏」「还没有阅读记录」。</li>
+  </ul>
+  <h3>七、通用规则</h3>
+  <ul><li><b>导出</b>：本需求所有后台列表（资源后台作品列表、章节管理；总后台作品管理、章节管理、分类管理、购买记录、厂商管理、渠道商列表；商户后台广告列表、购买记录）都支持导出，按当前筛选条件导出 Excel，导出列与列表一致。</li></ul>
+
+  </div>`;
+}
+
+// ======================= 资源后台 =======================
+function rsFrame(nav, inner) {
+  return `<div class="rs"><div class="rs-top"><div class="lg"><i></i>资源上传后台</div><div class="nav">${['作品列表', '章节上传'].map((n, i) => `<span class="${nav === i ? 'on' : ''}" onclick="go('${i ? 'rs-ch' : 'rs-works'}')">${n}</span>`).join('')}</div><div class="me">${VENDORS[RS_ME]}（${RS_ACCTS[RS_ME].acc}） · <a style="color:var(--pri);cursor:pointer" onclick="go('rs-login')">退出</a></div></div><div class="rs-body">${inner}</div></div>`;
+}
+function vRsLogin() {
+  $('stage').innerHTML = `<div class="login newmk"><div class="box"><h3>资源上传后台</h3><div class="sub">小说 · 漫画资源方专用</div>
+    <input class="ipt" id="lgA" placeholder="账号" value="xingman01"><input class="ipt" id="lgP" type="password" placeholder="密码" value="123456">
+    <button class="btn pri" style="width:100%;height:40px;justify-content:center" onclick="rsLogin()">登 录</button>
+    <div class="muted" style="margin-top:12px">账号由平台创建，忘记密码请联系平台重置</div></div></div>`;
+}
+function rsLogin() {
+  const a = $('lgA').value.trim(), p = $('lgP').value;
+  if (!a || !p) return toast('请输入账号和密码', true);
+  const acc = RS_ACCTS.find(x => x.acc === a);
+  if (!acc || p !== '123456') return toast('账号或密码错误', true);
+  if (!acc.on) return toast('账号已停用，请联系平台', true);
+  toast('登录成功'); go('rs-works');
+}
+let RSF = { t: '', q: '', fin: '', st: '' };
+const platSt = w => w.on ? ['已上架', 'ok'] : w.everOn ? ['已下架', 'off'] : ['待上架', 'warn'];
+function vRsWorks() {
+  const rows = WORKS.filter(w => w.vd === RS_ME && (!RSF.t || w.t === RSF.t) && (!RSF.q || w.name.includes(RSF.q)) && (RSF.fin === '' || w.fin === +RSF.fin) && (!RSF.st || platSt(w)[0] === RSF.st));
+  $('stage').innerHTML = rsFrame(0, `<div class="card newmk">
+    <div class="filters">
+      <label>类型<select class="sel" onchange="RSF.t=this.value;vRsWorks()"><option value="">全部</option><option value="c" ${RSF.t === 'c' ? 'selected' : ''}>漫画</option><option value="n" ${RSF.t === 'n' ? 'selected' : ''}>小说</option></select></label>
+      <label>作品名称<input class="ipt" value="${esc(RSF.q)}" onchange="RSF.q=this.value.trim();vRsWorks()" placeholder="请输入"></label>
+      <label>连载状态<select class="sel" onchange="RSF.fin=this.value;vRsWorks()"><option value="">全部</option><option value="0" ${RSF.fin === '0' ? 'selected' : ''}>连载中</option><option value="1" ${RSF.fin === '1' ? 'selected' : ''}>已完结</option></select></label>
+      <label>平台状态<select class="sel" onchange="RSF.st=this.value;vRsWorks()"><option value="">全部</option>${['待上架', '已上架', '已下架'].map(x => `<option ${RSF.st === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <button class="btn pri" style="margin-left:auto" onclick="rsEditWork()">＋ 新建作品</button>
+    <button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <table class="t"><thead><tr><th>封面</th><th>作品名称</th><th>类型</th><th>作者</th><th>分类</th><th>章节数</th><th>连载状态</th><th>平台状态${qt('由平台决定，资源方不能修改。新建作品为「待上架」，平台配置收费方式并上架后，前端用户才能看到。')}</th><th>最近更新</th><th>操作</th></tr></thead>
+    <tbody>${rows.map(w => { const s = platSt(w); return `<tr><td><div class="cover" style="background:${grad(w.hue)}">封面</div></td><td>${esc(w.name)}</td><td><span class="pill ${w.t}">${TN(w.t)}</span></td><td>${esc(w.au)}</td><td>${w.cats.join('、')}</td><td>${w.ch.length}</td><td>${w.fin ? '已完结' : '连载中'}</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td>${w.ch.length ? w.ch[w.ch.length - 1].up : '-'}</td>
+      <td><button class="btn link" onclick="rsEditWork(${w.id})">编辑</button><button class="btn link" onclick="RS_W=${w.id};go('rs-ch')">章节管理</button><button class="btn link" onclick="RS_W=${w.id};go('rs-ch');setTimeout(rsUpload,50)">上传章节</button></td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">暂无数据</td></tr>'}</tbody></table>
+    <div class="pager">共 ${rows.length} 条　<span class="btn sm">‹</span><span class="btn sm pri">1</span><span class="btn sm">›</span></div></div>`);
+}
+function rsEditWork(id) {
+  const w = id ? W(id) : null, t = w ? w.t : 'c';
+  const catBox = tt => CATS[tt].filter(c => c.on).map(c => `<label class="chk"><input type="checkbox" name="rwc" value="${c.n}" ${w && w.cats.includes(c.n) ? 'checked' : ''}>${c.n}</label>`).join('');
+  openDlg(w ? '编辑作品' : '新建作品', `
+    <div class="fr"><label><i class="req">*</i>类型${qt('作品创建后类型不能修改。')}</label><div class="fv">${w ? `<span>${TN(w.t)}</span>` : `<label class="radio"><input type="radio" name="rwt" value="c" checked onchange="$('rwCats').innerHTML=RS_CAT('c')">漫画</label><label class="radio"><input type="radio" name="rwt" value="n" onchange="$('rwCats').innerHTML=RS_CAT('n')">小说</label>`}</div></div>
+    <div class="fr"><label><i class="req">*</i>作品名称</label><div class="fv"><input class="ipt" id="rwN" style="width:100%" maxlength="30" value="${esc(w?.name)}" placeholder="最多 30 字"></div></div>
+    <div class="fr"><label><i class="req">*</i>作者</label><div class="fv"><input class="ipt" id="rwA" style="width:100%" maxlength="20" value="${esc(w?.au)}"></div></div>
+    <div class="fr"><label><i class="req">*</i>封面${qt('竖版封面，建议 600×800，jpg / png，不超过 2MB。')}</label><div class="fv"><div class="cover" style="width:60px;height:80px;margin:0;background:${w ? grad(w.hue) : '#e4e7ed'};color:${w ? '#fff' : '#909399'}">${w ? '封面' : '＋'}</div><button class="btn sm">上传图片</button></div></div>
+    <div class="fr"><label><i class="req">*</i>简介</label><div class="fv"><textarea class="ipt" id="rwD" maxlength="300">${esc(w?.desc)}</textarea></div></div>
+    <div class="fr"><label><i class="req">*</i>分类${qt('可多选，选项为平台设置的分类。')}</label><div class="fv" id="rwCats">${catBox(t)}</div></div>
+    <div class="fr"><label><i class="req">*</i>连载状态</label><div class="fv"><label class="radio"><input type="radio" name="rwf" value="0" ${!w || !w.fin ? 'checked' : ''}>连载中</label><label class="radio"><input type="radio" name="rwf" value="1" ${w?.fin ? 'checked' : ''}>已完结</label></div></div>`,
+    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="rsSaveWork(${id || 0})">保存</button>`);
+}
+window.RS_CAT = tt => CATS[tt].filter(c => c.on).map(c => `<label class="chk"><input type="checkbox" name="rwc" value="${c.n}">${c.n}</label>`).join('');
+function rsSaveWork(id) {
+  const n = $('rwN').value.trim(), a = $('rwA').value.trim(), d = $('rwD').value.trim();
+  const cats = [...document.querySelectorAll('input[name=rwc]:checked')].map(x => x.value);
+  const t = id ? W(id).t : document.querySelector('input[name=rwt]:checked').value;
+  const fin = +document.querySelector('input[name=rwf]:checked').value;
+  if (!n) return toast('请输入作品名称', true); if (!a) return toast('请输入作者', true); if (!d) return toast('请输入简介', true); if (!cats.length) return toast('请选择分类', true);
+  if (WORKS.some(w => w.id !== id && w.vd === RS_ME && w.t === t && w.name === n)) return toast(`已有同名${TN(t)}作品`, true);
+  if (id) Object.assign(W(id), { name: n, au: a, desc: d, cats, fin });
+  else WORKS.push({ id: 900 + WORKS.length, t, name: n, au: a, vd: RS_ME, cats, fin, desc: d, pay: { m: '', free: 0, ch: 0, all: 0, vip: 1 }, on: 0, sort: 99, reads: 0, favs: 0, hue: Math.floor(Math.random() * 360), ch: [] });
+  closeDlg(); toast(id ? '保存成功' : '创建成功，请上传章节'); vRsWorks();
+}
+let RS_W = 101, UPQ = [];
+function vRsCh() {
+  const mine = WORKS.filter(w => w.vd === RS_ME); if (!mine.find(w => w.id === RS_W)) RS_W = mine[0].id;
+  const w = W(RS_W), s = platSt(w);
+  $('stage').innerHTML = rsFrame(1, `<div class="card newmk">
+    <div class="filters"><label>作品<select class="sel" style="min-width:240px" onchange="RS_W=+this.value;vRsCh()">${mine.map(x => `<option value="${x.id}" ${x.id === RS_W ? 'selected' : ''}>【${TN(x.t)}】${esc(x.name)}</option>`).join('')}</select></label>
+      <span class="muted">共 ${w.ch.length} ${CU(w.t)} · ${w.fin ? '已完结' : '连载中'} · 平台状态 <span class="pill ${s[1]}">${s[0]}</span></span>
+      <button class="btn pri" style="margin-left:auto" onclick="rsChEdit()">＋ 新增${CU(w.t)}</button><button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <table class="t"><thead><tr><th>序号</th><th>章节名</th><th>${w.t === 'c' ? '图片数' : '字数'}</th><th>更新时间</th><th>操作</th></tr></thead>
+    <tbody>${w.ch.slice().reverse().map(c => `<tr><td>${c.no}</td><td>${esc(c.title)}</td><td>${c.size}</td><td>${c.up}</td>
+      <td><button class="btn link" onclick="rsChEdit(${c.no})">编辑</button>${!w.on && !w.everOn ? `<button class="btn link" style="color:var(--red)" onclick="rsDelCh(${c.no})">删除</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="5" class="muted">还没有章节，点右上角「新增${CU(w.t)}」</td></tr>`}</tbody></table></div>`);
+}
+function rsDelCh(no) { const w = W(RS_W); w.ch = w.ch.filter(c => c.no !== no); w.ch.forEach((c, i) => c.no = i + 1); toast('已删除'); vRsCh(); }
+// ---- 章节富文本编辑器 ----
+let RT_N = 0;
+const rtImg = (hue, i) => `<span class="rt-img" contenteditable="false" style="background:linear-gradient(160deg,hsl(${hue},45%,55%),hsl(${hue + 30},40%,25%))">图片 ${i}</span>`;
+function chHtml(w, c) {
+  if (c.html) return c.html;
+  return w.t === 'c' ? Array.from({ length: c.size }, (_, i) => rtImg(w.hue + i * 9, i + 1)).join('') : novelText(w, c).map(t => `<p>${t}</p>`).join('');
+}
+function rsChEdit(no) {
+  const w = W(RS_W), c = no ? w.ch[no - 1] : null, cm = w.t === 'c';
+  RT_N = c ? (cm ? c.size : 0) : 0;
+  const bar = cm
+    ? `<button title="插入图片" onclick="rtPick()">🖼 插入图片（可多选）</button><button onclick="rtDemoImgs()">插入示例图片</button><span class="sep"></span><button onclick="document.execCommand('undo')">↶ 撤销</button><button onclick="document.execCommand('redo')">↷ 重做</button><button onclick="if(confirm('确定清空本话全部图片？')){$('rtEd').innerHTML='';rtCount()}">清空</button>`
+    : `<select onchange="document.execCommand('formatBlock',false,this.value);this.selectedIndex=0"><option>段落格式</option><option value="p">正文</option><option value="h3">小标题</option></select><span class="sep"></span><button onclick="document.execCommand('bold')"><b>B</b></button><button onclick="document.execCommand('italic')"><i>I</i></button><button onclick="document.execCommand('underline')"><u>U</u></button><span class="sep"></span><button onclick="document.execCommand('justifyLeft')">左对齐</button><button onclick="document.execCommand('justifyCenter')">居中</button><span class="sep"></span><button onclick="rtPick()">🖼 插图</button><button onclick="rtDemoText()">填入示例正文</button><span class="sep"></span><button onclick="document.execCommand('undo')">↶</button><button onclick="document.execCommand('redo')">↷</button><button onclick="document.execCommand('removeFormat')">清除格式</button>`;
+  openDlg(`${c ? '编辑' : '新增'}${CU(w.t)} · 【${TN(w.t)}】${esc(w.name)}`, `
+    <div class="fr"><label>序号</label><div class="fv">第 ${c ? c.no : w.ch.length + 1} ${CU(w.t)}${c ? '' : '<span class="muted">（接在已有章节之后，自动生成）</span>'}</div></div>
+    <div class="fr"><label><i class="req">*</i>${CU(w.t)}名称${qt('同一作品内不能重复，最多 30 字。')}</label><div class="fv"><input class="ipt" id="rtT" maxlength="30" value="${c ? esc(c.title) : (cm ? `第${w.ch.length + 1}话` : `第${w.ch.length + 1}章 `)}" style="width:360px"></div></div>
+    <div class="fr" style="align-items:flex-start"><label><i class="req">*</i>${CU(w.t)}内容${qt(cm ? '漫画一话由多张图片组成，按编辑器中从上到下的顺序作为阅读顺序，可拖动调整。\n插入图片时可一次选择多张，按文件名顺序插入。\n支持 jpg / png / webp，单张不超过 5MB，一话最多 200 张。\n漫画只展示图片，输入的文字不会在前端显示。' : '正文支持段落、小标题、加粗、斜体、下划线、对齐和插图，前端阅读页按这里的格式展示。\n前端的字号、背景主题由读者自己调节，这里不能设置字体颜色和字号。\n插图支持 jpg / png / webp，单张不超过 5MB。\n字数按正文文字统计，不含空格和图片。')}</label>
+      <div class="fv" style="display:block;flex:1"><div class="rt"><div class="rt-bar">${bar}</div>
+      <div class="rt-ed ${cm ? 'cm' : ''}" id="rtEd" contenteditable="true" oninput="rtCount()">${c ? chHtml(w, c) : ''}</div>
+      <div class="rt-foot"><span>${cm ? '图片按从上到下的顺序作为阅读顺序' : '可直接粘贴文本，会自动去掉网页格式'}</span><span id="rtCnt"></span></div></div>
+      <input type="file" id="rtFile" multiple accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="rtFiles(this.files)"></div></div>
+    ${c && (w.on || w.everOn) ? `<div class="hint" style="margin:8px 0 0 130px;color:#e6a23c;font-size:12px">作品已上架过：保存后前端立即更新为新内容，章节号和价格不变，已购买的用户不需要重新购买。</div>` : ''}`,
+    `<button class="btn" onclick="closeDlg()">取消</button>${c ? '' : `<button class="btn" onclick="rsChSave(0,1)">保存并新增下一${CU(w.t)}</button>`}<button class="btn pri" onclick="rsChSave(${no || 0})">保存</button>`, 820);
+  const ed = $('rtEd');
+  ed.addEventListener('paste', e => { if (cm) return; e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text')); });
+  rtCount();
+}
+function rtCount() {
+  const w = W(RS_W), ed = $('rtEd'); if (!ed) return;
+  const imgs = ed.querySelectorAll('.rt-img').length, words = (ed.innerText.replace(/图片 \d+/g, '').replace(/\s/g, '')).length;
+  $('rtCnt').textContent = w.t === 'c' ? `共 ${imgs} 张图片` : `${words} 字${imgs ? ` · ${imgs} 张插图` : ''}`;
+}
+function rtInsert(html) { const ed = $('rtEd'); ed.focus(); const sel = window.getSelection(); if (!sel.rangeCount || !ed.contains(sel.anchorNode)) { ed.insertAdjacentHTML('beforeend', html); } else document.execCommand('insertHTML', false, html); rtCount(); }
+function rtPick() { $('rtFile').click(); }
+function rtFiles(list) {
+  const w = W(RS_W), ok = [...list].filter(f => /\.(jpe?g|png|webp)$/i.test(f.name) && f.size <= 5 * 1048576).sort((a, b) => (+(a.name.match(/\d+/) || [0])[0]) - (+(b.name.match(/\d+/) || [0])[0]));
+  const bad = list.length - ok.length;
+  if (bad) toast(`${bad} 个文件格式不对或超过 5MB，已跳过`, true);
+  rtInsert(ok.map(() => rtImg(w.hue + (++RT_N) * 9, RT_N)).join(''));
+}
+function rtDemoImgs() { const w = W(RS_W); rtInsert(Array.from({ length: 6 }, () => rtImg(w.hue + (++RT_N) * 9, RT_N)).join('')); toast('已插入 6 张示例图片（演示多选插入）'); }
+function rtDemoText() { const w = W(RS_W); rtInsert(novelText(w, { no: w.ch.length + 1 }).slice(0, 5).map(t => `<p>${t.replace('（正文占位）', '')}</p>`).join('')); }
+function rsChSave(no, next) {
+  const w = W(RS_W), ed = $('rtEd'), t = $('rtT').value.trim(), cm = w.t === 'c';
+  const imgs = ed.querySelectorAll('.rt-img').length, words = (ed.innerText.replace(/图片 \d+/g, '').replace(/\s/g, '')).length;
+  if (!t) return toast(`请填写${CU(w.t)}名称`, true);
+  if (w.ch.some(x => x.title === t && x.no !== no)) return toast(`${CU(w.t)}名称已存在`, true);
+  if (cm && !imgs) return toast('请至少插入 1 张图片', true);
+  if (cm && imgs > 200) return toast('一话最多 200 张图片', true);
+  if (!cm && !words) return toast('请填写正文', true);
+  const up = '2026-12-16 10:' + String(10 + w.ch.length).padStart(2, '0') + ':00';
+  if (no) { Object.assign(w.ch[no - 1], { title: t, html: ed.innerHTML, size: cm ? imgs : words, up }); closeDlg(); toast('保存成功'); vRsCh(); return; }
+  w.ch.push({ no: w.ch.length + 1, title: t, html: ed.innerHTML, size: cm ? imgs : words, price: null, on: 1, up, st: 'ok' });
+  toast(`已添加第 ${w.ch.length} ${CU(w.t)}${w.on ? '，已自动上架' : ''}`); vRsCh();
+  if (next) rsChEdit(); else closeDlg();
+}
+
+// ======================= 总后台 =======================
+const ADM_MENU = [['渠道商管理', [['渠道商列表', 'ad-mch', 'mod']]], ['视频管理', [['短剧管理', ''], ['厂商管理', 'ad-vd', 'mod']]], ['小说漫画', [['作品管理', 'ad-works', 'new'], ['章节管理', 'ad-ch', 'new'], ['分类管理', 'ad-cats', 'new'], ['购买记录', 'ad-buy', 'new']]]];
+function admFrame(title, inner, menu, logo) {
+  menu = menu || ADM_MENU;
+  return `<div class="adm"><div class="adm-side"><div class="logo">${logo || '播放器 · 总后台'}</div><div class="m">首页</div>${menu.map(g => `<div class="m g">${g[0]}</div>${g[1].map(s => `<div class="s ${s[1] === VIEW ? 'on' : ''}" onclick="${s[1] ? `go('${s[1]}')` : ''}">${s[0]}${s[2] ? `<span class="tg ${s[2]}">${s[2] === 'new' ? '新增' : '修改'}</span>` : ''}</div>`).join('')}`).join('')}<div class="m">系统管理</div></div>
+  <div class="adm-body"><div class="adm-top">☰ <span>${title}</span><span style="margin-left:auto">ben</span></div><div class="adm-tabs"><span>首页</span><span class="on">${title.split(' / ').pop()}</span></div><div class="adm-main">${inner}</div></div></div>`;
+}
+let AWF = { t: '', q: '', vd: '', cat: '', m: '', on: '', fin: '' };
+function vAdWorks() {
+  const rows = WORKS.filter(w => (!AWF.t || w.t === AWF.t) && (!AWF.q || w.name.includes(AWF.q)) && (AWF.vd === '' || w.vd === +AWF.vd) && (!AWF.cat || w.cats.includes(AWF.cat)) && (!AWF.m || (AWF.m === 'none' ? !w.pay.m : w.pay.m === AWF.m)) && (AWF.on === '' || w.on === +AWF.on) && (AWF.fin === '' || w.fin === +AWF.fin)).sort((a, b) => a.t.localeCompare(b.t) || a.sort - b.sort);
+  const allCats = [...new Set([...CATS.c, ...CATS.n].map(c => c.n))];
+  $('stage').innerHTML = admFrame('小说漫画 / 作品管理', `<div class="newmk">
+    <div class="filters">
+      <label>类型<select class="sel" onchange="AWF.t=this.value;vAdWorks()"><option value="">全部</option><option value="c" ${AWF.t === 'c' ? 'selected' : ''}>漫画</option><option value="n" ${AWF.t === 'n' ? 'selected' : ''}>小说</option></select></label>
+      <label>作品名称<input class="ipt" value="${esc(AWF.q)}" onchange="AWF.q=this.value.trim();vAdWorks()" placeholder="请输入"></label>
+      <label>厂商<select class="sel" onchange="AWF.vd=this.value;vAdWorks()"><option value="">全部</option>${VENDORS.map((v, i) => `<option value="${i}" ${AWF.vd === String(i) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label>分类<select class="sel" onchange="AWF.cat=this.value;vAdWorks()"><option value="">全部</option>${allCats.map(c => `<option ${AWF.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+      <label>收费方式<select class="sel" onchange="AWF.m=this.value;vAdWorks()"><option value="">全部</option><option value="free" ${AWF.m === 'free' ? 'selected' : ''}>免费</option><option value="paid" ${AWF.m === 'paid' ? 'selected' : ''}>收费</option><option value="none" ${AWF.m === 'none' ? 'selected' : ''}>未配置</option></select></label>
+      <label>上架状态<select class="sel" onchange="AWF.on=this.value;vAdWorks()"><option value="">全部</option><option value="1" ${AWF.on === '1' ? 'selected' : ''}>已上架</option><option value="0" ${AWF.on === '0' ? 'selected' : ''}>未上架</option></select></label>
+      <label>连载状态<select class="sel" onchange="AWF.fin=this.value;vAdWorks()"><option value="">全部</option><option value="0" ${AWF.fin === '0' ? 'selected' : ''}>连载中</option><option value="1" ${AWF.fin === '1' ? 'selected' : ''}>已完结</option></select></label>
+      <button class="btn" onclick="AWF={t:'',q:'',vd:'',cat:'',m:'',on:'',fin:''};vAdWorks()">重置</button>
+      <button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <table class="t"><thead><tr><th>封面</th><th>作品名称</th><th>类型</th><th>厂商</th><th>作者</th><th>分类</th><th>章节数</th><th>连载状态</th><th>收费</th><th>VIP 免费</th><th>阅读数</th><th>收藏数</th><th>排序</th><th>上架${qt('首次上架前需先配置收费方式，且至少有 1 个章节。下架后前端不再展示，已购买的用户在重新上架后仍可阅读。')}</th><th>最近更新</th><th>操作</th></tr></thead>
+    <tbody>${rows.map(w => `<tr><td><div class="cover" style="background:${grad(w.hue)}">封面</div></td><td>${esc(w.name)}</td><td><span class="pill ${w.t}">${TN(w.t)}</span></td><td>${VENDORS[w.vd]}</td><td>${esc(w.au)}</td><td>${w.cats.join('、')}</td><td>${w.ch.filter(c => c.st === 'ok').length}</td><td>${w.fin ? '已完结' : '连载中'}</td>
+      <td>${w.pay.m ? payTxt(w) : '<span class="pill warn">未配置</span>'}</td><td>${w.pay.m === 'paid' ? (w.pay.vip ? '是' : '否') : '-'}</td><td>${w.reads.toLocaleString()}</td><td>${w.favs.toLocaleString()}</td><td>${w.sort}</td><td>${sw(w.on, `adToggleOn(${w.id})`)}</td><td>${w.ch.length ? w.ch[w.ch.length - 1].up.slice(0, 10) : '-'}</td>
+      <td><button class="btn link" onclick="adEditWork(${w.id})">编辑</button><button class="btn link" onclick="AD_W=${w.id};go('ad-ch')">章节</button></td></tr>`).join('') || '<tr><td colspan="16" class="muted">暂无数据</td></tr>'}</tbody></table>
+    <div class="pager">共 ${rows.length} 条　<span class="btn sm">‹</span><span class="btn sm pri">1</span><span class="btn sm">›</span></div></div>`);
+}
+function adToggleOn(id) {
+  const w = W(id);
+  if (!w.on) {
+    if (!w.pay.m) return toast('请先在「编辑」中配置收费方式', true);
+    if (!w.ch.length) return toast('该作品还没有章节，不能上架', true);
+  }
+  w.on = w.on ? 0 : 1; if (w.on) w.everOn = 1; toast(w.on ? '已上架' : '已下架'); vAdWorks();
+}
+function adEditWork(id) {
+  const w = W(id), p = w.pay, cu = CU(w.t);
+  openDlg(`编辑作品 · 【${TN(w.t)}】${esc(w.name)}`, `
+    <div class="fr"><label>作品信息${qt('名称、作者、封面、简介由资源方在资源后台维护，这里只读。')}</label><div class="fv" style="align-items:flex-start"><div class="cover" style="width:54px;height:72px;margin:0;background:${grad(w.hue)}">封面</div><div style="flex:1;font-size:13px;line-height:1.7"><b>${esc(w.name)}</b> · ${esc(w.au)} · ${VENDORS[w.vd]}<div class="muted">${esc(w.desc)}</div></div></div></div>
+    <div class="fr"><label><i class="req">*</i>分类</label><div class="fv">${CATS[w.t].filter(c => c.on).map(c => `<label class="chk"><input type="checkbox" name="awc" value="${c.n}" ${w.cats.includes(c.n) ? 'checked' : ''}>${c.n}</label>`).join('')}</div></div>
+    <div class="fr"><label><i class="req">*</i>排序${qt('数字越小越靠前，相同排序按最近更新时间。')}</label><div class="fv"><input class="ipt" id="awS" style="width:120px;min-width:0" value="${w.sort}"></div></div>
+    <div class="fr newmk"><label><i class="req">*</i>收费方式${qt('免费：全部章节免费阅读。收费：按下方规则收费。修改后立即生效，已购买的章节和整本不受影响。')}</label><div class="fv"><label class="radio"><input type="radio" name="awm" value="free" ${p.m === 'free' ? 'checked' : ''} onchange="$('awPaid').style.display='none'">免费</label><label class="radio"><input type="radio" name="awm" value="paid" ${p.m !== 'free' ? 'checked' : ''} onchange="$('awPaid').style.display=''">收费</label></div></div>
+    <div id="awPaid" style="${p.m === 'free' ? 'display:none' : ''}">
+      <div class="fr"><label><i class="req">*</i>免费${cu}数${qt(`前 N ${cu}免费阅读，0 表示从第 1 ${cu}开始收费。`)}</label><div class="fv"><span>前</span><input class="ipt" id="awF" style="width:90px;min-width:0" value="${p.free}"><span>${cu}免费</span></div></div>
+      <div class="fr"><label><i class="req">*</i>单${cu}价格${qt(`每${cu}的统一价格，需大于 0。个别${cu}可在章节管理中单独改价。`)}</label><div class="fv"><input class="ipt" id="awC" style="width:120px;min-width:0" value="${p.ch || ''}"><span>元</span></div></div>
+      <div class="fr"><label><i class="req">*</i>整本价格${qt('一次购买全部章节，包含之后更新的章节。填 0 表示不支持整本购买，前端不显示整本选项。')}</label><div class="fv"><input class="ipt" id="awAll" style="width:120px;min-width:0" value="${p.all}"><span>元</span></div></div>
+      <div class="fr"><label>VIP 免费看${qt('开启后，VIP 会员在有效期内可免费阅读本作品全部章节。')}</label><div class="fv"><span class="sw ${p.vip ? 'on' : ''}" id="awV" onclick="this.classList.toggle('on')"></span></div></div>
+    </div>
+`,
+    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="adSaveWork(${id})">保存</button>`);
+}
+function adSaveWork(id) {
+  const w = W(id), cats = [...document.querySelectorAll('input[name=awc]:checked')].map(x => x.value);
+  const m = document.querySelector('input[name=awm]:checked').value, sort = +$('awS').value;
+  if (!cats.length) return toast('请选择分类', true);
+  if (!Number.isInteger(sort)) return toast('排序需为整数', true);
+  const pay = { m, free: 0, ch: 0, all: 0, vip: 1 };
+  if (m === 'paid') {
+    pay.free = +$('awF').value; pay.ch = +$('awC').value; pay.all = +$('awAll').value; pay.vip = $('awV').classList.contains('on') ? 1 : 0;
+    const two = v => Math.round(v * 100) === v * 100;
+    if (!Number.isInteger(pay.free) || pay.free < 0) return toast(`免费${CU(w.t)}数需为 0 或正整数`, true);
+    if (!(pay.ch > 0) || !two(pay.ch)) return toast(`单${CU(w.t)}价格需大于 0，最多两位小数`, true);
+    if (!(pay.all >= 0) || !two(pay.all)) return toast('整本价格需为 0 或正数，最多两位小数', true);
+  }
+  Object.assign(w, { cats, sort, pay }); closeDlg(); toast('保存成功'); vAdWorks();
+}
+let AD_W = 101;
+function vAdCh() {
+  const w = W(AD_W), cu = CU(w.t);
+  $('stage').innerHTML = admFrame('小说漫画 / 章节管理', `<div class="newmk">
+    <div class="filters"><label>作品<select class="sel" style="min-width:260px" onchange="AD_W=+this.value;vAdCh()">${WORKS.map(x => `<option value="${x.id}" ${x.id === AD_W ? 'selected' : ''}>【${TN(x.t)}】${esc(x.name)} · ${VENDORS[x.vd]}</option>`).join('')}</select></label>
+    <span class="muted">收费：${w.pay.m ? payTxt(w).replace('<br>', ' · ') : '未配置'}${w.pay.m === 'paid' ? ` · VIP 免费 ${w.pay.vip ? '是' : '否'}` : ''}</span><button class="btn link" onclick="adEditWork(${w.id})">修改收费方式</button><button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <table class="t"><thead><tr><th>序号</th><th>章节名</th><th>${w.t === 'c' ? '图片数' : '字数'}</th><th>价格${qt(`默认跟随作品的单${cu}价格；单独设置后以单独价格为准，清空恢复跟随。前 N ${cu}免费的章节不能单独改价。`)}</th><th>上架${qt('下架后前端目录不显示该章，已购买的用户也不能看；重新上架后恢复。')}</th><th>更新时间</th><th>操作</th></tr></thead>
+    <tbody>${w.ch.map(c => { const p = chPrice(w, c); const fixed = w.pay.m !== 'paid' || c.no <= w.pay.free; return `<tr><td>${c.no}</td><td>${esc(c.title)}</td><td>${c.st === 'ok' ? c.size : '-'}</td>
+      <td>${p ? '¥' + fmt(p) : '免费'}${c.price != null && !fixed ? ' <span class="pill warn">单独</span>' : ''}</td>
+      <td>${c.st === 'ok' ? sw(c.on, `W(${w.id}).ch[${c.no - 1}].on^=1;vAdCh()`) : '-'}</td><td>${c.up}</td>
+      <td><button class="btn link" ${c.st === 'ok' ? '' : 'disabled'} onclick="adPreview(${c.no})">预览</button><button class="btn link" ${fixed || c.st !== 'ok' ? 'disabled' : ''} onclick="adChPrice(${c.no})">改价</button></td></tr>`; }).join('') || '<tr><td colspan="7" class="muted">资源方还没有上传章节</td></tr>'}</tbody></table></div>`);
+}
+function adChPrice(no) {
+  const w = W(AD_W), c = w.ch[no - 1];
+  openDlg(`改价 · ${esc(c.title)}`, `<div class="fr"><label>作品单${CU(w.t)}价格</label><div class="fv">¥${fmt(w.pay.ch)}</div></div><div class="fr"><label>本${CU(w.t)}价格${qt('清空则恢复跟随作品价格。')}</label><div class="fv"><input class="ipt" id="cpV" style="width:120px;min-width:0" value="${c.price ?? ''}" placeholder="跟随作品"><span>元</span></div></div>`,
+    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="(()=>{const v=$('cpV').value.trim();if(v!==''&&!(+v>0))return toast('价格需大于 0',true);W(${AD_W}).ch[${no - 1}].price=v===''?null:+v;closeDlg();toast('保存成功');vAdCh()})()">保存</button>`, 460);
+}
+function adPreview(no) {
+  const w = W(AD_W), c = w.ch[no - 1];
+  openDlg(`预览 · ${esc(c.title)}`, w.t === 'c' ? `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${Array.from({ length: c.size }, (_, i) => `<div class="cover" style="width:100%;height:110px;background:${grad(w.hue + i * 9)}">第${i + 1}页</div>`).join('')}</div>` : `<div class="rt-ed" style="max-height:480px;color:var(--text2)"><h3>${esc(c.title)}</h3>${chHtml(w, c)}<div class="muted">（共 ${c.size} 字）</div></div>`, `<button class="btn pri" onclick="closeDlg()">关闭</button>`, 680);
+}
+let ACT = 'c';
+function vAdCats() {
+  $('stage').innerHTML = admFrame('小说漫画 / 分类管理', `<div class="newmk">
+    <div class="filters"><div class="adm-tabs" style="border:0;height:auto;padding:0">${['c', 'n'].map(t => `<span class="${ACT === t ? 'on' : ''}" style="cursor:pointer" onclick="ACT='${t}';vAdCats()">${TN(t)}分类</span>`).join('')}</div><button class="btn pri" style="margin-left:auto" onclick="adCat()">＋ 新增</button><button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <table class="t"><thead><tr><th>分类名称</th><th>排序${qt('数字越小越靠前，前端分类标签按此顺序展示。')}</th><th>作品数</th><th>状态${qt('停用后前端和资源后台都不显示该分类；已关联的作品不受影响。')}</th><th>操作</th></tr></thead>
+    <tbody>${CATS[ACT].slice().sort((a, b) => a.s - b.s).map(c => `<tr><td>${c.n}</td><td>${c.s}</td><td>${WORKS.filter(w => w.t === ACT && w.cats.includes(c.n)).length}</td><td>${sw(c.on, `CATS.${ACT}.find(x=>x.n==='${c.n}').on^=1;vAdCats()`)}</td><td><button class="btn link" onclick="adCat('${c.n}')">编辑</button></td></tr>`).join('')}</tbody></table></div>`);
+}
+function adCat(n) {
+  const c = n ? CATS[ACT].find(x => x.n === n) : null;
+  openDlg(`${c ? '编辑' : '新增'}${TN(ACT)}分类`, `<div class="fr"><label><i class="req">*</i>分类名称</label><div class="fv"><input class="ipt" id="ctN" maxlength="6" value="${esc(c?.n)}" placeholder="最多 6 字"></div></div><div class="fr"><label><i class="req">*</i>排序</label><div class="fv"><input class="ipt" id="ctS" value="${c ? c.s : CATS[ACT].length + 1}"></div></div>`,
+    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="adSaveCat('${n || ''}')">保存</button>`, 460);
+}
+function adSaveCat(old) {
+  const n = $('ctN').value.trim(), s = +$('ctS').value;
+  if (!n) return toast('请输入分类名称', true); if (CATS[ACT].some(x => x.n === n && x.n !== old)) return toast('分类名称已存在', true);
+  if (old) { const c = CATS[ACT].find(x => x.n === old); WORKS.forEach(w => { if (w.t === ACT) w.cats = w.cats.map(x => x === old ? n : x); }); Object.assign(c, { n, s }); } else CATS[ACT].push({ n, s, on: 1 });
+  closeDlg(); toast('保存成功'); vAdCats();
+}
+function buyRows(mch) {
+  return PURCHASES.filter(p => !mch || p.mch === mch).map(p => { const w = W(p.wid); return { ...p, w, ps: Math.round(p.pay * mShare(p.mch, w.t) * 100) / 100 }; });
+}
+let ABF = { t: '', type: '' };
+function vAdBuy() {
+  const rows = buyRows().filter(r => (!ABF.t || r.w.t === ABF.t) && (!ABF.type || r.type === ABF.type));
+  const sum = k => fmt(rows.reduce((a, r) => a + r[k], 0));
+  $('stage').innerHTML = admFrame('小说漫画 / 购买记录', `<div class="newmk">
+    <div class="filters"><label>商户<select class="sel"><option>请选择</option></select></label><label>厂商<select class="sel"><option>请选择</option>${VENDORS.map(v => `<option>${v}</option>`).join('')}</select></label>
+      <label>类型<select class="sel" onchange="ABF.t=this.value;vAdBuy()"><option value="">全部</option><option value="c" ${ABF.t === 'c' ? 'selected' : ''}>漫画</option><option value="n" ${ABF.t === 'n' ? 'selected' : ''}>小说</option></select></label>
+      <label>作品名称<input class="ipt" placeholder="请输入"></label><label>用户 ID<input class="ipt" placeholder="请输入"></label>
+      <label>购买方式<select class="sel" onchange="ABF.type=this.value;vAdBuy()"><option value="">全部</option>${['单章', '整本'].map(x => `<option ${ABF.type === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label>购买时间<input class="ipt" value="2026-12-15 00:00:00 - 2026-12-16 23:59:59" style="width:290px"></label><button class="btn pri">查询</button><button class="btn pri">导出</button><button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <div class="summary">累计原价金额：<b>${sum('orig')}</b>　累计购买金额：<b>${sum('pay')}</b>　累计平台分成：<b>${sum('ps')}</b>　累计购买人数：<b>${new Set(rows.map(r => r.uid)).size}</b></div>
+    <table class="t"><thead><tr><th>商户</th><th>用户 ID</th><th>作品名称</th><th>类型</th><th>章节</th><th>购买方式</th><th>厂商</th><th>原价</th><th>购买价格</th><th>平台分成${qt('购买价格 × 该渠道商的漫画分成 / 小说分成比例（渠道商列表-配置）。')}</th><th>购买时间</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${r.mch}</td><td>${r.uid}</td><td>${esc(r.w.name)}</td><td><span class="pill ${r.w.t}">${TN(r.w.t)}</span></td><td>${esc(r.chs)}</td><td>${r.type}</td><td>${VENDORS[r.w.vd]}</td><td>${fmt(r.orig)}</td><td>${fmt(r.pay)}</td><td>${fmt(r.ps)}</td><td>${r.time}</td></tr>`).join('')}</tbody></table></div>`);
+}
+function vAdVd() {
+  $('stage').innerHTML = admFrame('视频管理 / 厂商管理', `<div class="filters"><label>厂商名称<input class="ipt" placeholder="请输入"></label><button class="btn pri">查询</button><button class="btn pri" style="margin-left:auto">＋ 新增</button><button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <table class="t"><thead><tr><th>厂商名称</th><th>分成比例</th><th>状态</th><th class="newmk">资源后台账号${qt('资源方登录「资源上传后台」使用的账号，一个厂商一个账号。资源方只能看到和上传本厂商的作品。')}</th><th class="newmk">账号状态</th><th>操作</th></tr></thead>
+    <tbody>${VENDORS.map((v, i) => { const a = RS_ACCTS.find(x => x.vd === i); return `<tr><td>${v}</td><td class="muted">现网</td><td class="muted">现网</td><td>${a ? a.acc : '<span class="muted">未创建</span>'}</td><td>${a ? sw(a.on, `RS_ACCTS.find(x=>x.vd===${i}).on^=1;vAdVd()`) : '-'}</td>
+      <td><span class="muted">现网操作</span>　${a ? `<button class="btn link" onclick="toast('已重置密码，新密码已复制')">重置密码</button>` : `<button class="btn link" onclick="adCreateAcc(${i})">创建账号</button>`}</td></tr>`; }).join('')}
+      <tr><td>漫影动画</td><td class="muted">现网</td><td class="muted">现网</td><td><span class="muted">未创建</span></td><td>-</td><td><span class="muted">现网操作</span>　<button class="btn link" onclick="toast('演示：创建账号弹窗同左侧')">创建账号</button></td></tr></tbody></table>`, ADM_MENU);
+}
+function vAdMch() {
+  $('stage').innerHTML = admFrame('渠道商管理 / 渠道商列表', `<div class="filters"><label>渠道商名称<input class="ipt" placeholder="请输入"></label><button class="btn pri">查询</button><button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <table class="t"><thead><tr><th>渠道商</th><th>现网列</th><th>短剧分成</th><th class="newmk">漫画分成</th><th class="newmk">小说分成</th><th>操作</th></tr></thead>
+    <tbody>${MCH.map((m, i) => `<tr><td>${m.n}</td><td class="muted">现网</td><td>${m.d}%</td><td>${m.c}%</td><td>${m.nv}%</td><td><span class="muted">现网操作</span>　<button class="btn link" onclick="adMchCfg(${i})">配置</button></td></tr>`).join('')}</tbody></table>`);
+}
+function adMchCfg(i) {
+  const m = MCH[i];
+  openDlg(`配置 · ${m.n}`, `<div class="fr"><label>现网配置项</label><div class="fv muted">现网配置项</div></div>
+    <div class="fr"><label>短剧分成</label><div class="fv"><input class="ipt" style="width:120px;min-width:0" value="${m.d}"><span>%</span></div></div>
+    <div class="fr newmk"><label><i class="req">*</i>漫画分成${qt('用户购买漫画（单话、整本）时，平台从该渠道商获得的分成比例，按购买价格计算，从渠道商额度中扣除。规则同短剧分成。')}</label><div class="fv"><input class="ipt" id="mcC" style="width:120px;min-width:0" value="${m.c}"><span>%</span></div></div>
+    <div class="fr newmk"><label><i class="req">*</i>小说分成${qt('用户购买小说（单章、整本）时，平台从该渠道商获得的分成比例，按购买价格计算，从渠道商额度中扣除。规则同短剧分成。')}</label><div class="fv"><input class="ipt" id="mcN" style="width:120px;min-width:0" value="${m.nv}"><span>%</span></div></div>`,
+    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="(()=>{const c=+$('mcC').value,n=+$('mcN').value;const ok=v=>Number.isInteger(v)&&v>=0&&v<=100;if(!ok(c)||!ok(n))return toast('分成比例需为 0-100 的整数',true);Object.assign(MCH[${i}],{c,nv:n});closeDlg();toast('保存成功，之后的购买按新比例计算');vAdMch()})()">保存</button>`, 560);
+}
+function adCreateAcc(i) {
+  openDlg(`创建资源后台账号 · ${VENDORS[i]}`, `<div class="fr"><label><i class="req">*</i>账号</label><div class="fv"><input class="ipt" id="caA" placeholder="6-20 位字母或数字"></div></div><div class="fr"><label><i class="req">*</i>初始密码</label><div class="fv"><input class="ipt" id="caP" placeholder="6-20 位"></div></div>`,
+    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="(()=>{if(!/^[A-Za-z0-9]{6,20}$/.test($('caA').value))return toast('账号需为 6-20 位字母或数字',true);RS_ACCTS.push({vd:${i},acc:$('caA').value,on:1});closeDlg();toast('创建成功');vAdVd()})()">保存</button>`, 460);
+}
+
+// ======================= 商户后台 =======================
+const M_MENU = [['广告位管理', [['广告列表', 'm-ad', 'mod']]], ['系统管理', [['渠道配置', 'm-cfg', 'mod']]], ['小说漫画', [['购买记录', 'm-buy', 'new']]], ['财务管理', [['额度管理', 'm-buy', 'mod']]]];
+const PN = k => (AD_POS.find(p => p[0] === k) || [])[1] || k;
+function vMAd() {
+  $('stage').innerHTML = admFrame('广告位管理 / 广告列表', `
+    <div class="filters"><label>广告名称<input class="ipt" placeholder="请输入"></label><label>显示位置<select class="sel"><option>全部</option><option disabled>── 现网广告位 ──</option>${AD_POS.map(p => `<option>${p[1]}</option>`).join('')}</select></label><button class="btn pri">查询</button><button class="btn pri" style="margin-left:auto" onclick="mEditAd()">＋ 新增</button><button class="btn" onclick="toast('已按当前筛选条件导出 Excel（演示）')">导出</button></div>
+    <table class="t"><thead><tr><th>ID</th><th>广告名称</th><th>图片</th><th>显示位置</th><th>跳转位置</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>${ADS.map(a => `<tr><td>${a.id}</td><td>${esc(a.name)}</td><td><div class="cover" style="width:60px;height:34px;background:linear-gradient(135deg,#1e3a8a,#7c3aed)">图</div></td><td class="newmk">${PN(a.pos)}</td><td>${a.jump}</td><td>${a.sort}</td><td>${sw(a.on, `ADS.find(x=>x.id===${a.id}).on^=1;vMAd()`)}</td><td><button class="btn link" onclick="mEditAd(${a.id})">修改</button></td></tr>`).join('')}</tbody></table>`, M_MENU, '播放器 · 商户后台');
+}
+function mEditAd(id) {
+  const a = id ? ADS.find(x => x.id === id) : { name: '', pos: 'ncf', jump: '漫画', sort: -1, on: 1 };
+  const jumps = ['游戏中心', '充值中心', '活动中心', '外部链接', '视频会员卡', '…（现网其余跳转位置）'];
+  openDlg(id ? '修改广告' : '新增广告', `<div class="fr"><label><i class="req">*</i>广告名称</label><div class="fv"><input class="ipt" id="maN" value="${esc(a.name)}"></div></div>
+    <div class="fr newmk"><label><i class="req">*</i>显示位置</label><div class="fv"><select class="sel" id="maP" style="min-width:240px">${AD_POS.map(p => `<option value="${p[0]}" ${a.pos === p[0] ? 'selected' : ''}>${p[1]}（${p[2]}）</option>`).join('')}<option disabled>…（现网其余广告位）</option></select></div></div>
+    <div class="fr"><label><i class="req">*</i>图片${qt('按所选显示位置的推荐尺寸上传。')}</label><div class="fv"><button class="btn sm">上传图片</button></div></div>
+    <div class="fr newmk"><label><i class="req">*</i>跳转位置${qt('「指定漫画」「指定小说」需选择具体作品，点击打开该作品详情；作品下架后该广告不再展示。')}</label><div class="fv"><select class="sel" id="maJ" onchange="$('maW').style.display=this.value.startsWith('指定')?'':'none'">${['漫画', '小说', '指定漫画', '指定小说'].map(j => `<option ${a.jump === j ? 'selected' : ''}>${j}</option>`).join('')}${jumps.map(j => `<option ${a.jump === j ? 'selected' : ''}>${j}</option>`).join('')}</select>
+      <select class="sel" id="maW" style="${a.jump.startsWith('指定') ? '' : 'display:none'}">${WORKS.filter(w => w.on).map(w => `<option>【${TN(w.t)}】${esc(w.name)}</option>`).join('')}</select></div></div>
+    <div class="fr"><label><i class="req">*</i>排序${qt('同现网：数字越小越靠前，-1 为随机展示。')}</label><div class="fv"><input class="ipt" id="maS" value="${a.sort}"></div></div>`,
+    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="mSaveAd(${id || 0})">保存</button>`);
+}
+function mSaveAd(id) {
+  const o = { name: $('maN').value.trim(), pos: $('maP').value, jump: $('maJ').value, sort: +$('maS').value };
+  if (!o.name) return toast('请输入广告名称', true);
+  if (id) Object.assign(ADS.find(x => x.id === id), o); else ADS.unshift({ id: Math.max(...ADS.map(x => x.id)) + 1, on: 1, ...o });
+  closeDlg(); toast('保存成功'); vMAd();
+}
+function vMCfg() {
+  $('stage').innerHTML = admFrame('系统管理 / 渠道配置', `<div class="adm-tabs" style="margin:-16px -16px 16px"><span>基础配置</span><span class="on">通用配置</span><span>…</span></div>
+    <div style="max-width:640px"><div class="fr"><label>现网配置项</label><div class="fv muted">现网配置项</div></div>
+    <div class="fr newmk"><label>漫画入口${qt('开启后前端「视频」频道显示「漫画」标签。关闭后隐藏标签和小说漫画相关广告；已购买的内容保留，重新开启后可继续阅读。')}</label><div class="fv">${sw(MCFG.c, 'MCFG.c^=1;vMCfg()')}<span class="muted">${MCFG.c ? '开启' : '关闭'}</span></div></div>
+    <div class="fr newmk"><label>小说入口${qt('开启后前端「视频」频道显示「小说」标签。关闭规则同漫画入口。')}</label><div class="fv">${sw(MCFG.n, 'MCFG.n^=1;vMCfg()')}<span class="muted">${MCFG.n ? '开启' : '关闭'}</span></div></div>
+    <div class="fr"><label></label><div class="fv"><button class="btn pri" onclick="toast('提交成功')">提交</button></div></div></div>`, M_MENU, '播放器 · 商户后台');
+}
+function vMBuy() {
+  const rows = buyRows('test渠道');
+  $('stage').innerHTML = admFrame('小说漫画 / 购买记录', `<div class="newmk">
+    <div class="filters"><label>类型<select class="sel"><option>全部</option><option>漫画</option><option>小说</option></select></label><label>作品名称<input class="ipt" placeholder="请输入"></label><label>用户 ID<input class="ipt" placeholder="请输入"></label><label>购买方式<select class="sel"><option>全部</option><option>单章</option><option>整本</option></select></label><button class="btn pri">查询</button><button class="btn pri">导出</button></div>
+    <div class="summary">累计购买金额：<b>${fmt(rows.reduce((a, r) => a + r.pay, 0))}</b>　累计平台分成：<b>${fmt(rows.reduce((a, r) => a + r.ps, 0))}</b>　累计购买人数：<b>${new Set(rows.map(r => r.uid)).size}</b></div>
+    <table class="t"><thead><tr><th>用户 ID</th><th>作品名称</th><th>类型</th><th>章节</th><th>购买方式</th><th>原价</th><th>购买价格</th><th>平台分成</th><th>购买时间</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${r.uid}</td><td>${esc(r.w.name)}</td><td><span class="pill ${r.w.t}">${TN(r.w.t)}</span></td><td>${esc(r.chs)}</td><td>${r.type}</td><td>${fmt(r.orig)}</td><td>${fmt(r.pay)}</td><td>${fmt(r.ps)}</td><td>${r.time}</td></tr>`).join('')}</tbody></table></div>
+    <h4 style="margin:24px 0 10px">财务管理 / 额度管理（现网页面，资金类型新增）</h4>
+    <table class="t newmk"><thead><tr><th>时间</th><th>资金类型</th><th>金额</th><th>备注</th></tr></thead><tbody>
+    ${rows.slice(0, 3).map(r => `<tr><td>${r.time}</td><td>${TN(r.w.t)}购买</td><td style="color:var(--red)">-${fmt(r.ps)}</td><td class="l">${TN(r.w.t)}：《${esc(r.w.name)}》${r.chs !== '-' ? ' ' + esc(r.chs) : ' 整本'}，用户：${r.uid}</td></tr>`).join('')}</tbody></table>`, M_MENU, '播放器 · 商户后台');
+}
+
+// ======================= H5 =======================
+let S = { lp: 1, rg: null, demoPg: false, tab: 'c', cat: '全部', page: 'video', wid: null, no: 1, stack: [], vip: false, bal: 12, bought: new Set(), all: new Set(), auto: {}, favs: { c: [], n: [] }, hist: [], read: {}, fs: 2, th: 0, adX: { list: 0, rd: 0 }, bar: true, desc: false, order: 1, q: '' };
+function h5Reset() { Object.assign(S, { lp: 1, rg: null, tab: 'c', cat: '全部', page: 'video', stack: [], vip: false, bal: 12, bought: new Set(), all: new Set(), auto: {}, favs: { c: [], n: [] }, hist: [], read: {}, adX: { list: 0, rd: 0 }, q: '' }); h5(); }
+const adOf = pos => ADS.filter(a => a.on && a.pos === pos).sort((a, b) => (a.sort < 0) - (b.sort < 0) || a.sort - b.sort)[0];
+const canRead = (w, c) => !chPrice(w, c) || (S.vip && w.pay.vip) || S.all.has(w.id) || S.bought.has(w.id + ':' + c.no);
+function chTag(w, c) {
+  const p = chPrice(w, c);
+  if (!p) return '<span class="pr free">免费</span>';
+  if (S.all.has(w.id) || S.bought.has(w.id + ':' + c.no)) return '<span class="pr own">已购</span>';
+  if (S.vip && w.pay.vip) return '<span class="pr vip">VIP 免费</span>';
+  return `<span class="pr pay">¥${fmt(p)}</span>`;
+}
+function h5Toast(m) { const d = document.createElement('div'); d.className = 'h5toast'; d.textContent = m; $('phone').appendChild(d); setTimeout(() => d.remove(), 1700); }
+function nav(page, o) { S.stack.push({ page: S.page, wid: S.wid, no: S.no, tab: S.tab }); if (page === 'detail') S.rg = null; Object.assign(S, o || {}, { page }); h5(); }
+function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); if (p.page === 'detail') S.rg = null; closeSheets(); h5(); }
+function closeSheets() { document.querySelectorAll('#phone .sh-mask,#phone .toc-drawer').forEach(x => x.classList.remove('on')); }
+function vH5() {
+  $('stage').innerHTML = `<div class="h5wrap"><div class="phone newmk" id="phone"></div><div class="ctrl" id="ctrl"></div></div>`;
+  h5();
+}
+function goQ(t, f) { closeSheets(); S.stack = [{ page: 'video' }]; S.page = 'list'; S.tab = t; S.cat = '全部'; S.lp = 1; f(); }
+function renderCtrl() {
+  const el = $('ctrl'); if (!el) return;
+  el.innerHTML = `<h5>原型演示控制</h5>
+    <div class="muted" style="line-height:1.6">视频页顶部「众筹短剧」右边的「漫画」「小说」进入。后台改价、上下架、广告、入口开关会同步到这里。</div>
+    <div class="row"><span>VIP 会员</span>${sw(S.vip, 'S.vip=!S.vip;h5()')}</div>
+    <div class="row"><span>余额</span><b>¥${fmt(S.bal)}</b></div>
+    <div><button class="btn sm" onclick="S.bal=0.2;h5()">余额设为 0.2（不足）</button><button class="btn sm" onclick="S.bal=100;h5()">余额 100</button></div>
+    <div class="row"><span>入口开关（商户后台）</span></div>
+    <div><span class="chk"><input type="checkbox" ${MCFG.c ? 'checked' : ''} onchange="MCFG.c=+this.checked;if(!MCFG[S.tab])S.tab=MCFG.c?'c':'n';h5()">漫画</span><span class="chk"><input type="checkbox" ${MCFG.n ? 'checked' : ''} onchange="MCFG.n=+this.checked;if(!MCFG[S.tab])S.tab=MCFG.c?'c':'n';h5()">小说</span></div>
+    <div class="row" style="margin-top:12px"><span>已购</span><span class="muted">${S.bought.size} 章 · ${S.all.size} 本整本</span></div>
+    <div class="row"><span>演示分页（每页 3 部）</span>${sw(S.demoPg, 'S.demoPg=!S.demoPg;S.lp=1;h5()')}</div>
+    <div style="margin-top:6px"><button class="btn sm" onclick="h5Reset()">重置演示数据</button></div>
+    <h5 style="margin-top:14px">快捷入口</h5>
+    <button class="btn sm" onclick="goQ('c',()=>nav('detail',{wid:101,desc:false}))">漫画详情（64 话）</button><button class="btn sm" onclick="goQ('c',()=>openRead(101,3))">漫画第3话（收费）</button>
+    <button class="btn sm" onclick="goQ('n',()=>nav('detail',{wid:202,desc:false}))">小说详情（136 章）</button><button class="btn sm" onclick="goQ('n',()=>openRead(201,6))">小说第6章（收费）</button>`;
+}
+function h5() {
+  const ph = $('phone'); if (!ph) return; renderCtrl();
+  if (S.page !== 'video' && !MCFG[S.tab] && ['list', 'search', 'fav', 'hist'].includes(S.page)) { S.page = 'video'; S.stack = []; }
+  const f = { video: pVideo, list: pList, detail: pDetail, read: pRead, fav: pFav, hist: pHist, search: pSearch, ph: pHolder }[S.page];
+  ph.innerHTML = f() + `<div class="sh-mask" id="shMask" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" id="sheet"></div></div>`;
+  if (S.page === 'read') { const sc = $('rdScroll'); if (sc) sc.scrollTop = 0; }
+}
+function bnav() { return `<div class="bnav">${[['📺', '视频', 1], ['🎵', '抖阴'], ['💬', '聊天'], ['🏀', '体育'], ['🎮', '游戏'], ['👤', '我的']].map(x => `<span class="${x[2] ? 'on' : ''}"><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>`; }
+function floatAd(pos, key) {
+  const a = adOf(pos); if (!a || S.adX[key]) return '';
+  return `<div class="float-ad" onclick="h5Toast('跳转：${a.jump}')"><i onclick="event.stopPropagation();S.adX.${key}=1;this.parentElement.remove()">✕</i>${esc(a.name)}<br><span style="opacity:.7">${PN(pos).slice(0, 4)}</span></div>`;
+}
+function listWorks(t) { return WORKS.filter(w => w.t === t && w.on && pubCh(w).length && (S.cat === '全部' || w.cats.includes(S.cat))).sort((a, b) => a.sort - b.sort); }
+const pgSize = t => S.demoPg ? 3 : PAGE_SIZE[t];
+function pVideo() {
+  return `<div class="pg on"><div class="sbar">9:41</div>
+    <div class="vhd"><div class="av"></div><div class="sr">🔍 极品专区</div><span>📜</span><span>👍</span></div>
+    <div class="vtabs"><span class="on">推荐</span><span class="p1">AI短剧</span><span class="p2">众筹短剧</span>${MCFG.c ? `<span class="p3" onclick="nav('list',{tab:'c',cat:'全部',lp:1})">漫画</span>` : ''}${MCFG.n ? `<span class="p4" onclick="nav('list',{tab:'n',cat:'全部',lp:1})">小说</span>` : ''}<span>网暴吃瓜</span><span>国产精品</span><span>自拍偷拍</span></div>
+    <div class="vbody">视频首页内容（同现网）</div>${bnav()}</div>`;
+}
+function listScroll(el) {
+  const ws = listWorks(S.tab);
+  if (S.lp * pgSize(S.tab) >= ws.length) return;
+  if (el.scrollTop + el.clientHeight >= el.scrollHeight - 20) { S.lp++; const st = el.scrollTop; h5(); $('lsc').scrollTop = st; h5Toast(`已加载第 ${S.lp} 页`); }
+}
+function pList() {
+  const t = S.tab, cats = ['全部', ...CATS[t].filter(c => c.on).sort((a, b) => a.s - b.s).map(c => c.n)];
+  if (!cats.includes(S.cat)) S.cat = '全部';
+  const all = listWorks(t), ws = all.slice(0, S.lp * pgSize(t)), more = ws.length < all.length;
+  return `<div class="pg on"><div class="sbar">9:41</div>
+    <div class="navbar"><span class="bk" onclick="back()">‹</span>${TN(t)}<span style="margin-left:auto;display:flex;gap:6px"><span class="icon-btn" onclick="nav('search',{q:''})" title="搜索">⌕</span><span class="icon-btn" onclick="nav('hist')" title="阅读历史">◷</span><span class="icon-btn" style="color:var(--pink)" onclick="nav('fav')" title="我的收藏">♥</span></span></div>
+    <div class="subbar"><div class="cats">${cats.map(c => `<span class="${S.cat === c ? 'on' : ''}" onclick="S.cat='${c}';S.lp=1;h5()">${c}</span>`).join('')}</div><div class="icon-btn" onclick="catSheet()" title="全部分类">☷</div></div>
+    <div class="scroll" id="lsc" onscroll="listScroll(this)">${all.length ? (t === 'c' ? `<div class="grid3" style="padding-bottom:6px">${ws.map(cCard).join('')}</div>` : `<div class="nl" style="padding-bottom:6px">${ws.map(nRow).join('')}</div>`) + `<div class="more">${more ? '上拉加载更多' : '没有更多了'}</div>` : `<div class="empty" style="padding-top:120px"><div class="ic">☁</div>该分类暂无作品</div>`}</div>
+    ${floatAd('ncf', 'list')}</div>`;
+}
+function cCard(w) { const n = pubCh(w).length; return `<div class="cc" onclick="nav('detail',{wid:${w.id},desc:false})"><div class="cv" style="background:${grad(w.hue)}">封面<span class="b1">共${n}话</span>${w.fin ? '<span class="b2">完结</span>' : ''}${w.pay.m === 'free' ? '<span class="b3">免费</span>' : ''}</div><div class="nm">${esc(w.name)}</div><div class="au">${esc(w.au)}</div></div>`; }
+function nRow(w) { const n = pubCh(w).length; return `<div class="nrow" onclick="nav('detail',{wid:${w.id},desc:false})"><div class="cv" style="background:${grad(w.hue)}">封面${w.pay.m === 'free' ? '<span class="b3">免费</span>' : ''}</div><div style="flex:1;min-width:0"><div class="nm">${esc(w.name)}</div><div class="ds">${esc(w.desc)}</div><div class="mt"><span>${esc(w.au)}</span><span>${w.cats[0]}</span><span>${w.fin ? '完结' : '连载'}</span><span>${n}章</span></div></div></div>`; }
+function catSheet() {
+  const t = S.tab, cats = ['全部', ...CATS[t].filter(c => c.on).sort((a, b) => a.s - b.s).map(c => c.n)];
+  $('sheet').innerHTML = `<h4>选择分类<i onclick="$('shMask').classList.remove('on')">✕</i></h4><div class="catgrid">${cats.map(c => `<span class="${S.cat === c ? 'on' : ''}" onclick="S.cat='${c}';S.lp=1;h5()">${c}</span>`).join('')}</div>`;
+  $('shMask').classList.add('on');
+}
+function pSearch() {
+  const q = S.q, ws = q ? WORKS.filter(w => w.t === S.tab && w.on && pubCh(w).length && (w.name.includes(q) || w.au.includes(q))) : [];
+  return `<div class="pg on"><div class="sbar">9:41</div><div class="navbar"><span class="bk" onclick="back()">‹</span><span style="font-size:15px">搜索${TN(S.tab)}</span></div>
+    <div class="srch"><input id="sq" value="${esc(q)}" placeholder="输入作品名或作者" onkeydown="if(event.key==='Enter'){S.q=this.value.trim();h5()}"><span style="cursor:pointer;color:var(--pink)" onclick="S.q=$('sq').value.trim();h5()">搜索</span></div>
+    <div class="scroll">${!q ? `<div class="empty" style="padding-top:120px">输入关键词搜索当前标签下的${TN(S.tab)}</div>` : ws.length ? (S.tab === 'c' ? `<div class="grid3">${ws.map(cCard).join('')}</div>` : `<div class="nl">${ws.map(nRow).join('')}</div>`) : `<div class="empty" style="padding-top:120px"><div class="ic">⌕</div>没有找到相关${TN(S.tab)}</div>`}</div></div>`;
+}
+function chRanges(chs) {
+  const r = []; for (let i = 0; i < chs.length; i += CH_PAGE) r.push([i, Math.min(i + CH_PAGE, chs.length)]);
+  return r;
+}
+function curRange(w, chs) {
+  const rs = chRanges(chs); if (rs.length <= 1) return { rs, k: 0 };
+  if (S.rg == null || S.rgW !== w.id) { const last = S.read[w.id]; const idx = last ? chs.findIndex(c => c.no === last) : 0; S.rg = Math.max(0, Math.floor(Math.max(idx, 0) / CH_PAGE)); S.rgW = w.id; }
+  return { rs, k: Math.min(S.rg, rs.length - 1) };
+}
+function rangeChips(w, chs, js) {
+  const { rs, k } = curRange(w, chs); if (rs.length <= 1) return '';
+  const order = S.order ? rs.map((r, i) => i) : rs.map((r, i) => i).reverse();
+  return `<div class="rgs">${order.map(i => `<span class="${i === k ? 'on' : ''}" onclick="S.rg=${i};${js}">${S.order ? `${chs[rs[i][0]].no}-${chs[rs[i][1] - 1].no}` : `${chs[rs[i][1] - 1].no}-${chs[rs[i][0]].no}`}</span>`).join('')}</div>`;
+}
+function rangeList(w, chs) { const { rs, k } = curRange(w, chs); const seg = rs.length ? chs.slice(rs[k][0], rs[k][1]) : chs; return S.order ? seg : seg.slice().reverse(); }
+function pDetail() {
+  const w = W(S.wid), chs = pubCh(w), fav = S.favs[w.t].includes(w.id);
+  if (!w.on) return `<div class="pg on"><div class="navbar"><span class="bk" onclick="back()">‹</span></div><div class="empty"><div class="ic">!</div>作品已下架</div></div>`;
+  const last = S.read[w.id], list = rangeList(w, chs);
+  const ad = adOf('dtb');
+  const allBtn = w.pay.m === 'paid' && w.pay.all > 0 && !S.all.has(w.id) && !(S.vip && w.pay.vip);
+  return `<div class="pg on"><div class="scroll" style="position:relative">
+    <div class="dt-hd"><div class="dt-bg" style="background:${grad(w.hue)}"></div>
+      <div class="dt-top"><span class="bk" onclick="back()">‹</span><span class="fv" style="color:${fav ? 'var(--pink)' : '#fff'}" onclick="toggleFav(${w.id})">${fav ? '♥' : '♡'}</span></div>
+      <div class="dt-info"><div class="cv" style="background:${grad(w.hue)}">封面</div><div><div class="nm">${esc(w.name)}</div><div class="au">${esc(w.au)} · ${w.fin ? '已完结' : '连载中'} · 共 ${chs.length} ${CU(w.t)}</div><div class="st"><span>◉ ${(w.reads / 10000).toFixed(1)}万</span><span>♥ ${w.favs + (fav ? 1 : 0)}</span></div>
+      <div class="st" style="margin-top:8px">${w.pay.m === 'free' ? '<span style="color:#4ade80">全本免费</span>' : `<span>前 ${w.pay.free} ${CU(w.t)}免费</span>${w.pay.vip ? '<span style="color:#f472b6">VIP 免费看</span>' : ''}`}</div></div></div></div>
+    <div class="tags">${w.cats.map(c => `<span>${c}</span>`).join('')}</div>
+    <div class="desc" style="${S.desc ? '' : 'display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden'}">${esc(w.desc)}${esc(w.desc)}</div>
+    <div style="margin:4px 16px 0;text-align:right;font-size:12px"><em style="color:var(--pink);font-style:normal;cursor:pointer" onclick="S.desc=!S.desc;h5()">${S.desc ? '收起' : '展开'}</em></div>
+    ${ad ? `<div class="adbox" style="height:84px;margin:8px 16px 0" onclick="h5Toast('跳转：${ad.jump}')"><small>广告</small>${esc(ad.name)}<span style="opacity:.7">小说漫画详情横幅</span></div>` : ''}
+    <div class="dt-tabs"><span class="on">目录 · 共 ${chs.length} ${CU(w.t)}</span><span class="rt" style="color:#9aa0ad;cursor:pointer" onclick="S.order^=1;h5()">${S.order ? '正序 ↓' : '倒序 ↑'}</span></div>${rangeChips(w, chs, 'h5()')}
+    <div class="chl">${list.map(c => `<div class="chr ${last && c.no < last ? 'read' : ''}" onclick="openRead(${w.id},${c.no})"><span class="no">${c.no}</span><div class="tt">${esc(c.title)}${w.t === 'c' ? `<small>${c.size} 页</small>` : ''}</div>${last === c.no ? '<span class="pr" style="color:var(--pink)">上次读到</span>' : ''}${chTag(w, c)}</div>`).join('')}</div></div>
+    <div class="dt-bot">${allBtn ? `<div class="btn-o" onclick="openPay(${w.id},${chs[0].no},'all')">整本 ¥${fmt(w.pay.all)}</div>` : ''}<div class="btn-g" onclick="openRead(${w.id},${last || chs[0].no})">${last ? `继续阅读 第 ${last} ${CU(w.t)}` : '开始阅读'}</div></div></div>`;
+}
+function toggleFav(id) { const w = W(id), a = S.favs[w.t], i = a.indexOf(id); if (i > -1) { a.splice(i, 1); h5Toast('已取消收藏'); } else { a.unshift(id); h5Toast('收藏成功'); } h5(); }
+function openRead(wid, no) {
+  const w = W(wid), c = w.ch.find(x => x.no === no);
+  if (!c || !c.on || c.st !== 'ok') return h5Toast('该章节暂不可阅读');
+  if (S.page === 'read') Object.assign(S, { wid, no }); else nav('read', { wid, no, bar: true });
+  S.read[wid] = no; S.hist = [{ wid, no, t: '刚刚' }, ...S.hist.filter(h => h.wid !== wid)];
+  if (!canRead(w, c)) {
+    const p = chPrice(w, c);
+    if (S.auto[wid] && S.bal >= p) { buy(w, c, 'ch', true); h5Toast(`已自动购买第 ${no} ${CU(w.t)}，扣 ¥${fmt(p)}`); h5(); return; }
+    if (S.auto[wid]) { h5(); h5Toast('余额不足，自动购买未成功'); openPay(wid, no, 'ch'); return; }
+    h5(); openPay(wid, no, 'ch'); return;
+  }
+  h5();
+}
+function novelText(w, c) {
+  const base = ['夜色渐深，城市的霓虹一盏接一盏亮起，映在湿漉漉的街面上。', '她站在窗前，手里的咖啡早已凉透，却迟迟没有放下。', '电话那头沉默了很久，才传来一句很轻的话：“你还记得那天吗？”', '他没有回答，只是把外套搭在肩上，转身走进了雨里。', '很多事情，过去了很久才明白，当时的每一个选择都早已写好了结局。', '风从走廊尽头吹进来，带着一点潮湿的气味，像极了那年夏天。'];
+  return Array.from({ length: 9 }, (_, i) => `（正文占位）${base[(i + c.no) % base.length]}${base[(i * 2 + c.no) % base.length]}`);
+}
+function pRead() {
+  const w = W(S.wid), c = w.ch.find(x => x.no === S.no), chs = pubCh(w), idx = chs.indexOf(c);
+  const prev = chs[idx - 1], next = chs[idx + 1], ok = canRead(w, c), cu = CU(w.t);
+  const endAd = adOf(w.t === 'c' ? 'cend' : 'nend'), pgAd = adOf('cpg');
+  const end = `<div class="ch-end">${endAd ? `<div class="adbox" style="margin:0 0 4px" onclick="h5Toast('跳转：${endAd.jump}')"><small>广告</small>${esc(endAd.name)}<span style="opacity:.7">${PN(endAd.pos)}</span></div>` : ''}
+    <div class="nx"><div class="a ${prev ? '' : 'dis'}" onclick="openRead(${w.id},${prev?.no})">上一${cu}</div><div class="b ${next ? '' : 'dis'}" onclick="openRead(${w.id},${next?.no})">${next ? `下一${cu}` : (w.fin ? '已完结' : '已是最新')}</div></div></div>`;
+  let body;
+  if (!ok) {
+    body = w.t === 'c' ? `<div style="padding-top:84px" class="lockcv"><div class="cpage" style="background:${grad(w.hue + 20)}">第 1 页</div><div class="lk">🔒 本${cu}需解锁后阅读<span class="btn-g" style="flex:none;height:36px;padding:0 22px" onclick="openPay(${w.id},${c.no},'ch')">解锁本${cu}</span></div></div>`
+      : `<div class="nv-txt th-${S.th}" style="font-size:${14 + S.fs * 2}px;min-height:100%"><h3>${esc(c.title)}</h3>${novelText(w, c).slice(0, 2).map(p => `<p>${p}</p>`).join('')}<div class="lockcv" style="height:120px"><div class="lk" style="background:linear-gradient(transparent,rgba(17,19,24,.85));color:#fff">🔒 本${cu}需解锁后阅读<span class="btn-g" style="flex:none;height:36px;padding:0 22px" onclick="openPay(${w.id},${c.no},'ch')">解锁本${cu}</span></div></div></div>`;
+  } else if (w.t === 'c') {
+    let pages = '';
+    for (let i = 1; i <= c.size; i++) { pages += `<div class="cpage" style="background:${grad(w.hue + i * 11)}">${esc(c.title)} · 第 ${i} 页<span style="opacity:.6;margin-top:4px">（图片占位）</span></div>`; if (i % 5 === 0 && i < c.size && pgAd) pages += `<div class="adbox" onclick="h5Toast('跳转：${pgAd.jump}')"><small>广告</small>${esc(pgAd.name)}<span style="opacity:.7">漫画页间广告（每 5 页）</span></div>`; }
+    body = `<div style="padding-top:0">${pages}</div>${end}`;
+  } else {
+    body = `<div class="th-${S.th}" style="min-height:100%"><div class="nv-txt" style="font-size:${14 + S.fs * 2}px"><h3>${esc(c.title)}</h3>${c.html ? c.html.replace(/<span class="rt-img"[^>]*>[^<]*<\/span>/g, m => '<div style="margin:10px 0">'+m.replace('rt-img','rt-img nvimg')+'</div>') : novelText(w, c).map(p => `<p>${p}</p>`).join('')}</div>${end}</div>`;
+  }
+  const dark = w.t === 'c' || S.th === 3;
+  return `<div class="pg on" style="background:${w.t === 'c' ? '#000' : ''}"><div class="rd ${S.bar ? '' : 'hide'}">
+    <div class="scroll" id="rdScroll" onclick="if(!event.target.closest('.adbox,.nx,.lk,.btn-g')){S.bar=!S.bar;this.parentElement.classList.toggle('hide',!S.bar);$('setP')&&$('setP').classList.remove('on')}">${body}</div>
+    <div class="rd-bar rd-top"><span class="bk" onclick="back()">‹</span><span class="t">${esc(w.name)} · ${esc(c.title)}</span></div>
+    <div class="rd-bar rd-bot"><span class="${prev ? '' : 'dis'}" onclick="${prev ? `openRead(${w.id},${prev.no})` : ''}"><b>‹</b>上一${cu}</span><span onclick="tocDrawer()"><b>☰</b>目录</span>${w.t === 'n' ? `<span onclick="$('setP').classList.toggle('on')"><b>Aa</b>设置</span>` : ''}<span class="${next ? '' : 'dis'}" onclick="${next ? `openRead(${w.id},${next.no})` : ''}"><b>›</b>下一${cu}</span></div>
+    ${w.t === 'n' ? `<div class="set-panel" id="setP"><div class="r"><b>字号</b><div class="fs"><span onclick="S.fs=Math.max(0,S.fs-1);h5()">A-</span><span style="background:none;width:24px">${S.fs + 1}</span><span onclick="S.fs=Math.min(4,S.fs+1);h5()">A+</span></div></div><div class="r"><b>背景</b><div class="ths">${[['#f6f1e7', '默认'], ['#e3eedd', '护眼'], ['#f3e6c9', '羊皮纸'], ['#141518', '夜间']].map((x, i) => `<span class="${S.th === i ? 'on' : ''}" title="${x[1]}" style="background:${x[0]}" onclick="S.th=${i};h5();$('setP').classList.add('on')"></span>`).join('')}</div></div></div>` : ''}
+    ${floatAd('nrf', 'rd')}
+    <div class="toc-drawer" id="tocD"><div class="pn"><h4>${esc(w.name)}<span onclick="S.order^=1;tocDrawer()">${S.order ? '正序' : '倒序'}</span></h4>${rangeChips(w, chs, 'tocDrawer()')}<div class="scroll" style="padding:0 16px">${rangeList(w, chs).map(x => `<div class="chr" onclick="closeSheets();openRead(${w.id},${x.no})"><span class="no" style="${x.no === c.no ? 'background:var(--pink)' : ''}">${x.no}</span><div class="tt" style="${x.no === c.no ? 'color:var(--pink)' : ''}">${esc(x.title)}</div>${chTag(w, x)}</div>`).join('')}</div></div><div class="ms" onclick="closeSheets()"></div></div>
+  </div></div>`;
+}
+function tocDrawer() { if (S.page !== 'read') return; h5(); $('tocD').classList.add('on'); }
+let PAY = { wid: 0, no: 0, sel: 'ch' };
+function openPay(wid, no, sel) {
+  PAY = { wid, no, sel }; const w = W(wid);
+  if (w.pay.all <= 0 && sel === 'all') PAY.sel = 'ch';
+  drawPay(); $('shMask').classList.add('on');
+}
+function drawPay() {
+  const w = W(PAY.wid), c = w.ch.find(x => x.no === PAY.no), cu = CU(w.t), pc = chPrice(w, c), all = w.pay.all;
+  const own = canRead(w, c) && PAY.sel === 'ch';
+  const need = PAY.sel === 'all' ? all : pc, short = Math.round((need - S.bal) * 100) / 100;
+  $('sheet').innerHTML = `<h4>解锁${PAY.sel === 'all' ? '整本' : '章节'}<i onclick="$('shMask').classList.remove('on')">✕</i></h4>
+    <div style="font-size:13px;color:#aeb3bf;margin:-4px 0 12px;text-align:center">《${esc(w.name)}》${PAY.sel === 'all' ? '' : ' · ' + esc(c.title)}</div>
+    ${own ? '' : `<div class="opt ${PAY.sel === 'ch' ? 'on' : ''}" onclick="PAY.sel='ch';drawPay()"><div>解锁本${cu}<small>${esc(c.title)}，永久可读</small></div><span class="p">¥${fmt(pc)}</span></div>`}
+    ${all > 0 && !S.all.has(w.id) ? `<div class="opt ${PAY.sel === 'all' ? 'on' : ''}" onclick="PAY.sel='all';drawPay()"><div>解锁整本<small>全部 ${pubCh(w).length} ${cu}，含后续更新</small></div><span class="p">¥${fmt(all)}</span></div>` : ''}
+    ${w.pay.vip && !S.vip ? `<div class="vipbar" onclick="nav('ph',{ph:'视频会员卡'});closeSheets()"><span>👑 开通 VIP，全站小说漫画免费看</span><span>去开通 ›</span></div>` : ''}
+    <div class="bal"><span>当前余额 ¥${fmt(S.bal)}</span>${short > 0 ? `<span class="s">还差 ¥${fmt(short)}</span>` : ''}</div>
+    ${PAY.sel === 'ch' ? `<label class="autob"><input type="checkbox" id="autoChk" ${S.auto[w.id] ? 'checked' : ''} onchange="S.auto[${w.id}]=this.checked">自动购买下一${cu}（本作品）</label>` : '<div style="height:10px"></div>'}
+    <div class="sh-btn" onclick="${short > 0 ? `nav('ph',{ph:'充值中心'});closeSheets()` : 'confirmPay()'}">${short > 0 ? '余额不足，去充值' : `确认支付 ¥${fmt(need)}`}</div>
+    <div class="hint">已购买的${PAY.sel === 'all' ? '整本（含之后更新的章节）' : '章节'}永久有效。${w.pay.vip ? 'VIP 会员有效期内本作品免费阅读。' : '本作品不参与 VIP 免费。'}</div>`;
+}
+function buy(w, c, kind, auto) {
+  const p = kind === 'all' ? w.pay.all : chPrice(w, c);
+  S.bal = Math.round((S.bal - p) * 100) / 100;
+  if (kind === 'all') S.all.add(w.id); else S.bought.add(w.id + ':' + c.no);
+  PURCHASES.unshift({ mch: 'test渠道', uid: 110800001, wid: w.id, chs: kind === 'all' ? '-' : c.title, type: kind === 'all' ? '整本' : '单章', orig: p, pay: p, time: '2026-12-16 10:' + String(20 + PURCHASES.length).padStart(2, '0') + ':00' });
+}
+function confirmPay() {
+  const w = W(PAY.wid), c = w.ch.find(x => x.no === PAY.no);
+  buy(w, c, PAY.sel === 'all' ? 'all' : 'ch');
+  closeSheets(); h5Toast(PAY.sel === 'all' ? '已解锁整本' : `已解锁${c.title}`);
+  if (S.page === 'read') h5(); else openRead(w.id, c.no);
+}
+function pFav() {
+  const ids = S.favs[S.tab].filter(id => W(id));
+  return `<div class="pg on"><div class="sbar">9:41</div><div class="navbar"><span class="bk" onclick="back()">‹</span>我的收藏 · ${TN(S.tab)}</div>
+    ${ids.length ? `<div class="scroll">${ids.map(id => { const w = W(id); return `<div class="hist-row" onclick="${w.on ? `nav('detail',{wid:${id}})` : `h5Toast('作品已下架')`}"><div class="cv" style="background:${grad(w.hue)}"></div><div class="r"><b>${esc(w.name)}</b><span>${esc(w.au)} · ${w.fin ? '已完结' : '连载中'} · 共 ${pubCh(w).length} ${CU(w.t)}</span>${w.on ? '' : '<span style="color:#f87171">作品已下架</span>'}</div><span style="color:var(--pink);font-size:12px" onclick="event.stopPropagation();toggleFav(${id})">取消收藏</span></div>`; }).join('')}</div>` : `<div class="empty"><div class="ic">♡</div><b style="color:#c4c8d2">还没有收藏</b>快去发现喜欢的${TN(S.tab)}吧</div>`}</div>`;
+}
+function pHist() {
+  const hs = S.hist.filter(h => W(h.wid).t === S.tab);
+  return `<div class="pg on"><div class="sbar">9:41</div><div class="navbar"><span class="bk" onclick="back()">‹</span>阅读历史 · ${TN(S.tab)}${hs.length ? `<span class="rt" onclick="if(confirm('确定清空${TN(S.tab)}阅读历史吗？')){S.hist=S.hist.filter(h=>W(h.wid).t!=='${S.tab}');h5()}">清空</span>` : ''}</div>
+    ${hs.length ? `<div class="scroll">${hs.map(h => { const w = W(h.wid); return `<div class="hist-row" onclick="${w.on ? `openRead(${w.id},${h.no})` : `h5Toast('作品已下架')`}"><div class="cv" style="background:${grad(w.hue)}"></div><div class="r"><b>${esc(w.name)}</b><span>读到 第 ${h.no} ${CU(w.t)} · 共 ${pubCh(w).length} ${CU(w.t)}</span><span>${h.t}</span>${w.on ? '' : '<span style="color:#f87171">作品已下架</span>'}</div><span style="color:var(--pink);font-size:12px">继续阅读 ›</span></div>`; }).join('')}</div>` : `<div class="empty"><div class="ic">◷</div><b style="color:#c4c8d2">还没有阅读记录</b>开始探索${TN(S.tab)}世界吧</div>`}</div>`;
+}
+function pHolder() { return `<div class="pg on"><div class="sbar">9:41</div><div class="navbar"><span class="bk" onclick="back()">‹</span>${S.ph}</div><div class="ph-holder">${S.ph}（现网页面）</div></div>`; }
+
+// ======================= 右侧说明 =======================
+const NOTES = {
+  'rs-login': () => `<div class="path">资源上传后台 · 登录（新）</div><h4><span class="mk">1</span>账号</h4><ul><li>资源后台是独立后台，只给资源方使用。</li><li>账号由总后台在「厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到和上传本厂商的作品。</li><li>账号 + 密码登录；账号或密码错误提示「账号或密码错误」；账号被停用提示「账号已停用，请联系平台」。</li><li>演示账号：xingman01 / 123456。</li></ul>`,
+  'rs-works': () => `<div class="path">资源上传后台 · 作品列表（新）</div><h4><span class="mk">1</span>作品列表</h4><ul><li>只显示本厂商的作品，可按类型、作品名称、连载状态、平台状态筛选。</li><li>平台状态由总后台决定：新建作品为「待上架」，总后台配置收费方式并上架后变为「已上架」。</li></ul><h4><span class="mk">2</span>新建 / 编辑作品</h4><ul><li>类型（漫画 / 小说）、作品名称、作者、封面、简介、分类、连载状态均必填。</li><li>分类从平台设置的对应类型分类中多选，停用的分类不显示。</li><li>同厂商同类型作品名称不能重复；作品创建后类型不能修改。</li></ul>`,
+  'rs-ch': () => `<div class="path">资源上传后台 · 章节管理（新）</div><h4><span class="mk">1</span>富文本上传</h4><ul><li>每一章用富文本编辑器上传：「新增话 / 新增章」打开弹窗，填章节名称和内容，序号自动接在已有章节后。</li><li>漫画：工具栏「插入图片」可一次多选，按文件名数字顺序插入；从上到下即阅读顺序，可拖动调整。jpg / png / webp，单张 ≤ 5MB，一话 1–200 张。演示：点「插入示例图片」。</li><li>小说：直接输入或粘贴正文（自动去掉网页格式），支持段落、小标题、加粗、斜体、下划线、对齐、插图。演示：点「填入示例正文」。</li><li>连续录入：「保存并新增下一话 / 章」。</li><li>校验：名称必填且不重复；漫画至少 1 张图，小说正文不能为空。</li></ul><h4><span class="mk">2</span>编辑与删除</h4><ul><li>已有章节可「编辑」，章节号和价格不变；上架过的作品保存后前端立即更新。</li><li>未上架过的作品可删除章节；已上架过的作品不能删除，需联系平台在总后台下架。</li><li>已上架作品新增的章节保存后自动上架，按作品收费方式定价。</li></ul><h4>导出</h4><ul><li>本需求所有后台列表都支持按当前筛选条件导出。</li></ul>`,
+  'ad-works': () => `<div class="path">总后台 · 小说漫画 › 作品管理（新）</div><h4><span class="mk">1</span>列表</h4><ul><li>资源方上传后自动生成作品记录，总后台不上传资源、不配置资源地址。</li><li>收费列：免费 / 前 N 章免费 · 单章价格 · 整本价格；资源方新建、还未配置的显示「未配置」。</li></ul><h4><span class="mk">2</span>上架</h4><ul><li>首次上架前需已配置收费方式，且至少有 1 个章节，否则拦截提示。</li><li>下架后前端列表、搜索不展示；收藏和历史中显示「作品已下架」。</li></ul><h4><span class="mk">3</span>编辑</h4><ul><li>作品信息只读（资源方维护）；可改分类、排序、收费方式。</li><li>收费：免费章节数、单章价格（&gt;0）、整本价格（0 = 不支持整本）、VIP 免费看（默认开）。</li><li>修改后立即生效，已购买内容不受影响。</li></ul>`,
+  'ad-ch': () => `<div class="path">总后台 · 小说漫画 › 章节管理（新）</div><h4><span class="mk">1</span>章节</h4><ul><li>章节由资源方上传生成，这里可预览、改价、上下架。</li><li>价格默认跟随作品单章价格，单独改价后显示「单独」；前 N 章免费章节不能改价。</li><li>章节下架后前端目录不显示，已购买的用户也不能看；重新上架恢复。</li></ul>`,
+  'ad-cats': () => `<div class="path">总后台 · 小说漫画 › 分类管理（新）</div><ul><li>漫画、小说分类分开维护：名称（最多 6 字，同类型不能重复）、排序、状态。</li><li>前端分类标签和资源后台的分类选项都按这里的排序和状态展示。</li><li>停用分类不影响已关联的作品，只是不再展示。</li></ul>`,
+  'ad-mch': () => `<div class="path">总后台 · 渠道商管理 › 渠道商列表 › 配置（现网页面，修改）</div><ul><li>「配置」弹窗中「短剧分成」下面新增「漫画分成」「小说分成」，单位 %，0–100 的整数。</li><li>用户购买漫画 / 小说时：平台分成 = 购买价格 × 该渠道商对应类型的分成比例，从渠道商额度中扣除，规则同短剧分成。</li><li>修改后对之后的购买生效，已有记录不变。列表新增「漫画分成」「小说分成」两列。</li><li>这里改比例，购买记录的平台分成会同步变化（原型演示）。</li></ul>`,
+  'ad-buy': () => `<div class="path">总后台 · 小说漫画 › 购买记录（新）</div><ul><li>一次购买一条记录：单章、整本。</li><li>平台分成 = 购买价格 × 渠道商的漫画分成 / 小说分成比例。</li><li>H5 原型中购买后，这里会新增记录。</li><li>可按商户、厂商、类型、作品名称、用户 ID、购买方式、时间筛选，可导出。</li></ul>`,
+  'ad-vd': () => `<div class="path">总后台 · 视频管理 › 厂商管理（现网页面，修改）</div><ul><li>新增「资源后台账号」「账号状态」两列，操作新增「创建账号」「重置密码」。</li><li>一个厂商一个账号；账号停用后资源方不能登录资源后台，已上传的作品不受影响。</li><li>其余列和操作同现网。</li></ul>`,
+  'm-ad': () => `<div class="path">商户后台 · 广告位管理 › 广告列表（现网页面，修改）</div><h4><span class="mk">1</span>新增广告位</h4><ul>${AD_POS.map(p => `<li><b>${p[1]}</b>（${p[2]}）：${p[3]}</li>`).join('')}</ul><h4><span class="mk">2</span>规则</h4><ul><li>未配置则不展示、不占位；多条按排序，-1 随机（同现网）。</li><li>悬浮广告取第一条，点 × 关闭后本次不再展示。VIP 会员同样展示广告。</li><li>跳转位置新增：漫画、小说、指定漫画、指定小说。</li><li>关闭漫画 / 小说入口后，对应广告不展示。</li><li>这里开关广告，H5 原型同步生效。</li></ul>`,
+  'm-cfg': () => `<div class="path">商户后台 · 系统管理 › 渠道配置 › 通用配置（修改）</div><ul><li>新增「漫画入口」「小说入口」，默认开启，点「提交」生效。</li><li>关闭后前端隐藏对应标签和相关广告；已购买内容保留，重新开启后可继续阅读。</li><li>这里的开关会同步到 H5 原型。</li></ul>`,
+  'm-buy': () => `<div class="path">商户后台 · 小说漫画 › 购买记录（新）/ 财务管理 › 额度管理（修改）</div><ul><li>购买记录只显示本商户用户的记录。</li><li>额度管理资金类型新增「漫画购买」「小说购买」：按渠道商的漫画分成 / 小说分成比例计算平台分成，扣商户额度，规则同短剧购买。</li></ul>`,
+  h5: () => `<div class="path">H5 / APP · 视频频道 › 漫画 / 小说（新）</div>
+    <h4><span class="mk">1</span>入口与列表</h4><ul><li>视频页（同众筹短剧原型）顶部「众筹短剧」右边新增「漫画」「小说」；点击进入独立页面，返回回到视频页。</li><li>页面顶部：返回、标题、搜索、阅读历史、我的收藏；下方分类标签 + 全部分类。</li><li>漫画三列封面（共 N 话、完结、免费角标）；小说列表样式。</li><li>分页加载：漫画每页 21 部，小说每页 20 部，滑到底自动加载，加载完显示「没有更多了」。演示控制里可开「每页 3 部」查看效果。</li><li>右下角「小说漫画列表悬浮广告」，可关闭。</li></ul>
+    <h4><span class="mk">2</span>详情</h4><ul><li>收藏、分类、简介（3 行折叠）、详情横幅广告、目录（免费 / ¥X / 已购 / VIP 免费，正序 / 倒序，读过置灰）。不做评论。</li><li>目录每次加载 50 章，超过 50 章显示分段标签（1-50、51-100…），默认定位到上次读到的分段。演示：快捷入口「小说详情（136 章）」「漫画详情（64 话）」。</li><li>底部：开始阅读 / 继续阅读第 N 章；支持整本时左侧「整本 ¥X」。</li></ul>
+    <h4><span class="mk">3</span>阅读</h4><ul><li>点击屏幕显示 / 隐藏上下栏。漫画上下滚动，每 5 页一条页间广告；小说可调字号、背景。</li><li>章节末：章节末广告 + 上一章 / 下一章。右下角阅读页悬浮广告。</li></ul>
+    <h4><span class="mk">4</span>付费</h4><ul><li>进入未解锁的收费章节弹出解锁弹窗：解锁本章、解锁整本（含后续更新）、开通 VIP。</li><li>余额不足显示还差多少，按钮变「余额不足，去充值」。</li><li>「自动购买下一章」按作品记住；余额不足时不扣费并弹窗。</li><li>VIP 会员（视频会员卡有效期内，作品开启 VIP 免费）直接阅读，目录显示「VIP 免费」。</li><li>不参与短剧打码折扣。</li></ul>`
+};
+
+renderToc(); render();
+</script>
+</body>
+</html>
