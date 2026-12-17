@@ -346,7 +346,7 @@ body.clean .nwtxt { color: inherit !important; font-weight: inherit !important; 
 <aside class="toc">
 <div class="toc-head">
 <h1>AI短剧 · 互动剧</h1>
-<p>需求原型 v2.36 · 2026-12-17<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+<p>需求原型 v2.37 · 2026-12-17<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
 <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
 </div>
 <div class="toc-list">
@@ -379,7 +379,7 @@ body.clean .nwtxt { color: inherit !important; font-weight: inherit !important; 
 <div class="stage">
 <div class="doc">
 <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-<div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.36 &nbsp;|&nbsp; 2026-12-17 &nbsp;|&nbsp; 需求来源：自来也</div>
+<div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.37 &nbsp;|&nbsp; 2026-12-17 &nbsp;|&nbsp; 需求来源：自来也</div>
 
 <div class="chglog">
 <div class="chglog-h">修改日志（2026-12-16）</div>
@@ -611,7 +611,7 @@ body.clean .nwtxt { color: inherit !important; font-weight: inherit !important; 
 <tr><th style="width:110px">场景</th><th>用户余额账变（资金明细 / 交易记录）</th><th>商户额度账变（余额管理 / 额度管理）</th></tr>
 <tr><td>用户购买（开场 / 场景 / 本集 / 整部）</td><td>购买短剧（出款，现网）：− 实付金额；备注「购买短剧：剧名 第N集 开场片段 / 场景名 /（本集全部）/（整部）」；交易记录在「消费」</td><td>短剧分成（总后台）/ 短剧抽成（商户后台）（出款，现网）：− 平台分成金额；备注「购买短剧：剧名 第N集 内容，用户：ID，订单：单号」</td></tr>
 <tr><td>商户后台代购</td><td>无（用户不付款）</td><td>代购短剧（出款，现网）：− 代购金额；备注「【代购短剧】短剧名称:剧名(整部 / 第N集),用户:ID,订单:单号；下单备注」</td></tr>
-<tr><td><b>总后台退款（新增）</b></td><td><b>购买短剧退款</b>（入款，新增）：+ 实付金额；订单号 SDR + 购买记录ID；备注「购买短剧退款：剧名 第N集 内容（原订单 原订单号）」；交易记录在「消费」。代购订单不生成</td><td><b>短剧退款</b>（入款，新增）：+ 该订单扣的额度（用户购买 = 平台分成金额；代购 = 代购金额）；备注「短剧退款：剧名 第N集 内容，用户：ID，订单：原订单号」；操作人 = 退款管理员</td></tr>
+<tr><td><b>总后台退款（新增）</b></td><td><b>购买短剧退款</b>（入款，新增）：+ 实付金额；订单号 SDR + 购买记录ID；备注为系统文案「购买短剧退款：剧名 第N集 内容（原订单 原订单号）」，资金明细与交易记录一致，不取管理员的退款备注；交易记录在「消费」。代购订单不生成</td><td><b>短剧退款</b>（入款，新增）：+ 该订单扣的额度（用户购买 = 平台分成金额；代购 = 代购金额）；备注「短剧退款：剧名 第N集 内容，用户：ID，订单：原订单号」；操作人 = 退款管理员</td></tr>
 </table>
 <ul>
 <li>账变金额保留 2 位小数，与购买记录的实付金额、平台分成金额一致。</li>
@@ -3860,7 +3860,7 @@ window.renderTx = function () {
 <div class="note"><div class="note-title"><span class="mk">1</span>互动剧相关账变类型</div><ul>
 <li><b>购买短剧</b>（出款，现网）：金额 = 实付金额（打折后）。互动剧的开场、场景、本集全部、整部每次付费各一条，订单号同购买记录。备注：购买短剧：剧名 第N集 [开场片段 / 场景名 / （本集全部）/（整部）]。</li>
 <li><b>购买短剧退款</b>（入款，<b>12-16 新增</b>）：金额 = 用户退款金额（实付），加回用户余额。<b>后台代购的订单用户没付款，退款不生成用户账变。</b></li>
-<li>退款账变的备注用<b>系统文案</b>：购买短剧退款：剧名 第N集 内容（原订单 原订单号）。现网备注填的是管理员的「退款备注」（如「QA退款测试-1724普通短剧」），商户和用户会看到内部备注，建议改为系统文案；管理员的退款备注只在总后台购买记录展示。</li>
+<li>退款账变的备注用<b>系统文案</b>：购买短剧退款：剧名 第N集 内容（原订单 原订单号）。<b>资金明细和前端交易记录显示同一条系统备注，不取管理员填写的退款备注</b>（管理员备注是总后台内部信息，商户在代理后台购买记录中也看不到）；管理员的退款备注只在总后台购买记录展示。商户额度的「短剧退款」备注同样用系统文案。</li>
 <li>订单号现网为「SDR + 购买记录ID」，可以保留，备注里带上原订单号方便对账。</li>
 <li>账变类型筛选新增「购买短剧退款」，导出同现网。</li></ul></div>
 </aside></section>
