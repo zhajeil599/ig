@@ -85,8 +85,9 @@ body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", Helvetica, 
 .disc-inline .ipt { width: 140px; }
 .qtip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; border: 1px solid #c0c4cc; color: #909399; font-size: 10px; font-weight: 600; font-style: normal; line-height: 1; cursor: help; margin-left: 4px; vertical-align: 1px; }
 .qtip .pop { display: none; position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: 300px; background: #303133; color: #fff; font-size: 12px; font-weight: normal; line-height: 1.7; text-align: left; padding: 8px 12px; border-radius: 4px; z-index: 20; white-space: normal; }
-.qtip .pop::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #303133; }
+.qtip .pop::after { content: ''; position: absolute; top: 100%; left: var(--ax, 50%); transform: translateX(-50%); border: 6px solid transparent; border-top-color: #303133; }
 .qtip:hover .pop { display: block; }
+.qtip .pop.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #303133; }
 .err-msg { color: var(--red); font-size: 12px; margin-top: 4px; display: none; }
 
 /* 列表页 */
@@ -345,7 +346,7 @@ body.clean .nwtxt { color: inherit !important; font-weight: inherit !important; 
 <aside class="toc">
 <div class="toc-head">
 <h1>AI短剧 · 互动剧</h1>
-<p>需求原型 v2.34 · 2026-12-16<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+<p>需求原型 v2.36 · 2026-12-17<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
 <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
 </div>
 <div class="toc-list">
@@ -378,7 +379,7 @@ body.clean .nwtxt { color: inherit !important; font-weight: inherit !important; 
 <div class="stage">
 <div class="doc">
 <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-<div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.34 &nbsp;|&nbsp; 2026-12-16 &nbsp;|&nbsp; 需求来源：自来也</div>
+<div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.36 &nbsp;|&nbsp; 2026-12-17 &nbsp;|&nbsp; 需求来源：自来也</div>
 
 <div class="chglog">
 <div class="chglog-h">修改日志（2026-12-16）</div>
@@ -386,9 +387,9 @@ body.clean .nwtxt { color: inherit !important; font-weight: inherit !important; 
 <table>
 <tr><th style="width:150px">模块</th><th>修改内容</th></tr>
 <tr><td>总后台-短剧购买记录</td><td>新增「<b>退款</b>」操作：按订单整单退，同一订单只能退一次，不可撤销；普通短剧和互动剧都适用。退款弹窗先展示订单ID、商户、用户ID、购买时间、购买内容、购买方式、原价与折扣、实付金额、<b>用户退款金额</b>、<b>商户返还金额</b>和退款后收回的观看权限，再填谷歌验证码和退款备注（均必填）。</td></tr>
-<tr><td>退款金额</td><td>用户退款金额 = 实付金额，退回余额（后台购买的订单为 0）；商户返还金额 = 平台分成金额，退回商户额度；厂商分成同时冲回。用户账变、商户额度变动记「短剧退款」。</td></tr>
+<tr><td>退款金额</td><td>用户退款金额 = 实付金额，退回余额（后台购买的订单为 0）；商户返还金额 = 该订单扣的商户额度（用户购买 = 平台分成金额；商户代购 = 代购金额），退回商户额度；厂商分成同时冲回。用户账变、商户额度变动记「短剧退款」。</td></tr>
 <tr><td>权限收回</td><td>只收回该订单解锁的内容（单集 / 开场 / 场景 / 整部），其他有效订单解锁的内容不受影响。</td></tr>
-<tr><td>列表与统计</td><td>总后台新增订单状态列和筛选，以及退款时间、退款操作人、退款备注列；代理后台新增订单状态、退款时间、退款金额列和导出，只能查看。购买记录列表的累计金额和购买人数不统计已退款订单；统计行新增「累计退款金额」「退款笔数」，总后台另有「累计返还商户额度」。</td></tr>
+<tr><td>列表与统计</td><td>总后台新增订单状态列和筛选，以及退款时间、退款操作人、退款备注列；代理后台新增订单状态、退款时间、用户退款金额、返还额度列和导出，只能查看。购买记录列表的累计金额和购买人数不统计已退款订单；统计行新增「累计用户退款金额」「累计返还商户额度 / 累计返还额度」「退款笔数」。</td></tr>
 <tr><td>报表 / 月账单</td><td>退款算在退款当月，不改历史月份：变化分析报表在退款当月体现短剧退款；渠道月账单短剧金额 = 本月金额 − 本月退款金额。</td></tr>
 <tr><td>资金账变</td><td>新增「九、资金账变汇总」：用户余额新增账变类型「购买短剧退款」（资金明细、交易记录「消费」），商户额度新增资金类型「短剧退款」（余额管理、额度管理）；明确各账变的金额和备注格式。新增原型页：总后台余额管理、代理后台资金明细 / 额度管理，H5 交易记录改为现网样式。代购订单退款返还代购金额。</td></tr>
 <tr><td>付费弹窗时机</td><td>互动剧集开场收费且未解锁时，改为<b>与普通短剧一致</b>：进入该集不弹窗，先按免费时长试看开场，<b>试看结束才自动弹出</b>「解锁剧集」弹窗；试看中可点「去付费」主动付费。免费时长为 0 时仍是进入即弹窗。（替代 12-14「开场收费且未解锁时，进入该集即弹出解锁剧集弹窗」）</td></tr>
@@ -504,7 +505,7 @@ body.clean .nwtxt { color: inherit !important; font-weight: inherit !important; 
 <li><b>商户返还金额</b> = 该订单当时扣的商户额度，退回商户额度，额度变动记「短剧退款」：用户购买 = 平台分成金额；后台代购 = 代购金额（代购下单时按代购金额全额扣额度）。该订单的厂商分成同时冲回。</li>
 <li><b>权限收回：</b>只收回这笔订单解锁的内容：单集 → 本集（互动剧集为本集开场和全部场景）；开场 → 本集开场；场景 → 该场景；整部 → 整部剧。用户通过其他有效订单解锁的内容不受影响，例如先买了开场、再买了本集，只退本集订单时开场仍可看。收回后再观看需重新付费；正在观看的用户，下次进入或到达选择点时按未解锁处理。</li>
 <li><b>记录：</b>订单保留，新增「订单状态」列（正常 / 已退款）和筛选，已退款订单显示退款时间、退款操作人、退款备注，操作列不再显示「退款」；购买记录列表的累计原价、购买、分成金额和购买人数不统计已退款订单（即扣除退款后的净额）。代理后台购买记录同步显示订单状态、退款时间、退款金额，代理后台不能退款。</li>
-<li><b>退款统计：</b>购买记录统计行新增「累计退款金额」（用户退款金额合计）、「累计返还商户额度」（商户返还金额合计，仅总后台）、「退款笔数」，只统计已退款订单，随当前筛选条件变化（含购买时间，即所选时间内购买、之后已退款的订单）。代理后台新增「累计退款金额」「退款笔数」。按退款时间对账请看额度管理和渠道商月账单。</li>
+<li><b>退款统计：</b>购买记录统计行新增「累计用户退款金额」（用户退款金额合计）、「累计返还商户额度」（商户返还金额合计；代理后台叫「累计返还额度」）、「退款笔数」，只统计已退款订单，随当前筛选条件变化（含购买时间，即所选时间内购买、之后已退款的订单）。两个后台都有这三项，商户代购订单退款时用户退款金额为 0、返还额度为代购金额，所以两项要分开看。按退款时间对账请看额度管理和渠道商月账单。</li>
 <li><b>报表 / 月账单：</b>退款<b>算在退款发生的月份</b>，不改历史月份的数据。变化分析报表在退款当月体现短剧退款；渠道月账单的短剧金额 = 本月短剧金额 − 本月退款金额。例：11 月的订单在 12 月退款，11 月报表和账单不变，退款金额从 12 月扣除。</li>
 <li><b>客户端：</b>交易记录「消费」中新增「购买短剧退款」；退款后对应内容不能再看，需要重新购买；我的短剧按剩余有效订单展示，该剧没有其他有效订单时从我的短剧中移除（见六、H5 / APP 规则）。</li>
 <li>退款不影响用户的累计打码和打码折扣资格。</li>
@@ -522,7 +523,7 @@ body.clean .nwtxt { color: inherit !important; font-weight: inherit !important; 
 <ol>
 <li><b>短剧管理：</b>列表新增「短剧类型」列；互动剧的剧集列表新增「剧集类型」，互动剧集额外展示「剧情信息」（整集时长、选择点数、路径数），方便客服解答用户问题。</li>
 <li><b>下单短剧：</b>互动剧集按该集的单集价格（剧集管理中的「收费金额」，含开场和全部场景）计算下单金额，弹窗新增只读「下单金额」（全集优先按整部价格）。选择短剧下拉中互动剧带「互动」标识；为用户下单互动剧的全集或指定剧集后，所选互动剧集的开场和全部场景一并解锁，用户可自由选择剧情。</li>
-<li><b>短剧购买记录：</b>新增「订单状态」列和筛选（正常 / 已退款），已退款订单显示退款时间、退款金额（用户退款金额），统计不含已退款订单；新增导出。代理后台只能查看，不能退款。</li>
+<li><b>短剧购买记录：</b>新增「订单状态」列和筛选（正常 / 已退款），已退款订单显示退款时间、<b>用户退款金额</b>（退回用户余额）、<b>返还额度</b>（退回本商户额度：用户购买 = 购买时扣的短剧抽成；商户代购 = 代购金额，此时用户退款金额为 0）；统计行新增累计用户退款金额、累计返还额度、退款笔数，原有统计不含已退款订单；新增导出。代理后台只能查看，不能退款。</li>
 </ol>
 
 <h3>六、H5 / APP 规则</h3>
@@ -3826,12 +3827,12 @@ window.renderTx = function () {
 <ul>
 <li>未退款的订单显示「退款」，按订单整单退，同一订单只能退一次，不可撤销。演示：点任一「退款」，验证码填 6 位数字。</li>
 <li>弹窗先展示订单信息核对：订单ID、商户、用户ID、购买时间、购买内容、购买方式、原价 / 折扣、实付金额、<b>用户退款金额</b>、<b>商户返还金额</b>、退款后收回的权限；谷歌验证码、退款备注必填（备注 ≤ 100 字）。</li>
-<li>用户退款金额 = 实付金额，退回余额；后台购买（商户下单）的订单为 0（演示订单 491）。</li>
+<li>用户退款金额 = 实付金额，退回余额；后台购买（商户下单）的订单为 0，商户返还金额 = 代购金额（演示订单 491、497）。</li>
 <li>商户返还金额 = 平台分成金额，退回商户额度；厂商分成同时冲回。用户账变、商户额度变动类型「短剧退款」。</li>
 <li>只收回该订单解锁的内容，其他有效订单解锁的不受影响；客户端交易记录「消费」新增「购买短剧退款」，我的短剧中该剧无其他有效订单时移除。</li>
 <li>变化分析报表、渠道月账单：退款算在退款当月，月账单短剧金额 = 本月金额 − 本月退款金额，不改历史月份。</li>
 <li>新增「订单状态」列与筛选（正常 / 已退款），退款时间、退款操作人、退款备注列；已退款订单置灰，不统计进累计金额和购买人数。演示：订单 494 已退款。</li>
-<li>统计行新增「累计退款金额」「累计返还商户额度」「退款笔数」：只统计已退款订单，随筛选变化；订单状态选「已退款」时原有几项为 0、退款几项有值。</li>
+<li>统计行新增「累计用户退款金额」「累计返还商户额度」「退款笔数」：只统计已退款订单，随筛选变化；订单状态选「已退款」时原有几项为 0、退款几项有值。</li>
 </ul>
 </div>
 </aside>
@@ -3901,7 +3902,7 @@ window.renderTx = function () {
 <th class="old">原价 <span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">1</span></th>
 <th class="old">折扣</th>
 <th class="old">购买价格 <span class="mk old" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">2</span></th>
-<th>购买时间</th><th class="new">订单状态 <span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">6</span></th><th class="new">退款时间</th><th class="new">退款金额</th>
+<th>购买时间</th><th class="new">订单状态 <span class="mk" style="width:15px;height:15px;font-size:9px;vertical-align:1px;">6</span></th><th class="new">退款时间</th><th class="new">用户退款金额<span class="qtip">?<span class="pop">退回用户余额的金额，= 用户实付金额。商户代购的订单用户没有付款，为 0。</span></span></th><th class="new">返还额度<span class="qtip">?<span class="pop">退回商户额度的金额：用户购买的订单 = 购买时扣的短剧抽成；商户代购的订单 = 代购时扣的代购金额。</span></span></th>
 </tr></thead>
 <tbody id="tbAgentRec"></tbody>
 </table>
@@ -3950,8 +3951,9 @@ window.renderTx = function () {
 <div class="note">
 <div class="note-title"><span class="mk">6</span>退款订单展示（12-16 新增）</div>
 <ul>
-<li>新增「订单状态」列与筛选（正常 / 已退款），以及「退款时间」「退款金额」（用户退款金额）列；代理后台只能查看，不能退款。</li>
-<li>累计金额和购买人数不统计已退款订单。统计行新增「累计退款金额」（用户退款金额合计）、「退款笔数」，随筛选变化。</li>
+<li>新增「订单状态」列与筛选（正常 / 已退款），以及「退款时间」「用户退款金额」「返还额度」列；代理后台只能查看，不能退款。</li>
+<li><b>用户退款金额</b>：退回用户余额，= 实付金额；商户代购的订单用户没付款，为 0。<b>返还额度</b>：退回本商户额度，用户购买 = 购买时扣的短剧抽成，商户代购 = 代购金额（演示订单 497）。</li>
+<li>累计金额和购买人数不统计已退款订单。统计行新增「累计用户退款金额」「累计返还额度」「退款笔数」，随筛选变化。</li>
 <li>新增「导出」，按当前筛选条件导出。</li>
 </ul>
 </div>
@@ -4104,6 +4106,7 @@ syncApp(); toast('提交成功');
 
 // ---------- 购买记录数据（参照现有截图） ----------
 const ROWS = [
+['test渠道', 497, 100039815, '抉择之夜', '-', '整部', 30, 100, 30, '2026-12-12 15:20:08', '-', 'm', { t: '2026-12-12 15:40:11', by: 'xiaozhi', note: '商户代购选错剧，申请退款' }],
 ['test渠道', 496, 100039788, '抉择之夜', '第4集', '单集', 8, 80, 30, '2026-12-14 09:30:12', '本集全部'],
 ['test渠道', 495, 100039788, '抉择之夜', '第1集', '场景', 5, 80, 30, '2026-12-11 10:26:40', '赴约'],
 ['test渠道', 494, 100039788, '抉择之夜', '第1集', '场景', 3, 80, 30, '2026-12-11 10:25:12', '接听', 'u', { t: '2026-12-11 11:02:36', by: 'xiaozhi', note: '用户误点场景，客服申请退款' }],
@@ -4178,7 +4181,7 @@ const p = priceCells(r), fee = r2(p.pay * r[8] / 100), f = r[12];
 if (!f) { so += p.orig; sp += p.pay; sf += fee; users.add(r[2]); }
 return `<tr style="${f ? 'color:#999' : ''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td>${dTypeCell(r)}<td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[8]}</td><td>${fmt(fee)}</td><td>${r[9]}</td>${stCell(r)}<td class="new">${f ? f.t : '-'}</td><td class="new">${f ? f.by : '-'}</td><td class="new" style="max-width:160px;white-space:normal">${f ? f.note : '-'}</td><td class="new" style="position:sticky;right:0;background:#fff">${f ? '-' : `<span class="btn" style="background:#ff4d4f;border-color:#ff4d4f;padding:2px 10px" onclick="openRefund(${r[1]})">退款</span>`}</td></tr>`;
 }).join('');
-document.getElementById('sumAdmin').innerHTML = `<span class="mk abs old">3</span><span>累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计分成金额：<b>${fmt(r2(sf))}</b></span><span>累计购买人数：<b>${users.size}</b></span>${(() => { const rf = rows.filter(r => r[12]); return `<span class="hl" style="padding:0 6px;position:relative;display:inline-flex;gap:18px"><span class="mk abs">6</span><span>累计退款金额：<b>${fmt(r2(rf.reduce((a, r) => a + userBack(r), 0)))}</b></span><span>累计返还商户额度：<b>${fmt(r2(rf.reduce((a, r) => a + feeOf(r), 0)))}</b></span><span>退款笔数：<b>${rf.length}</b></span></span>`; })()}`;
+document.getElementById('sumAdmin').innerHTML = `<span class="mk abs old">3</span><span>累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计分成金额：<b>${fmt(r2(sf))}</b></span><span>累计购买人数：<b>${users.size}</b></span>${(() => { const rf = rows.filter(r => r[12]); return `<span class="hl" style="padding:0 6px;position:relative;display:inline-flex;gap:18px"><span class="mk abs">6</span><span>累计用户退款金额：<b>${fmt(r2(rf.reduce((a, r) => a + userBack(r), 0)))}</b></span><span>累计返还商户额度：<b>${fmt(r2(rf.reduce((a, r) => a + feeOf(r), 0)))}</b></span><span>退款笔数：<b>${rf.length}</b></span></span>`; })()}`;
 document.getElementById('cntAdmin').textContent = rows.length;
 }
 function renderAgent() {
@@ -4186,9 +4189,9 @@ const dt = document.getElementById('fDTypeB').value;
 const rows = filterRows('fDiscB').filter(r => r[0] === 'test渠道' && (!dt || dType(r) === dt)); let so = 0, sp = 0; const users = new Set();
 document.getElementById("tbAgentRec").innerHTML = rows.map(r => {
 const p = priceCells(r), f = r[12]; if (!f) { so += p.orig; sp += p.pay; users.add(r[2]); }
-return `<tr style="${f ? 'color:#999' : ''}"><td>${r[0]}</td><td>官方渠道</td><td>${r[2]}</td><td>${r[3]}</td>${dTypeCell(r)}<td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[9]}</td>${stCell(r)}<td class="new">${f ? f.t : '-'}</td><td class="new">${f ? fmt(userBack(r)) : '-'}</td></tr>`;
+return `<tr style="${f ? 'color:#999' : ''}"><td>${r[0]}</td><td>官方渠道</td><td>${r[2]}</td><td>${r[3]}</td>${dTypeCell(r)}<td>${r[4]}</td>${scCell(r)}<td>${r[5]}</td>${p.cells}<td>${r[9]}</td>${stCell(r)}<td class="new">${f ? f.t : '-'}</td><td class="new">${f ? fmt(userBack(r)) : '-'}</td><td class="new">${f ? fmt(feeOf(r)) : '-'}</td></tr>`;
 }).join('');
-document.getElementById('sumAgent').innerHTML = `<span class="mk abs old">3</span><span>累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计购买人数：<b>${users.size}</b></span>${(() => { const rf = rows.filter(r => r[12]); return `<span class="hl" style="padding:0 6px;position:relative;display:inline-flex;gap:18px"><span class="mk abs">6</span><span>累计退款金额：<b>${fmt(r2(rf.reduce((a, r) => a + userBack(r), 0)))}</b></span><span>退款笔数：<b>${rf.length}</b></span></span>`; })()}`;
+document.getElementById('sumAgent').innerHTML = `<span class="mk abs old">3</span><span>累计原价金额：<b>${fmt(r2(so))}</b></span><span>累计购买金额：<b>${fmt(r2(sp))}</b></span><span>累计购买人数：<b>${users.size}</b></span>${(() => { const rf = rows.filter(r => r[12]); return `<span class="hl" style="padding:0 6px;position:relative;display:inline-flex;gap:18px"><span class="mk abs">6</span><span>累计用户退款金额：<b>${fmt(r2(rf.reduce((a, r) => a + userBack(r), 0)))}</b></span><span>累计返还额度：<b>${fmt(r2(rf.reduce((a, r) => a + feeOf(r), 0)))}</b></span><span>退款笔数：<b>${rf.length}</b></span></span>`; })()}`;
 document.getElementById('cntAgent').textContent = rows.length;
 }
 renderAdmin(); renderAgent();
@@ -4712,6 +4715,23 @@ f.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x
 renderCats();
 renderDramas(); renderEps(); renderAgDrama(); openBranch(0, true);
 try { if (localStorage.getItem('iaAnno') === '0') applyAnno(false); } catch (e) {}
+</script>
+<script>
+// 「?」提示用固定定位显示，避免被表格滚动区域裁掉
+document.addEventListener('mouseover', e => {
+  const q = e.target.closest && e.target.closest('.qtip'); if (!q) return;
+  const pop = q.querySelector('.pop'); if (!pop) return;
+  pop.style.position = 'fixed'; pop.style.display = 'block'; pop.style.transform = 'none'; pop.style.bottom = 'auto'; pop.style.zIndex = 9999;
+  const r = q.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+  let top = r.top - h - 8, below = false; if (top < 8) { top = r.bottom + 8; below = true; }
+  pop.style.left = left + 'px'; pop.style.top = top + 'px'; pop.classList.toggle('below', below);
+  pop.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+});
+document.addEventListener('mouseout', e => {
+  const q = e.target.closest && e.target.closest('.qtip'); if (!q || q.contains(e.relatedTarget)) return;
+  const pop = q.querySelector('.pop'); if (pop) pop.style.display = '';
+});
 </script>
 </body>
 </html>
