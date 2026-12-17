@@ -211,7 +211,7 @@ body.clean .ktag{background:none!important;color:inherit!important;padding:0!imp
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.14 · 2026-12-16 · 播放器（短剧模块）</span>
+  <span class="ver">v3.15 · 2026-12-17 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver dev">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -256,7 +256,8 @@ const DRAMAS=['盛开的百合','锦衣夜行','旧梦','黄总和他的女人�
 const IA_D=['雨夜迷局','锦衣夜行','抉择之夜'];const isIa=n=>IA_D.includes(n);const iaTag=n=>isIa(n)?'<span class="iatag">互动剧</span>':'';
 const ME={id:'100039788',mer:'test渠道',bal:1280,bet:3200,rc:1500,reg:45,rec:{1003:[[100,'2026-11-18 20:00:05'],[100,'2026-11-19 10:12:40']],1004:[[100,'2026-11-25 20:01:18']],1006:[[100,'2026-11-28 20:00:30']]}};
 // 短剧管理：关联众筹项目（演示数据）。on=已上架；pid=关联的众筹项目
-const DR=DRAMAS.map(n=>({n,on:n!=='锦衣夜行',pid:n==='盛开的百合'?1003:n==='旧梦'?1005:null,eps:n==='锦衣夜行'?48:30}));
+const VENDORS=['测试厂商1','黄剧111111','迪迦厂商'],DCATS=['都市','重生','激情2','古装'];
+const DR=DRAMAS.map((n,k)=>({id:[61,62,63,3,73,14,13,15][k],n,type:isIa(n)?'ia':'nm',cat:DCATS[k%4],vendor:VENDORS[k%3],sort:k+1,on:n!=='锦衣夜行',ever:n!=='锦衣夜行',pid:n==='盛开的百合'?1003:n==='旧梦'?1005:null,eps:n==='锦衣夜行'?48:30,up:n==='锦衣夜行'?48:[30,0,30,50,6,5,1,8][k],paid:k!==6,price:[39,48,39,888,30,0,0,39][k],rev:[1520,0,860,18438.8,1520,597.3,0,212][k],fav:[86,12,40,28,86,7,15,9][k],buyers:[42,0,30,67,42,29,0,6][k],op:'ben',ct:'2026-11-2'+k+' 10:20:35',mt:'2026-12-1'+k%7+' 11:20:35'}));
 const held=pid=>(ME.rec[pid]||[]).reduce((a,x)=>a+x[0],0);
 
 /* 时间与状态 */
@@ -332,28 +333,53 @@ function renderP(){
   if(PAGE==='drama')bindDrama();
 }
 function dramaPage(){
-  return `<div class="bar"><label>短剧名称</label><input class="in" placeholder="请输入短剧名称"><label>上架状态</label><select class="sel"><option>全部</option><option>已上架</option><option>已下架</option></select><label>关联众筹项目</label><select class="sel new"><option>全部</option><option>已关联</option><option>未关联</option></select><button class="btn p">查询</button><button class="btn">重置</button><button class="btn new" data-exp>导出</button><button class="btn p">＋ 新增短剧</button></div>
-  <div class="tip new"><span>新增「关联众筹项目」：众筹成功的项目，等短剧制作完成后在这里关联。关联的短剧<b>首次上架即为正式上线</b>，项目从「待上线」进入「分红中」，认筹用户开始免费看全集。</span></div>
-  <div class="tbl"><table class="op"><thead><tr><th>ID</th><th>短剧</th><th>集数</th><th>价格</th><th class="new">关联众筹项目 ${q('关联后，该剧的平台抽成用于该众筹项目的每日分红，认筹用户可免费观看该剧全集。')}</th><th>上架状态</th><th>操作</th></tr></thead><tbody>
-  ${DR.map((d,i)=>{const p=P.find(x=>x.id===d.pid);return `<tr><td>${2001+i}</td><td>${esc(d.n)}${isIa(d.n)?' <span style="font-size:11px;padding:0 4px;border:1px solid #f0b3d0;color:#d63384;background:#fdf0f6;border-radius:3px">互动剧</span>':''}</td><td>${d.eps}</td><td>单集 2 / 整部 39</td><td class="new">${p?`${p.id} ${esc(p.name)} ${stTag(p)}`:'<span class="mut">-</span>'}</td><td><label class="sw ${d.on?'on':''}" data-don="${i}"><b></b><span>${d.on?'已上架':'已下架'}</span></label></td><td><button class="btn txt" data-dedit="${i}">编辑</button></td></tr>`}).join('')}
-  </tbody></table></div><div class="pg"><span>共 ${DR.length} 条</span><span class="b on">1</span></div>`}
-function dramaGoOnline(d){const p=P.find(x=>x.id===d.pid);if(p&&!p.online){const t=fd(now());p.online=t;p.drama=d.n;return p}return null}
+  const f=S.dflt||{};const rows=DR.filter(d=>(!f.n||d.n.includes(f.n))&&(!f.t||d.type===f.t)&&(f.on==null||f.on===''||d.on===(f.on==='1'))&&(!f.l||(f.l==='1')===!!d.pid));
+  return `<div class="bar"><label>短剧名称</label><input class="in" id="dfN" value="${esc(f.n||'')}" placeholder="请输入"><label>短剧分类</label><select class="sel"><option>请选择</option>${DCATS.map(c=>`<option>${c}</option>`).join('')}</select><label>短剧类型</label><select class="sel" id="dfT"><option value="">全部</option><option value="nm" ${f.t==='nm'?'selected':''}>普通短剧</option><option value="ia" ${f.t==='ia'?'selected':''}>互动剧</option></select><label>状态</label><select class="sel" id="dfO"><option value="">请选择</option><option value="1" ${f.on==='1'?'selected':''}>开启</option><option value="0" ${f.on==='0'?'selected':''}>关闭</option></select><label>厂商</label><select class="sel"><option>请选择</option>${VENDORS.map(v=>`<option>${v}</option>`).join('')}</select><span class="new" style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px"><label>关联众筹项目</label><select class="sel" id="dfL"><option value="">全部</option><option value="1" ${f.l==='1'?'selected':''}>已关联</option><option value="0" ${f.l==='0'?'selected':''}>未关联</option></select></span>
+  <button class="btn p" id="dQ">查询</button><button class="btn p" data-dadd>新增</button><button class="btn">批量更新分类</button><button class="btn">随机排序</button><button class="btn" id="dR">重置</button><button class="btn new" data-exp>导出</button></div>
+  <div class="tbl"><table class="op"><thead><tr><th><input type="checkbox"></th><th>名称</th><th>短剧类型</th><th class="new">关联众筹项目 ${q('该短剧关联的众筹项目及项目状态。关联后，该剧的平台抽成用于该项目的每日分红，认筹用户可免费观看该剧全集。')}</th><th>分类</th><th>厂商</th><th>排序</th><th>封面图</th><th>总集数</th><th>已上传集数</th><th>累计收费</th><th>是否收费</th><th>整部费用</th><th>收藏次数</th><th>购买人数</th><th>状态</th><th>创建时间</th><th>修改时间</th><th>操作人</th><th>操作</th></tr></thead><tbody>
+  ${rows.map(d=>{const i=DR.indexOf(d),p=P.find(x=>x.id===d.pid);return `<tr><td><input type="checkbox"></td><td>${esc(d.n)}</td><td>${d.type==='ia'?'<span class="iatag" style="margin:0">互动剧</span>':'<span style="font-size:11px;padding:0 5px;border-radius:3px;background:#f0f0f0;color:#666">普通短剧</span>'}</td><td class="new">${p?`${p.id} ${esc(p.name)} ${stTag(p)}`:'<span class="mut">-</span>'}</td><td>${d.cat}</td><td>${d.vendor}</td><td>${d.sort}</td><td><div style="width:34px;height:44px;border-radius:3px;margin:auto;background:linear-gradient(160deg,hsl(${d.id*67%360},45%,55%),hsl(${d.id*67%360},45%,28%))"></div></td><td>${d.eps}</td><td>${d.up}</td><td>${d.rev}</td><td>${d.paid?'收费':'免费'}</td><td>${d.price}</td><td>${d.fav}</td><td>${d.buyers}</td><td><label class="sw ${d.on?'on':''}" data-don="${i}"><b></b></label></td><td>${d.ct}</td><td>${d.mt}</td><td>${d.op}</td><td style="white-space:nowrap"><button class="btn txt" onclick="toast('剧集列表同现网')">剧集列表</button><button class="btn txt" data-dedit="${i}">编辑</button><button class="btn txt" style="color:#f56c6c" data-ddel="${i}">删除</button></td></tr>`}).join('')||'<tr><td class="empty" colspan="20">暂无数据</td></tr>'}
+  </tbody></table></div><div class="pg"><span>共 ${rows.length} 条</span><span class="b on">1</span></div>`}
+function dramaGoOnline(d){const p=P.find(x=>x.id===d.pid);if(p&&!p.online){p.online=fd(now());p.drama=d.n;return p}return null}
+function dramaForm(d){const cur=d&&P.find(x=>x.id===d.pid),lock=cur&&cur.online;const opts=P.filter(p=>stOf(p)==='wait'&&!DR.some(x=>x!==d&&x.pid===p.id));
+  return `<div class="form">
+  <div class="fr"><span><i class="r">*</i>短剧名称</span><input class="in" id="dN" maxlength="200" value="${d?esc(d.n):''}" placeholder="请输入短剧名称"></div>
+  <div class="fr"><span><i class="r">*</i>短剧类型 ${q('普通短剧：每集一个播放地址，正常播放。\n互动剧：可包含互动剧集和普通剧集，用户播完一段后选择后续剧情。\n保存后不可修改。')}</span><div><label style="margin-right:16px;${d?'color:#c0c4cc':''}"><input type="radio" name="dT" value="nm" ${!d||d.type==='nm'?'checked':''} ${d?'disabled':''}> 普通短剧</label><label style="${d?'color:#c0c4cc':''}"><input type="radio" name="dT" value="ia" ${d&&d.type==='ia'?'checked':''} ${d?'disabled':''}> 互动剧</label></div></div>
+  <div class="fr"><span><i class="r">*</i>厂商</span><select class="sel" style="width:300px">${VENDORS.map(v=>`<option ${d&&d.vendor===v?'selected':''}>${v}</option>`).join('')}</select></div>
+  <div class="fr"><span>封面图</span><input class="in" placeholder="请输入图片路径"></div>
+  <div class="fr"><span>标签</span><input class="in" maxlength="100" placeholder="请输入标签"></div>
+  <div class="fr"><span><i class="r">*</i>总集数</span><input class="in" id="dE" value="${d?d.eps:'1'}"></div>
+  <div class="fr"><span><i class="r">*</i>整部费用 ${q('单位元，0 表示不支持整部购买。')}</span><input class="in" value="${d?d.price:'0'}"></div>
+  <div class="fr"><span><i class="r">*</i>短剧分类</span><select class="sel" style="width:300px">${DCATS.map(c=>`<option ${d&&d.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+  <div class="fr"><span>排序</span><input class="in" value="${d?d.sort:'0'}"></div>
+  <div class="fr"><span><i class="r">*</i>是否收费</span><div><label style="margin-right:16px"><input type="radio" name="dPd" ${d&&!d.paid?'checked':''}> 免费</label><label><input type="radio" name="dPd" ${!d||d.paid?'checked':''}> 收费</label></div></div>
+  <div class="fr"><span><i class="r">*</i>状态</span><div><label style="margin-right:16px"><input type="radio" name="dSt" value="0" ${d&&!d.on?'checked':''}> 关闭</label><label><input type="radio" name="dSt" value="1" ${!d||d.on?'checked':''}> 开启</label></div></div>
+  <div class="new" style="padding:8px 0;border-radius:4px"><div class="fr"><span>关联众筹项目 ${q('可选「待上线」的众筹项目：众筹已成功、还没有关联短剧的项目。\n一部短剧只能关联一个众筹项目，一个众筹项目也只能被一部短剧关联。\n已关联的短剧状态开启即为正式上线：项目开始分红，认筹用户可免费观看全集。上线后不能修改关联。')}</span>${lock?`<div class="ro">${cur.id} ${esc(cur.name)}（${cur.online} 已上线）</div>`:`<select class="sel" id="dP" style="width:300px"><option value="">不关联</option>${cur?`<option value="${cur.id}" selected>${cur.id} ${esc(cur.name)}</option>`:''}${opts.filter(p=>p!==cur).map(p=>`<option value="${p.id}">${p.id} ${esc(p.name)}</option>`).join('')}</select>`}</div></div>
+  </div>`}
 function bindDrama(){
-  document.querySelectorAll('[data-dedit]').forEach(b=>b.onclick=()=>{const d=DR[+b.dataset.dedit];const cur=P.find(x=>x.id===d.pid);const lock=cur&&cur.online;
-    const opts=P.filter(p=>stOf(p)==='wait'&&!DR.some(x=>x!==d&&x.pid===p.id));
-    gDlg('编辑短剧',`<div class="form"><div class="fr"><span><i class="r">*</i>短剧名称</span><input class="in" value="${esc(d.n)}"></div><div class="fr"><span><i class="r">*</i>集数</span><div class="ro">${d.eps} 集<span class="dev">（剧集、价格等配置同现网）</span></div></div>
-    <div class="new" style="padding:10px 0;border-radius:4px"><div class="fr"><span>关联众筹项目 ${q('可选「待上线」状态的众筹项目：众筹已成功、还没有关联短剧的项目。\n一部短剧只能关联一个众筹项目，一个众筹项目也只能被一部短剧关联。\n短剧上线后（已开始分红）不能再修改关联。')}</span>${lock?`<div class="ro">${cur.id} ${esc(cur.name)}（${cur.online} 已上线，不可修改）</div>`:`<select class="sel" id="dP" style="width:300px"><option value="">不关联</option>${cur?`<option value="${cur.id}" selected>${cur.id} ${esc(cur.name)}</option>`:''}${opts.filter(p=>p!==cur).map(p=>`<option value="${p.id}">${p.id} ${esc(p.name)}（已筹 ${f0(p.raised)}）</option>`).join('')}</select>`}</div>
-    ${lock?'':`<div class="mut" style="font-size:12px;margin-left:130px">${d.on?'该短剧当前已上架：保存关联后即视为正式上线，项目当天开始分红。':'该短剧当前未上架：首次上架时视为正式上线，项目当天开始分红。'}</div>`}</div></div>`,
-    `<button class="btn" data-close>取消</button><button class="btn p" id="gOk">确定</button>`);
-    $('gOk').onclick=()=>{if(!lock){const v=$('dP').value;if(cur&&cur.id!=+v){cur.drama=null}d.pid=v?+v:null;const p=P.find(x=>x.id===d.pid);if(p){p.drama=d.n;if(d.on){dramaGoOnline(d);closeG();toast(`已关联，《${d.n}》已上架，项目「${p.name}」今天开始分红`);go();return}}}closeG();toast('已保存');go()}});
+  $('dQ').onclick=()=>{S.dflt={n:$('dfN').value.trim(),t:$('dfT').value,on:$('dfO').value,l:$('dfL').value};go()};
+  $('dR').onclick=()=>{S.dflt={};go()};
+  const save=(d)=>{const n=$('dN').value.trim(),e=$('dE').value.trim();if(!n)return toast('请输入短剧名称',1);if(!/^[1-9]\d*$/.test(e))return toast('请输入正确的总集数',1);
+    const on=document.querySelector('input[name=dSt]:checked').value==='1';
+    if(!d){d={id:100+DR.length,n,type:document.querySelector('input[name=dT]:checked').value,cat:DCATS[0],vendor:VENDORS[0],sort:0,on,ever:on,pid:null,eps:+e,up:0,paid:true,price:0,rev:0,fav:0,buyers:0,op:'ben',ct:fd(now())+':00',mt:fd(now())+':00'};DR.unshift(d)}else{d.n=n;d.eps=+e}
+    const cur=P.find(x=>x.id===d.pid),lock=cur&&cur.online;
+    if(!lock&&$('dP')){const v=$('dP').value;if(cur&&cur.id!=+v)cur.drama=null;d.pid=v?+v:null}
+    const p=P.find(x=>x.id===d.pid);if(p)p.drama=d.n;
+    const wasOn=d.on;d.on=on;if(on)d.ever=true;
+    if(p&&!p.online&&d.on){dramaGoOnline(d);closeG();toast(`已保存，《${d.n}》已上线，项目「${p.name}」今天开始分红`);go();return}
+    closeG();toast('保存成功');go()};
+  const confirmOn=(d,after)=>{const p=P.find(x=>x.id===d.pid);if(!p||p.online)return after();
+    gDlg('开启短剧',`<div style="line-height:1.9">《${esc(d.n)}》已关联众筹项目「${esc(p.name)}」，开启后：<br>· 视为短剧<b>正式上线</b>，项目从「待上线」变为「分红中」<br>· 分成期从今天起算，共 ${p.divDays} 天，每天凌晨结算前一天的分红<br>· ${f0(p.people)} 位认筹用户可免费观看全集</div>`,`<button class="btn" data-close>取消</button><button class="btn p" id="gOk">确定开启</button>`);
+    $('gOk').onclick=after};
+  document.querySelector('[data-dadd]').onclick=()=>{gDlg('新增短剧',dramaForm(null),`<button class="btn" data-close>取消</button><button class="btn p" id="gOk">保存</button>`);$('gOk').onclick=()=>save(null)};
+  document.querySelectorAll('[data-dedit]').forEach(b=>b.onclick=()=>{const d=DR[+b.dataset.dedit];gDlg('编辑短剧',dramaForm(d),`<button class="btn" data-close>取消</button><button class="btn p" id="gOk">保存</button>`);
+    $('gOk').onclick=()=>{const p=P.find(x=>x.id===(($('dP')&&$('dP').value)?+$('dP').value:d.pid)),on=document.querySelector('input[name=dSt]:checked').value==='1';if(p&&!p.online&&on){const keep={n:$('dN').value,e:$('dE').value,pv:$('dP')?$('dP').value:null};closeG();const tmp={...d,pid:p.id};confirmOn(tmp,()=>{d.pid=p.id;p.drama=d.n;d.n=keep.n.trim()||d.n;d.eps=+keep.e||d.eps;d.on=true;d.ever=true;dramaGoOnline(d);closeG();toast(`已上线，「${p.name}」开始分红`);go()})}else save(d)}});
+  document.querySelectorAll('[data-ddel]').forEach(b=>b.onclick=()=>{const d=DR[+b.dataset.ddel];if(d.pid){toast('该短剧已关联众筹项目，不能删除',1);return}toast('删除同现网')});
   document.querySelectorAll('[data-don]').forEach(b=>b.onclick=()=>{const d=DR[+b.dataset.don];const p=P.find(x=>x.id===d.pid);
-    if(!d.on&&p&&!p.online){gDlg('上架短剧',`<div style="line-height:1.9">《${esc(d.n)}》已关联众筹项目「${esc(p.name)}」，本次是首次上架，上架后：<br>· 视为短剧<b>正式上线</b>，项目从「待上线」变为「分红中」<br>· 分成期从今天起算，共 ${p.divDays} 天，每天凌晨结算前一天的分红<br>· ${f0(p.people)} 位认筹用户可免费观看全集</div>`,`<button class="btn" data-close>取消</button><button class="btn p" id="gOk">确定上架</button>`);
-      $('gOk').onclick=()=>{d.on=true;dramaGoOnline(d);closeG();toast(`已上架，「${p.name}」开始分红`);go()};return}
-    if(d.on&&p&&p.online){gDlg('下架短剧',`<div style="line-height:1.9">《${esc(d.n)}》关联的众筹项目「${esc(p.name)}」正在分成期。下架后前端不再展示该剧，没有新的购买，当天平台抽成为 0，对应分红为 0；分成期<b>不暂停、不顺延</b>。确定下架？</div>`,`<button class="btn" data-close>取消</button><button class="btn p" id="gOk">确定下架</button>`);
-      $('gOk').onclick=()=>{d.on=false;closeG();toast('已下架');go()};return}
-    d.on=!d.on;toast(d.on?'已上架':'已下架');go()});
+    if(!d.on&&p&&!p.online){confirmOn(d,()=>{d.on=true;d.ever=true;dramaGoOnline(d);closeG();toast(`已开启，「${p.name}」开始分红`);go()});return}
+    if(d.on&&p&&p.online){gDlg('关闭短剧',`<div style="line-height:1.9">《${esc(d.n)}》关联的众筹项目「${esc(p.name)}」正在分成期。关闭后前端不再展示该剧，没有新的购买，当天平台抽成为 0，对应分红为 0；分成期<b>不暂停、不顺延</b>。确定关闭？</div>`,`<button class="btn" data-close>取消</button><button class="btn p" id="gOk">确定关闭</button>`);
+      $('gOk').onclick=()=>{d.on=false;closeG();toast('已关闭');go()};return}
+    d.on=!d.on;toast(d.on?'已开启':'已关闭');go()});
 }
-
 function projPage(){
   const list=P.filter(p=>S.pflt?stOf(p)===S.pflt:true);
   return `<div class="bar"><label>项目名称</label><input class="in" placeholder="请输入项目名称"><label>状态</label><select class="sel" id="pFlt"><option value="">全部</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${S.pflt===k?'selected':''}>${v[0]}</option>`).join('')}</select><label>开始时间</label><input class="in" style="width:220px" placeholder="开始日期 ~ 结束日期"><button class="btn p">查询</button><button class="btn">重置</button><button class="btn new" data-exp>导出</button><button class="btn p new" id="pAdd">＋ 新增众筹项目</button><span class="mk">1</span></div>
@@ -607,7 +633,7 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <div class="st"><b>即将开抢</b>前端预告 + 倒计时，到点自动开放认筹</div><div class="ar">→</div>
 <div class="st"><b>众筹中</b>会员认筹，扣余额；认满或到期或后台提前结束即停止</div><div class="ar">→</div>
 <div class="st ok"><b>众筹成功 · 待上线</b>本金不退；短剧制作中，暂不分红</div><div class="ar">→</div>
-<div class="st ok new"><b>短剧管理关联并上线</b>短剧做好后关联该项目，首次上架即正式上线：当天进入分红期，认筹用户免费看全集</div><div class="ar">→</div>
+<div class="st ok new"><b>短剧管理关联并上线</b>短剧做好后关联该项目，状态开启即正式上线：当天进入分红期，认筹用户免费看全集</div><div class="ar">→</div>
 <div class="st ok"><b>分红中 → 已结束</b>每天发放分红（1 倍打码量），分成天数走完后结束</div>
 </div>
 <div class="flow"><div class="st bad" style="flex:0 1 520px"><b>众筹失败（结束时未达到成功线）</b>立即把每个用户的认筹金额全额退回余额，不分红，不开通免费观看</div></div>
@@ -623,7 +649,7 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <h2>六、本期范围</h2>
 <table><thead><tr><th style="width:150px">端</th><th>改动</th></tr></thead><tbody>
 <tr><td>客户端 H5 / APP</td><td>视频首页频道栏「AI短剧」右侧新增「众筹短剧」入口；众筹短剧页（投剧 / 成片 / 收益 三个页签）；众筹详情（倒计时抢购、进度与成功线、前 5 名收益榜、门槛进度、认筹弹层与认筹协议）；我的众筹详情；交易记录新增「众筹」；4 个众筹广告位展示。</td></tr>
-<tr><td>总后台</td><td>众筹项目（新增 / 编辑 / 提前结束 / 删除，含宣传图配置）、认筹记录、分红记录；<b>短剧管理新增「关联众筹项目」</b>；余额管理新增 3 种资金类型。</td></tr>
+<tr><td>总后台</td><td>众筹项目（新增 / 编辑 / 提前结束 / 删除，含宣传图配置）、认筹记录、分红记录；<b>短剧管理（以互动剧需求中的短剧管理为基础）新增「关联众筹项目」筛选、列、编辑字段和导出</b>；余额管理新增 3 种资金类型。</td></tr>
 <tr><td>商户后台</td><td>众筹记录（本商户会员的认筹 / 分红）；资金明细、额度管理新增 3 种类型；渠道配置新增「众筹短剧入口」开关；广告列表新增 4 个众筹广告位和 2 个跳转位置。</td></tr>
 </tbody></table>
 <p><b>导出：</b>本需求涉及的所有后台列表（众筹项目、项目详情、认筹记录、分红记录、短剧管理、众筹记录、资金明细、额度管理、余额管理、广告列表）都支持导出，按当前筛选条件导出 Excel，导出列与列表一致。</p>
@@ -930,7 +956,9 @@ const NF=()=>({
   <li>位置：我的 › 交易记录，在「划转」后新增「众筹」标签，其余标签同现网。</li>
   <li>展示三种记录，卡片样式同现网：<b>众筹认筹</b>（负数）、<b>众筹退款</b>（正数，众筹失败时）、<b>众筹分红</b>（正数，每天一条/每个项目）。</li>
   <li>每条展示：类型、状态、订单号、金额、时间、说明（项目名；分红注明分红日期）。支持现网的时间筛选。</li><li>交易记录与商户后台资金明细是同一份用户账变。众筹分红有 1 倍打码量，交易记录不单独展示打码量。</li></ul>`,
- 'p:drama':`<h4>短剧管理（现网页面，新增关联众筹项目）</h4><ul><li>列表新增「关联众筹项目」列，显示项目ID、名称和状态；筛选新增已关联 / 未关联；支持导出。</li><li>编辑短剧新增「关联众筹项目」：可选「待上线」的项目（众筹已成功、还没关联短剧）。一部短剧关联一个项目，一个项目只能被一部短剧关联；不关联可不选。</li><li><b>正式上线</b>：已关联的短剧首次上架即正式上线（关联时短剧已上架的，保存关联即上线）。上线后项目进入「分红中」，当天起算分成期，认筹用户可免费观看全集；上线后关联不可修改。</li><li>上线后下架：前端不展示、没有新购买，当天平台抽成为 0，分红为 0；分成期不暂停、不顺延。</li><li>演示：编辑「锦衣夜行」关联「锦衣夜行」项目，再打开上架开关。</li></ul>`,
+ 'p:drama':`<h4>短剧管理（现网页面，在互动剧需求的基础上修改）</h4><ul><li>本页以<b>互动剧需求中的「视频管理-短剧管理」</b>为基础（含短剧类型筛选、短剧类型列、新增 / 编辑弹窗中的短剧类型），其余列、筛选、按钮、弹窗字段均同互动剧需求，本需求只新增下面虚线框内容。</li></ul>
+<h4>本需求新增</h4><ul><li><b>筛选「关联众筹项目」</b>：全部 / 已关联 / 未关联。</li><li><b>列「关联众筹项目」</b>：位于「短剧类型」后，显示项目ID、项目名称和项目状态；未关联显示「-」。</li><li><b>新增 / 编辑弹窗「关联众筹项目」</b>：放在「状态」下面，选填。可选「待上线」的项目（众筹已成功、还没关联短剧的项目）；一部短剧关联一个项目，一个项目只能被一部短剧关联。</li><li><b>导出</b>：按当前筛选条件导出，导出列含「关联众筹项目」。</li></ul>
+<h4>正式上线与分红</h4><ul><li>已关联的短剧<b>状态开启</b>即为正式上线（关联时已开启的，保存关联即上线）。开启前弹窗确认；上线后项目进入「分红中」，当天起算分成期，认筹用户可免费观看全集；上线后关联不可修改。</li><li>上线后关闭：前端不展示、没有新购买，当天平台抽成为 0，分红为 0；分成期不暂停、不顺延。关闭前弹窗提示。</li><li>已关联众筹项目的短剧不能删除。</li><li>演示：编辑「锦衣夜行」关联「锦衣夜行」项目，状态选开启并保存；或先关联再在列表里打开状态开关。</li></ul>`,
  'p:proj':`<h4><span class="mk">1</span>众筹项目列表</h4><ul>
   <li>位置：总后台 › 视频管理 › 众筹项目（新增），同时新增「认筹记录」「分红记录」两个页面。列表支持按当前筛选条件导出。</li>
   <li>列表：项目ID、项目名称 / 关联短剧、众筹总金额 / 最低众筹金额、已认筹/进度、认筹人数、最低/单人最高、参与门槛、分成比例、众筹时间（认满会标注）、分成期、累计分红、状态。</li>
@@ -994,7 +1022,7 @@ const RULES=`<details open><summary>资金与分红规则</summary><ul>
  <li><b>兼容短剧打码折扣（已上线）</b>：平台抽成按每笔购买的<b>购买价格（实付）× 分成比例</b>计算，即短剧购买记录中的「分成金额」。用户享受短剧打码折扣时，该笔的平台抽成按折后实付计算，分红池随之减少，不按原价补算。</li>
  <li><b>每日分红池</b> = 该剧当天平台抽成 × 分成比例；<b>用户当日分红</b> = 分红池 × 用户认筹金额合计 ÷ 众筹总金额，保留两位小数、舍去多余位数。未认满部分对应的分红归平台。</li>
  <li><b>发放</b>：分成期内每天凌晨结算前一天，分红直接发到用户余额（账变「众筹分红」），同时给用户所属商户加等额额度（资金类型「众筹分红」）。<b>每笔分红附加 1 倍打码量</b>（= 分红金额），计入会员提现打码要求。</li>
- <li><b>分成期</b>：众筹成功后，从关联短剧正式上线（短剧管理中首次上架）当天起算，共「分成天数」天。上线前为「待上线」，不分红。</li>
+ <li><b>分成期</b>：众筹成功后，从关联短剧正式上线（短剧管理中关联后状态开启）当天起算，共「分成天数」天。上线前为「待上线」，不分红。</li>
  <li><b>认筹金额不打折</b>：认筹不是短剧购买，不适用短剧打码折扣，按用户填写的认筹金额扣款。</li>
  <li><b>余额不足</b>：详情页余额低于起投时常驻提示并提供「去充值」（未开抢时提醒提前充值）；确认认筹弹层金额超过余额时实时显示「还差 ¥Z」，按钮变「余额不足，去充值」。充值后回到原页面，需用户再次确认，不自动认筹。</li>
  <li><b>观影权益</b>：众筹成功后，认筹用户免费观看该剧全集；互动剧包含全部剧集的开场和全部付费场景。众筹期间不开通，避免众筹失败全额退款后用户已看完全集。众筹成功前已自行购买的部分不退款。</li>
