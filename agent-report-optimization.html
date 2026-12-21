@@ -316,7 +316,7 @@ const S={topSearch:'',expanded:{'100039429':{page:1}},treeRoot:'100039429',teamS
 
 /* ---------------- definition of ends/pages ---------------- */
 const ENDS={
- h:{name:'客户端 · 推广赚钱',pages:{home:'推广赚钱首页',team:'成员管理',report:'佣金报表'}},
+ h:{name:'客户端 · 推广赚钱',pages:{home:'推广赚钱首页',team:'成员管理',report:'佣金报表',plan:'佣金方案'}},
  m:{name:'商户后台（现网"代理后台"）',pages:{members:'会员列表',top:'顶级代理',query:'代理查询',daily:'每日数据',src:'佣金来源'}},
  a:{name:'代理后台（新，PC）',pages:{login:'登录',dash:'首页·数据汇总',daily:'每日数据',gamerep:'游戏报表',team:'团队成员',recharge:'充值记录',withdraw:'提现记录',game:'游戏记录',promo:'优惠记录',consume:'消费记录',src:'佣金来源',sec:'账号安全'}},
  p:{name:'总后台',pages:{channel:'渠道商列表',domain:'渠道域名配置'}}
@@ -704,7 +704,7 @@ function gameRepPage(){
   <tr style="font-weight:700;background:#f5f7fa"><td>合计</td><td>${f0(sum(1))}</td><td>${f2(sum(2))}</td><td>${f2(sum(3))}</td><td>${wl(sum(4))}</td><td></td></tr>
   ${rows.map(x=>`<tr><td>${x[0]}</td><td>${f0(x[1])}</td><td>${f2(x[2])}</td><td>${f2(x[3])}</td><td>${wl(x[4])}</td><td><button class="btn txt" data-pgo="game">游戏记录</button></td></tr>`).join('')}
   </tbody></table></div>`}
-function promoPage(){const r=rnd(33);const T=['活动彩金','VIP彩金','签到奖励','红包','任务奖励','返水','充值赠送'];
+function promoPage(){const r=rnd(33);const T=['活动彩金','VIP彩金','签到奖励','红包','任务奖励','返水','充值赠送','免提直充赠送','人工优惠'];
   return filt(`<label>优惠类型</label><select class="sel"><option>全部</option>${T.map(t=>`<option>${t}</option>`).join('')}</select>`)+`<div class="tip new"><span>当前条件合计：优惠 <b>36,820.00</b> · 1,208 人次</span><span class="mut">优惠金额会影响团队盈亏，便于代理核对团队实际收益</span></div>
   <div class="tbl new"><table><thead><tr><th>领取时间</th><th>会员ID</th><th>代理线</th><th>优惠类型</th><th>活动名称</th><th>金额</th><th>需打码量</th><th>状态</th></tr></thead><tbody>
   ${[...Array(8)].map((_,i)=>`<tr><td>${tm(r,i)}</td><td>${rid(r)}</td><td class="l">${chainHtml(i<4?['100039429']:['100039429','100039500'],false)}</td><td>${T[i%6]}</td><td>${['首充送20%','VIP3晋级彩金','每日签到','聊天室红包','每日任务','11月返水'][i%6]}</td><td>${f2(Math.round(r()*200+5))}</td><td>${f2(Math.round(r()*2000))}</td><td><span class="tag t-ok">已发放</span></td></tr>`).join('')}
@@ -767,7 +767,7 @@ function renderH5(){
   let inner='';const tab=S.htab||0;const st=H5SETS[tab];
   if(PAGE==='home')inner=hd('我要赚钱')+`<div class="ph-bd"><div class="blk" style="height:96px;background:linear-gradient(120deg,#ff8fb1,#ff4f8b);display:grid;place-items:center;font-weight:700;color:#fff">活动横幅（同现网）</div>
    <div class="blk mq"><span>📢</span><div class="mqw"><div class="mqt">推广赚钱活动火热进行中，邀请好友注册打码，佣金每日结算到账！　　　推广赚钱活动火热进行中，邀请好友注册打码，佣金每日结算到账！</div></div></div>
-   <div class="blk"><div class="menuGrid">${[['成员管理','team','👥'],['我的链接','','🔗'],['佣金报表','report','📈'],['绑定下级','','➕'],['佣金方案','','📋'],['上下级','','🧭']].map(([t,p,i])=>`<div data-h="${p}"><div class="ic">${i}</div>${t}</div>`).join('')}</div></div>
+   <div class="blk"><div class="menuGrid">${[['成员管理','team','👥'],['我的链接','','🔗'],['佣金报表','report','📈'],['绑定下级','','➕'],['佣金方案','plan','📋'],['上下级','','🧭']].map(([t,p,i])=>`<div data-h="${p}"><div class="ic">${i}</div>${t}</div>`).join('')}</div></div>
    <div class="blk" style="font-size:12px;line-height:1.9;color:#cfcfd6"><div style="color:#fff;font-weight:700;margin-bottom:4px">📢 如何通过推广赚佣金？</div>1️⃣ 点击【我的链接】，复制专属邀请地址；<br>2️⃣ 分享给好友，让他们注册并开始打码；<br>3️⃣ 当好友投注或充值，你将获得对应比例的佣金奖励；<br>4️⃣ 在【佣金报表】中随时查看收益明细；<br>5️⃣ 团队越大，收入越稳！<div style="margin-top:4px;color:#ff8a9a">💎 邀请越多，收益越高，马上行动吧！</div></div>
    <div class="blk new"><div style="text-align:center"><div style="font-size:12px;color:#aaa">累计获得佣金</div><div style="font-size:26px;font-weight:700;color:#ff6b7a;margin-top:2px">${f2(MY_CUM)}</div></div>
    <div class="hrow" style="display:flex;justify-content:space-between;text-align:center;font-size:12px;color:#aaa;margin-top:10px;border-top:1px solid #2c2c34;padding-top:10px"><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY('2026-11-29','2026-11-29'))}</strong>昨日佣金</div><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY('2026-11-01','2026-11-29'))}</strong>本月佣金</div><div style="flex:1"><strong style="display:block;color:#fff;font-size:14px">${f2(MY_PEND)}</strong>待发放</div></div>
@@ -791,9 +791,18 @@ function renderH5(){
    <div class="blk"><div class="hl2"><span>合计佣金</span><b style="color:#ff6b7a">${f2(MY(a,b))}</b></div><div class="hl2" style="border:0"><span class="s">共 ${MYREC.filter(x=>x.d>=a&&x.d<=b).length} 条佣金来源</span><span class="s">累计获得佣金 ${f2(MY_CUM)}</span></div></div>
    ${MYREC.filter(x=>x.d>=a&&x.d<=b).map(x=>`<div class="hcard" data-hc="${MYREC.indexOf(x)}"><div class="hh"><b>来源 ${x.src} <span style="color:#888;font-weight:400">${x.lv}</span></b><span style="color:#aaa;font-size:12px">${x.d}</span></div><div class="hrow"><div><strong>${f2(x.bet)}</strong>有效投注</div><div><strong>${f2(x.total)}</strong>产生佣金</div><div><strong style="color:#ff6b7a">${f2(x.mine)}</strong>我获得</div></div></div>`).join('')||'<div style="text-align:center;color:#777;padding:30px 0">暂无数据</div>'}
    <div style="text-align:center;color:#777;font-size:12px">没有更多了</div></div>`}
+  if(PAGE==='plan'){const role=S.prole??0;const ROLES=[{n:'顶级代理',sh:100,top:1},{n:'下2级代理（分成 60%）',sh:60},{n:'下5级会员',sh:0,last:1}];const R0=ROLES[role];
+   const PLANS=[['开元棋牌',[['开元',1,.035],['开元2',50,.05]]],['彩票',[['彩票1',1,.01],['彩票2',10000,.02],['彩票3',50000,.05]]],['PG',[['00000',1,.02],['pg2',100,.03]]],['熊猫体育',[['体育',10,.005]]]];
+   const fr=v=>String(+v.toFixed(6));
+   inner=hd('佣金方案',1)+`<div class="ph-bd">
+   <div class="blk demo" style="font-size:12px;color:#ff8a9a">演示身份：${ROLES.map((r,i)=>`<span data-prole="${i}" style="margin-right:8px;cursor:pointer;${i===role?'text-decoration:underline;font-weight:700':''}">${r.n}</span>`).join('')}</div>
+   ${R0.last?`<div class="blk new" style="text-align:center;color:#bbb;padding:30px 12px">当前层级不能发展下级，不产生佣金</div>`:
+   `<div class="blk new" style="font-size:12px;line-height:1.8;color:#cfcfd6">${R0.top?'<div style="color:#fff">我的身份：顶级代理</div>':`<div style="color:#fff">我的分成比例：<b style="color:#ff6b7a">${R0.sh}%</b>（由上级设置）</div>`}表中比例为直属下级打码时你可获得的返点；更下级打码时，先由其上级按分成比例分配，你获得的比例更低；自己打码不产生佣金。</div>
+   ${PLANS.map(([pl,rows])=>`<div class="blk"><div style="margin-bottom:8px;color:#fff">${pl}</div><table style="width:100%;font-size:12px;border-collapse:collapse"><tr style="color:#aaa"><td style="padding:6px;border:1px solid #2c2c34;text-align:center;color:#aaa;background:#2c2c34">方案</td><td style="padding:6px;border:1px solid #2c2c34;text-align:center;color:#aaa;background:#2c2c34">投注</td><td class="new" style="padding:6px;border:1px solid #2c2c34;text-align:center;color:#aaa;background:#2c2c34">直属下级打码返点</td></tr>${rows.map(([n,m,v])=>`<tr><td style="padding:6px;border:1px solid #2c2c34;text-align:center;color:#ddd">${n}</td><td style="padding:6px;border:1px solid #2c2c34;text-align:center;color:#ddd">${m}</td><td style="padding:6px;border:1px solid #2c2c34;text-align:center;color:#ff6b7a">${fr(v*R0.sh/100)}</td></tr>`).join('')}</table></div>`).join('')}`}</div>`;}
   $('stage').innerHTML=`<div class="phoneWrap"><div class="phone">${inner}<div class="shmask" id="shm"></div><div class="sheet" id="sheet"></div><div class="htoast" id="ht"></div></div></div>`;
   document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{if(!e.dataset.h){ht('同现网');return}PAGE=e.dataset.h;go()});
   if($('hinfo'))$('hinfo').onclick=ev=>{ev.stopPropagation();$('hinfo').classList.toggle('on');$('hpop').classList.toggle('on')};
+  document.querySelectorAll('[data-prole]').forEach(e=>e.onclick=()=>{S.prole=+e.dataset.prole;go()});
   document.querySelectorAll('[data-ht]').forEach(e=>e.onclick=()=>{S.htab=+e.dataset.ht;go()});
   document.querySelectorAll('[data-hd]').forEach(e=>e.onclick=()=>{S.hdir=+e.dataset.hd;go()});
   document.querySelectorAll('[data-rq]').forEach(e=>e.onclick=()=>{if(e.dataset.rq==='自定义'){openPicker();return}S.rq=e.dataset.rq;go()});
@@ -803,7 +812,8 @@ function renderH5(){
     document.querySelectorAll('[data-st]').forEach(s=>s.onclick=()=>subSheet(id,+s.dataset.st))};
   document.querySelectorAll('[data-hs]').forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains('hset')){sheet(`<b>下级分成</b><div class="hl2"><span>游戏佣金分成(%)</span><span>70</span></div><div class="hl2"><span class="s">可设置 30%–100%。该比例决定 TA 从其下级打码佣金中先拿走多少，剩余的才归你</span></div><button class="hset" style="width:100%;margin-top:12px;padding:8px">确认</button>`);return}subSheet(e.dataset.hs,1)});
   document.querySelectorAll('[data-hc]').forEach(e=>e.onclick=()=>{const x=MYREC[+e.dataset.hc],c=x.c;const ups=c.dist;
-    sheet(`<b>佣金来源 ${x.src} · ${x.d}</b>${c.rows.map(r=>`<div class="hl2"><span>${r.p}<br><span class="s">有效投注 ${f2(r.b)} × ${(r.real*100).toFixed(2)}%</span></span><span>${f2(r.c)}</span></div>`).join('')}<div class="hl2"><span>产生总佣金</span><b>${f2(c.total)}</b></div>${ups.map((d,i)=>`<div class="hl2"><span>${'①②③④⑤'[i]} ${d.id===ME?'我（顶级代理）':d.id}${i===0?'（TA的直属上级）':''} ${d.isTop?'拿剩余全部':`拿 ${f2(d.base)} × ${d.share}%`}</span>${d.id===ME?`<b style="color:#ff6b7a">${f2(d.amt)}</b>`:`<span>${f2(d.amt)}</span>`}</div>`).join('')}`)});
+    sheet(`<b>佣金来源 ${x.src} · ${x.d}</b>${c.rows.map(r=>`<div class="hl2"><span>${r.p}<br><span class="s">有效投注 ${f2(r.b)} × ${(r.real*100).toFixed(2)}%</span></span><span>${f2(r.c)}</span></div>`).join('')}<div class="hl2"><span>产生总佣金</span><b>${f2(c.total)}</b></div>${(()=>{const mi=ups.findIndex(d=>d.id===ME);const show=ups.slice(0,mi+1);const rest=ups.slice(mi+1).filter(d=>!d.out);const restAmt=Math.round(rest.reduce((t,d)=>t+d.amt,0)*100)/100;
+      return show.map((d,i)=>`<div class="hl2"><span>${'①②③④⑤'[i]} ${d.id===ME?'我':d.id}${i===0?'（TA的直属上级）':''} ${d.isTop?'拿剩余全部':`拿 ${f2(d.base)} × ${d.share}% = ${f2(d.amt)}`}</span>${d.id===ME?`<b style="color:#ff6b7a">${f2(d.amt)}</b>`:`<span>${f2(d.amt)}</span>`}</div>`).join('')+(rest.length?`<div class="hl2"><span>上级代理共分得</span><span>${f2(restAmt)}</span></div>`:'')})()}`)});
   const sh=$('shm');sh.onclick=()=>{sh.classList.remove('on');$('sheet').classList.remove('on')};
 }
 
@@ -965,7 +975,9 @@ const N={
   <li>日期选择：上方切换「开始日期 / 结束日期」，下方年/月/日滚轮选择，点「确定」生效。最长可选 3 个月；结束日期最晚为昨日（今日佣金次日结算）；开始晚于结束、超过 3 个月时在弹窗内提示，不关闭弹窗。</li>
   <li>近7天、本月均统计到昨日为止。</li>
   <li>展示所选时间的合计佣金，下面按每条佣金来源列出：来源会员、相对我的层级、日期、有效投注、产生佣金、我获得。</li>
-  <li>点开展示计算过程：各平台有效投注 × 返点比例 → 产生总佣金 → 从TA的直属上级起逐级分配 → 我获得的金额。i>
+  <li>点开展示计算过程：各平台有效投注 × 返点比例 → 产生总佣金 → 从TA的直属上级起逐级分配 → 我获得的金额。</li>
+  <li><b>分配过程只列到「我」这一级</b>：从TA的直属上级开始逐级列出，到「我」为止，每一级显示「拿 本级可分佣金 × 分成比例 = 金额」，我这一行金额高亮；只有顶级代理显示「拿剩余全部」。我上面还有上级时，其余各级合并为一行「<b>上级代理共分得 X</b>」，不展示上级的ID、分成比例和各自金额。</li>
+  <li>例：我是下4级代理，TA是我的直属下级，产生总佣金 0.49、我的分成比例 70% → 显示「① 我（TA的直属上级）拿 0.49 × 70% = 0.34」「上级代理共分得 0.15」。</li>
   </ul>`
 };
 const FLT_NOTE=`<h4>筛选规则（充值 / 提现 / 游戏 / 优惠 / 消费记录通用）</h4><ul>
@@ -990,13 +1002,46 @@ const RECH_NOTE=`<h4>充值金额口径</h4><ul>
 N['a:recharge']+=RECH_NOTE;
 N['a:promo']+=`<h4>充值赠送</h4><ul><li>优惠类型新增「<b>充值赠送</b>」：会员充值时按充值优惠规则赠送的金额，按实际发放金额记录；赠送基数、比例沿用现网充值优惠规则，代理后台只展示结果。</li><li>充值赠送不计入充值金额，计入优惠记录及首页汇总的「优惠金额」。</li></ul>`;
 N['a:dash']+=`<h4>数据范围</h4><ul><li>首页汇总统计本代理所有下级（下1级至下5级），<b>不含代理本人</b>；仅「我的佣金 / 累计获得佣金」为代理本人作为获佣人获得的佣金。</li><li>充值金额＝到账金额（已扣用户手续费，不含充值赠送）；优惠金额含充值赠送。</li></ul>`;
+N['h:home']+=`<h4>佣金方案页</h4><ul>
+  <li>佣金计算以【返佣计算规则】为准（从打码会员的直属上级开始，逐级往上分）。现网页面按逐级相乘展示（如 0.03 → 0.021 → 0.0147 → 0.01029），与该规则不符，需改为：<b>直属下级打码返点 ＝ 平台返点比例 × 我的分成比例</b>，不再与上级的比例相乘。例：平台彩票 0.03，B 分成 70% → 0.021；C 分成 60% → 0.018；顶级代理显示平台返点比例。</li>
+  <li>列名「返点比例」改为「<b>直属下级打码返点</b>」。</li>
+  <li>页面顶部增加说明：「表中比例为直属下级打码时你可获得的返点；更下级打码时，先由其上级按分成比例分配，你获得的比例更低；自己打码不产生佣金。」</li>
+  <li>下5级会员不展示方案表格，提示「当前层级不能发展下级，不产生佣金」。</li></ul>`;
+N['h:report']+=`<h4>历史佣金记录</h4><ul>
+  <li>历史佣金金额不重新计算。</li>
+  <li>计算明细按<b>结算当时</b>的返点比例、顶级代理调整比例、各级分成比例展示，不使用当前配置。</li>
+  <li>上线前结算的记录不提供计算明细，点开仅展示金额，并提示「该记录结算时未保存计算明细」。</li></ul>`;
+N['a:withdraw']+=`<h4>实际到账</h4><ul>
+  <li>实际到账＝提现金额 − 手续费，<b>不含赠送金额</b>。例：免提直充 100、手续费 2、赠送 3 → 实际到账 98。</li>
+  <li>赠送金额计入【优惠记录】，类型「免提直充赠送」。</li>
+  <li>团队提现按提现金额统计（例中为 100）。</li></ul>`;
+N['a:recharge']+=`<h4>人工优惠存款</h4><ul>
+  <li>纯优惠存款（存款金额为 0）不出现在充值记录，计入【优惠记录】，类型「人工优惠」。</li>
+  <li>同一笔人工存款同时含存款金额和优惠的：存款部分显示在充值记录，优惠部分显示在优惠记录。</li></ul>`;
+N['a:promo']+=`<h4>免提直充赠送 / 人工优惠</h4><ul>
+  <li>优惠类型增加「<b>免提直充赠送</b>」：免提直充时赠送的金额。</li>
+  <li>优惠类型增加「<b>人工优惠</b>」：商户后台人工存款中的优惠部分。</li>
+  <li>两者均计入首页汇总的「优惠金额」。</li></ul>`;
+N['h:plan']=`<h4>佣金方案</h4><ul>
+  <li>入口：推广赚钱首页功能菜单【佣金方案】。按游戏平台分组，每个平台列出各档：方案、投注（档位起点，即代理费率配置中的「最小消费金额」）、<b>直属下级打码返点</b>。</li>
+  <li><b>直属下级打码返点 ＝ 平台返点比例 × 我的分成比例</b>，不再与上级的比例逐级相乘。平台返点比例＝代理费率配置的佣金比例 × 顶级代理调整比例（代理佣金设置，未设置按100%）。</li>
+  <li>例：平台彩票 0.03 —— 顶级代理显示 0.03；分成 70% 的代理显示 0.021；分成 60% 的代理显示 0.018。</li>
+  <li>表格上方展示：顶级代理显示「我的身份：顶级代理」；其他代理显示「我的分成比例：X%（由上级设置）」。下方固定说明「表中比例为直属下级打码时你可获得的返点；更下级打码时，先由其上级按分成比例分配，你获得的比例更低；自己打码不产生佣金。」</li>
+  <li>下5级会员：不展示方案表格，提示「当前层级不能发展下级，不产生佣金」。</li>
+  <li>比例按实际值展示，去掉末尾无意义的 0。</li></ul>`;
+const BIND_NOTE=`<h4>绑定前数据</h4><ul>
+  <li>会员的数据从<b>绑定上级的时间</b>开始计入：绑定前的充值、提现、投注、优惠、消费等记录在代理后台不可查，也不计入团队统计。</li>
+  <li>会员更换上级时：原代理线只可查更换前的记录，新代理线只可查更换后的记录。</li>
+  <li><b>佣金同样从绑定时间起算</b>：绑定上级前的投注不产生佣金；同一天内绑定的，只按绑定时间之后结算的有效投注计算佣金。</li></ul>`;
+['a:dash','a:daily','a:gamerep','a:team','a:recharge','a:withdraw','a:game','a:promo','a:consume','m:top','m:daily'].forEach(k=>N[k]+=BIND_NOTE);
 const RULES=`<details id="rulesBox"><summary>返佣计算规则（含5级限制）</summary>
  <h4>一、什么时候产生佣金</h4><ul>
  <li>只有<b>下级</b>（代理或玩家）打码才产生佣金，佣金分给其上级。自己打码，自己不拿佣金。</li>
  <li>佣金按打码会员 + 日期 + 游戏平台汇总计算。<b>每天凌晨统一结算前一天的佣金</b>（处理约需半小时），今日产生的佣金次日才能查看；后台页面的「今日」佣金显示「次日结算」，客户端选「今日」时不展示佣金。</li></ul>
+ <ul><li>会员绑定上级前的投注不产生佣金；同一天内绑定的，只按绑定时间之后结算的有效投注计算。</li></ul>
  <h4>二、总佣金怎么算</h4><ul>
  <li>总佣金 = 各游戏平台当日有效投注 × 该平台命中档位的返点比例 × 顶级代理调整比例，各平台相加。</li>
- <li>返点比例来自【代理费率配置】：按平台设置，可设多个投注档位，当日有效投注达到哪个档位就用哪个比例。</li>
+ <li>返点比例来自【代理费率配置】：按平台设置，可设多个档位（「最小消费金额」为档位起点，即有效投注）。<b>按每个打码会员本人当日在该平台的有效投注匹配档位</b>，达到哪一档用哪一档的比例，与团队有效投注无关；未达到最低档时，该会员当日该平台不产生佣金。</li>
  <li>顶级代理调整比例来自【代理佣金设置】：可为某个顶级代理按游戏类型单独设置倍率（如 120% 即按原比例的 1.2 倍），没设置按 100%。</li></ul>
  <h4>三、分成比例</h4><ul>
  <li>分成比例由<b>直属上级</b>在前台「成员管理-设置」中为下级设置，范围 30%–100%。</li>
@@ -1010,14 +1055,17 @@ const RULES=`<details id="rulesBox"><summary>返佣计算规则（含5级限制�
  <h4>五、5级限制</h4><ul>
  <li>代理线最多5级：顶级代理往下最多到<b>下5级</b>，下5级会员不能再绑定下级（现网规则）。</li>
  <li>因此一笔佣金最多分给5个上级，且顶级代理一定在其中，由顶级代理拿剩余全部，总佣金全部分完。</li></ul>
- <h4>六、举例（平台佣金 10 元）</h4>
+ <h4>六、账号禁用</h4><ul>
+ <li>会员或代理被禁用后，上下级关系不变：团队人数、充值、提现、投注、输赢等统计照常计入。</li>
+ <li>佣金照常计算和发放：被禁用会员的投注照常产生佣金；被禁用的代理作为获佣人时，佣金照常发放到其账户。</li></ul>
+ <h4>七、举例（平台佣金 10 元）</h4>
  <table><tbody><tr><th>情况</th><th>分配结果</th></tr>
  <tr><td>B 自己打码（B 的上级是顶级 A）</td><td>A 拿 10（B 自己不拿）</td></tr>
  <tr><td>C 打码（上级 B 比例 70%，再上级顶级 A）</td><td>B 拿 10×70%=7；A 拿剩余 3</td></tr>
  <tr><td>D 打码（上级 C 60%、B 70%、顶级 A）</td><td>C 拿 6；B 拿剩余 4×70%=2.8；A 拿剩余 1.2</td></tr>
  <tr><td>下5级会员打码（往上依次是 下4级65%、下3级70%、下2级75%、下1级80%、顶级）</td><td>下4级 6.50；下3级 3.50×70%=2.45；下2级 1.05×75%=0.79；下1级 0.26×80%=0.21；顶级拿剩余 0.05</td></tr>
  </tbody></table>
- <p class="mut">现网数据核对：佣金明细中 110783944 的佣金由直属上级 110783943 与上级 100039767 按 70/30、50/50 等比例拆分，与以上规则一致。</p>
+ <p class="mut">现网核对：现网三级及以上代理线按「从顶级往下逐级传递」分配（顶级先按比例往下给，各级留余下部分），与本规则不符，本期按本规则修正；两级代理线两种方式结果相同。</p>
 </details>`;
 const DEF={
  团队人数:'该代理所有层级下级的人数，不含自己。直属＝上级是该代理的会员；非直属＝团队人数−直属人数。取当前实时数据，不受时间筛选影响。',
@@ -1037,7 +1085,7 @@ const DEF={
  层级:'相对当前查看的顶级代理：直属下级为下1级，依此类推，最多到下5级；下5级会员不能再绑定下级。',
  充提差:'充值金额 − 提现金额。',
  活跃人数:'统计区间内有登录记录的团队成员去重人数。',
- 优惠金额:'团队成员在统计区间内发放成功的活动彩金、VIP彩金、签到奖励、红包领取、任务奖励、返水、充值赠送金额合计。',
+ 优惠金额:'团队成员在统计区间内发放成功的活动彩金、VIP彩金、签到奖励、红包领取、任务奖励、返水、充值赠送、免提直充赠送、人工优惠金额合计。',
  消费金额:'团队成员在统计区间内支付成功的主播打赏、短剧购买、主播订单、VIP会员卡、聊天卡金额合计。',
  提现手续费:'按会员提现时的手续费规则计算，实际到账＝提现金额−手续费（同现网）。',
  投注人数:'所选时间内在该平台有已结算注单的团队成员去重人数。',
