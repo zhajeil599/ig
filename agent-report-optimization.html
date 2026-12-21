@@ -214,7 +214,7 @@ body.clean .new{outline:none!important}
 <body>
 <div class="top">
   <h1>代理报表优化 · 交互原型</h1>
-  <span class="ver">v2.2 · 2026-12-14 · 播放器（综合盘共用）</span>
+  <span class="ver">v2.3 · 2026-12-21 · 播放器（综合盘共用）</span>
   <div class="ends" id="ends"></div>
   <span class="ver anno">红色虚线框/编号 = 本期新增或调整，编号对应右侧说明</span><label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
 </div>
@@ -1132,6 +1132,16 @@ function renderNotes(){
   ${N[k]||'<p class="mut">本页同现网。</p>'}
   ${defsHtml(k)}
   ${RULES.replace('<details id="rulesBox">',PAGE==='src'||PAGE==='report'?'<details id="rulesBox" open>':'<details id="rulesBox">')}
+<details id="chlog"><summary>修改日志</summary>
+ <h4>v2.3 · 2026-12-21</h4><ul>
+ <li><b>【客户端】新增佣金方案页</b>：直属下级打码返点 ＝ 平台返点比例 × 我的分成比例，不再与上级比例逐级相乘；列名改为「直属下级打码返点」，顶部增加说明；下5级会员不展示表格，提示「当前层级不能发展下级，不产生佣金」。</li>
+ <li><b>【客户端】佣金报表计算明细</b>：分配过程只列到「我」这一级，中间代理显示「拿 X × 分成比例 = 金额」，仅顶级代理显示「拿剩余全部」；我上面的各级合并为一行「上级代理共分得 X」。上线前结算的历史记录不提供计算明细，按结算当时的配置展示，金额不重新计算。</li>
+ <li><b>【返佣计算规则】</b>补充：多档位按每个打码会员本人当日在该平台的有效投注匹配，与团队有效投注无关，未达最低档不产生佣金；绑定上级前的投注不产生佣金，同日绑定只算绑定后的有效投注；新增「账号禁用」：禁用不改变上下级关系，统计与佣金照常；修正「现网核对」说明：现网三级及以上代理线按从顶级往下传分配，与本规则不符，本期修正。</li>
+ <li><b>【代理后台】绑定前数据</b>：会员数据从绑定上级时间起计入，绑定前记录不可查、不计入统计；更换上级时原线/新线按更换时间分开（各数据页说明同步）。</li>
+ <li><b>【代理后台】提现记录</b>：实际到账 ＝ 提现金额 − 手续费，不含赠送金额；免提直充赠送计入优惠记录。</li>
+ <li><b>【代理后台】充值记录</b>：纯人工优惠存款不显示在充值记录，计入优惠记录；人工存款同时含存款和优惠时拆分显示。</li>
+ <li><b>【代理后台】优惠记录</b>：优惠类型新增「免提直充赠送」「人工优惠」，计入首页优惠金额。</li></ul>
+</details>
   <details ${END==='m'&&PAGE==='top'?'open':''}><summary>本期重要需求点</summary>
   <table><tbody>
   <tr><th style="width:42%">需求点</th><th>做法</th></tr>
