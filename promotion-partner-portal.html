@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推广渠道商后台 原型</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px/1.5 "Helvetica Neue",Helvetica,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#606266;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+#bar{display:none;height:44px;flex:none;background:#fff7e6;border-bottom:1px solid #ffd591;align-items:center;gap:8px;padding:0 14px;color:#874d00}
+.notes #bar{display:flex}
+#bar b{margin-right:8px}#bar button{border:1px solid #ffc069;background:#fff;border-radius:4px;padding:3px 12px;cursor:pointer;color:#874d00}#bar button.on{background:#fa8c16;color:#fff;border-color:#fa8c16}
+#wrap{flex:1;display:flex;min-height:0}#app{flex:1;min-width:0;display:flex;min-height:0}
+#panel{display:none;width:350px;flex:none;border-left:1px solid #ffd591;background:#fffdf8;overflow:auto;color:#434343}
+.notes #panel{display:block}
+#panel nav{display:flex;position:sticky;top:0;background:#fffdf8;border-bottom:1px solid #ffe7ba;z-index:2}#panel nav a{flex:1;text-align:center;padding:10px 0;cursor:pointer}#panel nav a.on{color:#d46b08;font-weight:600;box-shadow:inset 0 -2px #fa8c16}
+#panel .in{padding:12px 16px 30px}#panel h4{margin:14px 0 4px;color:#262626;font-size:14px}#panel p,#panel li{margin:3px 0;font-size:13px;line-height:1.7}#panel ul{padding-left:18px;margin:4px 0}
+#panel table{border-collapse:collapse;width:100%;font-size:12px}#panel td,#panel th{border:1px solid #f0e2c8;padding:5px 6px;text-align:left;vertical-align:top}
+#tog{position:fixed;right:14px;bottom:14px;z-index:90;border:0;border-radius:16px;padding:6px 14px;background:#fa8c16;color:#fff;cursor:pointer;opacity:.95}
+body:not(.notes) #tog{opacity:.25;background:#909399;right:0;bottom:50%;padding:8px 4px;border-radius:6px 0 0 6px;writing-mode:vertical-rl;font-size:12px}body:not(.notes) #tog:hover{opacity:1}
+.dot{display:none}.notes .dot{display:inline-flex;width:18px;height:18px;border-radius:9px;background:#f5222d;color:#fff;font:600 11px/1 Arial;align-items:center;justify-content:center;margin-left:4px;vertical-align:middle;flex:none}
+#panel .dot{margin:0 6px 0 0}
+.side{width:210px;flex:none;background:#545c64;overflow:auto;color:#fff}.side .logo{height:50px;background:#2b2f3a;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.side .m{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;cursor:pointer}.side .m:hover{background:#434a50}.side .m.on{color:#409eff}
+.side .s{background:#1f2d3d}.side .s .m{padding-left:40px;height:46px}.side .s .m:hover{background:#001528}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-shadow:0 1px 4px rgba(0,21,41,.2);z-index:3}
+.user{position:relative;cursor:pointer;display:flex;align-items:center;gap:8px}.user i{width:32px;height:32px;border-radius:50%;background:#c0c4cc;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
+.tabs{height:40px;flex:none;display:flex;border-bottom:1px solid #e4e7ed;overflow-x:auto}.tabs span{padding:0 18px;line-height:39px;border-right:1px solid #e4e7ed;cursor:pointer;white-space:nowrap}.tabs .on{color:#409eff}.tabs em{font-style:normal;margin-left:8px;color:#909399}
+.body{flex:1;overflow:auto;padding:15px 20px}
+.f{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:14px}.f label,.lb{font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.i{height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:0 10px;background:#fff;outline:0}.i:focus{border-color:#409eff}.i:disabled{background:#f5f7fa}
+.b{height:32px;border:1px solid #409eff;background:#409eff;color:#fff;border-radius:4px;padding:0 15px;cursor:pointer;white-space:nowrap}.b:hover{background:#66b1ff}.b.p{background:#fff;color:#606266;border-color:#dcdfe6}.b.p:hover,.b.p.on{color:#409eff;border-color:#409eff;background:#ecf5ff}.b.r{background:#f56c6c;border-color:#f56c6c}.b.x{height:24px;font-size:12px;padding:0 9px;margin:2px}.b:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.sp{flex:1}
+.q{display:inline-flex;width:15px;height:15px;border-radius:50%;background:#909399;color:#fff;font:700 11px/1 Arial;align-items:center;justify-content:center;cursor:help;flex:none}
+#tip{position:fixed;z-index:200;background:#303133;color:#fff;font-size:12px;padding:8px 10px;border-radius:4px;max-width:280px;display:none;pointer-events:none;line-height:1.6}
+.tw{border:1px solid #ebeef5;overflow:auto;max-height:calc(100vh - 300px);min-height:160px}
+.tw table{border-collapse:separate;border-spacing:0;min-width:100%}.tw th,.tw td{border-right:1px solid #ebeef5;border-bottom:1px solid #ebeef5;padding:9px 12px;text-align:center;white-space:nowrap;background:#fff}
+.tw th{background:#f5f7fa;color:#909399;position:sticky;top:0;z-index:2}.tw th>span{display:inline-flex;gap:5px;align-items:center}.tw tr:hover td{background:#f5f7fa}
+.tw .st{position:sticky;z-index:1}.tw th.st{z-index:3}.tw tfoot td{position:sticky;bottom:0;background:#fafafa;font-weight:700;z-index:2;border-top:1px solid #ebeef5}.tw tfoot td.st{z-index:3}
+.tw td.wrap{white-space:normal;min-width:180px}
+.pg{display:flex;justify-content:flex-end;gap:12px;align-items:center;margin-top:12px}
+.empty{padding:50px;text-align:center;color:#909399}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:18px}.card{border:1px solid #ebeef5;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.08)}.card h5{margin:0;padding:10px 14px;border-bottom:1px solid #ebeef5;font-size:14px;color:#303133;display:flex;gap:6px;align-items:center}.card .v{padding:12px 14px 2px;font-size:24px;color:#303133}.card small{display:block;padding:0 14px 12px;color:#909399;font-size:13px}
+.box{border:1px solid #ebeef5;border-radius:4px;padding:14px;margin-bottom:18px}
+.tag{display:inline-block;border:1px solid #d9ecff;background:#ecf5ff;color:#409eff;border-radius:4px;font-size:12px;padding:0 7px;margin:2px}.tag.g{border-color:#e1f3d8;background:#f0f9eb;color:#529b2e}.tag.d{border-color:#fde2e2;background:#fef0f0;color:#f56c6c}.tag.n{border-color:#e9e9eb;background:#f4f4f5;color:#909399}
+.dd{position:relative;display:inline-block}.dd>.i{min-width:200px;max-width:300px;display:flex;align-items:center;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pop{position:absolute;top:36px;left:0;z-index:20;background:#fff;border:1px solid #e4e7ed;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.12);padding:8px;min-width:230px;max-height:300px;overflow:auto;color:#606266}.pop.rt{left:auto;right:0}.pop label{display:flex;gap:8px;padding:5px 6px;cursor:pointer;font-weight:400}.pop .it{padding:7px 14px}.pop .it:hover{background:#ecf5ff;color:#409eff}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;overflow:auto;padding:6vh 16px}.dlg{background:#fff;border-radius:4px;max-width:640px;margin:auto}.dlg header{padding:16px 20px;font-size:18px;color:#303133;border-bottom:1px solid #ebeef5;display:flex;justify-content:space-between}.dlg header a{cursor:pointer;color:#909399}.dlg section{padding:18px 20px}.dlg footer{padding:10px 20px 20px;text-align:right}.dlg footer .b{margin-left:10px}
+.fi{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;margin-bottom:14px;align-items:start}.fi>.lb{justify-content:flex-end;min-height:32px}.fi .i{width:100%}.fi textarea.i{height:64px;padding:6px 10px}.req:before{content:"*";color:#f56c6c}.err{color:#f56c6c;font-size:12px;min-height:0}.ck{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:5px}.ck label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+#toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:300;background:#f0f9eb;color:#529b2e;border:1px solid #e1f3d8;border-radius:4px;padding:10px 20px;display:none}#toast.e{background:#fef0f0;color:#f56c6c;border-color:#fde2e2}
+.login{flex:1;background:linear-gradient(90deg,#ebebeb,#f4f6f5);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}.login form{background:#fff;border-radius:10px;box-shadow:0 0 22px rgba(70,120,160,.35);padding:60px 50px;width:min(560px,100%)}.login h1{font-weight:400;color:#2c3e50;margin:0 0 34px;font-size:32px}
+.ph{height:60%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#909399}
+svg text{font-size:12px;fill:#909399}
+</style></head><body class="notes">
+<div id="bar"><b>原型演示</b><button data-a="surf" data-v="login">渠道商后台-登录</button><button data-a="surf" data-v="partner">渠道商后台</button><button data-a="surf" data-v="merchant">商户后台-渠道管理</button></div>
+<div id="wrap"><div id="app"></div><aside id="panel"></aside></div>
+<button id="tog" data-a="tog">标注</button><div id="dlg"></div><div id="tip"></div><div id="toast"></div>
+<script>
+'use strict';
+/* ---------- 演示数据：由会员行为逐条生成，所有报表都从同一份数据计算 ---------- */
+const DAY=864e5,T0=Date.UTC(2026,7,1),d2s=n=>new Date(T0+n*DAY).toISOString().slice(0,10),s2d=s=>Math.round((Date.parse(s+'T00:00:00Z')-T0)/DAY),TODAY=s2d('2026-12-22');
+const H5='https://videoh5789bfqjc.86027a.xyz';
+let CH=[
+{id:276,name:'抖音直播02',code:'dy02',at:'2026-12-01 11:20:08',base:8},
+{id:275,name:'短信群发A',code:'sms01',at:'2026-11-01 15:42:31',base:18},
+{id:274,name:'搜狗品牌词03',code:'sg03',at:'2026-11-15 10:05:12',base:6},
+{id:273,name:'搜狗搜索词02',code:'sg02',at:'2026-10-10 14:30:45',base:9},
+{id:272,name:'抖音短视频01',code:'dy01',at:'2026-10-01 09:18:22',base:11},
+{id:271,name:'搜狗信息流01',code:'sg01',at:'2026-09-01 16:08:25',base:14},
+{id:2,name:'代理推广',code:'--',at:'2026-12-22 00:00:00',sys:1,base:0},
+{id:1,name:'官方渠道',code:'--',at:'2026-01-01 00:00:00',sys:1,base:0}];
+CH.forEach(c=>c.url=H5);
+const chn=id=>(CH.find(c=>c.id===id)||{name:'已删除渠道'}).name,link=c=>c.url+'/?op='+encodeURIComponent(c.code);
+const PERM=[['reg','注册与活跃','活跃、注册、绑定手机、安卓/iOS 人数。基础项，固定开放'],['first','首存','首存人数与金额、首存分类、二存/三存'],['dep','充值','充值金额、人数、笔数，以及新增会员分析'],['keep','留存','活跃、注册、充值、首存复存四种留存'],['view','观影与付费','观影日活、观影付费、AI短剧付费'],['wd','提现','提现金额、人数、笔数'],['bet','投注','有效投注金额与人数'],['mem','会员明细','名下会员逐条列表，用户ID打码，不含手机号与姓名']];
+let AC=[
+{id:4,acc:'sogou_tg',name:'搜狗推广团队',ch:[271,273,274],perm:['reg','first','dep','keep','view'],exp:1,ip:'',memo:'信息流+搜索词',on:1,at:'2026-12-20 14:02:11',last:'2026-12-22 16:40:03'},
+{id:3,acc:'sogou_sg01',name:'搜狗-信息流小组',ch:[271],perm:['reg','first'],exp:0,ip:'',memo:'只看单条渠道',on:1,at:'2026-12-20 14:10:36',last:'2026-12-22 10:15:27'},
+{id:2,acc:'sms_tg',name:'短信推广',ch:[275],perm:['reg','first','dep','keep','view','wd','bet','mem'],exp:1,ip:'103.21.44.8',memo:'',on:1,at:'2026-12-21 09:30:00',last:'2026-12-21 22:08:51'},
+{id:1,acc:'douyin_tg',name:'抖音推广',ch:[272,276],perm:['reg','first','dep','keep'],exp:1,ip:'',memo:'合作暂停',on:0,at:'2026-12-21 10:12:47',last:'2026-12-21 11:00:19'}];
+let sd=20261222;const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},pick=a=>a[R()*a.length|0],r2=n=>Math.round(n*100)/100;
+const M=[];let uid=100040112;
+CH.filter(c=>c.base).forEach(c=>{for(let d=s2d(c.at.slice(0,10));d<=TODAY;d++){let n=Math.round(c.base*(.65+R()*.7)*(d===TODAY?.7:1));while(n--){
+ const x=R(),k=x<.09?'game':x<.14?'pay':x<.155?'none':'',m={id:uid+=1+(R()*9|0),cur:c.id,ch:c.id,d,sec:R()*(d===TODAY?61000:86400)|0,ios:R()<.15,bind:R()<.55||!!k,ev:new Map(),fd:-1,n:0};
+ let start=d+(k&&R()<.3?1+(R()*3|0):0);if(start>TODAY)start=TODAY;
+ for(let t=d;t<=TODAY;t++){const g=t-d;if(g&&t!==(k?start:-1)&&R()>(k?.6*Math.exp(-g/28):.2*Math.exp(-g/9)))continue;
+  const e={d:t,m,dep:0,dn:0,wd:0,wn:0,bet:0,wp:0,dp:0,v:0,vip:0};
+  if(k&&t>=start&&(t===start||R()<.42)){e.dn=1+(R()<.3)+(R()<.1);for(let i=0;i<e.dn;i++){const a=pick(k==='pay'?[30,50,50,100]:[50,100,100,200,300,500,1000]);e.dep+=a;if(!m.n)m.fa=a;m.n++;if(m.n===2)m.d2=t;if(m.n===3)m.d3=t}
+   if(m.fd<0){m.fd=t;m.ft=k}}
+  if(k==='game'&&t>=start){if(e.dep||R()<.5)e.bet=Math.round((e.dep||100)*(1+R()*5));if(t>start&&R()<.18){e.wd=pick([100,200,300,500,800]);e.wn=1}}
+  if(k==='pay'&&t>=start&&(t===start||R()<.6)){if(R()<.6)e.dp=pick([9.9,19.9,29.9]);else e.wp=pick([5,10,15])}
+  if(k==='none'&&t>start+2&&R()<.4)e.bet=100;
+  e.v=R()<.62?1:0;e.vip=k&&R()<.35?1:0;m.ev.set(t,e)}
+ M.push(m)}}});
+M.forEach((m,i)=>{m.acc='u'+(m.id*7919%2176782336).toString(36).padStart(6,'0');m.nm=m.bind?'陈林王李张黄吴周'[i%8]+'小'+'明华芳伟玲'[i%5]:''});
+/* ---------- 统计 ---------- */
+function agg(ms,a,b,key){const g=new Map(),G=k=>{let o=g.get(k);if(!o)g.set(k,o={key:k,reg:0,bind:0,ios:0,and:0,fp:0,fg:0,fy:0,fn:0,famt:0,s2:0,s3:0,dep:0,dn:0,wd:0,wn:0,bet:0,wp:0,dp:0,S:{act:new Set,dep:new Set,wd:new Set,bet:new Set,v:new Set,vip:new Set}});return o},ok=d=>d>=a&&d<=b;
+ for(const m of ms){if(ok(m.d)){const o=G(key(m.d,m.ch));o.reg++;m.bind&&o.bind++;m.ios?o.ios++:o.and++}
+  if(m.fd>=0&&ok(m.fd)){const o=G(key(m.fd,m.ch));o.fp++;o.famt+=m.fa;o[{game:'fg',pay:'fy',none:'fn'}[m.ft]]++}
+  if(m.d2!=null&&ok(m.d2))G(key(m.d2,m.ch)).s2++;if(m.d3!=null&&ok(m.d3))G(key(m.d3,m.ch)).s3++;
+  for(const e of m.ev.values())if(ok(e.d)){const o=G(key(e.d,m.ch));o.S.act.add(m);if(e.dep){o.S.dep.add(m);o.dep+=e.dep;o.dn+=e.dn}if(e.wd){o.S.wd.add(m);o.wd+=e.wd;o.wn+=e.wn}if(e.bet){o.S.bet.add(m);o.bet+=e.bet}o.wp+=e.wp;o.dp+=e.dp;e.v&&o.S.v.add(m);e.vip&&o.S.vip.add(m)}}
+ return[...g.values()].map(o=>{for(const k in o.S)o['p_'+k]=o.S[k].size;delete o.S;return o})}
+const zero=()=>agg([M[0]],0,0,()=>1)[0]||{};
+/* ---------- 工具 ---------- */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),yen=n=>'¥'+(n||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}),num=n=>(n||0).toLocaleString('zh-CN'),pct=(a,b)=>b?(a/b*100).toFixed(2)+'%':'0%';
+const Q=t=>`<i class="q" data-tip="${esc(t)}" style="font-style:normal">?</i>`,N=n=>`<i class="dot" style="font-style:normal">${n}</i>`;
+const now=()=>'2026-12-22 '+new Date().toTimeString().slice(0,8);
+function toast(t,e){const o=$('#toast');o.textContent=t;o.className=e?'e':'';o.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>o.style.display='none',2200)}
+/* ---------- 状态 ---------- */
+const S={surf:'login',ac:4,pt:'本页说明',p:{partner:'home',merchant:'acct'},tabs:{partner:['home'],merchant:['mhome','acct']},pop:'',homeR:'7',metric:'reg'};
+const F={},Tb={};
+const defF={daily:{ch:[],a:'2026-12-16',b:'2026-12-22',by:'dc',sort:'key'},cohort:{ch:[],a:'2026-12-16',b:'2026-12-22',by:'dc'},keep:{ch:[],a:'2026-12-09',b:'2026-12-22',by:'d',type:'reg'},view:{ch:[],a:'2026-12-16',b:'2026-12-22',by:'dc'},mem:{ch:[],a:'2026-12-16',b:'2026-12-22',ft:'',dep:''},clist:{name:''},acct:{acc:'',ch:'',on:''}};
+const cp=o=>JSON.parse(JSON.stringify(o)),resetF=p=>F[p]={d:cp(defF[p]),q:cp(defF[p])};Object.keys(defF).forEach(resetF);
+const me=()=>AC.find(a=>a.id===S.ac),has=p=>me().perm.includes(p),mych=()=>me().ch;
+const scope=q=>{const c=(q.ch&&q.ch.length?q.ch.filter(x=>mych().includes(x)):mych());return M.filter(m=>c.includes(m.ch))};
+const rng=q=>{const min=Math.min(TODAY,...mych().map(id=>s2d((CH.find(c=>c.id===id)||{at:'2026-12-22'}).at.slice(0,10))));return[q.a?s2d(q.a):min,q.b?Math.min(s2d(q.b),TODAY):TODAY]};
+/* ---------- 通用表格 ---------- */
+const st=id=>Tb[id]||(Tb[id]={pg:1,sz:20,hide:[]});
+function table(id,cols,rows,o={}){const t=st(id),vis=cols.filter(c=>!t.hide.includes(c.k)),pages=Math.max(1,Math.ceil(rows.length/t.sz));if(t.pg>pages)t.pg=pages;const pr=rows.slice((t.pg-1)*t.sz,t.pg*t.sz),w=o.stick||0;let left=0;const L=vis.map((c,i)=>{if(cols.indexOf(c)>=w)return'';const s=`left:${left}px;min-width:${c.w||120}px;max-width:${c.w||120}px`;left+=c.w||120;return s}),cl=i=>L[i]?` class="st" style="${L[i]}"`:'';
+ S.cur={cols:vis,rows,total:o.total,title:o.title};
+ return`<div class="row">${o.left||''}<span class="sp"></span><span class="dd"><button class="b p" data-a="pop" data-v="cols">⚙ 展示列</button>${S.pop==='cols'?`<div class="pop rt">${cols.map(c=>`<label><input type="checkbox" data-c="col" data-t="${id}" value="${c.k}" ${t.hide.includes(c.k)?'':'checked'}>${c.t}</label>`).join('')}</div>`:''}</span></div>
+ <div class="tw" data-keep="${id}"><table><thead><tr>${vis.map((c,i)=>`<th${cl(i)}><span>${c.t}${c.tip?Q(c.tip):''}${c.n?N(c.n):''}</span></th>`).join('')}</tr></thead><tbody>${pr.length?pr.map(r=>`<tr>${vis.map((c,i)=>`<td${cl(i)||(c.wrap?' class="wrap"':'')}>${c.h?c.h(r):esc(c.f(r))}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${vis.length}"><div class="empty">暂无数据</div></td></tr>`}</tbody>${o.total&&pr.length?`<tfoot><tr>${vis.map((c,i)=>`<td${cl(i)}>${i===0?'合计':c.nt?'--':esc(c.f(o.total))}</td>`).join('')}</tr></tfoot>`:''}</table></div>
+ <div class="pg">共 ${rows.length} 条 <select class="i" data-c="sz" data-t="${id}">${[20,50,100].map(n=>`<option value="${n}" ${n===t.sz?'selected':''}>${n}条/页</option>`).join('')}</select><button class="b p" data-a="pg" data-t="${id}" data-v="-1" ${t.pg<2?'disabled':''}>‹</button><span style="color:#409eff">${t.pg} / ${pages}</span><button class="b p" data-a="pg" data-t="${id}" data-v="1" ${t.pg>=pages?'disabled':''}>›</button></div>`}
+const chSel=p=>{const d=F[p].d,l=mych();return`<label>渠道</label><span class="dd"><span class="i" data-a="pop" data-v="ch">${d.ch.length?esc(d.ch.length>2?chn(d.ch[0])+' 等'+d.ch.length+'个渠道':d.ch.map(chn).join('、')):'全部渠道'}</span>${S.pop==='ch'?`<div class="pop"><input class="i" placeholder="搜索渠道名称" id="chs" style="width:100%"><label><input type="checkbox" data-c="chall" ${d.ch.length?'':'checked'}>全部渠道</label>${l.map(i=>`<label data-nm="${esc(chn(i))}"><input type="checkbox" data-c="ch" value="${i}" ${d.ch.includes(i)?'checked':''}>${esc(chn(i))}</label>`).join('')}</div>`:''}</span>`};
+const dates=(p,l='时间')=>`<label>${l}</label><span style="display:inline-flex;gap:6px;align-items:center"><input class="i" type="date" max="2026-12-22" data-c="fd" data-k="a" value="${F[p].d.a}"> - <input class="i" type="date" max="2026-12-22" data-c="fd" data-k="b" value="${F[p].d.b}"></span><span>${[['今日',0,0],['昨日',1,1],['近7天',6,0],['近30天',29,0],['全部',-1]].map(x=>`<button class="b p x" data-a="quick" data-v="${x[1]},${x[2]}">${x[0]}</button>`).join('')}</span>`;
+const sel=(k,v,os)=>`<select class="i" data-c="fd" data-k="${k}">${os.map(o=>`<option value="${o[0]}" ${o[0]===v?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+const BY=[['dc','按日期+渠道'],['d','按日期汇总'],['c','按渠道汇总']];
+const btns=(n)=>`<button class="b" data-a="query">查询</button><button class="b p" data-a="reset">重置</button>${me().exp?`<button class="b" data-a="export">导出</button>${n?N(n):''}`:''}`;
+const keyf={dc:(d,c)=>d*1000+c,d:d=>d*1000,c:(d,c)=>c};
+function keyCols(q,a,b){const D={k:'date',t:'日期',w:q.by==='c'?200:110,nt:1,f:r=>q.by==='c'?d2s(a)+' ~ '+d2s(b):d2s(Math.floor(r.key/1000))},C={k:'chn',t:'渠道',w:130,nt:1,f:r=>q.by==='d'?'全部':chn(q.by==='c'?r.key:r.key%1000)};return[D,C]}
+const srt=(rows,q)=>rows.sort((x,y)=>q.by==='c'?y.reg-x.reg:Math.floor(y.key/1000)-Math.floor(x.key/1000)||(y.reg||0)-(x.reg||0));
+/* ---------- 渠道商后台页面 ---------- */
+const TIP={act:'所选时间内登录过的人数，同一会员只算一次',fp:'第一次充值成功的会员人数 = 游戏首存 + 付费首存 + 未消费首存',fg:'首存当天有过有效投注的会员',fy:'首存当天没有投注，只购买了观影或短剧的会员',fn:'首存当天既没有投注也没有购买内容的会员',dep:'会员实际到账的充值金额，不含赠送，已扣除手续费',bet:'已结算的有效投注金额'};
+const P={
+home(){const n={'0':[TODAY,TODAY],'1':[TODAY-1,TODAY-1],'7':[TODAY-6,TODAY],'30':[TODAY-29,TODAY]}[S.homeR],len=n[1]-n[0]+1,ms=scope({}),one=(a,b)=>agg(ms,a,b,()=>1)[0]||zero0(),c=one(...n),p=one(n[0]-len,n[1]-len),pl={'0':'昨日全天','1':'前一日','7':'前7天','30':'前30天'}[S.homeR];
+ const cards=[['reg','注册人数','',num,'reg'],['reg','活跃人数',TIP.act,num,'p_act'],['first','首存人数',TIP.fp,num,'fp'],['first','游戏首存人数',TIP.fg,num,'fg'],['dep','充值金额',TIP.dep,yen,'dep'],['wd','提现金额','已成功出款的金额',yen,'wd']].filter(x=>has(x[0]));
+ const mets=[['reg','注册人数'],...(has('first')?[['fp','首存人数']]:[]),...(has('dep')?[['dep','充值金额']]:[])];if(!mets.some(m=>m[0]===S.metric))S.metric='reg';
+ const rk=agg(ms,...n,keyf.c).sort((a,b)=>b.reg-a.reg);
+ return`<div class="row">${[['0','今日'],['1','昨日'],['7','近7天'],['30','近30天']].map(x=>`<button class="b p ${S.homeR===x[0]?'on':''}" data-a="hr" data-v="${x[0]}">${x[1]}</button>`).join('')}<span>${d2s(n[0])} ~ ${d2s(n[1])}</span>${N(1)}</div>
+ <div class="cards">${cards.map((x,i)=>`<div class="card"><h5>${x[1]}${x[2]?Q(x[2]):''}${i===2?N(2):''}</h5><div class="v">${x[3](c[x[4]])}</div><small>${pl} ${x[3](p[x[4]])}</small></div>`).join('')}</div>
+ <div class="box"><div class="row"><b style="color:#303133">近30天趋势</b><span class="sp"></span>${mets.map(m=>`<button class="b p x ${S.metric===m[0]?'on':''}" data-a="met" data-v="${m[0]}">${m[1]}</button>`).join('')}</div><svg id="ch" width="100%" height="230"></svg></div>
+ <div class="box"><b style="color:#303133">渠道对比</b>${N(3)}<div style="height:10px"></div><div class="tw"><table><thead><tr><th>渠道</th><th>注册人数</th><th>活跃人数</th>${has('first')?'<th>首存人数</th><th>游戏首存</th><th>付费首存</th>':''}${has('dep')?'<th>充值金额</th>':''}</tr></thead><tbody>${rk.map(r=>`<tr><td>${esc(chn(r.key))}</td><td>${num(r.reg)}</td><td>${num(r.p_act)}</td>${has('first')?`<td>${r.fp}</td><td>${r.fg}</td><td>${r.fy}</td>`:''}${has('dep')?`<td>${yen(r.dep)}</td>`:''}</tr>`).join('')}</tbody></table></div></div>`},
+daily(){const q=F.daily.q,[a,b]=rng(q),ms=scope(q),rows=srt(agg(ms,a,b,keyf[q.by]),q),tot=agg(ms,a,b,()=>1)[0];
+ const cols=[...keyCols(q,a,b),{k:'act',t:'活跃人数',tip:TIP.act,f:r=>num(r.p_act),s:'p_act'},{k:'reg',t:'注册人数',f:r=>num(r.reg),s:'reg'},{k:'bind',t:'绑定手机号人数',f:r=>num(r.bind)},{k:'os',t:'注册分布',f:r=>`安卓：${r.and}人/IOS：${r.ios}人`}];
+ if(has('first'))cols.push({k:'fp',t:'首存人数',tip:TIP.fp,n:3,f:r=>num(r.fp),s:'fp'},{k:'fg',t:'游戏首存',tip:TIP.fg,f:r=>num(r.fg)},{k:'fy',t:'付费首存',tip:TIP.fy,f:r=>num(r.fy)},{k:'fn',t:'未消费首存',tip:TIP.fn,f:r=>num(r.fn)},{k:'fa',t:'首存金额',f:r=>yen(r.famt)},{k:'s23',t:'二存/三存',tip:'所选时间内完成第二次、第三次充值的会员人数',f:r=>`${r.s2}人/${r.s3}人`});
+ if(has('dep'))cols.push({k:'dep',t:'充值金额',tip:TIP.dep,n:4,f:r=>yen(r.dep),s:'dep'},{k:'dp',t:'充值人数',f:r=>num(r.p_dep)},{k:'dn',t:'充值笔数',f:r=>num(r.dn)});
+ if(has('wd'))cols.push({k:'wd',t:'提现金额',tip:'已成功出款的金额',f:r=>yen(r.wd),s:'wd'},{k:'wp',t:'提现人数',f:r=>num(r.p_wd)},{k:'wn',t:'提现笔数',f:r=>num(r.wn)});
+ if(has('bet'))cols.push({k:'bet',t:'有效投注',tip:TIP.bet,f:r=>yen(r.bet),s:'bet'},{k:'bp',t:'投注人数',f:r=>num(r.p_bet)});
+ if(has('view'))cols.push({k:'wpay',t:'观影付费',f:r=>yen(r.wp)},{k:'dpay',t:'AI短剧付费',f:r=>yen(r.dp)});
+ const so=cols.filter(c=>c.s);if(q.sort!=='key'&&so.some(c=>c.s===q.sort))rows.sort((x,y)=>y[q.sort]-x[q.sort]);
+ return`<div class="f">${chSel('daily')}${N(1)}${dates('daily')}${N(2)}<label>汇总方式</label>${sel('by',F.daily.d.by,BY)}<label>排序字段</label>${sel('sort',F.daily.d.sort,[['key','默认'],...so.map(c=>[c.s,c.t])])}</div>`+table('daily',cols,rows,{stick:2,total:tot,title:'渠道日统计',left:btns(5)})},
+cohort(){const q=F.cohort.q,[a,b]=rng(q),ms=scope(q).filter(m=>m.d>=a&&m.d<=b),g=new Map(),add=(k,m)=>{let o=g.get(k);if(!o)g.set(k,o={key:k,reg:0,p0:0,a0:0,w0:0,wa0:0,a7:0,pt:0,at:0});o.reg++;const e=m.ev.get(m.d);if(e.dep){o.p0++;o.a0+=e.dep}if(e.wd){o.w0++;o.wa0+=e.wd}let s=0;for(const x of m.ev.values()){s+=x.dep;if(x.d<m.d+7)o.a7+=x.dep}if(s){o.pt++;o.at+=s}};
+ ms.forEach(m=>add(keyf[q.by](m.d,m.ch),m));const rows=srt([...g.values()],q);g.clear();ms.forEach(m=>add(1,m));
+ const cols=[...keyCols(q,a,b),{k:'reg',t:'注册人数',f:r=>num(r.reg)},{k:'p0',t:'当日充值人数',tip:'注册当天就充值成功的会员人数',f:r=>num(r.p0)},{k:'a0',t:'当日充值金额',tip:'这批会员注册当天的充值金额，不含赠送，已扣除手续费',f:r=>yen(r.a0)},{k:'r0',t:'当日充值率',tip:'当日充值人数 ÷ 注册人数',f:r=>pct(r.p0,r.reg)}];cols[0].t='注册日期';
+ if(has('wd'))cols.push({k:'w0',t:'当日提现人数',f:r=>num(r.w0)},{k:'wa0',t:'当日提现金额',f:r=>yen(r.wa0)});
+ cols.push({k:'a7',t:'7日累计充值金额',tip:'这批会员从注册当天起 7 天内的充值金额，未满 7 天的按已过天数累计',f:r=>yen(r.a7)},{k:'pt',t:'至今充值人数',f:r=>num(r.pt)},{k:'at',t:'至今累计充值金额',tip:'这批会员从注册到现在的全部充值金额',f:r=>yen(r.at)});
+ return`<div class="f">${chSel('cohort')}${dates('cohort','注册日期')}${N(1)}<label>汇总方式</label>${sel('by',F.cohort.d.by,BY)}</div>`+table('cohort',cols,rows,{stick:2,total:g.get(1),title:'新增会员分析',left:btns()})},
+keep(){const q=F.keep.q,[a,b]=rng(q),ms=scope(q),g=new Map(),ds=[1,2,4,6,14,29],nm={act:'登录人数',reg:'注册人数',dep:'充值人数',fd:'首存人数'}[q.type],pay=q.type==='dep'||q.type==='fd',hit=(m,d)=>{const e=m.ev.get(d);return e&&(!pay||e.dep)};
+ const add=(m,d)=>{if(d<a||d>b)return;const k=keyf[q.by](d,m.ch);let o=g.get(k);if(!o)g.set(k,o={key:k,reg:0,k:ds.map(()=>0)});o.reg++;ds.forEach((n,i)=>hit(m,d+n)&&o.k[i]++)};
+ for(const m of ms){if(q.type==='reg')add(m,m.d);else if(q.type==='fd')m.fd>=0&&add(m,m.fd);else for(const e of m.ev.values())(q.type==='act'||e.dep)&&add(m,e.d)}
+ const LB=['次日','3日','5日','7日','15日','30日'],cols=[...keyCols(q,a,b),{k:'n',t:nm,f:r=>num(r.reg)},...LB.map((l,i)=>({k:'k'+i,t:l+(pay?'复存':'留存'),tip:i===1?'以当天为第1日，第3日仍有对应行为的人数及占比，其余天数同理':'',f:r=>Math.floor(r.key/1000)+ds[i]>TODAY?'--':r.k[i]+'/'+pct(r.k[i],r.reg)}))];
+ return`<div class="f">${chSel('keep')}<label>留存类型${Q('注册留存：注册后再次登录。活跃留存：登录后再次登录。充值留存：充值后再次充值。首存复存：首次充值后再次充值。')}</label>${sel('type',F.keep.d.type,[['reg','注册留存'],['act','活跃留存'],...(has('dep')||has('first')?[['dep','充值留存'],['fd','首存复存']]:[])])}${N(1)}${dates('keep')}<label>汇总方式</label>${sel('by',F.keep.d.by,BY.filter(x=>x[0]!=='c'))}</div>`+table('keep',cols,srt([...g.values()],q),{stick:2,title:'留存统计',left:btns()})},
+view(){const q=F.view.q,[a,b]=rng(q),ms=scope(q);return`<div class="f">${chSel('view')}${dates('view')}<label>汇总方式</label>${sel('by',F.view.d.by,BY)}</div>`+table('view',[...keyCols(q,a,b),{k:'v',t:'普通线路观影人数',f:r=>num(r.p_v)},{k:'vip',t:'VIP线路观影人数',f:r=>num(r.p_vip)}],srt(agg(ms,a,b,keyf[q.by]),q),{stick:2,total:agg(ms,a,b,()=>1)[0],title:'观影日活统计',left:btns(1)})},
+mem(){const q=F.mem.q,[a,b]=rng(q),FT={game:'游戏首存',pay:'付费首存',none:'未消费首存'},tm=s=>new Date(s*1000).toISOString().slice(11,19),rows=M.filter(m=>(q.ch.length?q.ch.filter(x=>mych().includes(x)):mych()).includes(m.cur)&&m.d>=a&&m.d<=b&&(!q.ft||m.ft===q.ft)&&(!q.dep||(q.dep==='1')===(m.fd>=0))).sort((x,y)=>y.d-x.d||y.sec-x.sec),sum=m=>m.cur!==m.ch?0:[...m.ev.values()].reduce((s,e)=>s+e.dep,0);
+ const cols=[{k:'id',t:'用户ID',w:120,f:m=>String(m.id).replace(/^(\d{3})\d{4}/,'$1****')},{k:'c',t:'渠道',f:m=>chn(m.cur)},{k:'d',t:'注册时间',f:m=>d2s(m.d)+' '+tm(m.sec)},{k:'os',t:'注册终端',f:m=>m.ios?'IOS':'安卓'},{k:'b',t:'绑定手机号',f:m=>m.bind?'已绑定':'未绑定'}];
+ if(has('first'))cols.push({k:'fd',t:'首存日期',f:m=>m.fd<0?'--':d2s(m.fd)},{k:'ft',t:'首存类型',f:m=>m.fd<0?'--':FT[m.ft]},{k:'fa',t:'首存金额',f:m=>m.fd<0?'--':yen(m.fa)});
+ if(has('dep'))cols.push({k:'sum',t:'累计充值金额',tip:TIP.dep,f:m=>yen(sum(m))});cols.push({k:'l',t:'最后活跃日期',f:m=>d2s(Math.max(...m.ev.keys()))});
+ return`<div class="f">${chSel('mem')}${dates('mem','注册日期')}${has('first')?`<label>首存类型</label>${sel('ft',F.mem.d.ft,[['','全部'],...Object.entries(FT)])}`:''}${has('dep')?`<label>是否充值</label>${sel('dep',F.mem.d.dep,[['','全部'],['1','已充值'],['0','未充值']])}`:''}</div>`+table('mem',cols,rows,{stick:1,title:'会员明细',left:btns(1)})},
+mych(){const rows=CH.filter(c=>mych().includes(c.id)).map(c=>({...c,...{reg:M.filter(m=>m.ch===c.id).length,fp:M.filter(m=>m.ch===c.id&&m.fd>=0).length}}));
+ return table('mych',[{k:'n',t:'渠道名称',f:r=>r.name},{k:'c',t:'渠道编码',f:r=>r.code},{k:'u',t:'推广链接',tip:'用这个链接推广，注册的会员会算到该渠道',n:1,f:link,h:r=>`${esc(link(r))} <button class="b x" data-a="copy" data-v="${esc(link(r))}">复制</button>`},{k:'r',t:'累计注册人数',f:r=>num(r.reg)},...(has('first')?[{k:'f',t:'累计首存人数',f:r=>num(r.fp)}]:[]),{k:'t',t:'创建时间',f:r=>r.at}],rows,{title:'我的渠道',left:me().exp?'<button class="b" data-a="export">导出</button>':''})},
+/* ---------- 商户后台页面 ---------- */
+mhome:()=>'<div class="ph">首页</div>',ph:()=>`<div class="ph">${esc(S.phn)}</div>`,
+clist(){const q=F.clist.q,rows=CH.filter(c=>!q.name||c.name.includes(q.name)),bound=c=>AC.filter(a=>a.ch.includes(c.id));
+ return`<div class="f"><label>渠道名称</label><input class="i" placeholder="输入渠道名称" data-c="fd" data-k="name" value="${esc(F.clist.d.name)}"></div>`+table('clist',[{k:'i',t:'ID',f:r=>r.id},{k:'n',t:'渠道名称',n:1,f:r=>r.name},{k:'c',t:'渠道编码',f:r=>r.code},{k:'a',t:'渠道商账号',tip:'能查看该渠道数据的渠道商账号',n:2,f:r=>bound(r).map(a=>a.acc).join('、'),h:r=>r.sys?'--':bound(r).map(a=>`<span class="tag ${a.on?'':'n'}">${esc(a.acc)}</span>`).join('')||'未绑定'},{k:'t',t:'创建时间',f:r=>r.at},{k:'o',t:'操作',h:r=>r.sys?'--':`<button class="b x" data-a="chedit" data-v="${r.id}">修改</button><button class="b r x" data-a="chdel" data-v="${r.id}">删除</button>`}],rows,{title:'渠道列表',left:'<button class="b" data-a="query">查询</button><button class="b" data-a="chedit">新增</button><button class="b" data-a="old" data-v="批量删除">批量删除</button><button class="b" data-a="old" data-v="批量新增">批量新增</button><button class="b" data-a="rebind">渠道换绑</button>'+N(3)+'<button class="b p" data-a="reset">重置</button><button class="b" data-a="export">导出</button>'})},
+acct(){const q=F.acct.q,rows=AC.filter(a=>(!q.acc||(a.acc+a.name).includes(q.acc))&&(!q.ch||a.ch.includes(+q.ch))&&(q.on===''||String(a.on)===q.on));
+ return`<div class="f"><label>账号/名称</label><input class="i" placeholder="输入账号或渠道商名称" data-c="fd" data-k="acc" value="${esc(F.acct.d.acc)}"><label>渠道</label>${sel('ch',F.acct.d.ch,[['','全部'],...CH.filter(c=>!c.sys).map(c=>[String(c.id),esc(c.name)])])}<label>状态</label>${sel('on',F.acct.d.on,[['','全部'],['1','正常'],['0','停用']])}</div>
+ <div class="row"><span class="lb">渠道商后台登录地址${Q('把这个地址和账号密码发给渠道商，对方登录后只能看到绑定渠道的数据')}</span><span>https://渠道商后台域名</span><button class="b x" data-a="copy" data-v="https://渠道商后台域名">复制</button>${N(1)}</div>`+
+ table('acct',[{k:'i',t:'ID',f:r=>r.id},{k:'a',t:'账号',f:r=>r.acc},{k:'n',t:'渠道商名称',f:r=>r.name},{k:'c',t:'绑定渠道',n:2,wrap:1,f:r=>r.ch.map(chn).join('、'),h:r=>r.ch.map(i=>`<span class="tag">${esc(chn(i))}</span>`).join('')},{k:'p',t:'可见数据',n:3,wrap:1,f:r=>PERM.filter(p=>r.perm.includes(p[0])).map(p=>p[1]).join('、')},{k:'e',t:'允许导出',f:r=>r.exp?'允许':'不允许'},{k:'s',t:'状态',f:r=>r.on?'正常':'停用',h:r=>`<span class="tag ${r.on?'g':'d'}">${r.on?'正常':'停用'}</span>`},{k:'l',t:'最后登录时间',f:r=>r.last||'--'},{k:'m',t:'备注',f:r=>r.memo||'--'},{k:'t',t:'创建时间',f:r=>r.at},{k:'o',t:'操作',h:r=>`<button class="b x" data-a="acedit" data-v="${r.id}">修改</button><button class="b x" data-a="acon" data-v="${r.id}">${r.on?'停用':'启用'}</button><button class="b x" data-a="acpw" data-v="${r.id}">重置密码</button><button class="b x" data-a="acgg" data-v="${r.id}">重置谷歌密钥</button><button class="b x" data-a="aclog" data-v="${r.id}">登录日志</button><button class="b r x" data-a="acdel" data-v="${r.id}">删除</button>`}],rows,{title:'渠道商账号',left:'<button class="b" data-a="query">查询</button><button class="b" data-a="acedit">新增</button><button class="b p" data-a="reset">重置</button><button class="b" data-a="export">导出</button>'})}
+};
+const zero0=()=>({reg:0,p_act:0,fp:0,fg:0,dep:0,wd:0});
+/* ---------- 菜单 ---------- */
+const menu={partner:()=>[['home','数据概览'],['g','数据统计',[['daily','渠道日统计'],...(has('dep')?[['cohort','新增会员分析']]:[]),...(has('keep')?[['keep','留存统计']]:[]),...(has('view')?[['view','观影日活统计']]:[])]],...(has('mem')?[['mem','会员明细']]:[]),['mych','我的渠道']],
+merchant:()=>[['mhome','首页'],...['会员管理','财务管理','游戏管理','代理系统','报表查询','聊天群组','主播管理','聊天室管理','数据统计','导出管理','活动管理','视频管理','日志查询','验证码查询','短信模板管理'].map(x=>['ph',x]),['g','渠道管理',[['clist','渠道列表'],['acct','渠道商账号']]],...['广告位管理','封控管理','系统管理'].map(x=>['ph',x])]};
+const flat=s=>menu[s]().flatMap(x=>x[0]==='g'?x[2]:[x]);
+function shell(s){const mn=menu[s](),names=Object.fromEntries(flat(s));let p=S.p[s];if(!names[p])p=S.p[s]='home';S.tabs[s]=S.tabs[s].filter(t=>names[t]);if(!S.tabs[s].includes(p))S.tabs[s].push(p);const nm=t=>t==='ph'?S.phn:names[t],mi=x=>`<div class="m ${p===x[0]&&(x[0]!=='ph'||S.phn===x[1])?'on':''}" data-a="go" data-v="${x[0]}" data-n="${x[1]}">${x[1]}${s==='merchant'&&x[0]==='acct'?N('新'):''}</div>`;
+ return`<div class="side" data-keep="side"><div class="logo">${esc(s==='partner'?me().name:'test渠道')}</div>${mn.map(x=>x[0]==='g'?`<div class="m">${x[1]}<span>⌃</span></div><div class="s">${x[2].map(mi).join('')}</div>`:mi(x)).join('')}</div>
+ <div class="main"><div class="top"><span>${s==='partner'?'渠道商后台':'商户后台'}</span><span class="user" data-a="pop" data-v="user"><i>${esc((s==='partner'?me().acc:'ben')[0].toUpperCase())}</i>${esc(s==='partner'?me().acc:'ben')}${S.pop==='user'?`<div class="pop rt" style="min-width:130px">${s==='partner'?'<div class="it" data-a="pw">修改密码</div><div class="it" data-a="out">退出登录</div>':'<div class="it">个人资料</div><div class="it">退出登录</div>'}</div>`:''}</span></div>
+ <div class="tabs">${S.tabs[s].map(t=>`<span class="${t===p?'on':''}" data-a="go" data-v="${t}" data-n="${esc(nm(t))}">${esc(nm(t))}${t!=='home'&&t!=='mhome'?`<em data-a="close" data-v="${t}">×</em>`:''}</span>`).join('')}</div><div class="body" data-keep="body">${P[p]()}</div></div>`}
+const loginV=()=>`<div class="login"><form data-login autocomplete="off"><h1>渠道商后台</h1>${[['账号','la','text'],['密码','lp','password'],['谷歌验证码','lg','text']].map(x=>`<div class="fi"><span class="lb">${x[0]}</span><input class="i" id="${x[1]}" type="${x[2]}" aria-label="${x[0]}"></div>`).join('')}<div class="fi"><span></span><div><div class="err" id="lerr"></div><button class="b" style="width:100%;margin-top:4px">登录</button></div></div></form></div>`;
+const curP=()=>S.surf==='login'?'login':S.p[S.surf];
+function render(){const keep={};document.querySelectorAll('[data-keep]').forEach(e=>keep[e.dataset.keep]=[e.scrollTop,e.scrollLeft]);
+ $('#app').innerHTML=S.surf==='login'?loginV():shell(S.surf);document.querySelectorAll('[data-keep]').forEach(e=>{const k=keep[e.dataset.keep];if(k){e.scrollTop=k[0];e.scrollLeft=k[1]}});
+ document.querySelectorAll('#bar button').forEach(b=>b.className=b.dataset.v===S.surf?'on':'');panel();if(S.surf==='partner'&&S.p.partner==='home')chart()}
+function chart(){const s=$('#ch');if(!s)return;const W=s.clientWidth||700,H=230,l=64,r=26,t=12,b=28,g=new Map(agg(scope({}),TODAY-29,TODAY,d=>d).map(o=>[o.key,o])),v=Array.from({length:30},(_,i)=>(g.get(TODAY-29+i)||{})[S.metric]||0),raw=Math.max(...v,4),p=10**Math.floor(Math.log10(raw/4)),st=[1,2,2.5,5,10].map(k=>k*p).find(k=>k*4>=raw&&(k>=1&&(k%1===0)))||p*10,mx=st*4,x=i=>l+(W-l-r)*i/29,y=n=>t+(H-t-b)*(1-n/mx),fm=S.metric==='dep'?yen:n=>num(n)+'人';
+ s.innerHTML=[0,1,2,3,4].map(i=>`<line x1="${l}" x2="${W-r}" y1="${y(i*st)}" y2="${y(i*st)}" stroke="#ebeef5"/><text x="${l-8}" y="${y(i*st)+4}" text-anchor="end">${num(i*st)}</text>`).join('')+v.map((_,i)=>i%5===4?`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${d2s(TODAY-29+i).slice(5)}</text>`:'').join('')+`<polyline fill="none" stroke="#409eff" stroke-width="2" points="${v.map((n,i)=>x(i)+','+y(n)).join(' ')}"/>`+v.map((n,i)=>`<circle cx="${x(i)}" cy="${y(n)}" r="3" fill="#409eff"/><rect x="${x(i)-(W-l-r)/58}" y="${t}" width="${(W-l-r)/29}" height="${H-t-b}" fill="transparent" data-tip="${d2s(TODAY-29+i)}　${fm(n)}"/>`).join('')}
+/* ---------- 弹窗 ---------- */
+let D=null;const fi=(l,h,o={})=>`<div class="fi"><span class="lb ${o.r?'req':''}">${l}${o.q?Q(o.q):''}${o.n?N(o.n):''}</span><div>${h}<div class="err" id="e_${o.e||''}"></div></div></div>`,inp=(id,v='',ph='',t='text',x='')=>`<input class="i" id="${id}" type="${t}" value="${esc(v)}" placeholder="${ph}" ${x}>`;
+function dlg(t,h,ok,o={}){D={ok};$('#dlg').innerHTML=`<div class="mask"><div class="dlg" role="dialog"><header>${t}<a data-a="dx">✕</a></header><section>${h}</section><footer>${o.noc?'':'<button class="b p" data-a="dx">关 闭</button>'}${ok?`<button class="b" data-a="dok">${o.okt||'提交'}</button>`:''}</footer></div></div>`}
+const dx=()=>{$('#dlg').innerHTML='';D=null},V=i=>$('#'+i).value.trim(),E=(k,t)=>{const e=$('#e_'+k);if(e)e.textContent=t;return false},clr=()=>document.querySelectorAll('#dlg .err').forEach(e=>e.textContent='');
+const PW='6-16位，至少包含字母和数字',okpw=p=>/^(?=.*[a-zA-Z])(?=.*\d).{6,16}$/.test(p);
+function acEdit(id){const a=AC.find(x=>x.id===id)||{acc:'',name:'',ch:[],perm:['reg','first','dep','keep'],exp:1,ip:'',memo:'',on:1};
+ dlg(id?'修改':'添加',fi('账号',inp('x_acc',a.acc,'请输入账号','text',id?'disabled':''),{r:1,e:'acc',q:'渠道商登录用，创建后不能修改'})+fi('渠道商名称',inp('x_name',a.name,'请输入渠道商名称'),{r:1,e:'name'})+(id?'':fi('登录密码',inp('x_pw','',PW,'password','autocomplete="new-password"'),{r:1,e:'pw'})+fi('确认密码',inp('x_pw2','','请再次输入密码','password','autocomplete="new-password"'),{r:1,e:'pw2'}))+
+ fi('绑定渠道',`<div class="ck">${CH.filter(c=>!c.sys).map(c=>`<label><input type="checkbox" name="x_ch" value="${c.id}" ${a.ch.includes(c.id)?'checked':''}>${esc(c.name)}</label>`).join('')}</div>`,{r:1,e:'ch',n:4,q:'可多选。只想让对方看一条渠道，就只勾选那一条'})+
+ fi('可见数据',`<div class="ck">${PERM.map(p=>`<label><input type="checkbox" name="x_pm" value="${p[0]}" ${p[0]==='reg'?'checked disabled':a.perm.includes(p[0])?'checked':''}>${p[1]}${Q(p[2])}</label>`).join('')}</div>`,{r:1,n:5,q:'没勾选的数据，渠道商后台不显示对应菜单和列'})+
+ fi('允许导出',`<div class="ck"><label><input type="radio" name="x_ex" value="1" ${a.exp?'checked':''}>允许</label><label><input type="radio" name="x_ex" value="0" ${a.exp?'':'checked'}>不允许</label></div>`,{r:1})+
+ fi('登录IP白名单',`<textarea class="i" id="x_ip" placeholder="一行一个IP">${esc(a.ip)}</textarea>`,{q:'不填表示不限制；填写后只有这些IP能登录',e:'ip'})+fi('备注',`<textarea class="i" id="x_memo" maxlength="100" placeholder="请输入备注">${esc(a.memo)}</textarea>`)+fi('谷歌验证码',inp('x_g','','请输入您的谷歌验证码'),{r:1,e:'g',q:'当前操作人自己的谷歌验证码'}),()=>{clr();const acc=V('x_acc'),nm=V('x_name'),ch=[...document.querySelectorAll('[name=x_ch]:checked')].map(e=>+e.value),ip=V('x_ip');let ok=true;
+ if(!/^[A-Za-z0-9_]{4,20}$/.test(acc))ok=E('acc','4-20位字母、数字或下划线');else if(!id&&AC.some(x=>x.acc===acc))ok=E('acc','账号已存在');if(!nm)ok=E('name','请输入渠道商名称');if(!id){if(!okpw(V('x_pw')))ok=E('pw',PW);if(V('x_pw')!==V('x_pw2'))ok=E('pw2','两次密码不一致')}if(!ch.length)ok=E('ch','请至少绑定一个渠道');if(ip&&ip.split(/\s+/).some(i=>!/^(\d{1,3}\.){3}\d{1,3}$/.test(i)))ok=E('ip','IP格式不正确');if(!/^\d{6}$/.test(V('x_g')))ok=E('g','请输入6位谷歌验证码');if(!ok)return;
+ const n={name:nm,ch,perm:[...document.querySelectorAll('[name=x_pm]:checked')].map(e=>e.value),exp:+$('[name=x_ex]:checked').value,ip,memo:V('x_memo')};if(id)Object.assign(a,n);else AC.unshift({id:Math.max(0,...AC.map(x=>x.id))+1,acc,on:1,at:now(),last:'',first:1,...n});dx();render();toast(id?'修改成功':'添加成功')})}
+function chEdit(id){const c=CH.find(x=>x.id===id)||{name:'',code:'',url:H5};dlg(id?'修改':'添加',fi('渠道名称',inp('y_n',c.name,'请输入渠道名称'),{r:1,e:'n'})+fi('渠道编码(op编码)',inp('y_c',c.code,'请输入渠道编码'),{r:1,e:'c'})+fi('推广链接',inp('y_u',c.url),{r:1,e:'u'}),()=>{clr();let ok=true;const n=V('y_n'),k=V('y_c'),u=V('y_u');if(!n)ok=E('n','请输入渠道名称');if(!k)ok=E('c','请输入渠道编码');else if(CH.some(x=>x.code===k&&x.id!==id))ok=E('c','渠道编码已存在');if(!u)ok=E('u','请输入推广链接');if(!ok)return;if(id)Object.assign(c,{name:n,code:k,url:u});else CH.unshift({id:Math.max(...CH.map(x=>x.id))+1,name:n,code:k,url:u,at:now(),base:0});dx();render();toast('提交成功')})}
+function rebind(){let m=null;const row=(l,id,ph)=>`<div class="fi"><span class="lb req">${l}</span><div><div style="display:flex;gap:10px"><input class="i" id="${id}" placeholder="${ph}"><button class="b" data-a="rbq" data-v="${id}">查询</button></div><div class="err" id="e_${id}"></div></div></div>`;
+ dlg('渠道换绑',row('账号','r_acc','输入账号查询')+row('用户ID','r_id','输入用户ID查询')+`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px">${fi('账号',inp('r_a','','','text','disabled'))+fi('真实姓名',inp('r_n','','','text','disabled'))+fi('当前渠道名称',inp('r_c','','','text','disabled'),{n:4})}<span></span>${fi('换绑的渠道',`<select class="i" id="r_t"><option value="">请选择</option>${[...CH].sort((a,b)=>!!b.sys-!!a.sys||a.id-b.id).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`,{r:1,e:'t',n:5})}</div>`,()=>{clr();const t=+V('r_t');if(!m)return E('r_id','请先查询会员');if(!t)return E('t','请选择换绑的渠道');if(t===m.cur)return E('t','不能和当前渠道相同');m.cur=t;dx();render();toast('换绑成功')});
+ const fill=x=>{m=x;$('#r_a').value=x?x.acc:'';$('#r_n').value=x?x.nm:'';$('#r_c').value=x?chn(x.cur):'';if(x){$('#r_acc').value=x.acc;$('#r_id').value=x.id}};
+ D.q=id=>{clr();const v=V(id);if(!v){fill(null);return E(id,id==='r_acc'?'请输入账号':'请输入用户ID')}const x=M.find(k=>id==='r_acc'?k.acc===v:String(k.id)===v);fill(x||null);x?toast('查询成功'):E(id,'会员不存在')};
+ $('#r_acc').oninput=$('#r_id').oninput=()=>{m=null;['r_a','r_n','r_c'].forEach(i=>$('#'+i).value='')}}
+const conf=(t,f)=>dlg('提示',`<p style="margin:0">${t}</p>`,()=>{dx();f();render()},{okt:'确定'});
+function pwDlg(t,next,first){dlg(t,(first?'':fi('原密码',inp('z0','','请输入原密码','password'),{r:1,e:'z0'}))+fi('新密码',inp('z1','',PW,'password'),{r:1,e:'z1'})+fi('确认新密码',inp('z2','','请再次输入新密码','password'),{r:1,e:'z2'}),()=>{clr();let ok=true;if(!first&&!V('z0'))ok=E('z0','请输入原密码');if(!okpw(V('z1')))ok=E('z1',PW);if(V('z1')!==V('z2'))ok=E('z2','两次密码不一致');if(ok){dx();next()}})}
+/* ---------- 登录 ---------- */
+function enter(a){S.ac=a.id;S.surf='partner';S.p.partner='home';S.tabs.partner=['home'];['daily','cohort','keep','view','mem'].forEach(resetF);a.last=now();S.pop='';render()}
+document.addEventListener('submit',e=>{e.preventDefault();const er=t=>$('#lerr').textContent=t,a=AC.find(x=>x.acc===$('#la').value.trim());if(!$('#la').value.trim()||!$('#lp').value)return er('请输入账号和密码');if(!a)return er('账号或密码错误');if(!a.on)return er('账号已停用，请联系商户');
+ if(a.first)return pwDlg('首次登录需修改密码',()=>dlg('绑定谷歌验证','<div class="ph" style="height:150px;border:1px dashed #dcdfe6;margin-bottom:14px">谷歌验证绑定二维码</div>'+fi('谷歌验证码',inp('z3','','请输入6位谷歌验证码'),{r:1,e:'z3'}),()=>{if(!/^\d{6}$/.test(V('z3')))return E('z3','请输入6位谷歌验证码');a.first=0;dx();enter(a)}),1);
+ if(!/^\d{6}$/.test($('#lg').value.trim()))return er('请输入6位谷歌验证码');enter(a)});
+/* ---------- 导出 ---------- */
+function csv(){const c=S.cur,cs=c.cols.filter(x=>x.f),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';return'\ufeff'+[cs.map(x=>q(x.t)),...c.rows.map(r=>cs.map(x=>q(x.f(r)))),...(c.total?[cs.map((x,i)=>q(i?x.nt?'--':x.f(c.total):'合计'))]:[])].map(r=>r.join(',')).join('\n')}
+function dl(e){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([e.data],{type:'text/csv'}));a.download=e.t+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+/* ---------- 事件 ---------- */
+const act={
+surf(v){if(v==='partner'&&(!me()||!me().on)){const a=AC.find(x=>x.on);if(!a)return toast('没有可用的渠道商账号',1);S.ac=a.id}S.surf=v;S.pop='';dx();render()},tog(){document.body.classList.toggle('notes');render()},quicklogin(v){const a=AC.find(x=>x.id===+v);a.on?enter(a):toast('账号已停用，请联系商户',1)},
+go(v,e){S.p[S.surf]=v;if(v==='ph')S.phn=e.dataset.n;S.pop='';render()},close(v){const s=S.surf,t=S.tabs[s]=S.tabs[s].filter(x=>x!==v);if(S.p[s]===v)S.p[s]=t[t.length-1]||flat(s)[0][0];render()},
+pop(v){S.pop=S.pop===v?'':v;render()},hr(v){S.homeR=v;render()},met(v){S.metric=v;render()},
+quick(v){const[a,b]=v.split(',').map(Number),d=F[curP()].d;if(a<0){d.a='';d.b=''}else{d.a=d2s(TODAY-a);d.b=d2s(TODAY-b)}act.query()},
+query(){const f=F[curP()];if(f.d.a&&f.d.b&&f.d.a>f.d.b)return toast('开始日期不能晚于结束日期',1);f.q=cp(f.d);st(curP()).pg=1;S.pop='';render()},reset(){resetF(curP());st(curP()).pg=1;S.pop='';render()},
+pg(v,e){st(e.dataset.t).pg+=+v;render()},copy(v){navigator.clipboard?.writeText(v).then(()=>toast('复制成功'),()=>toast('复制失败，请手动复制',1))??toast('复制失败，请手动复制',1)},
+export(){if(!S.cur.rows.length)return toast('没有可导出的数据',1);dl({t:S.cur.title+'_'+now().replace(/[- :]/g,''),data:csv()});toast('导出成功')},
+acedit:v=>acEdit(+v||0),chedit:v=>chEdit(+v||0),dx,rebind,rbq:v=>D.q(v),dok:()=>D&&D.ok(),old:v=>dlg(v,`<div class="ph" style="height:100px">${v}</div>`),
+acon(v){const a=AC.find(x=>x.id===+v);conf(a.on?`确定停用账号「${esc(a.acc)}」吗？停用后对方会立即退出登录。`:`确定启用账号「${esc(a.acc)}」吗？`,()=>{a.on=a.on?0:1;toast('操作成功')})},
+acpw(v){const a=AC.find(x=>x.id===+v);pwDlg('重置密码 - '+esc(a.acc),()=>{a.first=1;toast('重置成功，对方下次登录需修改密码')},1)},acgg(v){const a=AC.find(x=>x.id===+v);conf(`确定重置「${esc(a.acc)}」的谷歌密钥吗？对方下次登录需重新绑定。`,()=>{a.first=1;toast('重置成功')})},
+acdel(v){const a=AC.find(x=>x.id===+v);conf(`确定删除账号「${esc(a.acc)}」吗？渠道和会员数据不受影响。`,()=>{AC=AC.filter(x=>x!==a);toast('删除成功')})},
+aclog(v){const a=AC.find(x=>x.id===+v);dlg('登录日志 - '+esc(a.acc),a.last?`<div class="tw" style="min-height:0"><table><tr><th>登录时间</th><th>登录IP</th><th>登录地区</th><th>结果</th></tr><tr><td>${a.last}</td><td>${esc((a.ip||'103.21.44.17').split(/\s/)[0])}</td><td>中国香港</td><td>成功</td></tr></table></div>`:'<div class="empty">暂无数据</div>')},
+chdel(v){const c=CH.find(x=>x.id===+v),b=AC.filter(a=>a.ch.includes(c.id));if(b.length)return toast('该渠道已绑定渠道商账号，请先解除绑定',1);conf(`确定删除渠道「${esc(c.name)}」吗？`,()=>{CH=CH.filter(x=>x!==c);toast('删除成功')})},
+pw(){S.pop='';render();pwDlg('修改密码',()=>{toast('修改成功，请重新登录');S.surf='login';render()})},out(){S.surf='login';S.pop='';render()},pt(v){S.pt=v;panel()}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t){act[t.dataset.a](t.dataset.v,t);return}if(S.pop&&!e.target.closest('.pop')){S.pop='';render()}});
+document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;if(!c)return;const p=curP();
+ if(c==='fd')F[p].d[t.dataset.k]=t.value;else if(c==='sz'){st(t.dataset.t).sz=+t.value;st(t.dataset.t).pg=1;render()}else if(c==='col'){const h=st(t.dataset.t);if(t.checked)h.hide=h.hide.filter(k=>k!==t.value);else h.hide.push(t.value);render()}else if(c==='ch'){const d=F[p].d,v=+t.value;d.ch=t.checked?[...d.ch,v]:d.ch.filter(x=>x!==v);render()}else if(c==='chall'){F[p].d.ch=[];render()}});
+document.addEventListener('input',e=>{if(e.target.id==='chs')document.querySelectorAll('.pop [data-nm]').forEach(l=>l.style.display=l.dataset.nm.includes(e.target.value.trim())?'':'none')});
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]'),o=$('#tip');if(!t){o.style.display='none';return}o.textContent=t.dataset.tip;o.style.display='block';const r=t.getBoundingClientRect(),w=o.offsetWidth,h=o.offsetHeight;o.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';o.style.top=(r.top-h-8<4?r.bottom+8:r.top-h-8)+'px'});
+addEventListener('resize',()=>{if(S.surf==='partner'&&S.p.partner==='home')chart()});
+/* ---------- 标注（仅给研发/评审看，关闭标注后全部隐藏） ---------- */
+const NOTE={
+login:[['登录规则','独立网址，和商户后台、代理后台分开。账号全平台唯一，由商户在「渠道商账号」里开，不开放自助注册。'],['首次登录','先强制修改密码，再绑定谷歌验证，流程沿用商户后台。'],['不能登录的情况','账号停用、不在IP白名单、所属商户停用或到期，都不能登录；已经在线的立即退出。'],['演示账号','密码任意，谷歌验证码填任意6位数字。也可以直接点：<br><span id="ql"></span>']],
+home:[['时间切换','默认近7天，今日数据实时更新。卡片下方是紧邻的上一段同长度时间；选「今日」时对比的是昨日全天。'],['卡片按权限显示','商户没有开放的数据，卡片、趋势和表格列一起不显示。'],['渠道对比','账号绑定多个渠道时逐条列出，只绑定一个时只有一行。']],
+daily:[['渠道多选（#505、#243）','可搜索、可一次选多个渠道，下拉里只出现该账号绑定的渠道。'],['时间不限31天（#290）','可以跨任意天数；点「全部」或清空日期，就统计渠道创建至今的总量。'],['首存拆分（#366、#358）','首存人数 = 游戏首存 + 付费首存 + 未消费首存。<br>按首存当天的行为判断：有投注算游戏首存；没投注但买了观影或短剧算付费首存；都没有算未消费。两种都有算游戏首存。当天实时变化，过了24点固定，历史数字不再变。'],['充值口径','只算会员实际到账，不含赠送、已扣手续费。商户后台的返佣、活动赠送、总优惠、打赏、裸聊、总盈亏都不给渠道商看。'],['导出','点击后直接在当前页下载文件，内容是当前筛选条件和展示列下的全部结果，不只当前这一页。商户没允许导出时不显示按钮。'],['日期和渠道两列固定（#243）','横向滚动时始终可见。'],['合计行','人数类按会员去重，所以可能小于各行相加；金额、笔数、注册、首存是直接相加。']],
+cohort:[['按注册日期看这批人（#32）','和渠道日统计的区别：日统计是当天所有老会员+新会员的充值；这里只看当天注册的人，用来核算投放效果。<br>#32 表格标记已完成，但测试环境的渠道日统计页面没看到这个口径的列，所以在这里单独成页。'],['7日累计','从注册当天算第1天，未满7天的按已过天数累计。'],['显示条件','开放「充值」后才显示本页；提现两列需要另外开放「提现」。']],
+keep:[['四种留存（#64、#149、#294、#453）','注册留存、活跃留存看是否再登录；充值留存、首存复存看是否再充值。<br>注册当天算第1日，所以次日是第2日。还没到的天数显示「--」。']],
+view:[['按渠道看观影日活（#267）','字段和商户后台观影日活统计一致，多了渠道维度。同一会员同一天在两种线路都看过，两列各算一次。']],
+mem:[['默认不开放','需要商户在账号里勾选「会员明细」。用户ID打码，不显示手机号、姓名、银行卡、IP、余额。只能看，没有任何操作按钮。导出内容同样打码。']],
+mych:[['推广链接','沿用商户后台渠道列表里的推广链接和渠道编码。渠道商只能查看和复制，不能新增、修改渠道。原型里的链接拼接方式仅示意，以现网为准。']],
+clist:[['系统渠道「代理推广」（#455）','每个商户自动有一个，不能修改、删除，也不能绑定渠道商账号。通过代理邀请注册的会员归到这里，不再混在「官方渠道」里。归属规则见「业务规则」。'],['渠道商账号列','显示哪些账号能看到这条渠道，灰色为已停用。'],['渠道换绑','沿用现有弹窗。账号、用户ID任填一个点查询，会自动带出另一个和会员信息；改动输入内容后要重新查询。<br>演示会员：账号 <b>'+M[M.length-1].acc+'</b>，用户ID <b>'+M[M.length-1].id+'</b>'],['当前渠道名称','没有推广渠道的会员显示「官方渠道」，通过代理邀请注册的显示「代理推广」。'],['换绑的渠道','可选全部渠道，包含官方渠道和代理推广，不能选当前渠道。<br>提交后立即生效：之前的注册、首存、充值留在原渠道，之后的数据算到新渠道；会员明细里该会员移到新渠道，累计充值只从换绑后开始算。换绑写入操作日志，记录会员、原渠道、新渠道和操作人。'],['批量删除、批量新增','保持现有功能不变。已绑定渠道商账号的渠道不能删除，要先解除绑定；批量删除时跳过这些并提示。'],['页面其余部分','和现有渠道列表一致；补了导出。']],
+acct:[['登录地址','上线后换成正式域名。'],['绑定渠道（#439、#477）','一个账号可绑多个渠道，一个渠道也可绑多个账号。<br>子渠道单独查看：给对方单开一个账号，只绑那一条渠道即可。'],['可见数据','按账号控制。没开放的数据，对方后台不显示对应菜单、列和卡片。'],['绑定渠道变更','保存后立即生效：新绑的渠道能看到全部历史数据，解绑的马上看不到。'],['默认勾选','注册与活跃、首存、充值、留存。提现、投注、会员明细默认不开放。'],['权限和日志','「渠道商账号」菜单和各操作要能在角色管理里分配；新增、修改、停用、重置、删除都写入操作日志。']],
+mhome:[['占位页','现有页面，不涉及改动。']],ph:[['占位页','现有页面，不涉及改动。']]};
+const RULE=[['两个概念','<b>渠道</b>：商户后台现有的渠道列表，一条渠道对应一个编码和推广链接。<br><b>渠道商账号</b>：本次要做的登录账号，绑定一条或多条渠道，只能看这些渠道的数据。'],['和代理后台的关系','两套独立后台。代理后台给顶级代理看下级和返佣；渠道商后台给外部投放合作方看推广效果，不涉及返佣计算。'],['会员归属哪个渠道','注册时按顺序判断：<ul><li>带渠道编码 → 归该渠道</li><li>没有渠道编码、由代理邀请 → 邀请人属于某个推广渠道的，跟随邀请人的渠道；否则归「代理推广」</li><li>都没有 → 归「官方渠道」</li></ul>只对上线后新注册的会员生效，老会员不变。'],['渠道换绑','换绑之前的数据留在原渠道，换绑之后的充值、提现、活跃算到新渠道；注册和首存仍留在发生时的渠道。'],['和商户后台对得上','同一渠道、同一时间，渠道商后台和商户后台「渠道日统计」的同名数据必须一致。'],['数据真实','对方能看哪些数据由商户决定，但显示出来的数字不做调整。'],['第一版不做','佣金结算、账单、投放成本录入；综合盘。']];
+const MAP=[['439','独立的CPS代理系统','整个后台'],['477','子渠道单独查看','渠道商账号-绑定渠道'],['455','代理推广单独归渠道','系统渠道+归属规则'],['32','当天注册会员的存取','新增会员分析'],['366','首存区分短剧/游戏','首存拆分'],['358','线上入款筛选是否游戏付费','首存口径已覆盖；线上入款筛选项需另做'],['17','渠道日统计增加字段','只取观影付费；红包、打赏不给渠道商看'],['37','渠道筛选和导出','所有列表'],['243','渠道搜索、固定列','渠道日统计'],['290','超过31天','时间不限'],['505','批量查渠道','渠道多选'],['64 149 294','留存按渠道','留存统计；测试环境商户后台的活跃留存已有渠道筛选'],['453','充值/注册留存','留存类型'],['267','观影日活按渠道','观影日活统计'],['341 371','总数据分析按渠道','属商户后台，本次不含；测试环境的总数据分析日统计已有渠道筛选和渠道商列，数字待核'],['325 259 309','玩家盈亏、登录查询加渠道','属商户后台，本次不含；测试环境玩家盈亏已有渠道商列'],['181','实时在线人数','属商户后台，本次不含']];
+const ASK=[['会员归属','渠道会员再邀请来的人，跟随该渠道，还是都算「代理推广」？原型按跟随渠道做。'],['首存分类时点','按首存当天的行为固定，还是会员后来玩了游戏再改成游戏首存？原型按当天固定。'],['结算','第一版只看数据，不算佣金。#439 提的是 CPS 合作方，是否需要按充值分成出账单？'],['提现、投注','默认不给渠道商看，由商户按账号开放，是否可以？'],['综合盘','是否同步做？原型只按播放器。']];
+function panel(){const L=S.pt,sec=a=>a.map((x,i)=>`<h4>${x[0]}</h4><p>${x[1]}</p>`).join('');let h;
+ if(L==='本页说明'){const n=NOTE[curP()]||[];h=n.map((x,i)=>`<h4><i class="dot" style="font-style:normal">${i+1}</i>${x[0]}</h4><p>${x[1]}</p>`).join('');if(S.surf==='partner')h+=`<h4>切换演示账号</h4><p><span id="ql"></span></p>`}
+ else if(L==='业务规则')h=sec(RULE);else if(L==='需求对照')h='<h4>需求表 22 条对应情况</h4><table><tr><th>#</th><th>需求</th><th>落在哪里</th></tr>'+MAP.map(m=>`<tr>${m.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</table>';else h='<p>需要自来也确认，原型先按下面的默认做法。</p>'+sec(ASK);
+ $('#panel').innerHTML=`<nav>${['本页说明','业务规则','需求对照','待确认'].map(x=>`<a class="${x===L?'on':''}" data-a="pt" data-v="${x}">${x}</a>`).join('')}</nav><div class="in">${h}</div>`;
+ const q=$('#ql');if(q)q.innerHTML=AC.map(a=>`<button class="b p x" data-a="quicklogin" data-v="${a.id}">${esc(a.acc)}${a.on?'':'（停用）'}</button>`).join('')}
+render();
+</script></body></html>
