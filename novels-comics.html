@@ -125,8 +125,26 @@ body.clean .nwbox{box-shadow:none}
 .sbar{height:40px;flex:none;display:flex;align-items:center;padding:0 22px;font-weight:600;font-size:14px}
 .vhd{height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;flex:none}.vhd .av{width:28px;height:28px;border-radius:6px;background:#555}.vhd .sr{flex:1;height:32px;border-radius:16px;background:#222a38;color:#999;font-size:13px;display:flex;align-items:center;padding:0 14px}
 .vtabs{display:flex;gap:14px;align-items:center;padding:6px 14px 10px;font-size:15px;color:#aaa;white-space:nowrap;overflow-x:auto;flex:none;scrollbar-width:none}.vtabs::-webkit-scrollbar{display:none}.vtabs span{cursor:pointer;flex:none}.vtabs .on{color:#ff2d55;font-weight:700;border-bottom:3px solid #ff2d55;padding-bottom:2px}
-.vtabs .p1{border:1px solid #c2185b;background:#3a1020;color:#ff4d7a;border-radius:16px;padding:3px 12px;font-weight:700}.vtabs .p2{border:1px solid #d4a017;background:#3a2a08;color:#ffcf5c;border-radius:16px;padding:3px 12px;font-weight:700}
-.vtabs .p3{border:1px solid #7c3aed;background:#21123d;color:#c4b5fd;border-radius:16px;padding:3px 12px;font-weight:700}.vtabs .p4{border:1px solid #0e9f6e;background:#0b2a20;color:#6ee7b7;border-radius:16px;padding:3px 12px;font-weight:700}
+.lvhd{height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;flex:none;background:#1c1f26}.lvhd .lg{width:44px;height:24px;border-radius:3px;background:linear-gradient(135deg,#8a4b2a,#3b2a1a)}.lvhd .sr{margin:0 auto;width:124px;height:26px;border-radius:13px;border:1.5px solid #888;color:#ddd;font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}.lvhd .ic{font-size:16px}
+.lvtabs{display:flex;gap:18px;align-items:center;padding:0 12px;height:40px;font-size:14px;color:#ddd;white-space:nowrap;overflow-x:auto;flex:none;scrollbar-width:none;background:#1c1f26}.lvtabs::-webkit-scrollbar{display:none}.lvtabs span{cursor:pointer;flex:none;position:relative;padding-bottom:4px}.lvtabs .on{color:#ff2d55;font-weight:700}.lvtabs .on:after{content:'';position:absolute;left:50%;bottom:-2px;width:16px;height:3px;margin-left:-8px;border-radius:2px;background:#ff2d55}
+.vban{height:110px;margin:10px 12px 8px;border-radius:6px;background:linear-gradient(135deg,#4b5563,#1f2937);display:flex;align-items:center;justify-content:center;color:#aaa;font-size:12px;flex:none}
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 12px;flex:none}.vgrid i{aspect-ratio:1;border-radius:6px;background:#2a2e38;display:block}
+.lnav{height:44px;flex:none;display:flex;align-items:center;padding:0 10px;gap:6px}.lnav .bk{width:28px;font-size:20px;cursor:pointer}.lnav .seg{flex:1;display:flex;justify-content:center;gap:26px;font-size:15px;color:#aaa}.lnav .seg span{cursor:pointer;position:relative;padding:4px 0}.lnav .seg .on{color:#fff;font-weight:700}.lnav .seg .on:after{content:'';position:absolute;left:50%;bottom:-3px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:#ff2d55}.lnav .ics{display:flex;gap:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}.chips::-webkit-scrollbar{display:none}.chips span{flex:none;font-size:12px;padding:4px 10px;border-radius:4px;background:#262a33;color:#bbb;cursor:pointer}.chips span.on{background:#ff2d55;color:#fff}
+.adban{margin:8px 12px 4px;height:96px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:#fff;position:relative;cursor:pointer;flex:none}.adban small{font-size:10px;opacity:.7}.adban .dots{position:absolute;bottom:6px;display:flex;gap:4px}.adban .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5)}.adban .dots i:first-child{background:#fff}
+.adfeed{grid-column:1/-1;height:86px;border-radius:8px;background:linear-gradient(135deg,#0ea5e9,#6366f1);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:#fff;cursor:pointer;position:relative}.adfeed small{font-size:10px;opacity:.7}.adfeed .tagad{position:absolute;right:6px;top:6px;font-size:9px;background:rgba(0,0,0,.35);padding:0 4px;border-radius:3px}
+.lsrch{height:50px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;background:#1c1f26}.lsrch .bk{font-size:20px;cursor:pointer;width:20px}.lsrch input{flex:1;height:32px;border-radius:6px;border:1.5px solid #666;background:#26292f;color:#fff;padding:0 10px;font-size:13px;outline:none}.lsrch .go{color:#ff2d55;font-weight:700;font-size:13px;cursor:pointer}
+.shist{padding:10px 14px}.shist .h{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.shist .h span{font-weight:400;font-size:12px;color:#ccc;cursor:pointer}.shist .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.shist .tags span{font-size:11px;border:1px solid #666;border-radius:10px;padding:2px 9px;cursor:pointer}
+.stabs{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:0 12px;cursor:grab;height:36px;align-items:center;border-bottom:1px solid #222;flex:none;font-size:13px;color:#aaa}.stabs::-webkit-scrollbar{display:none}.stabs span{flex:none;cursor:pointer;position:relative;padding:6px 0;font-size:12.5px}.stabs .on{color:#fff;font-weight:700}.stabs .on:after{content:'';position:absolute;left:50%;bottom:0;width:16px;height:3px;margin-left:-8px;border-radius:2px;background:#ff2d55}.stabs em{font-style:normal;font-size:9px;color:#777;margin-left:1px}
+.ssec{padding:10px 12px 2px}.ssec .h{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin-bottom:8px}.ssec .h:before{content:'';width:3px;height:13px;background:#ff2d55;margin-right:6px;border-radius:2px}.ssec .h b{flex:1}.ssec .h span{font-size:12px;font-weight:400;color:#999;cursor:pointer}
+.vg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vc .th{aspect-ratio:16/10;border-radius:5px;position:relative;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(255,255,255,.6)}.vc .th .du{position:absolute;right:5px;bottom:4px;font-size:10px;font-weight:700;color:#fff}.vc .th .fr2{position:absolute;right:4px;top:4px;font-size:9px;background:#16a34a;padding:0 4px;border-radius:3px;color:#fff}.vc .t{font-size:12px;margin-top:4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sv .th{aspect-ratio:9/14;border-radius:5px;position:relative;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(255,255,255,.6)}.sv .th .lk{position:absolute;left:5px;bottom:4px;font-size:10px;color:#fff}.sv .t{font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfc{display:flex;gap:10px;background:#1c1f26;border-radius:8px;padding:10px;margin-bottom:8px}.cfc .cv{width:58px;height:78px;border-radius:4px;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,.6)}.cfc .r{flex:1;min-width:0;font-size:11px;color:#aaa;line-height:1.7}.cfc b{font-size:14px;color:#fff;display:block}.cfc .st{float:right;font-size:10px;color:#f5a623;border:1px solid #f5a623;border-radius:3px;padding:0 4px}
+.hl{color:#ff2d55}
+.l1{display:flex;align-items:center;height:46px;flex:none;padding-left:14px;gap:4px}.l1 .row{flex:1;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;align-items:flex-end;cursor:grab}.l1 .row::-webkit-scrollbar{display:none}.l1 .row span{flex:none;font-size:17px;color:#bbb;cursor:pointer;position:relative;padding-bottom:6px}.l1 .row span.on{font-size:20px;font-weight:800;color:#fff}.l1 .row span.on:after{content:'';position:absolute;left:50%;bottom:0;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:#ff2d55}.l1 .sic{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex:none}
+.l2{display:flex;align-items:center;gap:6px;padding:4px 10px 8px 14px;flex:none}.l2 .row{flex:1;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;cursor:grab}.l2 .row::-webkit-scrollbar{display:none}.l2 .row span{flex:none;font-size:14px;color:#aaa;cursor:pointer;position:relative;padding:4px 0 6px}.l2 .row span.on{color:#ff2d55;font-weight:700}.l2 .row span.on:after{content:'';position:absolute;left:50%;bottom:0;width:16px;height:3px;margin-left:-8px;border-radius:2px;background:#ff2d55}
+.l2.pill .row{gap:8px}.l2.pill .row span{padding:5px 14px;border-radius:16px}.l2.pill .row span.on{background:#ff2d55;color:#fff}.l2.pill .row span.on:after{display:none}
+.vsec{padding:6px 14px}.vsec .h{display:flex;align-items:center;font-size:15px;font-weight:700;margin:6px 0 8px}.vsec .h:before{content:'';width:3px;height:14px;background:#ff2d55;margin-right:6px;border-radius:2px}.vsec .h b{flex:1}.vsec .h span{font-size:12px;color:#888;font-weight:400}.vsec .big{aspect-ratio:16/9;border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:12px}
 .vbody{flex:1;margin:0 14px 70px;border:1px dashed #333;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#777;font-size:13px}
 .rgs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none;flex:none}.rgs::-webkit-scrollbar{display:none}
 .rgs span{flex:none;font-size:12px;padding:4px 12px;border-radius:14px;border:1px solid #34384a;color:#aeb3bf;cursor:pointer}.rgs span.on{border-color:var(--pink);color:var(--pink);background:rgba(255,59,107,.08)}
@@ -261,7 +279,7 @@ body.clean .nwbox{box-shadow:none}
 <body>
 <div class="layout">
   <div class="toc">
-    <div class="hd"><b>小说 · 漫画</b><div>需求原型 v1.6 · 2026-12-16<br><span class="dev">红色虚线框为本期新增 / 改动点</span><br><span class="chk" style="margin-top:6px"><input type="checkbox" id="markChk" checked onchange="document.body.classList.toggle('clean',!this.checked)">标注</span></div></div>
+    <div class="hd"><b>小说 · 漫画</b><div>需求原型 v1.9 · 2026-12-22<br><span class="dev">红色虚线框为本期新增 / 改动点</span><br><span class="chk" style="margin-top:6px"><input type="checkbox" id="markChk" checked onchange="document.body.classList.toggle('clean',!this.checked)">标注</span></div></div>
     <div id="tocList"></div>
   </div>
   <div class="main">
@@ -274,7 +292,10 @@ body.clean .nwbox{box-shadow:none}
 <script>
 // ======================= 数据 =======================
 const TODAY = '2026-12-16';
-const VENDORS = ['星漫工作室', '墨香文化', '夜读传媒'];
+const VENDORS = ['星漫工作室', '墨香文化', '夜读传媒'];   // 厂商（总后台 视频管理-厂商管理，现网）
+const VD_TYPE = [1, 1, 1];   // 1 = 小说漫画厂商，0 = 短剧厂商
+const DRAMA_VD = [['测试厂商1', 30, 6], ['测试厂商2', 25, 2]];   // 现网短剧厂商（演示）
+const RS_TIME = ['2026-12-01 10:20:00', '2026-12-03 15:02:11', '2026-12-08 09:45:30'];
 let CATS = {
   c: [{ n: '全彩', s: 1, on: 1 }, { n: '恋爱', s: 2, on: 1 }, { n: '都市', s: 3, on: 1 }, { n: '奇幻', s: 4, on: 1 }, { n: '剧情', s: 5, on: 1 }, { n: '韩漫', s: 6, on: 1 }, { n: '日漫', s: 7, on: 1 }, { n: '短篇', s: 8, on: 0 }],
   n: [{ n: '都市', s: 1, on: 1 }, { n: '言情', s: 2, on: 1 }, { n: '玄幻', s: 3, on: 1 }, { n: '悬疑', s: 4, on: 1 }, { n: '穿越', s: 5, on: 1 }, { n: '短篇', s: 6, on: 1 }]
@@ -291,6 +312,8 @@ let WORKS = [
   { id: 104, t: 'c', name: '深夜便利店', au: '阿木', vd: 0, cats: ['剧情', '都市'], fin: 1, desc: '凌晨两点的便利店，总有些奇怪的客人和说不出口的故事。', pay: { m: 'free', free: 0, ch: 0, all: 0, vip: 1 }, on: 1, sort: 4, reads: 50110, favs: 420, hue: 140, ch: mkCh('c', 6, '2026-12-01 09:00:00') },
   { id: 105, t: 'c', name: '雨夜来客', au: '青柠', vd: 2, cats: ['剧情', '全彩'], fin: 0, desc: '暴雨夜敲门的陌生人，带来了一个尘封多年的秘密。', pay: { m: 'paid', free: 2, ch: 2, all: 20, vip: 0 }, on: 1, sort: 5, reads: 30220, favs: 301, hue: 260, ch: mkCh('c', 9, '2026-12-14 16:40:22') },
   { id: 106, t: 'c', name: '海岛假期', au: '夏目', vd: 0, cats: ['恋爱', '日漫'], fin: 0, desc: '一场说走就走的海岛旅行，一段意料之外的邂逅。', pay: { m: 'paid', free: 2, ch: 2, all: 18, vip: 1 }, on: 0, sort: 6, reads: 0, favs: 0, hue: 45, ch: mkCh('c', 5, '2026-12-15 11:20:00') },
+  { id: 107, t: 'c', name: '星光练习生', au: '小满', vd: 1, cats: ['恋爱', '都市'], fin: 0, desc: '一群怀揣明星梦的少年少女，在练习室里挥洒汗水。', pay: { m: 'paid', free: 3, ch: 1.5, all: 15, vip: 1 }, on: 1, sort: 7, reads: 12800, favs: 210, hue: 330, ch: mkCh('c', 12, '2026-12-18 10:00:00') },
+  { id: 108, t: 'c', name: '猫咪咖啡馆', au: '团子', vd: 0, cats: ['全彩', '剧情'], fin: 1, desc: '街角的猫咪咖啡馆里，每只猫都有一段故事。', pay: { m: 'free', free: 0, ch: 0, all: 0, vip: 1 }, on: 1, sort: 8, reads: 9800, favs: 150, hue: 180, ch: mkCh('c', 7, '2026-12-19 09:00:00') },
   { id: 201, t: 'n', name: '总裁的契约婚姻', au: '墨染', vd: 1, cats: ['言情', '都市'], fin: 1, desc: '为了家族，她嫁给了传闻中冷漠无情的总裁。婚后她才发现，一切远没有那么简单。', pay: { m: 'paid', free: 5, ch: 0.5, all: 20, vip: 1 }, on: 1, sort: 1, reads: 230110, favs: 5201, hue: 350, ch: mkCh('n', 20, '2026-12-05 12:00:00') },
   { id: 202, t: 'n', name: '修仙从签到开始', au: '云中客', vd: 1, cats: ['玄幻'], fin: 0, desc: '获得签到系统的少年，每天签到就能获得奖励，一路从山村走向仙界。', pay: { m: 'paid', free: 10, ch: 0.3, all: 0, vip: 1 }, on: 1, sort: 2, reads: 190400, favs: 3820, hue: 160, ch: mkCh('n', 136, '2026-12-15 08:00:00') },
   { id: 203, t: 'n', name: '迷城', au: '夜行者', vd: 1, cats: ['悬疑', '都市'], fin: 1, desc: '一座没有出口的城市，一个接一个消失的人。侦探林川必须在七天内找到真相。', pay: { m: 'paid', free: 3, ch: 0.5, all: 10, vip: 1 }, on: 1, sort: 3, reads: 98330, favs: 1730, hue: 220, ch: mkCh('n', 15, '2026-11-28 18:30:00') },
@@ -303,18 +326,36 @@ let WORKS = [
   { id: 205, t: 'n', name: '小镇往事', au: '老周', vd: 1, cats: ['短篇', '都市'], fin: 1, desc: '几个发生在南方小镇上的短故事，温暖又有点心酸。', pay: { m: 'free', free: 0, ch: 0, all: 0, vip: 1 }, on: 1, sort: 5, reads: 21000, favs: 260, hue: 30, ch: mkCh('n', 6, '2026-11-20 10:00:00') }
 ];
 WORKS.forEach(w => { if (w.on) w.everOn = 1; });
+const AD_T = ['2026-12-22 10:12:30', '2026-12-22 10:15:02', '2026-12-22 10:20:41', '2026-12-22 10:22:18', '2026-12-22 10:30:55', '2026-12-22 11:02:10', '2026-12-22 11:05:33', '2026-12-22 11:08:20', '2026-12-22 11:09:47'];
 let ADS = [
   { id: 1, name: '充值送彩金', pos: 'ncf', jump: '充值中心', sort: -1, on: 1 },
   { id: 2, name: '每日福袋', pos: 'nrf', jump: '活动中心', sort: -1, on: 1 },
   { id: 3, name: '新游上线', pos: 'cpg', jump: '游戏中心', sort: 1, on: 1 },
   { id: 4, name: '开通会员免广告', pos: 'cend', jump: '视频会员卡', sort: 1, on: 1 },
   { id: 5, name: '热门游戏推荐', pos: 'nend', jump: '跳转游戏', sort: 1, on: 1 },
-  { id: 6, name: '新作推荐', pos: 'dtb', jump: '指定漫画', sort: 1, on: 1 }
+  { id: 6, name: '新作推荐', pos: 'dtb', jump: '指定漫画', sort: 1, on: 1 },
+  { id: 7, name: '新人首充', pos: 'lban', jump: '充值中心', sort: 1, on: 1 },
+  { id: 8, name: '热门游戏', pos: 'lfeed', jump: '游戏中心', sort: 1, on: 1 },
+  { id: 9, name: '开通会员', pos: 'lfeed', jump: '视频会员卡', sort: 2, on: 1 }
 ];
+ADS.forEach((a, i) => { a.id = 306 + i; a.ct = a.ut = AD_T[i]; });
+const LIVE_POS = '首页轮播|首页图标区|视频列表|游戏中心|个人中心|推广中心|启动页|视频游戏滚动|长视频浮标|视频详情横幅|视频封面|短视频广告|聊天室广告|裸聊横幅|短视频浮标|长视频非VIP广告|首页浮标广告|短剧列表广告|短剧列表悬浮广告|AI黄剧列表|众筹短剧横幅|众筹短剧列表广告|众筹收益横幅|众筹短剧悬浮广告'.split('|');
+const LIVE_JUMP = '游戏中心|充值中心|个人中心|推广中心|活动中心|外部链接|跳转游戏|跳转聊天室|跳转裸聊|跳转站内信|游戏列表弹窗|签到|VIP俸禄|客服|红包中心|绑定手机|视频会员卡|指定活动|Ai黄剧|众筹短剧|指定众筹项目'.split('|');
+const NEW_JUMP = ['漫画', '小说', '指定漫画', '指定小说'];
+const LIVE_ADS = [[305, '指定众筹项目广告', '首页图标区', '指定众筹项目', '2026-12-19 19:40:48', '2026-12-19 19:40:48', 1], [304, '跳众筹短剧广告', '首页图标区', '众筹短剧', '2026-12-19 19:39:30', '2026-12-19 19:39:55', 1], [302, '宝贝宝贝宝贝bbbbb-副本', 'AI黄剧列表', '充值中心', '2026-12-18 03:34:05', '2026-12-19 14:57:40', 1], [299, '测试跳转指定活动666-1', '个人中心', '跳转游戏', '2026-12-17 02:00:49', '2026-12-17 02:00:49', 1], [296, '宝贝宝贝宝贝bbbbb-副本11', 'AI黄剧列表', '充值中心', '2026-12-16 15:13:43', '2026-12-16 15:14:26', 0]];
+let ADF = '';
+// 全站搜索演示数据（视频、短视频、AI短剧、众筹短剧为现网已有内容，这里只做演示）
+const SV_VID = ['夜色温柔 第一夜', '深夜加班的女同事', '午夜电台主播', '雨夜偶遇', '夏夜海边旅行', '测试视频 START-497', '夜班护士的秘密', '城市夜景航拍'].map((t, i) => ({ t, du: ['03:43:41', '01:20:12', '00:45:30', '02:10:05', '00:58:20', '01:41:54', '01:12:40', '00:20:10'][i], free: i % 3 === 0, hue: 20 + i * 40 }));
+const SV_SHORT = ['深夜食堂vlog', '夜跑打卡', '夜市小吃探店', '下班后的夜生活', '舞蹈练习'].map((t, i) => ({ t, lk: [1.2, 3.4, 0.8, 2.1, 5.6][i] + 'w', hue: 200 + i * 30 }));
+const SV_AI = ['夜色迷情', '总裁的替身新娘', '午夜凶铃 AI版', '重生之夜'].map((t, i) => ({ t, eps: [20, 60, 12, 36][i], hue: 300 + i * 20 }));
+const SV_CF = [{ t: '夜行者', st: '众筹中', amt: 1000, min: 100, pct: 42 }, { t: '星辰大海', st: '即将开抢', amt: 5000, min: 50, pct: 0 }];
+const SRCH_CATS = [['all', '综合'], ['vid', '视频'], ['short', '短视频'], ['ai', 'AI短剧'], ['cf', '众筹短剧'], ['c', '漫画'], ['n', '小说']];
 const AD_POS = [
-  ['ncf', '小说漫画列表悬浮广告', '110*110', '「漫画」「小说」列表页右下角悬浮，可关闭'],
+  ['lban', '小说漫画横幅', '702*200', '「漫画」「小说」页分类标签下方、列表上方，多条轮播'],
+  ['lfeed', '小说漫画列表广告', '702*200', '「漫画」「小说」列表中插入：漫画每 2 行（6 部）后插入一条，小说每 5 部后插入一条；多条按排序依次插入，插完后从第一条重新开始'],
+  ['ncf', '小说漫画悬浮广告', '110*110', '「漫画」「小说」页右下角悬浮，可关闭'],
   ['dtb', '小说漫画详情横幅', '702*200', '作品详情页简介下方，多条轮播'],
-  ['nrf', '阅读页悬浮广告', '110*110', '漫画、小说阅读页右下角悬浮，可关闭'],
+  ['nrf', '小说漫画阅读悬浮广告', '110*110', '漫画、小说阅读页右下角悬浮，可关闭'],
   ['cpg', '漫画页间广告', '702*300', '漫画阅读页，每隔 5 页插入一条；本话不足 5 页不插入'],
   ['cend', '漫画章节末广告', '702*300', '每话最后一页之后、「下一话」按钮上方'],
   ['nend', '小说章节末广告', '702*300', '每章正文之后、「下一章」按钮上方']
@@ -327,8 +368,7 @@ let PURCHASES = [
   { mch: '9号渠道', uid: 110799776, wid: 102, chs: '-', type: '整本', orig: 15, pay: 15, time: '2026-12-15 18:12:40' },
   { mch: '9号渠道', uid: 100036988, wid: 203, chs: '第4章 误会', type: '单章', orig: 0.5, pay: 0.5, time: '2026-12-15 16:20:51' }
 ];
-let MCH = [{ n: 'test渠道', d: 50, c: 50, nv: 50 }, { n: '9号渠道', d: 40, c: 45, nv: 40 }, { n: '星河渠道', d: 50, c: 50, nv: 50 }];   // 短剧分成（现网）/ 众筹短剧分成（众筹短剧需求）/ 漫画分成 / 小说分成，单位 %
-const mShare = (mch, t) => { const m = MCH.find(x => x.n === mch) || MCH[0]; return (t === 'c' ? m.c : m.nv) / 100; };
+const mShare = () => 0;   // 小说漫画平台不分成
 const PAGE_SIZE = { c: 21, n: 20 }, CH_PAGE = 50;
 let RS_ACCTS = [{ vd: 0, acc: 'xingman01', on: 1 }, { vd: 1, acc: 'moxiang_up', on: 1 }, { vd: 2, acc: 'yedu2026', on: 1 }];
 const RS_ME = 0;   // 资源后台演示登录：星漫工作室
@@ -386,16 +426,13 @@ const VIEWS = [
   { k: 'ad-cats', n: '小说漫画-分类管理', tg: 'new' },
   { k: 'ad-buy', n: '小说漫画-购买记录', tg: 'new' },
   { k: 'ad-vd', n: '视频管理-厂商管理', tg: 'mod' },
-  { k: 'ad-mch', n: '渠道商管理-渠道商列表', tg: 'mod' },
-  { k: 'ad-bal', n: '渠道商管理-余额管理', tg: 'mod' },
   { g: '商户后台' },
   { k: 'm-ad', n: '广告位管理-广告列表', tg: 'mod' },
   { k: 'm-cfg', n: '系统管理-渠道配置', tg: 'mod' },
   { k: 'm-buy', n: '小说漫画-购买记录', tg: 'new' },
   { k: 'm-funds', n: '报表查询-资金明细', tg: 'mod' },
-  { k: 'm-quota', n: '报表查询-额度管理', tg: 'mod' },
   { g: 'H5 / APP' },
-  { k: 'h5', n: '漫画 / 小说频道', tg: 'new' }
+  { k: 'h5', n: '视频页 / 全站搜索 / 漫画小说', tg: 'new' }
 ];
 let VIEW = 'doc';
 function renderToc() {
@@ -403,7 +440,7 @@ function renderToc() {
 }
 function go(k) { VIEW = k; renderToc(); render(); $('stage').scrollTop = 0; }
 function render() {
-  const f = { doc: vDoc, 'rs-login': vRsLogin, 'rs-works': vRsWorks, 'rs-ch': vRsCh, 'ad-works': vAdWorks, 'ad-ch': vAdCh, 'ad-cats': vAdCats, 'ad-buy': vAdBuy, 'ad-vd': vAdVd, 'ad-mch': vAdMch, 'm-ad': vMAd, 'm-cfg': vMCfg, 'm-buy': vMBuy, 'm-funds': vMFunds, 'm-quota': vMQuota, 'ad-bal': vAdBal, h5: vH5 }[VIEW];
+  const f = { doc: vDoc, 'rs-login': vRsLogin, 'rs-works': vRsWorks, 'rs-ch': vRsCh, 'ad-works': vAdWorks, 'ad-ch': vAdCh, 'ad-cats': vAdCats, 'ad-buy': vAdBuy, 'ad-vd': vAdVd, 'm-ad': vMAd, 'm-cfg': vMCfg, 'm-buy': vMBuy, 'm-funds': vMFunds,  h5: vH5 }[VIEW];
   f();
   $('notes').innerHTML = NOTES[VIEW] ? NOTES[VIEW]() : '';
   $('notes').style.display = VIEW === 'doc' ? 'none' : '';
@@ -413,17 +450,19 @@ function render() {
 function vDoc() {
   $('stage').innerHTML = `<div class="doc">
   <h2>小说 · 漫画 需求说明</h2>
-  <div class="meta">需求原型 v1.6 · 2026-12-16 · 需求来源：自来也 · 产品：ben</div>
+  <div class="meta">需求原型 v1.9 · 2026-12-22 · 需求来源：自来也 · 产品：ben</div>
 
   <h3>一、背景与目标</h3>
   <ul>
     <li><b>背景</b>：站点目前以视频、短剧为主。小说和漫画阅读时长长、复购高，适合做付费内容和广告位，补充站内的付费内容和流量变现。</li>
+    <li><b>定位</b>：小说漫画与视频定位相同，<b>平台不分成</b>，用户购买的收入全部归商户，不扣商户额度。资源方只负责上传资源，不参与分成。</li>
     <li><b>目标</b>：
       <ul>
-        <li>前端视频页顶部「众筹短剧」右边新增「漫画」「小说」入口，点击进入独立页面，提供分类、列表、详情、目录、阅读、收藏、阅读历史。</li>
+        <li>前端视频频道改为两级菜单（参考七猫）：一级为视频、AI黄剧、众筹短剧、激情裸聊、漫画、小说，二级为各功能的分类；漫画、小说提供分类、列表、详情、目录、阅读、收藏、阅读历史。</li>
+        <li>现网视频搜索改为<b>全站搜索</b>：一次搜索视频、短视频、AI短剧、众筹短剧、漫画、小说，结果按分类展示。</li>
         <li>作品可配置免费或收费，收费方式与短剧一致：按章节付费、整本购买；<b>VIP 会员免费看</b>。</li>
-        <li>列表页、阅读页增加悬浮广告、页间广告、章节末（下一章 / 下一话位置）广告，由商户在广告位管理中配置。</li>
-        <li>新增独立的「资源后台」给资源方上传作品和章节，<b>每一章用富文本编辑器上传</b>（漫画一次可插入多张图片，小说直接编辑正文），保存后自动生成章节记录。总后台不上传资源，只负责定价、分类、上下架。</li>
+        <li>列表页增加横幅、信息流、悬浮广告；阅读页增加悬浮广告、页间广告、章节末（下一章 / 下一话位置）广告，由商户在广告位管理中配置。</li>
+        <li>新增独立的「资源后台」给资源方上传作品和章节（只上传，不分成、不看收益），<b>每一章用富文本编辑器上传</b>（漫画一次可插入多张图片，小说直接编辑正文），保存后自动生成章节记录。总后台不上传资源，只负责定价、分类、上下架。</li>
       </ul>
     </li>
   </ul>
@@ -431,37 +470,35 @@ function vDoc() {
   <h3>二、角色与改动范围</h3>
   <table>
     <tr><th style="width:110px">端</th><th style="width:190px">页面</th><th>改动</th></tr>
-    <tr><td rowspan="3">资源后台（新）</td><td>登录</td><td>资源方账号登录，账号在总后台厂商管理中创建</td></tr>
+    <tr><td rowspan="3">资源后台（新）</td><td>登录</td><td>资源方账号登录，账号在总后台「视频管理-厂商管理」中为厂商创建</td></tr>
     <tr><td>作品列表 / 新建作品</td><td>维护自己的漫画、小说作品：名称、作者、封面、简介、分类、连载状态</td></tr>
     <tr><td>章节管理</td><td>每一章用富文本编辑器新增 / 编辑：漫画插入图片（可多选），小说编辑正文（可插图）</td></tr>
-    <tr><td rowspan="7">总后台</td><td>小说漫画-作品管理（新）</td><td>所有作品列表；配置分类、排序、上下架、收费方式（免费 / 收费、前 N 章免费、单章价格、整本价格、VIP 免费）</td></tr>
+    <tr><td rowspan="5">总后台</td><td>小说漫画-作品管理（新）</td><td>所有作品列表；配置分类、排序、上下架、收费方式（免费 / 收费、前 N 章免费、单章价格、整本价格、VIP 免费）</td></tr>
     <tr><td>小说漫画-章节管理（新）</td><td>查看章节、预览、单独修改某章价格、章节上下架</td></tr>
     <tr><td>小说漫画-分类管理（新）</td><td>漫画分类、小说分类分开维护</td></tr>
-    <tr><td>小说漫画-购买记录（新）</td><td>用户购买章节 / 整本的记录，含平台分成</td></tr>
-    <tr><td>渠道商管理-渠道商列表（改）</td><td>「配置」中短剧分成下面新增「漫画分成」「小说分成」</td></tr>
-    <tr><td>厂商管理（改）</td><td>厂商新增「资源后台账号」</td></tr>
-    <tr><td>渠道商管理-余额管理（改）</td><td>资金类型新增「漫画分成」「小说分成」（商户额度账变，见七）</td></tr>
-    <tr><td rowspan="5">商户后台</td><td>广告位管理-广告列表（改）</td><td>新增 6 个小说漫画广告位；跳转位置新增漫画、小说、指定漫画、指定小说</td></tr>
+    <tr><td>小说漫画-购买记录（新）</td><td>用户购买章节 / 整本的记录</td></tr>
+    <tr><td>视频管理-厂商管理（改）</td><td>新增「厂商类型」（短剧 / 小说漫画）；小说漫画厂商不配置分成比例、IP白名单，新增「资源后台账号」「账号状态」，可创建账号、重置密码、停用；短剧厂商同现网</td></tr>
+    <tr><td rowspan="4">商户后台</td><td>广告位管理-广告列表（改）</td><td>页面同现网，显示位置新增 8 个小说漫画广告位；跳转位置新增漫画、小说、指定漫画、指定小说；推荐尺寸新增对应尺寸</td></tr>
     <tr><td>渠道配置（改）</td><td>新增「漫画入口」「小说入口」开关</td></tr>
     <tr><td>小说漫画-购买记录（新）</td><td>新增小说漫画购买记录（只看本商户）</td></tr>
-    <tr><td>报表查询-资金明细（改）</td><td>账变类型新增「购买漫画」「购买小说」（用户余额账变，见七）</td></tr>
-    <tr><td>报表查询-额度管理（改）</td><td>资金类型新增「漫画抽成」「小说抽成」（商户额度账变，见七）；顶部新增漫画、小说本月 / 上月</td></tr>
-    <tr><td>H5 / APP</td><td>视频页（改）、漫画 / 小说页（新）</td><td>视频页顶部「众筹短剧」右边新增「漫画」「小说」入口；点击进入独立页面：分类、列表（分页加载）、搜索、收藏、阅读历史、详情、目录（分段加载）、阅读、解锁弹窗、广告；交易明细新增漫画购买、小说购买</td></tr>
+    <tr><td>报表查询-资金明细（改）</td><td>账变类型新增「购买漫画」「购买小说」（用户余额账变，见七）；平台不分成，额度管理不变</td></tr>
+    <tr><td rowspan="2">H5 / APP</td><td>视频频道首页（改）、漫画 / 小说（新）</td><td>改为两级菜单：一级 视频 / AI黄剧 / 众筹短剧 / 激情裸聊 / 漫画 / 小说 + 搜索，二级为各功能分类；漫画 / 小说：分类、横幅广告、列表（分页加载 + 列表广告）、收藏、阅读历史、详情、目录（分段加载）、阅读、解锁弹窗、广告；交易记录新增购买漫画、购买小说</td></tr>
+    <tr><td>搜索（改）</td><td>现网视频搜索改为全站搜索，结果按 综合 / 视频 / 短视频 / AI短剧 / 众筹短剧 / 漫画 / 小说 分类展示</td></tr>
   </table>
 
   <h3>三、资源后台（新）</h3>
   <h5>1. 账号与登录</h5>
   <ul>
-    <li>资源后台是独立后台，只给资源方使用。账号由总后台在「厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到、上传自己厂商的作品。</li>
+    <li>资源后台是独立后台，只给资源方使用。账号由总后台在「视频管理-厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到、上传本厂商的作品。</li>
     <li>登录：账号 + 密码。密码错误提示「账号或密码错误」；账号被总后台停用时提示「账号已停用，请联系平台」。</li>
   </ul>
   <h5>2. 作品</h5>
   <ul>
     <li>作品列表：按类型（漫画 / 小说）、作品名称、连载状态、平台状态筛选；显示封面、作品名、类型、作者、分类、章节数、连载状态、平台状态（待上架 / 已上架 / 已下架，由总后台决定，只读）、最近更新时间。</li>
-    <li>新建作品：类型、作品名称、作者、封面、简介、分类（从总后台对应类型的分类中多选）、连载状态（连载中 / 已完结）。同一厂商下同类型作品名称不能重复。</li>
+    <li>新建作品：类型、作品名称、作者、封面、简介、分类（从总后台对应类型的分类中多选）、连载状态（连载中 / 已完结）。同一资源方下同类型作品名称不能重复。</li>
     <li>编辑作品：可修改除「类型」以外的信息；作品创建后类型不能改。</li>
     <li>新建的作品在总后台为「待上架」，需总后台配置收费方式并上架后，前端才可见。</li>
-    <li>资源后台只提供登录、作品、章节上传，不提供收益报表。</li>
+    <li>资源后台只提供登录、作品、章节上传；资源方不参与分成，不提供收益报表，列表也不提供导出。</li>
   </ul>
   <h5>3. 章节上传（富文本编辑器，一章一章上传）</h5>
   <ul>
@@ -509,37 +546,57 @@ function vDoc() {
   <h5>4. 分类管理、购买记录、厂商管理</h5>
   <ul>
     <li>分类管理：漫画、小说分类分开维护，字段为名称、排序、状态；停用的分类不在前端和资源后台显示。</li>
-    <li>购买记录：每次购买一条记录（单章、整本），显示商户、用户 ID、作品、类型、章节、购买方式、厂商、原价、购买价格、平台分成、购买时间；按商户、厂商、类型、作品名称、用户 ID、购买方式、时间筛选，可导出。</li>
-    <li>渠道商列表 › 配置：在「短剧分成」下面新增「漫画分成」「小说分成」（0–100 的整数，单位 %）。用户购买时，平台分成 = 购买价格 × 该渠道商对应类型的分成比例，从渠道商额度中扣除，规则同短剧分成。修改后对之后的购买生效，已产生的记录不变。</li>
-    <li>厂商管理：新增「资源后台账号」，可创建账号、重置密码、停用。</li>
+    <li>购买记录：每次购买一条记录（单章、整本），显示商户、用户 ID、作品、类型、章节、购买方式、厂商、原价、购买价格、购买时间；按商户、厂商、类型、作品名称、用户 ID、购买方式、时间筛选，可导出。统计累计原价金额、累计购买金额、累计购买人数。<b>平台不分成</b>，不显示平台分成。</li>
+    <li>厂商管理（现网页面，改）：小说漫画的资源方在现有厂商管理中维护，新增「<b>厂商类型</b>」区分：<b>短剧</b>（现网厂商默认为短剧，分成比例、IP白名单、关联短剧数量等全部同现网）、<b>小说漫画</b>（资源方只负责上传资源，<b>不参与分成</b>，不配置分成比例和IP白名单，列表中这几列显示「-」）。厂商类型在新增时选择，创建后不能修改；列表和筛选新增厂商类型。小说漫画厂商新增「资源后台账号」「账号状态」两列，操作新增「创建账号」「重置密码」：账号 6–20 位字母或数字，创建后不能改，一个厂商一个账号；账号状态关闭后不能登录资源后台，已上传的作品不受影响。短剧厂商不显示资源后台账号。总后台作品管理、购买记录的厂商筛选只列小说漫画厂商。</li>
+    <li>渠道商管理（渠道商列表配置、余额管理）不改：小说漫画不配置平台分成，不产生商户额度账变。</li>
   </ul>
 
   <h3>五、商户后台</h3>
   <ul>
     <li><b>渠道配置</b>：通用配置新增「漫画入口」「小说入口」两个开关，默认开启。关闭后前端隐藏对应标签和相关广告；已购买的内容保留，重新开启后可继续阅读。</li>
-    <li><b>广告位管理</b>：显示位置新增 6 个广告位，新增 / 修改表单、列表、筛选同现网；跳转位置新增「漫画」「小说」「指定漫画」「指定小说」。具体位置见下表；未配置则不展示，不占位。多条广告按排序展示，排序为 -1 的随机展示（同现网）。
+    <li><b>广告位管理</b>：页面同现网（广告位置筛选、新增、推荐尺寸、列表、修改 / 删除 / 复制），添加弹窗字段同现网（广告标题、显示位置、跳转位置、广告图片、状态、排序）。显示位置在现网选项后面新增 8 个广告位，「推荐尺寸」弹窗同步新增这 8 个尺寸；跳转位置新增「漫画」「小说」「指定漫画」「指定小说」。具体位置见下表；未配置则不展示，不占位。多条广告按排序展示，排序为 -1 的随机展示（同现网）。
       <table>
         <tr><th>广告位</th><th>推荐尺寸</th><th>前端位置与规则</th></tr>
         ${AD_POS.map(p => `<tr><td>${p[1]}</td><td>${p[2]}px</td><td>${p[3]}</td></tr>`).join('')}
       </table>
       悬浮广告取排序第一条，点 × 关闭后本次不再展示，重新进入漫画 / 小说页或阅读页再次展示。VIP 会员同样展示广告。</li>
-    <li><b>购买记录</b>：新增小说漫画购买记录，只看本商户的记录，字段同总后台（不显示厂商分成）。</li>
-    <li><b>资金明细 / 额度管理</b>：用户购买时同时记用户余额账变和商户额度账变，见「七、资金账变」。</li>
+    <li><b>购买记录</b>：新增小说漫画购买记录，只看本商户的记录，字段同总后台（不显示厂商）。</li>
+    <li><b>资金明细</b>：用户购买时记用户余额账变，见「七、资金账变」。平台不分成，<b>额度管理不变</b>，购买收入全部归商户。</li>
   </ul>
 
   <h3>六、H5 / APP</h3>
-  <h5>1. 入口与列表</h5>
+  <h5>1. 首页两级菜单（视频频道，重新设计）</h5>
   <ul>
-    <li>视频页顶部标签栏在「众筹短剧」右边新增「漫画」「小说」两个入口，视频页其余内容不变；商户关闭入口后不显示。</li>
-    <li>点「漫画」或「小说」进入独立页面，左上角返回视频页，标题为「漫画」/「小说」，右上角为「搜索」「阅读历史」「我的收藏」。</li>
-    <li>标题下方为分类标签（全部 + 启用的分类，按排序），最右侧「全部分类」弹出分类宫格，选中后切换分类。</li>
-    <li>漫画：三列封面宫格，封面左下角显示「共 N 话」，右下角「完结」（连载中不显示），收费作品左上角无标记、免费作品显示「免费」；下方为作品名、作者。</li>
-    <li>小说：列表样式，封面 + 书名 + 简介（两行）+ 作者、分类、连载状态、章节数。</li>
-    <li>只展示已上架、且至少有 1 个可阅读章节的作品；排序同总后台。右下角为「小说漫画列表悬浮广告」。</li>
-    <li><b>分页</b>：列表分页加载，漫画每页 21 部（三列七行），小说每页 20 部；滑到底部自动加载下一页，底部显示「上拉加载更多」，全部加载完显示「没有更多了」。切换分类后从第一页重新加载。搜索结果、收藏、阅读历史同样按每页 20 条加载。</li>
-    <li>搜索：在当前标签（漫画 / 小说）内按作品名、作者搜索。</li>
+    <li><b>问题</b>：现在短剧、众筹短剧、激情裸聊等大功能和长视频的分类挤在同一行标签里，层级不清楚，再加漫画、小说后视频分类没地方放。参考七猫（7m.app）改为两级菜单。</li>
+    <li><b>一级菜单</b>（顶部，大字）：<b>视频、AI黄剧、众筹短剧、激情裸聊、漫画、小说</b>。选中的字号加大、加粗，下方红色短下划线；超出屏幕可左右滑动。右侧固定「搜索」图标，进入全站搜索。漫画、小说按商户入口开关显示；默认选中「视频」。</li>
+    <li><b>二级菜单</b>（一级菜单下方）：随一级菜单切换。
+      <ul>
+        <li>视频：现网的视频分类（推荐、网暴吃瓜、国产精品、自拍偷拍、网红主播等，原来在顶部标签栏里的视频分类移到这里），胶囊样式，选中红底白字；下方为对应分类的视频内容（同现网）。</li>
+        <li>AI黄剧、众筹短剧、激情裸聊：放该功能现有的分类 / 页签（如众筹短剧的 投剧 / 成片 / 收益），页面内容同现网，只是入口从独立页面改为一级菜单。</li>
+        <li>漫画 / 小说：分类标签（全部 + 启用的分类），文字样式，选中红字 + 下划线；右侧为「阅读历史」「我的收藏」「全部分类」三个图标。</li>
+      </ul></li>
+    <li>两级菜单都在底部「视频」频道内，底部导航栏保留；从详情页返回时回到原来选中的一级、二级菜单。</li>
   </ul>
-  <h5>2. 详情与目录</h5>
+  <h5>2. 漫画 / 小说列表</h5>
+  <ul>
+    <li><b>横幅广告</b>：二级菜单下方为「小说漫画横幅」，多条自动轮播，未配置不展示。</li>
+    <li>漫画：三列封面宫格，封面左下角显示「共 N 话」，右下角「完结」（连载中不显示），免费作品左上角显示「免费」；下方为作品名、作者。</li>
+    <li>小说：列表样式，封面 + 书名 + 简介（两行）+ 作者、分类、连载状态、章节数。</li>
+    <li><b>列表广告</b>：列表中插入「小说漫画列表广告」，整行宽度、右上角标「广告」：漫画每 2 行（6 部）后插入一条，小说每 5 部后插入一条；多条按排序依次插入，插完后从第一条重新开始；列表最后一部后面不插。未配置则不插入。</li>
+    <li>只展示已上架、且至少有 1 个可阅读章节的作品；排序同总后台。右下角为「小说漫画悬浮广告」，可关闭。</li>
+    <li><b>分页</b>：列表分页加载，漫画每页 21 部（三列七行），小说每页 20 部；滑到底部自动加载下一页，底部显示「上拉加载更多」，全部加载完显示「没有更多了」。切换分类后从第一页重新加载。收藏、阅读历史同样按每页 20 条加载。</li>
+  </ul>
+  <h5>3. 全站搜索（改现网搜索）</h5>
+  <ul>
+    <li><b>入口</b>：首页一级菜单右侧的搜索图标（替代现网顶部搜索框）；在漫画 / 小说菜单下点搜索时默认选中漫画 / 小说页签。搜索页布局同现网：返回、输入框「请输入关键字搜索与筛选」、搜索按钮；未搜索时显示搜索记录（最多 10 条，最新在前，可「清除记录」）。</li>
+    <li><b>搜索范围</b>：一次搜索以下 6 类内容，按关键字模糊匹配：视频（标题）、短视频（标题）、AI短剧（剧名）、众筹短剧（项目名称）、漫画（作品名、作者）、小说（作品名、作者）。每类只搜前端可见的内容（已上架、商户开启了对应入口）；商户关闭漫画 / 小说 / 众筹短剧入口后，不搜索也不显示该分类。</li>
+    <li><b>结果分类</b>：搜索后输入框下方显示分类页签：<b>综合、视频、短视频、AI短剧、众筹短剧、漫画、小说</b>，页签后显示结果数量（0 不显示数字）。默认选中「综合」。页签一行放不下时可左右滑动。</li>
+    <li><b>综合</b>：按上面的顺序分块展示有结果的分类，没结果的分类不显示。每块标题为分类名，展示前几条（视频 4 条、短视频 3 条、AI短剧 3 条、众筹短剧 2 条、漫画 3 部、小说 2 部），超过时右侧「查看全部 N ›」切到该分类页签。所有分类都没结果时显示「没有找到「关键字」相关内容」。</li>
+    <li><b>单个分类</b>：展示该分类全部结果，分页加载每页 20 条；样式与各自频道一致：视频两列卡片（封面、时长、免费看片角标、标题），短视频三列竖版封面，AI短剧三列封面（共 N 集），众筹短剧卡片（项目名、状态、众筹总额、起投、已筹比例），漫画三列封面，小说列表。没结果显示「没有找到相关 XX」。</li>
+    <li>结果标题中命中的关键字标红。点击结果进入对应内容（视频播放页、短视频、AI短剧详情、众筹短剧详情、漫画 / 小说详情），返回回到搜索结果并保留当前页签。</li>
+    <li>搜索页广告沿用现网搜索页广告位，不改：综合页在第一个分类块后面展示，单个分类在结果后面展示。</li>
+  </ul>
+  <h5>4. 详情与目录</h5>
   <ul>
     <li>头部：封面、作品名、作者、阅读数、收藏数；右上角收藏（再次点击取消收藏）。分类标签、简介（超过 3 行折叠，点「展开」）。简介下方为「小说漫画详情横幅」广告。</li>
     <li>目录：显示共 N 章（话），每章显示序号、章节名、价格状态。价格状态：免费 / ¥X / 已购 / VIP 免费（当前用户是 VIP 且作品开启 VIP 免费时）；读过的章节置灰，上次读到的章节标「上次读到」。可切换正序 / 倒序。</li>
@@ -547,14 +604,14 @@ function vDoc() {
     <li>本期详情页不做评论。</li>
     <li>底部按钮：未读过为「开始阅读」（从第 1 章），读过为「继续阅读 第 N 章」；作品支持整本购买且未购买时，左侧显示「整本 ¥X」按钮。</li>
   </ul>
-  <h5>3. 阅读</h5>
+  <h5>5. 阅读</h5>
   <ul>
     <li><b>漫画</b>：上下滚动阅读，图片按页顺序拼接；点击屏幕显示 / 隐藏顶部（返回、章节名）和底部栏（上一话、目录、下一话）。每隔 5 页插入「漫画页间广告」；每话最后一页之后为「漫画章节末广告」和「上一话 / 下一话」按钮。</li>
     <li><b>小说</b>：上下滚动阅读；底部栏为上一章、目录、设置、下一章；设置可调字号（5 档）和背景（默认、护眼、羊皮纸、夜间），设置记住在本机。每章正文之后为「小说章节末广告」和「上一章 / 下一章」按钮。</li>
-    <li>阅读页右下角为「阅读页悬浮广告」，可关闭。</li>
+    <li>阅读页右下角为「小说漫画阅读悬浮广告」，可关闭。</li>
     <li>阅读进度：记录每部作品最后阅读的章节，用于「继续阅读」和阅读历史。</li>
   </ul>
-  <h5>4. 付费</h5>
+  <h5>6. 付费</h5>
   <ul>
     <li>进入未解锁的收费章节（从目录、上一章 / 下一章、继续阅读进入）时，<b>弹出「解锁章节」弹窗</b>，正文不显示（漫画显示第一页模糊图，小说显示标题和前两行）。</li>
     <li>弹窗选项：<b>解锁本章</b>（单章价格）、<b>解锁整本</b>（整本价格，「含后续更新」；整本价格为 0 时不显示）；作品开启 VIP 免费时显示「开通 VIP，全站小说漫画免费看」，点击跳转视频会员卡页（现网）。</li>
@@ -564,26 +621,24 @@ function vDoc() {
     <li>已购买的章节、整本永久有效；整本包含之后更新的章节。</li>
     <li>交易明细：新增类型「漫画购买」「小说购买」，显示作品名、章节（整本显示「整本」）、金额、时间。</li>
   </ul>
-  <h5>5. 收藏与阅读历史</h5>
+  <h5>7. 收藏与阅读历史</h5>
   <ul>
     <li>漫画、小说分开：在漫画标签里看到的是漫画的收藏和历史，小说同理。</li>
     <li>阅读历史按最近阅读时间排序，显示作品名、读到第几章、阅读时间；右上角「清空」，需二次确认。收藏按收藏时间排序。</li>
     <li>没有数据时显示空状态：「还没有收藏」「还没有阅读记录」。</li>
   </ul>
   <h3>七、资金账变（用户余额 / 商户额度）</h3>
-  <p>用户每次付费购买（单话 / 单章、整本；自动购买下一章每章各一次）都同时产生两条账变，规则与现网「购买短剧」一致。免费章节、VIP 免费阅读、已购内容不产生账变。本需求没有退款。</p>
+  <p>用户每次付费购买（单话 / 单章、整本；自动购买下一章每章各一次）产生一条用户余额账变。小说漫画<b>平台不分成</b>，购买收入全部归商户，不扣商户额度，总后台余额管理、商户后台额度管理都不新增类型。免费章节、VIP 免费阅读、已购内容不产生账变。本需求没有退款。</p>
   <table>
     <tr><th style="width:120px">账变</th><th style="width:230px">在哪看</th><th>类型 · 金额 · 备注</th></tr>
     <tr><td>用户余额</td><td>商户后台 › 报表查询 › 资金明细；前端 我的 › 交易记录 › 「消费」</td><td>账变类型新增「<b>购买漫画</b>」「<b>购买小说</b>」（出款）：− 购买价格（实付）；订单号同购买记录；备注「购买漫画：作品名 第N话 / 话名」「购买小说：作品名 第N章 章名」，整本为「购买漫画：作品名（整本）」。前端交易记录在「消费」页签展示，卡片同现网（类型、成功、订单号、时间、备注、金额）。</td></tr>
-    <tr><td>商户额度</td><td>总后台 › 渠道商管理 › 余额管理；商户后台 › 报表查询 › 额度管理</td><td>资金类型新增：总后台「<b>漫画分成</b>」「<b>小说分成</b>」，商户后台「<b>漫画抽成</b>」「<b>小说抽成</b>」（出款，命名沿用现网短剧「短剧分成 / 短剧抽成」）：− 平台分成 = 购买价格 × 渠道商的漫画分成 / 小说分成比例，保留 2 位小数；备注「购买漫画：作品名 第N话，用户：ID，订单：单号」；操作人为空（系统自动）。</td></tr>
   </table>
   <ul>
-    <li>资金明细、额度管理、余额管理的账变类型 / 资金类型筛选新增上述类型，导出同现网。</li>
-    <li>商户后台额度管理顶部在「AI短剧」后新增「漫画」「小说」本月 / 上月合计（= 当月漫画 / 小说抽成）。</li>
+    <li>资金明细的账变类型筛选新增上述类型，导出同现网。</li>
     <li>余额不足时不扣费、不产生账变，前端提示余额不足（同短剧）。</li>
   </ul>
   <h3>八、通用规则</h3>
-  <ul><li><b>导出</b>：本需求所有后台列表（资源后台作品列表、章节管理；总后台作品管理、章节管理、分类管理、购买记录、厂商管理、渠道商列表；商户后台广告列表、购买记录）都支持导出，按当前筛选条件导出 Excel，导出列与列表一致。</li></ul>
+  <ul><li><b>导出</b>：总后台作品管理、章节管理、分类管理、购买记录、厂商管理，商户后台广告列表、购买记录都支持导出，按当前筛选条件导出 Excel，导出列与列表一致。资源后台只用于上传资源，不提供导出。</li></ul>
 
   </div>`;
 }
@@ -616,8 +671,7 @@ function vRsWorks() {
       <label>作品名称<input class="ipt" value="${esc(RSF.q)}" onchange="RSF.q=this.value.trim();vRsWorks()" placeholder="请输入"></label>
       <label>连载状态<select class="sel" onchange="RSF.fin=this.value;vRsWorks()"><option value="">全部</option><option value="0" ${RSF.fin === '0' ? 'selected' : ''}>连载中</option><option value="1" ${RSF.fin === '1' ? 'selected' : ''}>已完结</option></select></label>
       <label>平台状态<select class="sel" onchange="RSF.st=this.value;vRsWorks()"><option value="">全部</option>${['待上架', '已上架', '已下架'].map(x => `<option ${RSF.st === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-      <button class="btn pri" style="margin-left:auto" onclick="rsEditWork()">＋ 新建作品</button>
-    <button class="btn" onclick="toast('导出成功')">导出</button></div>
+      <button class="btn pri" style="margin-left:auto" onclick="rsEditWork()">＋ 新建作品</button></div>
     <table class="t"><thead><tr><th>封面</th><th>作品名称</th><th>类型</th><th>作者</th><th>分类</th><th>章节数</th><th>连载状态</th><th>平台状态${qt('由平台决定，资源方不能修改。新建作品为「待上架」，平台配置收费方式并上架后，前端用户才能看到。')}</th><th>最近更新</th><th>操作</th></tr></thead>
     <tbody>${rows.map(w => { const s = platSt(w); return `<tr><td><div class="cover" style="background:${grad(w.hue)}">封面</div></td><td>${esc(w.name)}</td><td><span class="pill ${w.t}">${TN(w.t)}</span></td><td>${esc(w.au)}</td><td>${w.cats.join('、')}</td><td>${w.ch.length}</td><td>${w.fin ? '已完结' : '连载中'}</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td>${w.ch.length ? w.ch[w.ch.length - 1].up : '-'}</td>
       <td><button class="btn link" onclick="rsEditWork(${w.id})">编辑</button><button class="btn link" onclick="RS_W=${w.id};go('rs-ch')">章节管理</button><button class="btn link" onclick="RS_W=${w.id};go('rs-ch');setTimeout(rsUpload,50)">上传章节</button></td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">暂无数据</td></tr>'}</tbody></table>
@@ -655,7 +709,7 @@ function vRsCh() {
   $('stage').innerHTML = rsFrame(1, `<div class="card newmk">
     <div class="filters"><label>作品<select class="sel" style="min-width:240px" onchange="RS_W=+this.value;vRsCh()">${mine.map(x => `<option value="${x.id}" ${x.id === RS_W ? 'selected' : ''}>【${TN(x.t)}】${esc(x.name)}</option>`).join('')}</select></label>
       <span class="muted">共 ${w.ch.length} ${CU(w.t)} · ${w.fin ? '已完结' : '连载中'} · 平台状态 <span class="pill ${s[1]}">${s[0]}</span></span>
-      <button class="btn pri" style="margin-left:auto" onclick="rsChEdit()">＋ 新增${CU(w.t)}</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
+      <button class="btn pri" style="margin-left:auto" onclick="rsChEdit()">＋ 新增${CU(w.t)}</button></div>
     <table class="t"><thead><tr><th>序号</th><th>章节名</th><th>${w.t === 'c' ? '图片数' : '字数'}</th><th>更新时间</th><th>操作</th></tr></thead>
     <tbody>${w.ch.slice().reverse().map(c => `<tr><td>${c.no}</td><td>${esc(c.title)}</td><td>${c.size}</td><td>${c.up}</td>
       <td><button class="btn link" onclick="rsChEdit(${c.no})">编辑</button>${!w.on && !w.everOn ? `<button class="btn link" style="color:var(--red)" onclick="rsDelCh(${c.no})">删除</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="5" class="muted">还没有章节，点右上角「新增${CU(w.t)}」</td></tr>`}</tbody></table></div>`);
@@ -719,7 +773,7 @@ function rsChSave(no, next) {
 }
 
 // ======================= 总后台 =======================
-const ADM_MENU = [['渠道商管理', [['渠道商列表', 'ad-mch', 'mod'], ['余额管理', 'ad-bal', 'mod']]], ['视频管理', [['短剧管理', ''], ['厂商管理', 'ad-vd', 'mod']]], ['小说漫画', [['作品管理', 'ad-works', 'new'], ['章节管理', 'ad-ch', 'new'], ['分类管理', 'ad-cats', 'new'], ['购买记录', 'ad-buy', 'new']]]];
+const ADM_MENU = [['渠道商管理', [['渠道商列表', ''], ['余额管理', '']]], ['视频管理', [['短剧管理', ''], ['厂商管理', 'ad-vd', 'mod']]], ['小说漫画', [['作品管理', 'ad-works', 'new'], ['章节管理', 'ad-ch', 'new'], ['分类管理', 'ad-cats', 'new'], ['购买记录', 'ad-buy', 'new']]]];
 function admFrame(title, inner, menu, logo) {
   menu = menu || ADM_MENU;
   return `<div class="adm"><div class="adm-side"><div class="logo">${logo || '播放器 · 总后台'}</div><div class="m">首页</div>${menu.map(g => `<div class="m g">${g[0]}</div>${g[1].map(s => `<div class="s ${s[1] === VIEW ? 'on' : ''}" onclick="${s[1] ? `go('${s[1]}')` : ''}">${s[0]}${s[2] ? `<span class="tg ${s[2]}">${s[2] === 'new' ? '新增' : '修改'}</span>` : ''}</div>`).join('')}`).join('')}<div class="m">系统管理</div></div>
@@ -733,7 +787,7 @@ function vAdWorks() {
     <div class="filters">
       <label>类型<select class="sel" onchange="AWF.t=this.value;vAdWorks()"><option value="">全部</option><option value="c" ${AWF.t === 'c' ? 'selected' : ''}>漫画</option><option value="n" ${AWF.t === 'n' ? 'selected' : ''}>小说</option></select></label>
       <label>作品名称<input class="ipt" value="${esc(AWF.q)}" onchange="AWF.q=this.value.trim();vAdWorks()" placeholder="请输入"></label>
-      <label>厂商<select class="sel" onchange="AWF.vd=this.value;vAdWorks()"><option value="">全部</option>${VENDORS.map((v, i) => `<option value="${i}" ${AWF.vd === String(i) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label>厂商<select class="sel" onchange="AWF.vd=this.value;vAdWorks()"><option value="">全部</option>${VENDORS.map((v, i) => VD_TYPE[i] ? `<option value="${i}" ${AWF.vd === String(i) ? 'selected' : ''}>${v}</option>` : '').join('')}</select></label>
       <label>分类<select class="sel" onchange="AWF.cat=this.value;vAdWorks()"><option value="">全部</option>${allCats.map(c => `<option ${AWF.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
       <label>收费方式<select class="sel" onchange="AWF.m=this.value;vAdWorks()"><option value="">全部</option><option value="free" ${AWF.m === 'free' ? 'selected' : ''}>免费</option><option value="paid" ${AWF.m === 'paid' ? 'selected' : ''}>收费</option><option value="none" ${AWF.m === 'none' ? 'selected' : ''}>未配置</option></select></label>
       <label>上架状态<select class="sel" onchange="AWF.on=this.value;vAdWorks()"><option value="">全部</option><option value="1" ${AWF.on === '1' ? 'selected' : ''}>已上架</option><option value="0" ${AWF.on === '0' ? 'selected' : ''}>未上架</option></select></label>
@@ -836,60 +890,71 @@ function vAdBuy() {
       <label>类型<select class="sel" onchange="ABF.t=this.value;vAdBuy()"><option value="">全部</option><option value="c" ${ABF.t === 'c' ? 'selected' : ''}>漫画</option><option value="n" ${ABF.t === 'n' ? 'selected' : ''}>小说</option></select></label>
       <label>作品名称<input class="ipt" placeholder="请输入"></label><label>用户 ID<input class="ipt" placeholder="请输入"></label>
       <label>购买方式<select class="sel" onchange="ABF.type=this.value;vAdBuy()"><option value="">全部</option>${['单章', '整本'].map(x => `<option ${ABF.type === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-      <label>购买时间<input class="ipt" value="2026-12-15 00:00:00 - 2026-12-16 23:59:59" style="width:290px"></label><button class="btn pri">查询</button><button class="btn pri">导出</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
-    <div class="summary">累计原价金额：<b>${sum('orig')}</b>　累计购买金额：<b>${sum('pay')}</b>　累计平台分成：<b>${sum('ps')}</b>　累计购买人数：<b>${new Set(rows.map(r => r.uid)).size}</b></div>
-    <table class="t"><thead><tr><th>商户</th><th>用户 ID</th><th>作品名称</th><th>类型</th><th>章节</th><th>购买方式</th><th>厂商</th><th>原价</th><th>购买价格</th><th>平台分成${qt('购买价格 × 该渠道商的漫画分成 / 小说分成比例（渠道商列表-配置）。')}</th><th>购买时间</th></tr></thead>
-    <tbody>${rows.map(r => `<tr><td>${r.mch}</td><td>${r.uid}</td><td>${esc(r.w.name)}</td><td><span class="pill ${r.w.t}">${TN(r.w.t)}</span></td><td>${esc(r.chs)}</td><td>${r.type}</td><td>${VENDORS[r.w.vd]}</td><td>${fmt(r.orig)}</td><td>${fmt(r.pay)}</td><td>${fmt(r.ps)}</td><td>${r.time}</td></tr>`).join('')}</tbody></table></div>`);
+      <label>购买时间<input class="ipt" value="2026-12-15 00:00:00 - 2026-12-16 23:59:59" style="width:290px"></label><button class="btn pri">查询</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
+    <div class="summary">累计原价金额：<b>${sum('orig')}</b>　累计购买金额：<b>${sum('pay')}</b>　累计购买人数：<b>${new Set(rows.map(r => r.uid)).size}</b></div>
+    <table class="t"><thead><tr><th>商户</th><th>用户 ID</th><th>作品名称</th><th>类型</th><th>章节</th><th>购买方式</th><th>厂商</th><th>原价</th><th>购买价格</th><th>购买时间</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${r.mch}</td><td>${r.uid}</td><td>${esc(r.w.name)}</td><td><span class="pill ${r.w.t}">${TN(r.w.t)}</span></td><td>${esc(r.chs)}</td><td>${r.type}</td><td>${VENDORS[r.w.vd]}</td><td>${fmt(r.orig)}</td><td>${fmt(r.pay)}</td><td>${r.time}</td></tr>`).join('')}</tbody></table></div>`);
 }
 function vAdVd() {
-  $('stage').innerHTML = admFrame('视频管理 / 厂商管理', `<div class="filters"><label>厂商名称<input class="ipt" placeholder="请输入"></label><button class="btn pri">查询</button><button class="btn pri" style="margin-left:auto">＋ 新增</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
-    <table class="t"><thead><tr><th>厂商名称</th><th>分成比例</th><th>状态</th><th class="newmk">资源后台账号${qt('资源方登录「资源上传后台」使用的账号，一个厂商一个账号。资源方只能看到和上传本厂商的作品。')}</th><th class="newmk">账号状态</th><th>操作</th></tr></thead>
-    <tbody>${VENDORS.map((v, i) => { const a = RS_ACCTS.find(x => x.vd === i); return `<tr><td>${v}</td><td class="muted">${XW('现网')}</td><td class="muted">${XW('现网')}</td><td>${a ? a.acc : '<span class="muted">未创建</span>'}</td><td>${a ? sw(a.on, `RS_ACCTS.find(x=>x.vd===${i}).on^=1;vAdVd()`) : '-'}</td>
-      <td><span class="muted">${XW('现网操作')}</span>　${a ? `<button class="btn link" onclick="toast('已重置密码，新密码已复制')">重置密码</button>` : `<button class="btn link" onclick="adCreateAcc(${i})">创建账号</button>`}</td></tr>`; }).join('')}
-      <tr><td>漫影动画</td><td class="muted">${XW('现网')}</td><td class="muted">${XW('现网')}</td><td><span class="muted">未创建</span></td><td>-</td><td><span class="muted">${XW('现网操作')}</span>　<button class="btn link" onclick="toast('演示：创建账号弹窗同左侧')">创建账号</button></td></tr></tbody></table>`, ADM_MENU);
+  const rows = [...DRAMA_VD.map(d => ({ n: d[0], t: 0, sh: d[1], cnt: d[2], i: -1 })), ...VENDORS.map((v, i) => ({ n: v, t: VD_TYPE[i], i, cnt: 0 }))];
+  $('stage').innerHTML = admFrame('视频管理 / 厂商管理', `<div class="filters"><label>厂商名称<input class="ipt" placeholder="请输入"></label><label class="newmk">厂商类型${qt('短剧厂商：提供短剧，按分成比例分成。小说漫画厂商：只在资源后台上传漫画、小说，不参与分成。')}<select class="sel"><option>全部</option><option>短剧</option><option>小说漫画</option></select></label><button class="btn pri">查询</button><button class="btn pri" onclick="adVdEdit()">新增</button><button class="btn pri" style="margin-left:auto">重置</button><button class="btn pri">⟳</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
+    <table class="t"><thead><tr><th>厂商名称</th><th class="newmk">厂商类型</th><th>分成比例（%）</th><th>IP白名单</th><th>关联短剧数量</th><th class="newmk">资源后台账号${qt('小说漫画厂商登录「资源上传后台」使用的账号，一个厂商一个账号，只能看到和上传自己的漫画、小说。短剧厂商没有资源后台账号。')}</th><th class="newmk">账号状态${qt('关闭后不能登录资源上传后台，已上传的作品不受影响。')}</th><th>操作人</th><th>操作时间</th><th>操作</th></tr></thead>
+    <tbody>${rows.map(r => { const a = r.t ? RS_ACCTS.find(x => x.vd === r.i) : null; return `<tr><td>${esc(r.n)}</td><td>${r.t ? '小说漫画' : '短剧'}</td><td>${r.t ? '-' : r.sh}</td><td class="muted">${r.t ? '-' : XW('现网')}</td><td>${r.t ? '-' : r.cnt}</td><td>${r.t ? (a ? a.acc : '<span class="muted">未创建</span>') : '-'}</td><td>${a ? sw(a.on, `RS_ACCTS.find(x=>x.vd===${r.i}).on^=1;vAdVd()`) : '-'}</td><td>ben</td><td>${r.t ? (RS_TIME[r.i] || '2026-12-22 15:00:00') : '2026-11-20 14:10:00'}</td>
+      <td><button class="btn link" ${r.t ? `onclick="adVdEdit(${r.i})"` : ''}>编辑</button>${r.t ? (a ? `<button class="btn link" onclick="toast('已重置密码，新密码已复制')">重置密码</button>` : `<button class="btn link" onclick="adVdAcc(${r.i})">创建账号</button>`) : ''}<span class="muted">${XW('现网其他操作')}</span></td></tr>`; }).join('')}</tbody></table>
+    <div class="pager">共 ${rows.length} 条　50条/页</div>`);
 }
-function vAdMch() {
-  $('stage').innerHTML = admFrame('渠道商管理 / 渠道商列表', `<div class="filters"><label>渠道商名称<input class="ipt" placeholder="请输入"></label><button class="btn pri">查询</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
-    <table class="t"><thead><tr><th>渠道商</th><th>${XW('现网列')}</th><th>短剧分成</th><th class="newmk">漫画分成</th><th class="newmk">小说分成</th><th>操作</th></tr></thead>
-    <tbody>${MCH.map((m, i) => `<tr><td>${m.n}</td><td class="muted">${XW('现网')}</td><td>${m.d}%</td><td>${m.c}%</td><td>${m.nv}%</td><td><span class="muted">${XW('现网操作')}</span>　<button class="btn link" onclick="adMchCfg(${i})">配置</button></td></tr>`).join('')}</tbody></table>`);
+function adVdEdit(i) {
+  const e = i != null, t = e ? VD_TYPE[i] : 0;
+  openDlg(e ? '编辑' : '添加', `<div class="fr"><label><i class="req">*</i>厂商名称</label><div class="fv"><input class="ipt" id="vdN" style="width:100%" value="${e ? esc(VENDORS[i]) : ''}"></div></div>
+    <div class="fr newmk"><label><i class="req">*</i>厂商类型${qt('创建后不能修改。小说漫画厂商不配置分成比例和IP白名单，创建后在列表中为其创建资源后台账号。')}</label><div class="fv">${e ? (t ? '小说漫画' : '短剧') : `<label class="radio"><input type="radio" name="vdT" value="0" checked onchange="$('vdSh').style.display=''">短剧</label><label class="radio"><input type="radio" name="vdT" value="1" onchange="$('vdSh').style.display='none'">小说漫画</label>`}</div></div>
+    <div id="vdSh" style="${t ? 'display:none' : ''}"><div class="fr"><label>分成比例（%）</label><div class="fv"><input class="ipt" style="width:100%" placeholder="请输入"></div></div><div class="fr"><label>IP白名单</label><div class="fv"><input class="ipt" style="width:100%" placeholder="请输入"></div></div></div>`,
+    `<button class="btn" onclick="closeDlg()">关闭</button><button class="btn pri" onclick="adVdSave(${e ? i : 'null'})">提交</button>`, 500);
 }
-function adMchCfg(i) {
-  const m = MCH[i];
-  openDlg(`配置 · ${m.n}`, `<div class="fr"><label>${XW('现网配置项')}</label><div class="fv muted">${XW('现网配置项')}</div></div>
-    <div class="fr"><label>短剧分成</label><div class="fv"><input class="ipt" style="width:120px;min-width:0" value="${m.d}"><span>%</span></div></div>
-    <div class="fr newmk"><label><i class="req">*</i>漫画分成${qt('用户购买漫画（单话、整本）时，平台从该渠道商获得的分成比例，按购买价格计算，从渠道商额度中扣除。规则同短剧分成。')}</label><div class="fv"><input class="ipt" id="mcC" style="width:120px;min-width:0" value="${m.c}"><span>%</span></div></div>
-    <div class="fr newmk"><label><i class="req">*</i>小说分成${qt('用户购买小说（单章、整本）时，平台从该渠道商获得的分成比例，按购买价格计算，从渠道商额度中扣除。规则同短剧分成。')}</label><div class="fv"><input class="ipt" id="mcN" style="width:120px;min-width:0" value="${m.nv}"><span>%</span></div></div>`,
-    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="(()=>{const c=+$('mcC').value,n=+$('mcN').value;const ok=v=>Number.isInteger(v)&&v>=0&&v<=100;if(!ok(c)||!ok(n))return toast('分成比例需为 0-100 的整数',true);Object.assign(MCH[${i}],{c,nv:n});closeDlg();toast('保存成功，之后的购买按新比例计算');vAdMch()})()">保存</button>`, 560);
+function adVdSave(i) {
+  const n = $('vdN').value.trim(); if (!n) return toast('请输入厂商名称', true);
+  if (i != null) VENDORS[i] = n; else { const t = +document.querySelector('input[name=vdT]:checked').value; if (t) { VENDORS.push(n); VD_TYPE.push(1); } else DRAMA_VD.push([n, 0, 0]); }
+  closeDlg(); toast('提交成功'); vAdVd();
 }
-function adCreateAcc(i) {
-  openDlg(`创建资源后台账号 · ${VENDORS[i]}`, `<div class="fr"><label><i class="req">*</i>账号</label><div class="fv"><input class="ipt" id="caA" placeholder="6-20 位字母或数字"></div></div><div class="fr"><label><i class="req">*</i>初始密码</label><div class="fv"><input class="ipt" id="caP" placeholder="6-20 位"></div></div>`,
-    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="(()=>{if(!/^[A-Za-z0-9]{6,20}$/.test($('caA').value))return toast('账号需为 6-20 位字母或数字',true);RS_ACCTS.push({vd:${i},acc:$('caA').value,on:1});closeDlg();toast('创建成功');vAdVd()})()">保存</button>`, 460);
+function adVdAcc(i) {
+  openDlg(`创建资源后台账号 · ${esc(VENDORS[i])}`, `<div class="fr"><label><i class="req">*</i>账号${qt('6–20 位字母或数字，创建后不能修改。')}</label><div class="fv"><input class="ipt" id="caA" placeholder="6-20 位字母或数字"></div></div><div class="fr"><label><i class="req">*</i>初始密码</label><div class="fv"><input class="ipt" id="caP" placeholder="6-20 位"></div></div>`,
+    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="(()=>{const a=$('caA').value.trim();if(!/^[A-Za-z0-9]{6,20}$/.test(a))return toast('账号需为 6-20 位字母或数字',true);if(RS_ACCTS.some(x=>x.acc===a))return toast('账号已存在',true);if(!/^.{6,20}$/.test($('caP').value))return toast('密码需为 6-20 位',true);RS_ACCTS.push({vd:${i},acc:a,on:1});closeDlg();toast('创建成功');vAdVd()})()">保存</button>`, 460);
 }
-
 // ======================= 商户后台 =======================
-const M_MENU = [['广告位管理', [['广告列表', 'm-ad', 'mod']]], ['系统管理', [['渠道配置', 'm-cfg', 'mod']]], ['小说漫画', [['购买记录', 'm-buy', 'new']]], ['报表查询', [['资金明细', 'm-funds', 'mod'], ['额度管理', 'm-quota', 'mod']]]];
+const M_MENU = [['广告位管理', [['广告列表', 'm-ad', 'mod']]], ['系统管理', [['渠道配置', 'm-cfg', 'mod']]], ['小说漫画', [['购买记录', 'm-buy', 'new']]], ['报表查询', [['资金明细', 'm-funds', 'mod'], ['额度管理', '']]]];
 const PN = k => (AD_POS.find(p => p[0] === k) || [])[1] || k;
 function vMAd() {
+  const mine = ADS.filter(a => !ADF || a.pos === ADF).sort((a, b) => b.id - a.id);
+  const live = ADF ? LIVE_ADS.filter(r => r[2] === ADF) : LIVE_ADS;
+  const img = c => `<div class="cover" style="width:34px;height:34px;border-radius:50%;margin:0 auto;background:${c}"></div>`;
+  const ops = id => `<button class="btn sm pri" ${id ? `onclick="mEditAd(${id})"` : ''}>修改</button><button class="btn sm" style="background:#f56c6c;border-color:#f56c6c;color:#fff" ${id ? `onclick="ADS=ADS.filter(x=>x.id!==${id});toast('删除成功');vMAd()"` : ''}>删除</button><button class="btn sm" style="background:#6c63ff;border-color:#6c63ff;color:#fff" ${id ? `onclick="mEditAd(${id},1)"` : ''}>复制</button>`;
   $('stage').innerHTML = admFrame('广告位管理 / 广告列表', `
-    <div class="filters"><label>广告名称<input class="ipt" placeholder="请输入"></label><label>显示位置<select class="sel"><option>全部</option>${AD_POS.map(p => `<option>${p[1]}</option>`).join('')}</select></label><button class="btn pri">查询</button><button class="btn pri" style="margin-left:auto" onclick="mEditAd()">＋ 新增</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
-    <table class="t"><thead><tr><th>ID</th><th>广告名称</th><th>图片</th><th>显示位置</th><th>跳转位置</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
-    <tbody>${ADS.map(a => `<tr><td>${a.id}</td><td>${esc(a.name)}</td><td><div class="cover" style="width:60px;height:34px;background:linear-gradient(135deg,#1e3a8a,#7c3aed)">图</div></td><td class="newmk">${PN(a.pos)}</td><td>${a.jump}</td><td>${a.sort}</td><td>${sw(a.on, `ADS.find(x=>x.id===${a.id}).on^=1;vMAd()`)}</td><td><button class="btn link" onclick="mEditAd(${a.id})">修改</button></td></tr>`).join('')}</tbody></table>`, M_MENU, '播放器 · 商户后台');
+    <div class="filters"><label>广告位置<select class="sel" onchange="ADF=this.value;vMAd()"><option value="">请选择</option>${[...LIVE_POS, ...AD_POS.map(p => p[1])].map(n => { const k = (AD_POS.find(p => p[1] === n) || [n])[0]; return `<option value="${k}" ${ADF === k ? 'selected' : ''}>${n}</option>`; }).join('')}</select></label><button class="btn pri">查询</button><button class="btn pri" onclick="mEditAd()">新增</button><button class="btn pri" onclick="adSizes()">推荐尺寸</button><button class="btn pri" style="margin-left:auto" onclick="ADF='';vMAd()">重置</button><button class="btn pri">⟳</button></div>
+    <div style="text-align:right;margin:-4px 0 8px"><span class="btn sm">⚙ 展示列</span></div>
+    <div style="overflow-x:auto"><table class="t" style="font-size:12px;white-space:nowrap"><thead><tr><th>ID</th><th>名称</th><th>图片</th><th>广告位置</th><th>跳转位置</th><th>排序</th><th>状态</th><th>创建时间</th><th>更新时间</th><th>操作</th></tr></thead>
+    <tbody>${mine.map(a => `<tr class="newmk"><td>${a.id}</td><td>${esc(a.name)}</td><td>${img('linear-gradient(135deg,#f59e0b,#ef4444)')}</td><td>${kNew(PN(a.pos))}</td><td>${NEW_JUMP.includes(a.jump) ? kNew(a.jump) : a.jump}</td><td>${a.sort}</td><td style="${a.on ? '' : 'color:var(--red)'}">${a.on ? '启用' : '禁用'}</td><td>${a.ct}</td><td>${a.ut}</td><td>${ops(a.id)}</td></tr>`).join('')}
+    ${live.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${img('linear-gradient(135deg,#60a5fa,#1d4ed8)')}</td><td>${r[2]}</td><td>${r[3]}</td><td>-1</td><td style="${r[6] ? '' : 'color:var(--red)'}">${r[6] ? '启用' : '禁用'}</td><td>${r[4]}</td><td>${r[5]}</td><td>${ops(0)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="pager">共 ${112 + ADS.length} 条　50条/页　<span class="btn sm">‹</span><span class="btn sm pri">1</span><span class="btn sm">2</span><span class="btn sm">3</span><span class="btn sm">›</span>　前往 1 页</div>`, M_MENU, '播放器 · 商户后台');
 }
-function mEditAd(id) {
-  const a = id ? ADS.find(x => x.id === id) : { name: '', pos: 'ncf', jump: '漫画', sort: -1, on: 1 };
-  const jumps = ['游戏中心', '充值中心', '活动中心', '外部链接', '视频会员卡'];
-  openDlg(id ? '修改广告' : '新增广告', `<div class="fr"><label><i class="req">*</i>广告名称</label><div class="fv"><input class="ipt" id="maN" value="${esc(a.name)}"></div></div>
-    <div class="fr newmk"><label><i class="req">*</i>显示位置</label><div class="fv"><select class="sel" id="maP" style="min-width:240px">${AD_POS.map(p => `<option value="${p[0]}" ${a.pos === p[0] ? 'selected' : ''}>${p[1]}（${p[2]}）</option>`).join('')}</select></div></div>
-    <div class="fr"><label><i class="req">*</i>图片${qt('按所选显示位置的推荐尺寸上传。')}</label><div class="fv"><button class="btn sm">上传图片</button></div></div>
-    <div class="fr newmk"><label><i class="req">*</i>跳转位置${qt('「指定漫画」「指定小说」需选择具体作品，点击打开该作品详情；作品下架后该广告不再展示。')}</label><div class="fv"><select class="sel" id="maJ" onchange="$('maW').style.display=this.value.startsWith('指定')?'':'none'">${['漫画', '小说', '指定漫画', '指定小说'].map(j => `<option ${a.jump === j ? 'selected' : ''}>${j}</option>`).join('')}${jumps.map(j => `<option ${a.jump === j ? 'selected' : ''}>${j}</option>`).join('')}</select>
-      <select class="sel" id="maW" style="${a.jump.startsWith('指定') ? '' : 'display:none'}">${WORKS.filter(w => w.on).map(w => `<option>【${TN(w.t)}】${esc(w.name)}</option>`).join('')}</select></div></div>
-    <div class="fr"><label><i class="req">*</i>排序${qt('数字越小越靠前，-1 为随机展示。')}</label><div class="fv"><input class="ipt" id="maS" value="${a.sort}"></div></div>`,
-    `<button class="btn" onclick="closeDlg()">取消</button><button class="btn pri" onclick="mSaveAd(${id || 0})">保存</button>`);
+function adSizes() {
+  openDlg('推荐尺寸', `<table class="t"><thead><tr><th>广告位置</th><th>推荐尺寸（px）</th></tr></thead><tbody><tr><td class="muted" colspan="2">${XW('现网广告位尺寸不变')}</td></tr>${AD_POS.map(p => `<tr class="newmk"><td>${kNew(p[1])}</td><td>${p[2]}</td></tr>`).join('')}</tbody></table>`, `<button class="btn" onclick="closeDlg()">关闭</button>`, 460);
+}
+function mEditAd(id, copy) {
+  const a = id ? ADS.find(x => x.id === id) : { name: '', pos: '', jump: '', sort: '', on: 1 };
+  const posOpts = [...LIVE_POS.map(n => [n, n]), ...AD_POS.map(p => [p[0], p[1]])];
+  openDlg(id && !copy ? '修改' : '添加', `<div class="fr"><label><i class="req">*</i>广告标题</label><div class="fv"><input class="ipt" id="maN" style="width:100%" value="${esc(a.name)}" placeholder="请输入广告标题"></div></div>
+    <div class="fr"><label><i class="req">*</i>显示位置</label><div class="fv"><select class="sel" id="maP" style="width:100%"><option value="">请选择显示位置</option>${posOpts.map(o => `<option value="${o[0]}" ${a.pos === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div></div>
+    <div class="fr"><label><i class="req">*</i>跳转位置${qt('选「指定漫画」「指定小说」时需再选择具体作品，点击广告打开该作品详情；作品下架后该广告不再展示。')}</label><div class="fv"><select class="sel" id="maJ" style="min-width:190px" onchange="$('maW').style.display=this.value.startsWith('指定漫画')||this.value.startsWith('指定小说')?'':'none'"><option value="">请选择跳转位置</option>${[...LIVE_JUMP, ...NEW_JUMP].map(j => `<option ${a.jump === j ? 'selected' : ''}>${j}</option>`).join('')}</select>
+      <select class="sel" id="maW" style="${['指定漫画', '指定小说'].includes(a.jump) ? '' : 'display:none'}">${WORKS.filter(w => w.on).map(w => `<option>【${TN(w.t)}】${esc(w.name)}</option>`).join('')}</select></div></div>
+    <div class="fr"><label><i class="req">*</i>广告图片</label><div class="fv"><span class="btn sm">选择文件</span><span class="muted">${id ? '已上传' : '请上传'}</span></div></div>
+    <div class="fr"><label><i class="req">*</i>状态</label><div class="fv"><label class="radio"><input type="radio" name="maO" value="1" ${a.on ? 'checked' : ''}>启用</label><label class="radio"><input type="radio" name="maO" value="0" ${a.on ? '' : 'checked'}>禁用</label></div></div>
+    <div class="fr"><label><i class="req">*</i>排序</label><div class="fv" style="display:block"><input class="ipt" id="maS" style="width:100%;text-align:center" value="${a.sort}" placeholder="请输入排序"><div style="color:#f56c6c;font-size:12px;margin-top:4px">数字越小，排序位置越靠前，出现值为-1时，相同位置广告呈现完全无序状态，随机展示</div></div></div>`,
+    `<button class="btn" onclick="closeDlg()">关 闭</button><button class="btn pri" onclick="mSaveAd(${id && !copy ? id : 0})">提交</button>`, 560);
 }
 function mSaveAd(id) {
-  const o = { name: $('maN').value.trim(), pos: $('maP').value, jump: $('maJ').value, sort: +$('maS').value };
-  if (!o.name) return toast('请输入广告名称', true);
-  if (id) Object.assign(ADS.find(x => x.id === id), o); else ADS.unshift({ id: Math.max(...ADS.map(x => x.id)) + 1, on: 1, ...o });
+  const now = '2026-12-22 15:10:00', o = { name: $('maN').value.trim(), pos: $('maP').value, jump: $('maJ').value, sort: +$('maS').value, on: +document.querySelector('input[name=maO]:checked').value, ut: now };
+  if (!o.name) return toast('请输入广告标题', true); if (!o.pos) return toast('请选择显示位置', true); if (!o.jump) return toast('请选择跳转位置', true); if ($('maS').value === '') return toast('请输入排序', true);
+  if (!AD_POS.find(p => p[0] === o.pos)) { closeDlg(); return toast('提交成功（现网广告位，原型不演示）'); }
+  if (id) Object.assign(ADS.find(x => x.id === id), o); else ADS.unshift({ id: Math.max(...ADS.map(x => x.id)) + 1, ct: now, ...o });
   closeDlg(); toast('保存成功'); vMAd();
 }
 function vMCfg() {
@@ -902,10 +967,10 @@ function vMCfg() {
 function vMBuy() {
   const rows = buyRows('test渠道');
   $('stage').innerHTML = admFrame('小说漫画 / 购买记录', `<div class="newmk">
-    <div class="filters"><label>类型<select class="sel"><option>全部</option><option>漫画</option><option>小说</option></select></label><label>作品名称<input class="ipt" placeholder="请输入"></label><label>用户 ID<input class="ipt" placeholder="请输入"></label><label>购买方式<select class="sel"><option>全部</option><option>单章</option><option>整本</option></select></label><button class="btn pri">查询</button><button class="btn pri">导出</button></div>
-    <div class="summary">累计购买金额：<b>${fmt(rows.reduce((a, r) => a + r.pay, 0))}</b>　累计平台分成：<b>${fmt(rows.reduce((a, r) => a + r.ps, 0))}</b>　累计购买人数：<b>${new Set(rows.map(r => r.uid)).size}</b></div>
-    <table class="t"><thead><tr><th>用户 ID</th><th>作品名称</th><th>类型</th><th>章节</th><th>购买方式</th><th>原价</th><th>购买价格</th><th>平台分成</th><th>购买时间</th></tr></thead>
-    <tbody>${rows.map(r => `<tr><td>${r.uid}</td><td>${esc(r.w.name)}</td><td><span class="pill ${r.w.t}">${TN(r.w.t)}</span></td><td>${esc(r.chs)}</td><td>${r.type}</td><td>${fmt(r.orig)}</td><td>${fmt(r.pay)}</td><td>${fmt(r.ps)}</td><td>${r.time}</td></tr>`).join('')}</tbody></table></div>
+    <div class="filters"><label>类型<select class="sel"><option>全部</option><option>漫画</option><option>小说</option></select></label><label>作品名称<input class="ipt" placeholder="请输入"></label><label>用户 ID<input class="ipt" placeholder="请输入"></label><label>购买方式<select class="sel"><option>全部</option><option>单章</option><option>整本</option></select></label><button class="btn pri">查询</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
+    <div class="summary">累计购买金额：<b>${fmt(rows.reduce((a, r) => a + r.pay, 0))}</b>　累计购买人数：<b>${new Set(rows.map(r => r.uid)).size}</b></div>
+    <table class="t"><thead><tr><th>用户 ID</th><th>作品名称</th><th>类型</th><th>章节</th><th>购买方式</th><th>原价</th><th>购买价格</th><th>购买时间</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${r.uid}</td><td>${esc(r.w.name)}</td><td><span class="pill ${r.w.t}">${TN(r.w.t)}</span></td><td>${esc(r.chs)}</td><td>${r.type}</td><td>${fmt(r.orig)}</td><td>${fmt(r.pay)}</td><td>${r.time}</td></tr>`).join('')}</tbody></table></div>
 `, M_MENU, '播放器 · 商户后台');
 }
 
@@ -914,37 +979,11 @@ const F2 = x => (+x).toFixed(2);
 // ======================= 资金账变（用户余额 / 商户额度） =======================
 const ORD = r => (r.w.t === 'c' ? 'MH' : 'XS') + r.time.replace(/\D/g, '') + String(r.uid).slice(-4);
 const buyTxt = r => `购买${TN(r.w.t)}：${r.w.name}${r.type === '整本' ? '（整本）' : ' ' + r.chs}`;
-function mchLedger(mch) {   // 商户额度账变（每笔购买扣平台分成）
-  let bal = mch === 'test渠道' ? 325202.71 : 88620.40;
-  return buyRows(mch).sort((a, b) => b.time < a.time ? -1 : 1).map(r => { const after = bal, before = Math.round((after + r.ps) * 100) / 100; bal = before; return { ...r, before, after, amt: -r.ps }; });
-}
 function userLedger(mch) {   // 用户余额账变（每笔购买扣实付）
   const bal = {}; return buyRows(mch).sort((a, b) => b.time < a.time ? -1 : 1).map(r => { const after = bal[r.uid] ?? (r.uid === 110800001 ? S.bal : 500 + (r.uid % 1000) / 10); const before = Math.round((after + r.pay) * 100) / 100; bal[r.uid] = before; return { ...r, before, after: Math.round(after * 100) / 100, amt: -r.pay }; });
 }
 const kNew = k => `<span class="nwtxt" style="color:var(--red);font-weight:600">${k}</span>`;
 const XW = t => `<span class="dev">${t}</span><span class="cl">…</span>`;
-function vAdBal() {
-  const rows = [...mchLedger('test渠道'), ...mchLedger('9号渠道')].sort((a, b) => b.time < a.time ? -1 : 1);
-  $('stage').innerHTML = admFrame('渠道商管理 / 余额管理', `
-    <div class="filters"><label>渠道商<select class="sel"><option>请选择</option>${MCH.map(m => `<option>${m.n}</option>`).join('')}</select></label><label>类型<select class="sel"><option>选择类型</option><option>入款</option><option>出款</option></select></label>
-      <label class="newmk">资金类型<select class="sel"><option>选择资金类型</option><option>平台上分</option><option>平台下分</option><option>裸聊扣款</option><option>主播打赏</option><option>红包扣费</option><option>领取红包</option><option>红包退款</option><option>聊天室游戏抽成</option><option>游戏API抽成</option><option>观影费用</option><option>购买聊天卡</option><option>撤销聊天卡</option><option>短剧分成</option><option>代购短剧</option><option>付费语音</option><option>付费语音退款</option><option>短剧退款</option><option>漫画分成</option><option>小说分成</option></select></label><label>时间<input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></label>
-      <button class="btn pri">查询</button><button class="btn pri">新增</button><button class="btn pri" onclick="toast('导出成功')">导出余额管理</button><button class="btn">重置</button></div>
-    <div class="summary">累计上分：<b>0元</b>　累计下分：<b>${F2(rows.reduce((a, r) => a + r.ps, 0))}元</b></div>
-    <table class="t"><thead><tr><th>渠道名称</th><th>资金类型</th><th>类型</th><th>变动前余额</th><th>变动金额</th><th>变动后余额</th><th>备注</th><th>创建时间</th><th>操作人</th></tr></thead>
-    <tbody>${rows.map(r => `<tr class="newmk"><td>${r.mch}</td><td>${kNew(TN(r.w.t) + '分成')}</td><td>出款</td><td>${F2(r.before)}</td><td style="color:var(--red)">-${F2(r.ps)}</td><td>${F2(r.after)}</td><td class="l" style="min-width:260px">${esc(buyTxt(r))}，用户：${r.uid}，订单：${ORD(r)}</td><td>${r.time}</td><td></td></tr>`).join('')}</tbody></table>`);
-}
-function vMQuota() {
-  const rows = mchLedger('test渠道'), month = rows.filter(r => r.time.startsWith('2026-12'));
-  const sumT = t => fmt(month.filter(r => r.w.t === t).reduce((a, r) => a + r.ps, 0));
-  $('stage').innerHTML = admFrame('报表查询 / 额度管理', `
-    <div class="summary" style="gap:24px">可用及可提现总额 <b>¥ 325202.71</b>　<span>AI短剧 本月 ¥ 19208.21</span>　<span class="newmk" style="padding:2px 6px">漫画 本月 <b>¥ ${sumT('c')}</b>　小说 本月 <b>¥ ${sumT('n')}</b></span></div>
-    <div class="filters"><label>商户<select class="sel"><option>test渠道</option></select></label><label>类型<select class="sel"><option>选择类型</option></select></label>
-      <label class="newmk">资金类型<select class="sel"><option>资金类型</option><option>平台上分</option><option>平台下分</option><option>裸聊扣款</option><option>主播打赏</option><option>红包扣费</option><option>领取红包</option><option>红包退款</option><option>聊天室游戏抽成</option><option>游戏API抽成</option><option>观影费用</option><option>聊天卡扣费</option><option>聊天卡退款</option><option>短剧抽成</option><option>代购短剧</option><option>付费语音</option><option>付费语音退款</option><option>短剧退款</option><option>漫画抽成</option><option>小说抽成</option></select></label><label>起止时间<input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></label>
-      <button class="btn pri">查询</button><button class="btn pri">商户余额提醒</button><button class="btn">重置</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
-    <div class="summary">累计上分:<b>0元</b>　累计下分:<b>${F2(rows.reduce((a, r) => a + r.ps, 0))}元</b></div>
-    <table class="t"><thead><tr><th>类型</th><th>资金类型</th><th>变动前余额</th><th>变动金额</th><th>变动后余额</th><th>备注</th><th>创建时间</th></tr></thead>
-    <tbody>${rows.map(r => `<tr class="newmk"><td>出款</td><td>${kNew(TN(r.w.t) + '抽成')}</td><td>${F2(r.before)}</td><td style="color:var(--red)">-${F2(r.ps)}</td><td>${F2(r.after)}</td><td class="l" style="min-width:260px">${esc(buyTxt(r))}，用户：${r.uid}，订单：${ORD(r)}</td><td>${r.time}</td></tr>`).join('')}</tbody></table>`, M_MENU, '播放器 · 商户后台');
-}
 function vMFunds() {
   const rows = userLedger('test渠道');
   $('stage').innerHTML = admFrame('报表查询 / 资金明细', `
@@ -966,7 +1005,7 @@ function pTx() {
 }
 
 // ======================= H5 =======================
-let S = { lp: 1, rg: null, demoPg: false, tab: 'c', cat: '全部', page: 'video', wid: null, no: 1, stack: [], vip: false, bal: 12, bought: new Set(), all: new Set(), auto: {}, favs: { c: [], n: [] }, hist: [], read: {}, fs: 2, th: 0, adX: { list: 0, rd: 0 }, bar: true, desc: false, order: 1, q: '' };
+let S = { lp: 1, rg: null, demoPg: false, tab: 'c', cat: '全部', page: 'video', wid: null, no: 1, stack: [], vip: false, bal: 12, bought: new Set(), all: new Set(), auto: {}, favs: { c: [], n: [] }, hist: [], read: {}, fs: 2, th: 0, adX: { list: 0, rd: 0 }, bar: true, desc: false, order: 1, q: '', st: 'all', shist: ['夜', '恋爱', '测试'], bx: 0, top: 'vid', vcat: 0 };
 function h5Reset() { Object.assign(S, { lp: 1, rg: null, tab: 'c', cat: '全部', page: 'video', stack: [], vip: false, bal: 12, bought: new Set(), all: new Set(), auto: {}, favs: { c: [], n: [] }, hist: [], read: {}, adX: { list: 0, rd: 0 }, q: '' }); seedBuys(); h5(); }
 const adOf = pos => ADS.filter(a => a.on && a.pos === pos).sort((a, b) => (a.sort < 0) - (b.sort < 0) || a.sort - b.sort)[0];
 const canRead = (w, c) => !chPrice(w, c) || (S.vip && w.pay.vip) || S.all.has(w.id) || S.bought.has(w.id + ':' + c.no);
@@ -978,18 +1017,18 @@ function chTag(w, c) {
   return `<span class="pr pay">¥${fmt(p)}</span>`;
 }
 function h5Toast(m) { const d = document.createElement('div'); d.className = 'h5toast'; d.textContent = m; $('phone').appendChild(d); setTimeout(() => d.remove(), 1700); }
-function nav(page, o) { S.stack.push({ page: S.page, wid: S.wid, no: S.no, tab: S.tab }); if (page === 'detail') S.rg = null; Object.assign(S, o || {}, { page }); h5(); }
+function nav(page, o) { S.stack.push({ page: S.page, wid: S.wid, no: S.no, tab: S.tab, top: S.top }); if (page === 'detail') S.rg = null; Object.assign(S, o || {}, { page }); h5(); }
 function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); if (p.page === 'detail') S.rg = null; closeSheets(); h5(); }
 function closeSheets() { document.querySelectorAll('#phone .sh-mask,#phone .toc-drawer').forEach(x => x.classList.remove('on')); }
 function vH5() {
   $('stage').innerHTML = `<div class="h5wrap"><div class="phone newmk" id="phone"></div><div class="ctrl" id="ctrl"></div></div>`;
   h5();
 }
-function goQ(t, f) { closeSheets(); S.stack = [{ page: 'video' }]; S.page = 'list'; S.tab = t; S.cat = '全部'; S.lp = 1; f(); }
+function goQ(t, f) { closeSheets(); S.stack = []; S.page = 'video'; S.top = t; S.tab = t; S.cat = '全部'; S.lp = 1; f(); }
 function renderCtrl() {
   const el = $('ctrl'); if (!el) return;
   el.innerHTML = `<h5>原型演示控制</h5>
-    <div class="muted" style="line-height:1.6">视频页顶部「众筹短剧」右边的「漫画」「小说」进入。后台改价、上下架、广告、入口开关会同步到这里。</div>
+    <div class="muted" style="line-height:1.6">首页一级菜单点「漫画」「小说」进入；右侧搜索图标进入全站搜索。后台改价、上下架、广告、入口开关会同步到这里。</div>
     <div class="row"><span>VIP 会员</span>${sw(S.vip, 'S.vip=!S.vip;h5()')}</div>
     <div class="row"><span>余额</span><b>¥${fmt(S.bal)}</b></div>
     <div><button class="btn sm" onclick="S.bal=0.2;h5()">余额设为 0.2（不足）</button><button class="btn sm" onclick="S.bal=100;h5()">余额 100</button></div>
@@ -1000,15 +1039,28 @@ function renderCtrl() {
     <div style="margin-top:6px"><button class="btn sm" onclick="h5Reset()">重置演示数据</button></div>
     <h5 style="margin-top:14px">快捷入口</h5>
     <button class="btn sm" style="border-color:var(--red);color:var(--red)" onclick="closeSheets();S.stack=[{page:'video'}];S.txTab='消费';S.page='tx';h5()">我的 › 交易记录（消费）</button>
-    <button class="btn sm" onclick="goQ('c',()=>nav('detail',{wid:101,desc:false}))">漫画详情（64 话）</button><button class="btn sm" onclick="goQ('c',()=>openRead(101,3))">漫画第3话（收费）</button>
+    <button class="btn sm" onclick="closeSheets();S.stack=[{page:'video'}];S.page='search';S.st='all';S.q='夜';h5()">全站搜索「夜」</button><button class="btn sm" onclick="goQ('c',()=>nav('detail',{wid:101,desc:false}))">漫画详情（64 话）</button><button class="btn sm" onclick="goQ('c',()=>openRead(101,3))">漫画第3话（收费）</button>
     <button class="btn sm" onclick="goQ('n',()=>nav('detail',{wid:202,desc:false}))">小说详情（136 章）</button><button class="btn sm" onclick="goQ('n',()=>openRead(201,6))">小说第6章（收费）</button>`;
 }
 function h5() {
   const ph = $('phone'); if (!ph) return; renderCtrl();
-  if (S.page !== 'video' && !MCFG[S.tab] && ['list', 'search', 'fav', 'hist'].includes(S.page)) { S.page = 'video'; S.stack = []; }
+  if (S.page === 'list') { S.page = 'video'; S.top = S.tab; }
+  if (['c', 'n'].includes(S.top) && !MCFG[S.top]) S.top = 'vid';
+  if (['c', 'n'].includes(S.top)) S.tab = S.top;
+  if (S.page !== 'video' && !MCFG[S.tab] && ['fav', 'hist'].includes(S.page)) { S.page = 'video'; S.stack = []; }
   const f = { video: pVideo, list: pList, detail: pDetail, read: pRead, fav: pFav, hist: pHist, search: pSearch, ph: pHolder, tx: pTx }[S.page];
   ph.innerHTML = f() + `<div class="sh-mask" id="shMask" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" id="sheet"></div></div>`;
   if (S.page === 'read') { const sc = $('rdScroll'); if (sc) sc.scrollTop = 0; }
+  ph.querySelectorAll('.l1 .row,.l2 .row,.stabs,.chips').forEach(dragX);
+  ph.querySelectorAll('.l1 .row,.l2 .row,.stabs').forEach(r => { const o = r.querySelector('.on'); if (o) r.scrollLeft = o.offsetLeft - r.offsetLeft - r.clientWidth / 2 + o.offsetWidth / 2; });
+}
+function dragX(el) {   // 原型演示：鼠标拖动 / 滚轮可左右滑动
+  let x0 = null, s0 = 0, moved = false;
+  el.onwheel = e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { el.scrollLeft += e.deltaY; e.preventDefault(); } };
+  el.onmousedown = e => { x0 = e.clientX; s0 = el.scrollLeft; moved = false; };
+  el.onmousemove = e => { if (x0 == null) return; const d = e.clientX - x0; if (Math.abs(d) > 4) moved = true; el.scrollLeft = s0 - d; };
+  el.onmouseup = el.onmouseleave = () => { x0 = null; };
+  el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 }
 function bnav() { return `<div class="bnav">${[['📺', '视频', 1], ['🎵', '抖阴'], ['💬', '聊天'], ['🏀', '体育'], ['🎮', '游戏'], ['👤', '我的']].map(x => `<span class="${x[2] ? 'on' : ''}"><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>`; }
 function floatAd(pos, key) {
@@ -1017,26 +1069,40 @@ function floatAd(pos, key) {
 }
 function listWorks(t) { return WORKS.filter(w => w.t === t && w.on && pubCh(w).length && (S.cat === '全部' || w.cats.includes(S.cat))).sort((a, b) => a.sort - b.sort); }
 const pgSize = t => S.demoPg ? 3 : PAGE_SIZE[t];
+const TOPS = () => [['vid', '视频'], ['ai', 'AI黄剧'], ['cf', '众筹短剧'], ['chat', '激情裸聊'], ...(MCFG.c ? [['c', '漫画']] : []), ...(MCFG.n ? [['n', '小说']] : [])];
+const L2 = { vid: ['推荐', '网暴吃瓜', '国产精品', '自拍偷拍', '网红主播', '日韩无码', '欧美'], ai: ['全部', '都市', '古装', '校园'], cf: ['投剧', '成片', '收益'], chat: ['热门', '新人', '附近'] };
+function setTop(k) { S.top = k; S.vcat = 0; if (['c', 'n'].includes(k)) { S.tab = k; S.cat = '全部'; S.lp = 1; } h5(); }
 function pVideo() {
-  return `<div class="pg on"><div class="sbar">9:41</div>
-    <div class="vhd"><div class="av"></div><div class="sr">🔍 极品专区</div><span>📜</span><span>👍</span></div>
-    <div class="vtabs"><span class="on">推荐</span><span class="p1">AI短剧</span><span class="p2">众筹短剧</span>${MCFG.c ? `<span class="p3" onclick="nav('list',{tab:'c',cat:'全部',lp:1})">漫画</span>` : ''}${MCFG.n ? `<span class="p4" onclick="nav('list',{tab:'n',cat:'全部',lp:1})">小说</span>` : ''}<span>网暴吃瓜</span><span>国产精品</span><span>自拍偷拍</span></div>
-    <div class="vbody">视频首页内容<span class="dev">（同现网）</span></div>${bnav()}</div>`;
+  const t = S.top, l1 = `<div class="l1"><div class="row">${TOPS().map(x => `<span class="${t === x[0] ? 'on' : ''}" onclick="setTop('${x[0]}')">${x[1]}</span>`).join('')}</div><span class="sic" onclick="nav('search',{q:'',st:'${['c', 'n'].includes(t) ? t : 'all'}'})" title="全站搜索">⌕</span></div>`;
+  if (['c', 'n'].includes(t)) return pList(l1);
+  const l2 = L2[t], pill = t === 'vid';
+  const body = t === 'vid'
+    ? `<div class="vsec"><div class="h"><b>${l2[S.vcat]} · 吃瓜/黑料</b><span>更多 ›</span></div><div class="big" style="background:${grad(20)}">视频封面</div></div><div class="vsec"><div class="h"><b>国产AV</b><span>更多 ›</span></div><div class="big" style="background:${grad(320)}">视频封面</div></div><div class="vbody" style="margin:8px 14px;min-height:80px">视频分类内容<span class="dev">（现网视频分类，从原一级标签移到二级）</span></div>`
+    : `<div class="vbody" style="margin:8px 14px;min-height:300px">${{ ai: 'AI黄剧', cf: '众筹短剧', chat: '激情裸聊' }[t]}·${l2[S.vcat]}<span class="dev">（现网页面内容，二级菜单为该功能现有的分类 / 页签）</span></div>`;
+  return `<div class="pg on"><div class="sbar">9:41</div>${l1}
+    <div class="l2 ${pill ? 'pill' : ''}"><div class="row">${l2.map((c, i) => `<span class="${S.vcat === i ? 'on' : ''}" onclick="S.vcat=${i};h5()">${c}</span>`).join('')}</div></div>
+    <div class="scroll" style="padding-bottom:70px">${body}</div>${bnav()}</div>`;
 }
 function listScroll(el) {
   const ws = listWorks(S.tab);
   if (S.lp * pgSize(S.tab) >= ws.length) return;
   if (el.scrollTop + el.clientHeight >= el.scrollHeight - 20) { S.lp++; const st = el.scrollTop; h5(); $('lsc').scrollTop = st; h5Toast(`已加载第 ${S.lp} 页`); }
 }
-function pList() {
+function feedAds() { return ADS.filter(a => a.on && a.pos === 'lfeed').sort((a, b) => (a.sort < 0) - (b.sort < 0) || a.sort - b.sort); }
+function withFeed(items, t) {   // 列表信息流广告：漫画每 6 部（2 行）、小说每 5 部后插一条
+  const fa = feedAds(), every = t === 'c' ? 6 : 5; if (!fa.length) return items.join('');
+  let k = 0; return items.map((h, i) => h + ((i + 1) % every === 0 && i < items.length - 1 ? `<div class="adfeed" ${t === 'n' ? 'style="margin:8px 0"' : ''} onclick="h5Toast('跳转：${fa[k % fa.length].jump}')"><span class="tagad">广告</span>${esc(fa[k++ % fa.length].name)}<small class="dev">${PN('lfeed')}</small></div>` : '')).join('');
+}
+function pList(l1) {
   const t = S.tab, cats = ['全部', ...CATS[t].filter(c => c.on).sort((a, b) => a.s - b.s).map(c => c.n)];
   if (!cats.includes(S.cat)) S.cat = '全部';
-  const all = listWorks(t), ws = all.slice(0, S.lp * pgSize(t)), more = ws.length < all.length;
-  return `<div class="pg on"><div class="sbar">9:41</div>
-    <div class="navbar"><span class="bk" onclick="back()">‹</span>${TN(t)}<span style="margin-left:auto;display:flex;gap:6px"><span class="icon-btn" onclick="nav('search',{q:''})" title="搜索">⌕</span><span class="icon-btn" onclick="nav('hist')" title="阅读历史">◷</span><span class="icon-btn" style="color:var(--pink)" onclick="nav('fav')" title="我的收藏">♥</span></span></div>
-    <div class="subbar"><div class="cats">${cats.map(c => `<span class="${S.cat === c ? 'on' : ''}" onclick="S.cat='${c}';S.lp=1;h5()">${c}</span>`).join('')}</div><div class="icon-btn" onclick="catSheet()" title="全部分类">☷</div></div>
-    <div class="scroll" id="lsc" onscroll="listScroll(this)">${all.length ? (t === 'c' ? `<div class="grid3" style="padding-bottom:6px">${ws.map(cCard).join('')}</div>` : `<div class="nl" style="padding-bottom:6px">${ws.map(nRow).join('')}</div>`) + `<div class="more">${more ? '上拉加载更多' : '没有更多了'}</div>` : `<div class="empty" style="padding-top:120px"><div class="ic">☁</div>该分类暂无作品</div>`}</div>
-    ${floatAd('ncf', 'list')}</div>`;
+  const all = listWorks(t), ws = all.slice(0, S.lp * pgSize(t)), more = ws.length < all.length, ban = adOf('lban');
+  return `<div class="pg on"><div class="sbar">9:41</div>${l1}
+    <div class="l2"><div class="row">${cats.map(c => `<span class="${S.cat === c ? 'on' : ''}" onclick="S.cat='${c}';S.lp=1;h5()">${c}</span>`).join('')}</div><span class="icon-btn" onclick="nav('hist')" title="阅读历史">◷</span><span class="icon-btn" style="background:var(--pink);color:#fff" onclick="nav('fav')" title="我的收藏">♥</span><span class="icon-btn" onclick="catSheet()" title="全部分类">☷</span></div>
+    <div class="scroll" id="lsc" onscroll="listScroll(this)">
+    ${ban ? `<div class="adban" style="margin-top:2px" onclick="h5Toast('跳转：${ban.jump}')">${esc(ban.name)}<small class="dev">${PN('lban')}</small><div class="dots"><i></i><i></i><i></i></div></div>` : ''}
+    ${all.length ? (t === 'c' ? `<div class="grid3" style="padding-bottom:6px">${withFeed(ws.map(cCard), 'c')}</div>` : `<div class="nl" style="padding-bottom:6px">${withFeed(ws.map(nRow), 'n')}</div>`) + `<div class="more">${more ? '上拉加载更多' : '没有更多了'}</div>` : `<div class="empty" style="padding-top:120px"><div class="ic">☁</div>该分类暂无作品</div>`}</div>
+    ${floatAd('ncf', 'list')}${bnav()}</div>`;
 }
 function cCard(w) { const n = pubCh(w).length; return `<div class="cc" onclick="nav('detail',{wid:${w.id},desc:false})"><div class="cv" style="background:${grad(w.hue)}">封面<span class="b1">共${n}话</span>${w.fin ? '<span class="b2">完结</span>' : ''}${w.pay.m === 'free' ? '<span class="b3">免费</span>' : ''}</div><div class="nm">${esc(w.name)}</div><div class="au">${esc(w.au)}</div></div>`; }
 function nRow(w) { const n = pubCh(w).length; return `<div class="nrow" onclick="nav('detail',{wid:${w.id},desc:false})"><div class="cv" style="background:${grad(w.hue)}">封面${w.pay.m === 'free' ? '<span class="b3">免费</span>' : ''}</div><div style="flex:1;min-width:0"><div class="nm">${esc(w.name)}</div><div class="ds">${esc(w.desc)}</div><div class="mt"><span>${esc(w.au)}</span><span>${w.cats[0]}</span><span>${w.fin ? '完结' : '连载'}</span><span>${n}章</span></div></div></div>`; }
@@ -1045,11 +1111,36 @@ function catSheet() {
   $('sheet').innerHTML = `<h4>选择分类<i onclick="$('shMask').classList.remove('on')">✕</i></h4><div class="catgrid">${cats.map(c => `<span class="${S.cat === c ? 'on' : ''}" onclick="S.cat='${c}';S.lp=1;h5()">${c}</span>`).join('')}</div>`;
   $('shMask').classList.add('on');
 }
+function srchRes(q) {
+  const m = x => x.includes(q), on = w => w.on && pubCh(w).length;
+  return { vid: SV_VID.filter(v => m(v.t)), short: SV_SHORT.filter(v => m(v.t)), ai: SV_AI.filter(v => m(v.t)), cf: SV_CF.filter(v => m(v.t)),
+    c: MCFG.c ? WORKS.filter(w => w.t === 'c' && on(w) && (m(w.name) || m(w.au))) : [], n: MCFG.n ? WORKS.filter(w => w.t === 'n' && on(w) && (m(w.name) || m(w.au))) : [] };
+}
+const hlq = (t, q) => esc(t).split(esc(q)).join(`<span class="hl">${esc(q)}</span>`);
+function srchItems(k, arr, q) {
+  if (k === 'vid') return `<div class="vg2">${arr.map(v => `<div class="vc" onclick="h5Toast('播放视频（现网）')"><div class="th" style="background:${grad(v.hue)}">封面${v.free ? '<span class="fr2">免费看片</span>' : ''}<span class="du">${v.du}</span></div><div class="t">${hlq(v.t, q)}</div></div>`).join('')}</div>`;
+  if (k === 'short') return `<div class="vg3">${arr.map(v => `<div class="sv" onclick="h5Toast('播放短视频（现网）')"><div class="th" style="background:${grad(v.hue)}">封面<span class="lk">♥ ${v.lk}</span></div><div class="t">${hlq(v.t, q)}</div></div>`).join('')}</div>`;
+  if (k === 'ai') return `<div class="vg3">${arr.map(v => `<div class="sv" onclick="h5Toast('进入AI短剧详情（现网）')"><div class="th" style="background:${grad(v.hue)}">封面<span class="lk">共${v.eps}集</span></div><div class="t">${hlq(v.t, q)}</div></div>`).join('')}</div>`;
+  if (k === 'cf') return arr.map(v => `<div class="cfc" onclick="h5Toast('进入众筹短剧详情（众筹短剧需求）')"><div class="cv" style="background:${grad(30)}">封面</div><div class="r"><span class="st">${v.st}</span><b>${hlq(v.t, q)}</b>众筹总额 ¥${v.amt.toFixed(2)} · 起投 ¥${v.min}<br>已筹 ${v.pct}%</div></div>`).join('');
+  if (k === 'c') return `<div class="grid3" style="padding:0">${arr.map(cCard).join('')}</div>`;
+  return `<div class="nl" style="padding:0">${arr.map(nRow).join('')}</div>`;
+}
+function doSearch(q) { q = (q || '').trim(); if (!q) return h5Toast('请输入关键字'); S.q = q; S.shist = [q, ...S.shist.filter(x => x !== q)].slice(0, 10); h5(); }
 function pSearch() {
-  const q = S.q, ws = q ? WORKS.filter(w => w.t === S.tab && w.on && pubCh(w).length && (w.name.includes(q) || w.au.includes(q))) : [];
-  return `<div class="pg on"><div class="sbar">9:41</div><div class="navbar"><span class="bk" onclick="back()">‹</span><span style="font-size:15px">搜索${TN(S.tab)}</span></div>
-    <div class="srch"><input id="sq" value="${esc(q)}" placeholder="输入作品名或作者" onkeydown="if(event.key==='Enter'){S.q=this.value.trim();h5()}"><span style="cursor:pointer;color:var(--pink)" onclick="S.q=$('sq').value.trim();h5()">搜索</span></div>
-    <div class="scroll">${!q ? `<div class="empty" style="padding-top:120px">输入关键词搜索当前标签下的${TN(S.tab)}</div>` : ws.length ? (S.tab === 'c' ? `<div class="grid3">${ws.map(cCard).join('')}</div>` : `<div class="nl">${ws.map(nRow).join('')}</div>`) : `<div class="empty" style="padding-top:120px"><div class="ic">⌕</div>没有找到相关${TN(S.tab)}</div>`}</div></div>`;
+  const q = S.q, R = q ? srchRes(q) : null, PRE = { vid: 4, short: 3, ai: 3, cf: 2, c: 3, n: 2 };
+  const cats = SRCH_CATS.filter(c => !(c[0] === 'c' && !MCFG.c) && !(c[0] === 'n' && !MCFG.n));
+  const cnt = k => k === 'all' ? Object.values(R).reduce((a, x) => a + x.length, 0) : R[k].length;
+  if (R && !cats.find(c => c[0] === S.st)) S.st = 'all';
+  const ad = `<div class="adban" style="margin:10px 0 4px;background:linear-gradient(135deg,#be185d,#f59e0b)" onclick="h5Toast('跳转广告（现网）')">广告<small class="dev">搜索页广告（现网广告位，不改）</small></div>`;
+  let body = '';
+  if (!q) body = `<div class="shist"><div class="h">搜索记录${S.shist.length ? `<span onclick="S.shist=[];h5()">清除记录 🗑</span>` : ''}</div><div class="tags">${S.shist.map(x => `<span onclick="doSearch('${esc(x)}')">${esc(x)}</span>`).join('')}</div></div><div class="more" style="padding-top:20px">没有更多了</div>`;
+  else if (!cnt('all')) body = `<div class="empty" style="padding-top:120px"><div class="ic">⌕</div>没有找到「${esc(q)}」相关内容</div>`;
+  else if (S.st === 'all') { const secs = cats.slice(1).filter(c => R[c[0]].length); body = secs.map((c, i) => `<div class="ssec"><div class="h"><b>${c[1]}</b>${R[c[0]].length > PRE[c[0]] ? `<span onclick="S.st='${c[0]}';h5()">查看全部 ${R[c[0]].length} ›</span>` : ''}</div>${srchItems(c[0], R[c[0]].slice(0, PRE[c[0]]), q)}${i === 0 ? ad : ''}</div>`).join('') + '<div class="more">没有更多了</div>'; }
+  else body = `<div class="ssec">${R[S.st].length ? srchItems(S.st, R[S.st], q) + ad : `<div class="empty" style="padding-top:100px">没有找到相关${cats.find(c => c[0] === S.st)[1]}</div>`}</div><div class="more">没有更多了</div>`;
+  return `<div class="pg on"><div class="sbar" style="background:#1c1f26">9:41</div>
+    <div class="lsrch"><span class="bk" onclick="back()">‹</span><input id="sq" value="${esc(q)}" placeholder="请输入关键字搜索与筛选" onkeydown="if(event.key==='Enter')doSearch(this.value)"><span class="go" onclick="doSearch($('sq').value)">搜索</span></div>
+    ${R ? `<div class="stabs">${cats.map(c => `<span class="${S.st === c[0] ? 'on' : ''}" onclick="S.st='${c[0]}';h5()">${c[1]}<em>${cnt(c[0]) || ''}</em></span>`).join('')}</div>` : ''}
+    <div class="scroll">${body}</div></div>`;
 }
 function chRanges(chs) {
   const r = []; for (let i = 0; i < chs.length; i += CH_PAGE) r.push([i, Math.min(i + CH_PAGE, chs.length)]);
@@ -1177,23 +1268,21 @@ function pHolder() { return `<div class="pg on"><div class="sbar">9:41</div><div
 
 // ======================= 右侧说明 =======================
 const NOTES = {
-  'rs-login': () => `<div class="path">资源上传后台 · 登录（新）</div><h4><span class="mk">1</span>账号</h4><ul><li>资源后台是独立后台，只给资源方使用。</li><li>账号由总后台在「厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到和上传本厂商的作品。</li><li>账号 + 密码登录；账号或密码错误提示「账号或密码错误」；账号被停用提示「账号已停用，请联系平台」。</li><li>演示账号：xingman01 / 123456。</li></ul>`,
-  'rs-works': () => `<div class="path">资源上传后台 · 作品列表（新）</div><h4><span class="mk">1</span>作品列表</h4><ul><li>只显示本厂商的作品，可按类型、作品名称、连载状态、平台状态筛选。</li><li>平台状态由总后台决定：新建作品为「待上架」，总后台配置收费方式并上架后变为「已上架」。</li></ul><h4><span class="mk">2</span>新建 / 编辑作品</h4><ul><li>类型（漫画 / 小说）、作品名称、作者、封面、简介、分类、连载状态均必填。</li><li>分类从平台设置的对应类型分类中多选，停用的分类不显示。</li><li>同厂商同类型作品名称不能重复；作品创建后类型不能修改。</li></ul>`,
-  'rs-ch': () => `<div class="path">资源上传后台 · 章节管理（新）</div><h4><span class="mk">1</span>富文本上传</h4><ul><li>每一章用富文本编辑器上传：「新增话 / 新增章」打开弹窗，填章节名称和内容，序号自动接在已有章节后。</li><li>漫画：工具栏「插入图片」可一次多选，按文件名数字顺序插入；从上到下即阅读顺序，可拖动调整。jpg / png / webp，单张 ≤ 5MB，一话 1–200 张。演示：点「插入示例图片」。</li><li>小说：直接输入或粘贴正文（自动去掉网页格式），支持段落、小标题、加粗、斜体、下划线、对齐、插图。演示：点「填入示例正文」。</li><li>连续录入：「保存并新增下一话 / 章」。</li><li>校验：名称必填且不重复；漫画至少 1 张图，小说正文不能为空。</li></ul><h4><span class="mk">2</span>编辑与删除</h4><ul><li>已有章节可「编辑」，章节号和价格不变；上架过的作品保存后前端立即更新。</li><li>未上架过的作品可删除章节；已上架过的作品不能删除，需联系平台在总后台下架。</li><li>已上架作品新增的章节保存后自动上架，按作品收费方式定价。</li></ul><h4>导出</h4><ul><li>本需求所有后台列表都支持按当前筛选条件导出。</li></ul>`,
+  'rs-login': () => `<div class="path">资源上传后台 · 登录（新）</div><h4><span class="mk">1</span>账号</h4><ul><li>资源后台是独立后台，只给资源方使用。</li><li>账号由总后台在「视频管理-厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到和上传本厂商的作品。</li><li>账号 + 密码登录；账号或密码错误提示「账号或密码错误」；账号被停用提示「账号已停用，请联系平台」。</li><li>演示账号：xingman01 / 123456。</li></ul>`,
+  'rs-works': () => `<div class="path">资源上传后台 · 作品列表（新）</div><h4><span class="mk">1</span>作品列表</h4><ul><li>只显示本资源方的作品，不提供导出，可按类型、作品名称、连载状态、平台状态筛选。</li><li>平台状态由总后台决定：新建作品为「待上架」，总后台配置收费方式并上架后变为「已上架」。</li></ul><h4><span class="mk">2</span>新建 / 编辑作品</h4><ul><li>类型（漫画 / 小说）、作品名称、作者、封面、简介、分类、连载状态均必填。</li><li>分类从平台设置的对应类型分类中多选，停用的分类不显示。</li><li>同一资源方同类型作品名称不能重复；作品创建后类型不能修改。</li></ul>`,
+  'rs-ch': () => `<div class="path">资源上传后台 · 章节管理（新）</div><h4><span class="mk">1</span>富文本上传</h4><ul><li>每一章用富文本编辑器上传：「新增话 / 新增章」打开弹窗，填章节名称和内容，序号自动接在已有章节后。</li><li>漫画：工具栏「插入图片」可一次多选，按文件名数字顺序插入；从上到下即阅读顺序，可拖动调整。jpg / png / webp，单张 ≤ 5MB，一话 1–200 张。演示：点「插入示例图片」。</li><li>小说：直接输入或粘贴正文（自动去掉网页格式），支持段落、小标题、加粗、斜体、下划线、对齐、插图。演示：点「填入示例正文」。</li><li>连续录入：「保存并新增下一话 / 章」。</li><li>校验：名称必填且不重复；漫画至少 1 张图，小说正文不能为空。</li></ul><h4><span class="mk">2</span>编辑与删除</h4><ul><li>已有章节可「编辑」，章节号和价格不变；上架过的作品保存后前端立即更新。</li><li>未上架过的作品可删除章节；已上架过的作品不能删除，需联系平台在总后台下架。</li><li>已上架作品新增的章节保存后自动上架，按作品收费方式定价。</li></ul><h4>导出</h4><ul><li>资源后台只用于上传资源，不提供导出。</li></ul>`,
   'ad-works': () => `<div class="path">总后台 · 小说漫画 › 作品管理（新）</div><h4><span class="mk">1</span>列表</h4><ul><li>资源方上传后自动生成作品记录，总后台不上传资源、不配置资源地址。</li><li>收费列：免费 / 前 N 章免费 · 单章价格 · 整本价格；资源方新建、还未配置的显示「未配置」。</li></ul><h4><span class="mk">2</span>上架</h4><ul><li>首次上架前需已配置收费方式，且至少有 1 个章节，否则拦截提示。</li><li>下架后前端列表、搜索不展示；收藏和历史中显示「作品已下架」。</li></ul><h4><span class="mk">3</span>编辑</h4><ul><li>作品信息只读（资源方维护）；可改分类、排序、收费方式。</li><li>收费：免费章节数、单章价格（&gt;0）、整本价格（0 = 不支持整本）、VIP 免费看（默认开）。</li><li>修改后立即生效，已购买内容不受影响。</li></ul>`,
   'ad-ch': () => `<div class="path">总后台 · 小说漫画 › 章节管理（新）</div><h4><span class="mk">1</span>章节</h4><ul><li>章节由资源方上传生成，这里可预览、改价、上下架。</li><li>价格默认跟随作品单章价格，单独改价后显示「单独」；前 N 章免费章节不能改价。</li><li>章节下架后前端目录不显示，已购买的用户也不能看；重新上架恢复。</li></ul>`,
   'ad-cats': () => `<div class="path">总后台 · 小说漫画 › 分类管理（新）</div><ul><li>漫画、小说分类分开维护：名称（最多 6 字，同类型不能重复）、排序、状态。</li><li>前端分类标签和资源后台的分类选项都按这里的排序和状态展示。</li><li>停用分类不影响已关联的作品，只是不再展示。</li></ul>`,
-  'ad-mch': () => `<div class="path">总后台 · 渠道商管理 › 渠道商列表 › 配置（现网页面，修改）</div><ul><li>「配置」弹窗中「短剧分成」下面新增「漫画分成」「小说分成」，单位 %，0–100 的整数。</li><li>用户购买漫画 / 小说时：平台分成 = 购买价格 × 该渠道商对应类型的分成比例，从渠道商额度中扣除，规则同短剧分成。</li><li>修改后对之后的购买生效，已有记录不变。列表新增「漫画分成」「小说分成」两列。</li><li>这里改比例，购买记录的平台分成会同步变化（原型演示）。</li></ul>`,
-  'ad-buy': () => `<div class="path">总后台 · 小说漫画 › 购买记录（新）</div><ul><li>一次购买一条记录：单章、整本。</li><li>平台分成 = 购买价格 × 渠道商的漫画分成 / 小说分成比例。</li><li>H5 原型中购买后，这里会新增记录。</li><li>可按商户、厂商、类型、作品名称、用户 ID、购买方式、时间筛选，可导出。</li></ul>`,
-  'ad-vd': () => `<div class="path">总后台 · 视频管理 › 厂商管理（现网页面，修改）</div><ul><li>新增「资源后台账号」「账号状态」两列，操作新增「创建账号」「重置密码」。</li><li>一个厂商一个账号；账号停用后资源方不能登录资源后台，已上传的作品不受影响。</li><li>其余列和操作同现网。</li></ul>`,
-  'm-ad': () => `<div class="path">商户后台 · 广告位管理 › 广告列表（现网页面，修改）</div><h4><span class="mk">1</span>新增广告位</h4><ul>${AD_POS.map(p => `<li><b>${p[1]}</b>（${p[2]}）：${p[3]}</li>`).join('')}</ul><h4><span class="mk">2</span>规则</h4><ul><li>未配置则不展示、不占位；多条按排序，-1 随机（同现网）。</li><li>悬浮广告取第一条，点 × 关闭后本次不再展示。VIP 会员同样展示广告。</li><li>跳转位置新增：漫画、小说、指定漫画、指定小说。</li><li>关闭漫画 / 小说入口后，对应广告不展示。</li><li>这里开关广告，H5 原型同步生效。</li></ul>`,
+  'ad-buy': () => `<div class="path">总后台 · 小说漫画 › 购买记录（新）</div><ul><li>一次购买一条记录：单章、整本。</li><li>小说漫画平台不分成，不显示平台分成；收入全部归商户。</li><li>H5 原型中购买后，这里会新增记录。</li><li>可按商户、厂商、类型、作品名称、用户 ID、购买方式、时间筛选，可导出。</li></ul>`,
+  'ad-vd': () => `<div class="path">总后台 · 视频管理 › 厂商管理（现网页面，修改）</div><ul><li>新增「厂商类型」：短剧 / 小说漫画，新增时选择，创建后不能改；现网厂商默认为短剧。</li><li>短剧厂商同现网（分成比例、IP白名单、关联短剧数量）。</li><li>小说漫画厂商只上传资源、不参与分成：不配置分成比例和IP白名单，列表显示「-」。</li><li>小说漫画厂商新增「资源后台账号」「账号状态」，操作新增「创建账号」「重置密码」；账号状态关闭后不能登录资源后台，已上传作品不受影响。</li></ul>`,
+  'm-ad': () => `<div class="path">商户后台 · 广告位管理 › 广告列表（现网页面，修改）</div><h4><span class="mk">1</span>新增广告位</h4><ul>${AD_POS.map(p => `<li><b>${p[1]}</b>（${p[2]}）：${p[3]}</li>`).join('')}</ul><h4><span class="mk">2</span>规则</h4><ul><li>未配置则不展示、不占位；多条按排序，-1 随机（同现网）。</li><li>悬浮广告取第一条，点 × 关闭后本次不再展示。横幅多条轮播；信息流多条按排序依次插入。VIP 会员同样展示广告。</li><li>跳转位置新增：漫画、小说、指定漫画、指定小说。</li><li>关闭漫画 / 小说入口后，对应广告不展示。</li><li>这里开关广告，H5 原型同步生效。</li></ul>`,
   'm-cfg': () => `<div class="path">商户后台 · 系统管理 › 渠道配置 › 通用配置（修改）</div><ul><li>新增「漫画入口」「小说入口」，默认开启，点「提交」生效。</li><li>关闭后前端隐藏对应标签和相关广告；已购买内容保留，重新开启后可继续阅读。</li><li>这里的开关会同步到 H5 原型。</li></ul>`,
-  'm-buy': () => `<div class="path">商户后台 · 小说漫画 › 购买记录（新）</div><ul><li>购买记录只显示本商户用户的记录，字段同总后台（不显示厂商分成）。</li><li>对应的用户余额账变见「报表查询-资金明细」，商户额度账变见「报表查询-额度管理」。</li></ul>`,
+  'm-buy': () => `<div class="path">商户后台 · 小说漫画 › 购买记录（新）</div><ul><li>购买记录只显示本商户用户的记录，字段同总后台（不显示厂商）。</li><li>对应的用户余额账变见「报表查询-资金明细」。平台不分成，额度管理不变。</li></ul>`,
   'm-funds': () => `<div class="path">商户后台 · 报表查询 › 资金明细（现网页面，账变类型新增）</div><h4>用户余额账变</h4><ul><li>账变类型新增「<b>购买漫画</b>」「<b>购买小说</b>」（出款），金额 = 购买价格（实付）。</li><li>每次付费一条：单话 / 单章、整本；自动购买下一章每章一条。免费、VIP 免费、已购不记。</li><li>订单号同购买记录；备注「购买漫画：作品名 第N话」「购买小说：作品名 第N章 章名」，整本为「（整本）」。</li><li>账变类型筛选新增这两项；列、导出同现网。前端「交易记录 › 消费」展示同一份账变。</li><li>演示：在 H5 购买后回到这里可看到新记录（用户 110800001）。</li></ul>`,
-  'm-quota': () => `<div class="path">商户后台 · 报表查询 › 额度管理（现网页面，资金类型新增）</div><h4>商户额度账变</h4><ul><li>资金类型新增「<b>漫画抽成</b>」「<b>小说抽成</b>」（出款），金额 = 平台分成 = 购买价格 × 渠道商的漫画分成 / 小说分成比例。</li><li>与总后台余额管理是同一份数据，总后台叫「漫画分成」「小说分成」（沿用现网短剧「短剧分成 / 短剧抽成」的命名）。</li><li>备注「购买漫画：作品名 第N话，用户：ID，订单：单号」，操作人为空。</li><li>顶部在「AI短剧」后新增「漫画」「小说」本月 / 上月合计。</li><li>资金类型筛选新增这两项。</li></ul>`,
-  'ad-bal': () => `<div class="path">总后台 · 渠道商管理 › 余额管理（现网页面，资金类型新增）</div><h4>商户额度账变</h4><ul><li>资金类型新增「<b>漫画分成</b>」「<b>小说分成</b>」（出款）：用户每次购买，按渠道商的漫画分成 / 小说分成比例扣商户额度。</li><li>备注「购买漫画：作品名 第N话 / （整本），用户：ID，订单：单号」；操作人为空（系统自动）。</li><li>资金类型筛选新增这两项，累计上分 / 下分、导出同现网。</li></ul>`,
-  h5: () => `<div class="path" style="color:var(--red)">交易记录：我的 › 交易记录 › 「消费」新增「购买漫画」「购买小说」，演示见左侧「我的 › 交易记录（消费）」。</div><div class="path">H5 / APP · 视频频道 › 漫画 / 小说（新）</div>
-    <h4><span class="mk">1</span>入口与列表</h4><ul><li>视频页（同众筹短剧原型）顶部「众筹短剧」右边新增「漫画」「小说」；点击进入独立页面，返回回到视频页。</li><li>页面顶部：返回、标题、搜索、阅读历史、我的收藏；下方分类标签 + 全部分类。</li><li>漫画三列封面（共 N 话、完结、免费角标）；小说列表样式。</li><li>分页加载：漫画每页 21 部，小说每页 20 部，滑到底自动加载，加载完显示「没有更多了」。演示控制里可开「每页 3 部」查看效果。</li><li>右下角「小说漫画列表悬浮广告」，可关闭。</li></ul>
+  h5: () => `<div class="path" style="color:var(--red)">交易记录：我的 › 交易记录 › 「消费」新增「购买漫画」「购买小说」，演示见左侧「我的 › 交易记录（消费）」。</div><div class="path">H5 / APP · 视频频道 › 漫画 / 小说（新）、全站搜索（改）</div>
+    <h4><span class="mk">1</span>两级菜单</h4><ul><li>一级：视频 / AI黄剧 / 众筹短剧 / 激情裸聊 / 漫画 / 小说 + 右侧搜索；二级随一级切换（参考七猫）。</li><li>视频的二级为现网视频分类（胶囊）；AI黄剧、众筹短剧、激情裸聊的二级为各自现有分类 / 页签。</li><li>漫画 / 小说二级：分类 + 阅读历史、收藏、全部分类；下方横幅广告、列表（插列表广告）、悬浮广告。</li><li>演示：一级、二级、搜索页签都可用鼠标拖动或滚轮左右滑动。</li></ul>
+    <h4><span class="mk">S</span>全站搜索</h4><ul><li>一级菜单右侧搜索图标进入（现网搜索页改造）。</li><li>一次搜视频、短视频、AI短剧、众筹短剧、漫画、小说；结果页签：综合 / 各分类（带数量）。</li><li>综合按分类分块展示前几条，「查看全部」切到分类页签；没结果的分类不显示。</li><li>演示：快捷入口「全站搜索「夜」」，或搜「测试」「恋爱」。</li></ul>
     <h4><span class="mk">2</span>详情</h4><ul><li>收藏、分类、简介（3 行折叠）、详情横幅广告、目录（免费 / ¥X / 已购 / VIP 免费，正序 / 倒序，读过置灰）。不做评论。</li><li>目录每次加载 50 章，超过 50 章显示分段标签（1-50、51-100…），默认定位到上次读到的分段。演示：快捷入口「小说详情（136 章）」「漫画详情（64 话）」。</li><li>底部：开始阅读 / 继续阅读第 N 章；支持整本时左侧「整本 ¥X」。</li></ul>
     <h4><span class="mk">3</span>阅读</h4><ul><li>点击屏幕显示 / 隐藏上下栏。漫画上下滚动，每 5 页一条页间广告；小说可调字号、背景。</li><li>章节末：章节末广告 + 上一章 / 下一章。右下角阅读页悬浮广告。</li></ul>
     <h4><span class="mk">4</span>付费</h4><ul><li>进入未解锁的收费章节弹出解锁弹窗：解锁本章、解锁整本（含后续更新）、开通 VIP。</li><li>余额不足显示还差多少，按钮变「余额不足，去充值」。</li><li>「自动购买下一章」按作品记住；余额不足时不扣费并弹窗。</li><li>VIP 会员（视频会员卡有效期内，作品开启 VIP 免费）直接阅读，目录显示「VIP 免费」。</li><li>不参与短剧打码折扣。</li></ul>`
