@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>支付渠道-拉单限制配置 交互原型 v5</title>
+<title>支付渠道-拉单限制配置 交互原型 v6</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:#303133;background:#e9ecf1}
@@ -121,9 +121,10 @@ table.rt{border-collapse:collapse;width:100%;font-size:12.5px}
 table.rt th{background:#f5f7fa;color:#606266;font-weight:normal;padding:6px 10px;border:1px solid #ebeef5;text-align:center;line-height:18px}
 table.rt th small{display:block;color:#909399;font-size:11px}
 table.rt td{padding:6px 10px;border:1px solid #ebeef5;color:#606266;line-height:30px;vertical-align:middle}
-table.rt td.lvc{width:200px;text-align:center}
+table.rt td.msgc{width:250px}
+table.rt td.lvc{width:170px;text-align:center}
 table.rt td.op{width:86px;text-align:right;white-space:nowrap}
-table.rt .ipt{width:90px}
+table.rt .ipt{width:72px}
 table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
 .ms{position:relative;min-height:30px;border:1px solid #dcdfe6;border-radius:3px;padding:2px 22px 2px 6px;text-align:left;cursor:pointer;background:#fff;line-height:24px}
 .ms::after{content:"▾";position:absolute;right:7px;top:3px;color:#c0c4cc}
@@ -164,7 +165,7 @@ table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
 <body>
 
 <div class="ptbar">
-  <b>拉单限制配置 · 交互原型 v5</b>
+  <b>拉单限制配置 · 交互原型 v6</b>
   <span class="tab on" data-p="p1">① 商户后台·支付渠道</span>
   <span class="tab" data-p="p3">② 总后台·托管支付渠道</span>
   <span class="tab" data-p="p5">③ H5 充值页拦截</span>
@@ -305,18 +306,19 @@ table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
     <p style="margin-top:6px"><b>前 3 组：按层级配置的表格</b></p>
     <ul>
       <li>每组固定有一行「默认」，对没有单独设置的层级生效，不可删除。</li>
-      <li>点 + 新增一行，在「指定会员层级」中多选层级，单独设置数值；同一组内<b>一个层级只能出现在一行</b>，已被其他行选中的层级置灰。新增行的层级必填，可用 × 删除。</li>
+      <li>每行包含：指定会员层级、规则数值、<span class="new">前端提示文案</span>。点 + 新增一行，在「指定会员层级」中多选层级，单独设置数值和提示文案；同一组内<b>一个层级只能出现在一行</b>，已被其他行选中的层级置灰。新增行的层级必填，可用 × 删除。</li>
       <li>会员下单时按其当前层级取对应行，没有单独设置的取「默认」行。</li>
     </ul>
     <table>
       <tr><th style="width:84px">规则</th><th>规则说明</th></tr>
-      <tr><td><span class="n">A</span> 会员可同时并行充值笔数</td><td>会员同时处于「申请中」的线上充值订单最多 N 笔；已达 N 笔时再下单被拦截，需之前的订单成功、失败或超时后才能再下。<br>0–100 的整数；不填或填 0 表示不限制。默认 0。<br>前端提示：「您有 N 笔充值订单尚未完成，请完成支付或等待订单失效后再试。」</td></tr>
-      <tr><td><span class="n">B</span> 充值申请频率</td><td>「X 分钟申请 Y 次」：最近 X 分钟内已提交 Y 笔线上充值订单（不论状态）时，再下单被拦截。<br>必填；X 范围 1–1440，Y 范围 1–1000。默认 5 分钟 50 次。<br>前端提示：「充值申请过于频繁，请稍后再试。」</td></tr>
-      <tr><td><span class="n">C</span> 相同金额防刷设置</td><td>「每 X 分钟，相同金额的订单允许创建 Y 笔」：最近 X 分钟内同一金额已有 Y 笔线上充值订单（不论状态）时，再用该金额下单被拦截，换其他金额不受影响。<br>X、Y 需同时填写或同时留空；X 范围 1–1440，Y 范围 1–100；不填或填 0 表示不限制。默认不限制。<br>前端提示：「金额 xx 的充值订单提交过多，请更换金额或稍后再试。」</td></tr>
+      <tr><td><span class="n">A</span> 会员可同时并行充值笔数</td><td>会员同时处于「申请中」的线上充值订单最多 N 笔；已达 N 笔时再下单被拦截，需之前的订单成功、失败或超时后才能再下。<br>0–100 的整数；不填或填 0 表示不限制。默认 0。<br>默认提示文案：「您有未完成的充值订单，请完成支付或等待订单失效后再试。」</td></tr>
+      <tr><td><span class="n">B</span> 充值申请频率</td><td>「X 分钟申请 Y 次」：最近 X 分钟内已提交 Y 笔线上充值订单（不论状态）时，再下单被拦截。<br>必填；X 范围 1–1440，Y 范围 1–1000。默认 5 分钟 50 次。<br>默认提示文案：「充值申请过于频繁，请稍后再试。」</td></tr>
+      <tr><td><span class="n">C</span> 相同金额防刷设置</td><td>「每 X 分钟，相同金额的订单允许创建 Y 笔」：最近 X 分钟内同一金额已有 Y 笔线上充值订单（不论状态）时，再用该金额下单被拦截，换其他金额不受影响。<br>X、Y 需同时填写或同时留空；X 范围 1–1440，Y 范围 1–100；不填或填 0 表示不限制。默认不限制。<br>默认提示文案：「相同金额的充值订单提交过多，请更换金额或稍后再试。」</td></tr>
     </table>
     <ul>
       <li>以上 3 组的订单统计范围：所有线上支付渠道合并统计（含托管订单）；只计成功生成的订单，因无可用通道、调三方失败等未生成订单的不计。</li>
-      <li>以上 3 组的前端提示为系统固定文案，不可配置；被拦截不生成订单、不生成拉单限制记录。</li>
+      <li><span class="new">前端提示文案：</span>每行必填，≤50 字，纯文本；「默认」行和新增行都预填上表中的默认文案，商户可修改。会员被拦截时，展示其层级所在行的文案（没有单独设置的取「默认」行）。</li>
+      <li>以上 3 组被拦截时不生成订单、不生成拉单限制记录。</li>
     </ul>
 
     <p style="margin-top:6px"><b><span class="n">D</span> 第 4 组：未支付订单防刷设置（多方案）</b></p>
@@ -412,6 +414,7 @@ table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
     <h4>修改记录</h4>
     <table>
       <tr><th style="width:52px">日期</th><th>内容</th></tr>
+      <tr><td>12/23</td><td>「会员可同时并行充值笔数」「充值申请频率」「相同金额防刷设置」每行新增「前端提示文案」，由商户自行配置（托管由总后台配置），取代原系统固定文案。</td></tr>
       <tr><td>12/18</td><td>参考竞品补齐「会员可同时并行充值笔数」「充值申请频率」「相同金额防刷设置」3 组规则，均可按层级单独设置；原拉单限制归为「未支付订单防刷设置」，开关只控制本组；补充下单校验顺序与 H5 拦截提示。</td></tr>
       <tr><td>12/18</td><td>按 自来也 意见改为<b>多方案</b>：按层级配置多个方案，每个方案独立的触发条件、限制阶梯、次数重置；一个层级只能属于一个方案，未分配的层级不限制（取代「不限制层级」）；记录新增「命中方案」列。商户后台与总后台托管一致。</td></tr>
       <tr><td>12/17</td><td>1. 限制时长改为按第几次触发的阶梯配置，新增「次数重置」；<br>2. 新增总后台支付托管的拉单限制配置与记录；托管中商户后台不显示该功能入口；<br>3. 补充跟随子商户、托管状态切换的规则；<br>4. 记录「当日触发次数」改为「触发次数」，新增「限制时长」列和导出；人工解除可选清零次数；<br>5. 拉单限制记录由独立页面改为弹窗（商户后台、总后台一致）。</td></tr>
@@ -452,7 +455,7 @@ table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
     <h4><span class="n">8</span>立即充值</h4>
     <ul>
       <li>会员处于未支付订单防刷限制中，或本次下单命中并行笔数 / 申请频率 / 相同金额规则时，选择任一线上支付方式点「立即充值」，不生成订单，弹出提示弹窗（校验顺序见页面①）。</li>
-      <li>并行笔数、申请频率、相同金额的提示为系统固定文案（见页面①）。</li>
+      <li>并行笔数、申请频率、相同金额的提示取后台对应规则中会员所在层级那一行的「前端提示文案」（见页面①）。</li>
       <li>未支付订单防刷的弹窗内容为「前端提示文案」：非托管商户取商户后台配置，托管商户取总后台托管配置；变量「剩余时间」按实时剩余时间替换（不足1分钟显示「1分钟」，超过1天显示如「6天23小时」）。</li>
       <li>按钮：「我知道了」关闭弹窗；「联系客服」跳转现有在线客服。</li>
       <li>选择线下支付方式（如银行卡转账）正常提交，不受限制。</li>
@@ -465,11 +468,11 @@ table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
 
 <!-- ================= 配置弹窗（商户/托管共用） ================= -->
 <div class="mask" id="cfgMask">
-  <div class="dlg" style="width:1000px;max-width:calc(100vw - 40px)">
+  <div class="dlg" style="width:1180px;max-width:calc(100vw - 40px)">
     <div class="dh"><span id="cfgTitle">拉单限制配置</span><i onclick="closeCfg()">✕</i></div>
     <div class="ro-bar" id="roBar" style="display:none">商户跟随中，以下为主商户配置，仅可查看</div>
     <div class="db" style="position:relative">
-      <div class="fr" style="position:relative"><div class="lb">会员可同时并行充值笔数<i class="q" data-tip="会员同时处于「申请中」（已下单未完成）的线上充值订单最多几笔，达到后需等之前的订单完成或失效才能再下单。不填或填0表示不限制。「默认」对未单独设置的层级生效。">?</i></div>
+      <div class="fr" style="position:relative"><div class="lb">会员可同时并行充值笔数<i class="q" data-tip="会员同时处于「申请中」（已下单未完成）的线上充值订单最多几笔，达到后需等之前的订单完成或失效才能再下单。不填或填0表示不限制。「默认」对未单独设置的层级生效；每行可设置会员被拦截时看到的提示。">?</i></div>
         <div class="ct"><div id="r_par"></div><div class="err" id="e_par"></div></div><span class="mk" style="top:-6px;left:0">A</span></div>
 
       <div class="fr" style="position:relative"><div class="lb"><em>*</em>充值申请频率<i class="q" data-tip="在设定的分钟数内，会员最多可提交几次线上充值申请，超过后本次下单被拦截，需稍后再试。「默认」对未单独设置的层级生效。">?</i></div>
@@ -587,11 +590,12 @@ function applyMst(){
 /* ---------- 配置 ---------- */
 const DEF_MSG='您近期未完成的充值订单过多，线上充值已暂停，请于{剩余时间}后再试，如有疑问请联系客服。';
 const LV={m:['默认层级 0-1首存会员','钱包提款层级','VIP层级','测试层级'],h:['默认层级','无优惠层级','锁定层级','VIP层级','测试层级']};
-const RULE_DEF=()=>({par:[{lv:null,v:'0'}],freq:[{lv:null,min:'5',cnt:'50'}],same:[{lv:null,min:'',cnt:''}]});
+const RMSG={par:'您有未完成的充值订单，请完成支付或等待订单失效后再试。',freq:'充值申请过于频繁，请稍后再试。',same:'相同金额的充值订单提交过多，请更换金额或稍后再试。'};
+const RULE_DEF=()=>({par:[{lv:null,v:'0',msg:RMSG.par}],freq:[{lv:null,min:'5',cnt:'50',msg:RMSG.freq}],same:[{lv:null,min:'',cnt:'',msg:RMSG.same}]});
 const DEF_STEPS=()=>[[30,'分钟'],[2,'小时'],[1,'天'],[7,'天']];
 const P=(name,lv,min,cnt,steps,reset)=>({name,lv,min,cnt,steps,reset,fold:false});
 let cfgs={
-  m:{on:true,msg:DEF_MSG,rules:{par:[{lv:null,v:'3'},{lv:['VIP层级'],v:'5'}],freq:[{lv:null,min:'5',cnt:'50'}],same:[{lv:null,min:'10',cnt:'3'}]},plans:[
+  m:{on:true,msg:DEF_MSG,rules:{par:[{lv:null,v:'3',msg:RMSG.par},{lv:['VIP层级'],v:'5',msg:'尊敬的VIP会员，您有未完成的充值订单，请完成后再试或联系专属客服。'}],freq:[{lv:null,min:'5',cnt:'50',msg:RMSG.freq}],same:[{lv:null,min:'10',cnt:'3',msg:RMSG.same}]},plans:[
     P('普通会员方案',['默认层级 0-1首存会员','钱包提款层级'],30,5,DEF_STEPS(),1),
     P('VIP宽松方案',['VIP层级'],60,10,[[10,'分钟'],[30,'分钟'],[2,'小时']],1)]},
   h:{on:true,msg:DEF_MSG,rules:RULE_DEF(),plans:[
@@ -692,18 +696,19 @@ $('addPlan').onclick=()=>{plans.forEach(p=>p.fold=true);plans.push(P('',[],30,5,
 /* ---------- 层级规则表（并行笔数 / 申请频率 / 相同金额） ---------- */
 let rules;
 const RCOLS={
-  par:{head:'允许同时充值笔数<small>(不填或填0表示不限制)</small>',cell:(r,i,d)=>`<input class="ipt" style="width:100%" data-r="par" data-i="${i}" data-f="v" value="${r.v}" placeholder="不填或填0表示不限制" ${d}>`},
+  par:{head:'允许同时充值笔数<small>(不填或填0表示不限制)</small>',cell:(r,i,d)=>`<input class="ipt" style="width:160px" data-r="par" data-i="${i}" data-f="v" value="${r.v}" placeholder="不填或填0表示不限制" ${d}>`},
   freq:{head:'<em style="color:#f56c6c;font-style:normal">*</em> 充值申请频率',cell:(r,i,d)=>`<div class="inl"><input class="ipt" data-r="freq" data-i="${i}" data-f="min" value="${r.min}" placeholder="大于0整数" ${d}> 分钟申请 <input class="ipt" data-r="freq" data-i="${i}" data-f="cnt" value="${r.cnt}" placeholder="大于0整数" ${d}> 次</div>`},
-  same:{head:'防刷规则<small>(不填或填0表示不限制)</small>',cell:(r,i,d)=>`<div class="inl">每 <input class="ipt" data-r="same" data-i="${i}" data-f="min" value="${r.min}" placeholder="大于0整数" ${d}> 分钟，相同金额的订单允许创建 <input class="ipt" data-r="same" data-i="${i}" data-f="cnt" value="${r.cnt}" placeholder="大于0整数" ${d}> 笔</div>`}
+  same:{head:'防刷规则<small>(不填或填0表示不限制)</small>',cell:(r,i,d)=>`<div class="inl">每 <input class="ipt" data-r="same" data-i="${i}" data-f="min" value="${r.min}" placeholder="大于0整数" ${d}> 分钟，相同金额允许创建 <input class="ipt" data-r="same" data-i="${i}" data-f="cnt" value="${r.cnt}" placeholder="大于0整数" ${d}> 笔</div>`}
 };
 function rUsed(key,lv,except){return rules[key].findIndex((r,i)=>i!==except&&r.lv&&r.lv.includes(lv));}
 function renderRule(key){
   const rows=rules[key],d=ro?'disabled':'',n=rows.length;
-  $('r_'+key).innerHTML=`<table class="rt"><thead><tr><th>指定会员层级<i class="q" data-tip="「默认」对没有单独设置的层级生效；点 + 可为指定层级单独设置。一个层级只能出现在一行。">?</i></th><th>${RCOLS[key].head}</th><th></th></tr></thead><tbody>`+
+  $('r_'+key).innerHTML=`<table class="rt"><thead><tr><th>指定会员层级<i class="q" data-tip="「默认」对没有单独设置的层级生效；点 + 可为指定层级单独设置。一个层级只能出现在一行。">?</i></th><th>${RCOLS[key].head}</th><th><em style="color:#f56c6c;font-style:normal">*</em> 前端提示文案<i class="q" data-tip="会员下单被该规则拦截时看到的提示，每行可单独设置，最多50字。">?</i></th><th></th></tr></thead><tbody>`+
     rows.map((r,i)=>`<tr><td class="lvc">${r.lv===null?'默认':
       `<div class="ms ${ro?'dis':''}" data-r="${key}" data-i="${i}">${r.lv.length?r.lv.map(l=>`<span class="tg">${l}</span>`).join(''):'<span class="ph2">请选择指定会员层级</span>'}
         <div class="ms-pop">${LV[mode].map(l=>{const u=rUsed(key,l,i);return `<label class="${u>=0?'dis':''}"><input type="checkbox" data-ml="${l}" ${r.lv.includes(l)?'checked':''} ${u>=0||ro?'disabled':''}> ${l}</label>`}).join('')}</div></div>`}</td>
       <td>${RCOLS[key].cell(r,i,d)}</td>
+      <td class="msgc"><input class="ipt" style="width:100%" data-r="${key}" data-i="${i}" data-f="msg" value="${r.msg||''}" maxlength="50" placeholder="请输入前端提示文案" ${d}></td>
       <td class="op">${ro?'':`${r.lv!==null?`<button class="btn sq" data-ract="del" data-r="${key}" data-i="${i}">×</button>`:''}${i===n-1&&n<=LV[mode].length?` <button class="btn sq p" data-ract="add" data-r="${key}">+</button>`:''}`}</td></tr>`).join('')+'</tbody></table>';
 }
 function renderRules(){['par','freq','same'].forEach(renderRule);}
@@ -711,7 +716,7 @@ const rbox=$('cfgMask');
 rbox.addEventListener('input',e=>{const t=e.target;if(t.dataset.r&&t.dataset.f){rules[t.dataset.r][+t.dataset.i][t.dataset.f]=t.value;}});
 rbox.addEventListener('click',e=>{
   const b=e.target.closest('[data-ract]');
-  if(b){const k=b.dataset.r;if(b.dataset.ract==='add')rules[k].push(k==='par'?{lv:[],v:''}:{lv:[],min:'',cnt:''});else rules[k].splice(+b.dataset.i,1);renderRule(k);return;}
+  if(b){const k=b.dataset.r;if(b.dataset.ract==='add')rules[k].push(k==='par'?{lv:[],v:'',msg:RMSG.par}:{lv:[],min:'',cnt:'',msg:RMSG[k]});else rules[k].splice(+b.dataset.i,1);renderRule(k);return;}
   const ms=e.target.closest('.ms');
   if(ms&&!ro&&!e.target.closest('.ms-pop')){const op=ms.classList.contains('open');document.querySelectorAll('.ms.open').forEach(x=>x.classList.remove('open'));if(!op)ms.classList.add('open');return;}
   if(!e.target.closest('.ms'))document.querySelectorAll('.ms.open').forEach(x=>x.classList.remove('open'));
@@ -726,17 +731,21 @@ function checkRules(){
   let ok=true;
   const lvErr=(k)=>{let e='';rules[k].forEach((r,i)=>{if(r.lv!==null&&!r.lv.length){e='请选择指定会员层级';document.querySelector(`.ms[data-r="${k}"][data-i="${i}"]`).classList.add('bad');}});return e;};
   ['par','freq','same'].forEach(k=>$('e_'+k).textContent='');
+  const msgErr=k=>rules[k].some(r=>!String(r.msg||'').trim())?'请输入前端提示文案':'';
   let e=lvErr('par');
   if(!e)for(const r of rules.par){if(!empty0(r.v)&&(!isInt(r.v)||+r.v>100)){e='允许同时充值笔数请输入 0–100 的整数';break;}}
+  if(!e)e=msgErr('par');
   if(e){$('e_par').textContent=e;ok=false;}
   e=lvErr('freq');
   if(!e)for(const r of rules.freq){if(!isInt(r.min)||+r.min<1||+r.min>1440){e='分钟数请输入 1–1440 的整数';break;}if(!isInt(r.cnt)||+r.cnt<1||+r.cnt>1000){e='申请次数请输入 1–1000 的整数';break;}}
+  if(!e)e=msgErr('freq');
   if(e){$('e_freq').textContent=e;ok=false;}
   e=lvErr('same');
   if(!e)for(const r of rules.same){const a=empty0(r.min),b=empty0(r.cnt);if(a&&b)continue;
     if(a!==b){e='分钟数和笔数需同时填写，或同时留空';break;}
     if(!isInt(r.min)||+r.min<1||+r.min>1440){e='分钟数请输入 1–1440 的整数';break;}
     if(!isInt(r.cnt)||+r.cnt<1||+r.cnt>100){e='笔数请输入 1–100 的整数';break;}}
+  if(!e)e=msgErr('same');
   if(e){$('e_same').textContent=e;ok=false;}
   return ok;
 }
@@ -836,9 +845,9 @@ $('goPay').onclick=()=>{
   const parN=c.rules.par[0].v;
   const msgs={
     limit:c.on?c.msg.replace(/\{剩余时间\}/g,'1小时52分'):'',
-    par:empty0(parN)?'':`您有 ${parN} 笔充值订单尚未完成，请完成支付或等待订单失效后再试。`,
-    freq:'充值申请过于频繁，请稍后再试。',
-    same:empty0(c.rules.same[0].cnt)?'':`金额 ${amt} 的充值订单提交过多，请更换金额或稍后再试。`
+    par:empty0(parN)?'':c.rules.par[0].msg,
+    freq:c.rules.freq[0].msg,
+    same:empty0(c.rules.same[0].cnt)?'':c.rules.same[0].msg
   };
   const m=payOnline?msgs[st]:'';
   if(m){$('h5msg').textContent=m;$('h5m').classList.add('on');}
