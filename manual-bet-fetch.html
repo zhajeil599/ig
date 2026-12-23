@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手动捞取注单 原型</title>
+<meta name="claude:search" content="总后台「手动捞取注单」可交互原型。选择三方游戏、商户和捞取起止时间后发起捞取任务，下方查看捞取记录、捞取状态和结果备注，右侧附需求说明，可开关标注。浅色 Element 风格后台页面。">
+<style>
+/* 沿用现有总后台原型样式：#545c64 侧栏 / #409eff 主色；左原型右说明；固定浅色 */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#e9ecf1;color:#303133;font:14px/1.55 "Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;overflow-x:clip}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px max(2vw,14px)}
+.top h1{font-size:20px;margin:0}
+.top label{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.top input{width:16px;height:16px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:0 max(2vw,14px) 24px;align-items:start}
+.adm{background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.08);overflow:hidden;display:grid;grid-template-columns:190px minmax(0,1fr);min-height:820px;position:relative}
+.side{background:#545c64;color:#fff}
+.logo{height:50px;display:flex;align-items:center;padding:0 18px;font-weight:700;background:#474e55}
+.grp{padding:14px 18px}.it{padding:12px 18px 12px 38px;color:#ffd04b;background:#434a50}
+.nav{height:50px;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 1px 4px rgba(0,21,41,.08)}
+.av{width:30px;height:30px;border-radius:50%;background:#c0c4cc}.sp{flex:1}
+.tags{display:flex;border-bottom:1px solid #e4e7ed;font-size:13px}
+.tags span{padding:8px 18px;border-right:1px solid #e4e7ed}.tags .on{color:#1f6fd1}
+.body{padding:18px 20px}
+.body h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:4px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;max-width:860px}
+.f{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;gap:0 10px}
+.f>label{line-height:34px;text-align:right;white-space:nowrap}
+.f>label i{color:#e04848;font-style:normal;margin-right:3px}
+.c{height:34px;width:100%;border:1px solid #dcdfe6;border-radius:4px;padding:0 10px;font:inherit;color:#303133;background:#fff}
+.c:disabled{background:#f5f7fa;color:#73767a}
+.bad .c{border-color:#e04848}
+.err{min-height:20px;font-size:12px;color:#d03a3a}
+.act{padding-left:122px;display:flex;gap:10px;margin-top:4px}
+.btn{height:34px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;color:#303133;padding:0 16px;font:inherit;cursor:pointer;white-space:nowrap}
+.btn.p{background:#409eff;border-color:#409eff;color:#fff}
+.btn:disabled{background:#f2f3f5;border-color:#e4e7ed;color:#73767a;cursor:not-allowed}
+.btn:focus-visible,.c:focus-visible,.x:focus-visible{outline:2px solid #409eff;outline-offset:2px}
+.run{background:#fdf6ec;border:1px solid #f5dab1;border-radius:4px;padding:9px 14px;font-size:13px;margin-bottom:16px}
+hr{border:0;border-top:1px solid #ebeef5;margin:22px 0 18px}
+.flt{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.flt label{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.flt .c{width:136px}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:1080px;border-collapse:collapse;font-size:13px}
+th{background:#f5f7fa;color:#5a5e66;padding:10px 8px;border:1px solid #ebeef5;white-space:nowrap}
+td{padding:10px 8px;border:1px solid #ebeef5;text-align:center}
+td.l{text-align:left;min-width:230px}td.n{white-space:nowrap}td.empty{height:140px;color:#73767a}
+.bd{display:inline-block;border-radius:3px;padding:0 8px;font-size:12px;line-height:22px;white-space:nowrap}
+.s1{background:#d9ecff;color:#1a5fb4}.s2{background:#e1f3d8;color:#2f7016}.s3{background:#faecd8;color:#8f580c}.s4{background:#fde2e2;color:#b93030}
+.pg{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:14px;font-size:13px}
+.pg .btn{height:30px;padding:0 12px;font-size:13px}
+.q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid #8c9097;color:#5a5e66;font-size:10px;line-height:1;cursor:help;margin-left:4px;font-weight:400;vertical-align:middle}
+#tip{position:fixed;background:#303133;color:#fff;font-size:12px;line-height:1.6;padding:7px 10px;border-radius:4px;width:250px;z-index:60;pointer-events:none}
+.mk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#d03a3a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle;margin-left:4px;flex:none}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:130px 16px;z-index:5}
+.dlg{background:#fff;border-radius:4px;width:min(470px,100%)}
+.dh{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid #ebeef5}
+.dh h3{margin:0;font-size:17px;font-weight:400;flex:1}
+.x{border:0;background:none;font-size:20px;color:#5a5e66;cursor:pointer;width:32px;height:32px}
+.dlg dl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;margin:0;padding:18px 22px}
+.dlg dt{color:#5a5e66}.dlg dd{margin:0}
+.df{display:flex;justify-content:flex-end;gap:10px;padding:6px 20px 18px}
+#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#e1f3d8;border:1px solid #b3e19d;color:#2f7016;padding:10px 18px;border-radius:4px;z-index:50}
+.notes{background:#fff;border-radius:6px;padding:18px 20px;border:1px solid #dcdfe6;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;font-size:13px}
+.notes h2{font-size:17px;margin:0 0 8px}
+.notes h4{font-size:14px;margin:16px 0 6px;display:flex;align-items:center;gap:6px}.notes .mk{margin:0}
+.notes ul{padding-left:18px;margin:4px 0}.notes li{margin:4px 0}
+.notes .bg{background:#f5f7fa;border-radius:4px;padding:8px 10px;margin:0}
+.sim{display:flex;align-items:center;gap:8px;font-size:13px}.sim .c{width:120px;height:32px}
+.clean .dev,.clean .mk{display:none!important}
+.clean .wrap{grid-template-columns:minmax(0,1fr)}.clean .top{justify-content:flex-end;padding-block:8px}
+@media(max-width:1200px){.wrap{grid-template-columns:minmax(0,1fr)}.notes{position:static;max-height:none}}
+@media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}.side{display:none}.form{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:104px minmax(0,1fr)}.act{padding-left:114px}.body{padding:16px 12px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1 class="dev">总后台 · 手动捞取注单</h1>
+  <label class="sim dev" for="sim">演示：下一次捞取结果
+    <select class="c" id="sim"><option>成功</option><option>部分成功</option><option>失败</option></select></label>
+  <label><input type="checkbox" id="note" checked>显示标注</label>
+</div>
+
+<div class="wrap">
+<section class="adm">
+  <aside class="side"><div class="logo">总后台</div><div class="grp">游戏管理 ▾</div><div class="it">手动捞取注单</div></aside>
+  <div>
+    <div class="nav"><span>☰</span><span class="sp"></span><span class="av"></span><span>ben</span></div>
+    <div class="tags"><span>首页</span><span class="on">手动捞取注单 ×</span></div>
+    <div class="body">
+      <h2>手动捞取注单<span class="mk">1</span></h2>
+      <div class="run" id="run" hidden></div>
+      <div class="form">
+        <div class="f"><label for="game"><i>*</i>三方游戏</label><div><select class="c" id="game"><option value="">请选择</option></select><div class="err"></div></div></div>
+        <div class="f"><label for="mer"><i>*</i>商户<span class="q" tabindex="0" data-t="选择「全部商户」时，会捞取所有接入该三方游戏的商户的注单">?</span></label><div><select class="c" id="mer"><option value="">请选择</option><option>全部商户</option></select><div class="err"></div></div></div>
+        <div class="f"><label for="beg"><i>*</i>捞取开始时间<span class="q" tabindex="0" data-t="按注单的投注时间捞取，填写北京时间">?</span></label><div><input class="c" type="datetime-local" step="1" id="beg"><div class="err"></div></div></div>
+        <div class="f"><label for="end"><i>*</i>捞取结束时间<span class="q" tabindex="0" data-t="与开始时间的间隔不能超过一天（24小时），超过一天请分多次捞取">?</span></label><div><input class="c" type="datetime-local" step="1" id="end"><div class="err"></div></div></div>
+      </div>
+      <div class="act"><button class="btn p" id="go">开始捞取</button><button class="btn" id="clr">重置</button><span class="mk" style="align-self:center">2</span></div>
+
+      <hr>
+      <h2>捞取记录<span class="mk">3</span></h2>
+      <div class="flt">
+        <label for="fg">三方游戏<select class="c" id="fg"><option>全部</option></select></label>
+        <label for="fm">商户<select class="c" id="fm"><option value="">全部</option><option>全部商户</option></select></label>
+        <label for="fs">捞取状态<select class="c" id="fs"><option>全部</option><option>进行中</option><option>成功</option><option>部分成功</option><option>失败</option></select></label>
+        <label for="f1">发起日期<input class="c" type="date" id="f1"></label>
+        <label for="f2">至<input class="c" type="date" id="f2"></label>
+        <button class="btn p" id="fgo">查询</button><button class="btn" id="frs">重置</button><button class="btn" id="exp">导出</button>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>任务编号</th><th>三方游戏</th><th>商户</th><th>捞取时间段</th>
+          <th>捞取状态<span class="q" tabindex="0" data-t="部分成功：有部分商户没有捞取成功，具体商户和原因见「捞取结果备注」">?</span><span class="mk">4</span></th>
+          <th>捞取结果备注<span class="q" tabindex="0" data-t="补入：平台缺少、本次补上的注单；更新：平台已有但结果有变化的注单；已存在：平台已有且一致，不做处理">?</span><span class="mk">5</span></th>
+          <th>操作人</th><th>发起时间</th><th>完成时间</th></tr></thead>
+        <tbody id="rows"></tbody></table></div>
+      <div class="pg"><span id="cnt"></span><button class="btn" id="prev">上一页</button><span id="pno"></span><button class="btn" id="next">下一页</button></div>
+    </div>
+  </div>
+  <div class="mask" id="mask" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <div class="dh"><h3 id="dt">确认捞取</h3><button class="x" id="x" aria-label="关闭">×</button></div>
+    <dl id="sum"></dl>
+    <div class="df"><button class="btn" id="no">取消</button><button class="btn p" id="ok">确定捞取</button></div>
+  </div></div>
+</section>
+
+<aside class="notes dev">
+  <h2>需求说明</h2>
+  <p class="bg"><b>背景：</b>三方场馆的注单由系统自动拉取，遇到三方接口异常或延迟时会漏单。总后台需要一个入口，由运营指定场馆、商户和时间段，手动把遗漏的注单补回来。</p>
+
+  <h4><span class="mk">1</span>捞取条件</h4>
+  <ul>
+    <li><b>页面入口：</b>总后台「游戏管理」菜单下新增「手动捞取注单」。</li>
+    <li><b>三方游戏：</b>必填，单选，选项为平台已接入的三方场馆。已下架或维护中的场馆也可以选，用于补历史注单。</li>
+    <li><b>商户：</b>必填，可选「全部商户」或某一个商户。商户较多，下拉支持输入名称搜索。</li>
+    <li><b>开始、结束时间：</b>必填，精确到秒，按投注时间、北京时间计算。三方时区不同的由系统换算。</li>
+  </ul>
+
+  <h4><span class="mk">2</span>提交限制</h4>
+  <ul>
+    <li>开始到结束不能超过 24 小时，可以跨自然日，刚好 24 小时允许提交。</li>
+    <li>结束时间必须晚于开始时间，且不能晚于当前时间。</li>
+    <li>不符合时，在对应字段下方提示原因，不能提交。</li>
+    <li>校验通过后弹出确认框，核对条件后再开始捞取。</li>
+    <li><b>整个总后台同时只能有一个捞取任务</b>，不区分场馆、商户和操作人。有任务进行中时，所有账号的「开始捞取」都不可点击，页面上方显示正在进行的任务。</li>
+    <li>两人同时提交时，只有先提交的生效，后提交的提示「已有捞取任务进行中，请稍后再试」。</li>
+    <li>任务超过 30 分钟未完成，自动结束并记为失败，避免一直占用、无法发起新任务。</li>
+    <li>手动捞取不影响系统的自动拉取。</li>
+  </ul>
+
+  <h4><span class="mk">3</span>捞取记录</h4>
+  <ul>
+    <li>每次发起都生成一条记录，按发起时间倒序，不可编辑和删除。</li>
+    <li>可按三方游戏、商户、捞取状态、发起日期筛选。商户筛选「全部商户」，查的是以全部商户发起的任务。</li>
+    <li>导出按当前筛选条件，导出全部结果，不只是当前页。</li>
+    <li>任务在后台执行，离开页面不会中断。完成后状态和备注自动更新，不用手动刷新。</li>
+  </ul>
+
+  <h4><span class="mk">4</span>捞取状态</h4>
+  <ul>
+    <li><b>进行中：</b>任务正在执行。</li>
+    <li><b>成功：</b>全部捞取完成，包括该时间段没有注单的情况。</li>
+    <li><b>部分成功：</b>有部分商户或部分时间段没有捞取成功，已捞到的注单正常保留。</li>
+    <li><b>失败：</b>没有捞取到任何数据，如三方接口异常、任务超时。</li>
+  </ul>
+
+  <h4><span class="mk">5</span>捞取结果备注</h4>
+  <ul>
+    <li>由系统自动填写，不需要人工录入。</li>
+    <li>成功时写明三方返回、补入、更新、已存在各多少单，前者等于后三者之和。</li>
+    <li>没有注单时写「该时间段三方无注单」。</li>
+    <li>部分成功时，在数量后写明失败的商户或时间段，以及原因。</li>
+    <li>失败时写明原因，方便判断是稍后重试还是联系三方。</li>
+  </ul>
+
+  <h4>注单处理规则</h4>
+  <ul>
+    <li>同一注单不会重复入库，同一时间段可以反复捞取。</li>
+    <li>平台缺少的注单补入；已有但状态或输赢有变化的，按三方最新结果更新；一致的不处理。</li>
+    <li>只补注单数据，不会再次变动会员的余额。</li>
+    <li>补入和更新的注单，与自动拉取的注单同等处理，按原投注时间计入注单查询和游戏报表，有效投注同样计入打码量。同一注单只计一次，更新时只补差额。</li>
+  </ul>
+
+  <h4>权限与日志</h4>
+  <ul>
+    <li>「查看」「开始捞取」「导出」在角色权限中分开配置，没有权限的不显示对应按钮。</li>
+    <li>每次发起捞取都写入总后台操作日志。</li>
+  </ul>
+  <p style="color:#5a5e66">页面中的场馆、商户和记录均为示例数据。演示中任务约 6 秒完成。</p>
+</aside>
+</div>
+<div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const games=['PG电子','PP电子','JDB电子','CQ9电子','AG真人','DB真人','沙巴体育','开元棋牌'];
+const mers=['test渠道','huziA','商户A','商户B','商户C'];
+const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
+for(const i of['game','fg'])$(i).insertAdjacentHTML('beforeend',opts(games));
+for(const i of['mer','fm'])$(i).insertAdjacentHTML('beforeend',opts(mers));
+const num=n=>n.toLocaleString('en-US');
+const res=(a,u,e)=>`三方返回 ${num(a+u+e)} 单，补入 ${num(a)} 单，更新 ${num(u)} 单，已存在 ${num(e)} 单`;
+const ALL='全部商户';
+// 任务编号, 场馆, 商户, 开始, 结束, 状态, 备注, 操作人, 发起, 完成
+const logs=[
+[1012,'PG电子',ALL,'2026-12-22 14:00:00','2026-12-22 18:00:00','成功',res(46,3,8215),'ben','2026-12-22 18:32:10','2026-12-22 18:35:42'],
+[1011,'沙巴体育','huziA','2026-12-21 00:00:00','2026-12-22 00:00:00','成功',res(0,12,634),'ben','2026-12-22 10:15:26','2026-12-22 10:16:03'],
+[1010,'AG真人',ALL,'2026-12-21 08:00:00','2026-12-21 20:00:00','部分成功',res(118,0,5402)+'。商户B 捞取失败：三方接口超时，请单独对该商户重新捞取','admin01','2026-12-21 20:40:08','2026-12-21 20:47:51'],
+[1009,'AG真人',ALL,'2026-12-21 08:00:00','2026-12-21 20:00:00','失败','三方接口无响应，未捞取到数据，请稍后重试','admin01','2026-12-21 20:21:33','2026-12-21 20:24:35'],
+[1008,'开元棋牌','test渠道','2026-12-20 12:00:00','2026-12-20 13:30:00','成功','该时间段三方无注单','ben','2026-12-20 15:02:47','2026-12-20 15:02:55'],
+[1007,'PP电子','商户A','2026-12-19 00:00:00','2026-12-19 23:59:59','成功',res(27,0,1960),'admin02','2026-12-20 09:30:12','2026-12-20 09:31:20'],
+[1006,'JDB电子',ALL,'2026-12-18 18:00:00','2026-12-19 06:00:00','成功',res(203,8,3377),'admin02','2026-12-19 10:05:39','2026-12-19 10:09:14'],
+[1005,'DB真人',ALL,'2026-12-17 00:00:00','2026-12-18 00:00:00','失败','任务超过 30 分钟未完成，已自动结束，请缩短时间段后重试','ben','2026-12-18 11:00:05','2026-12-18 11:30:05'],
+[1004,'CQ9电子','商户C','2026-12-16 09:00:00','2026-12-16 12:00:00','成功',res(5,0,418),'ben','2026-12-16 14:22:18','2026-12-16 14:22:49'],
+[1003,'PG电子','huziA','2026-12-15 20:00:00','2026-12-15 23:00:00','成功',res(0,0,926),'admin01','2026-12-16 09:12:30','2026-12-16 09:13:02'],
+[1002,'沙巴体育',ALL,'2026-12-14 12:00:00','2026-12-15 12:00:00','成功',res(31,64,7120),'admin01','2026-12-15 13:40:21','2026-12-15 13:44:58'],
+[1001,'PP电子','test渠道','2026-12-14 10:00:00','2026-12-14 11:00:00','成功',res(2,0,87),'ben','2026-12-14 15:08:44','2026-12-14 15:08:59']];
+const p2=n=>String(n).padStart(2,'0');
+const fmt=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+const norm=v=>fmt(new Date(v));
+let page=1,running=null,task=null,flt={g:'全部',m:'',s:'全部',a:'',b:''};
+const PS=10,cls={进行中:'s1',成功:'s2',部分成功:'s3',失败:'s4'};
+let th;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(th);th=setTimeout(()=>$('toast').hidden=true,2600)};
+const hits=()=>logs.filter(r=>(flt.g==='全部'||r[1]===flt.g)&&(!flt.m||r[2]===flt.m)&&(flt.s==='全部'||r[5]===flt.s)&&(!flt.a||r[8].slice(0,10)>=flt.a)&&(!flt.b||r[8].slice(0,10)<=flt.b));
+function draw(){
+  const L=hits(),P=Math.max(1,Math.ceil(L.length/PS));page=Math.min(page,P);
+  $('rows').innerHTML=L.slice((page-1)*PS,page*PS).map(r=>`<tr><td>${r[0]}</td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td class="n">${r[3]}<br>至 ${r[4]}</td><td><span class="bd ${cls[r[5]]}">${r[5]}</span></td><td class="l">${esc(r[6])}</td><td>${esc(r[7])}</td><td class="n">${r[8]}</td><td class="n">${r[9]}</td></tr>`).join('')||'<tr><td class="empty" colspan="9">暂无数据</td></tr>';
+  $('cnt').textContent=`共 ${L.length} 条`;$('pno').textContent=`${page} / ${P}`;
+  $('prev').disabled=page<=1;$('next').disabled=page>=P;$('exp').disabled=!L.length;
+  $('run').hidden=!running;
+  if(running)$('run').textContent=`当前有捞取任务进行中：${running[1]}，${running[2]}，${running[3]} 至 ${running[4]}（操作人 ${running[7]}）。完成后才能发起新的任务。`;
+  $('go').disabled=!!running;$('go').textContent=running?'捞取中…':'开始捞取';
+}
+const F=['game','mer','beg','end'];
+const setErr=(i,t)=>{const f=$(i).closest('.f');f.classList.toggle('bad',!!t);f.querySelector('.err').textContent=t||''};
+function timeErr(){
+  const b=$('beg').value,e=$('end').value,B=+new Date(b),E=+new Date(e);
+  if(b&&B>Date.now())return['beg','开始时间不能晚于当前时间'];
+  if(!b||!e)return null;
+  if(E<=B)return['end','结束时间必须晚于开始时间'];
+  if(E-B>864e5)return['end','捞取时间段不能超过一天（24小时）'];
+  if(E>Date.now())return['end','结束时间不能晚于当前时间'];
+  return null;
+}
+for(const i of F)$(i).addEventListener('change',()=>{
+  if(i==='game'||i==='mer'){setErr(i,'');return}
+  setErr('beg','');setErr('end','');const x=timeErr();if(x)setErr(...x);
+});
+$('go').onclick=()=>{
+  const miss={game:'请选择三方游戏',mer:'请选择商户',beg:'请选择捞取开始时间',end:'请选择捞取结束时间'};let bad=false;
+  for(const i of F){const m=$(i).value?'':miss[i];setErr(i,m);if(m)bad=true}
+  const x=timeErr();if(x){setErr(...x);bad=true}
+  if(bad)return;
+  task={g:$('game').value,m:$('mer').value,b:norm($('beg').value),e:norm($('end').value)};
+  $('sum').innerHTML=[['三方游戏',task.g],['商户',task.m],['开始时间',task.b],['结束时间',task.e]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  $('mask').hidden=false;$('ok').focus();
+};
+const shut=()=>$('mask').hidden=true;
+$('x').onclick=$('no').onclick=shut;
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+const clearForm=()=>{for(const i of F){$(i).value='';setErr(i,'')}};
+$('clr').onclick=clearForm;
+const resetF=()=>{$('fg').value='全部';$('fm').value='';$('fs').value='全部';$('f1').value=$('f2').value='';flt={g:'全部',m:'',s:'全部',a:'',b:''};page=1};
+$('ok').onclick=()=>{
+  shut();if(running)return toast('已有捞取任务进行中，请稍后再试');
+  const r=[logs[0][0]+1,task.g,task.m,task.b,task.e,'进行中','-','ben',fmt(new Date()),'-'];
+  running=r;logs.unshift(r);resetF();clearForm();draw();toast('捞取任务已开始');
+  const want=$('sim').value;
+  setTimeout(()=>{
+    r[5]=want;r[9]=fmt(new Date());
+    r[6]=want==='失败'?'三方接口无响应，未捞取到数据，请稍后重试':res(38,4,2156)+(want==='部分成功'?(r[2]===ALL?'。商户B 捞取失败：三方接口超时，请单独对该商户重新捞取':`。${r[4].slice(0,16)} 前最后 1 小时捞取失败：三方接口超时，请对该时间段重新捞取`):'');
+    running=null;draw();toast('捞取任务已完成，请查看捞取记录');
+  },6000);
+};
+$('fgo').onclick=()=>{flt={g:$('fg').value,m:$('fm').value,s:$('fs').value,a:$('f1').value,b:$('f2').value};page=1;draw()};
+$('frs').onclick=()=>{resetF();draw()};
+$('exp').onclick=()=>toast(`已按当前筛选条件导出 ${hits().length} 条记录`);
+$('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
+$('note').onchange=e=>document.body.classList.toggle('clean',!e.target.checked);
+for(const q of document.querySelectorAll('.q')){
+  const on=()=>{const t=$('tip'),r=q.getBoundingClientRect();t.textContent=q.dataset.t;t.hidden=false;t.style.left=Math.max(8,Math.min(innerWidth-258,r.left-117))+'px';t.style.top=r.bottom+6+'px'},off=()=>$('tip').hidden=true;
+  q.onmouseenter=q.onfocus=on;q.onmouseleave=q.onblur=off;
+  q.onclick=e=>e.preventDefault();
+}
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
