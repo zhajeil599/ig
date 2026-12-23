@@ -57,10 +57,32 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
 .gauge-arc{position:absolute;top:0;left:0;width:280px;height:280px;border-radius:50%;border:2px dashed #D8A246;border-bottom-color:transparent;border-left-color:transparent;transform:rotate(-45deg);}
 .gauge-label{position:absolute;font-size:10px;color:#D8A246;transform:translate(-50%,-50%);}
 .gauge-label.cur{font-weight:bold;font-size:12px;color:#FFE8A1;}
-.gold-table{width:100%;border-collapse:collapse;text-align:center;font-size:11px;}
-.gold-table th,.gold-table td{border:1px solid #73531F;padding:8px 2px;}
-.gold-table th{color:#D8A246;font-weight:normal;}
-.gold-table td{color:#E2E2E2;}
+.lv-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:center;font-size:11px;line-height:1.3;border:1px solid #73531F;border-radius:8px;overflow:hidden;background:#121015;}
+.lv-table th{color:#F0D9A0;font-weight:600;background:#2a2013;padding:5px 1px;border-right:1px solid #4d3a1a;border-bottom:1px solid #4d3a1a;}
+.lv-table th small{display:block;font-size:9px;font-weight:400;color:#bfa878;}
+.lv-table thead tr:last-child th{font-size:10px;}
+.lv-table td{padding:0 1px;height:27px;color:#e6e0d2;border-right:1px solid #2b2620;overflow-wrap:anywhere;}
+.lv-table th.e,.lv-table td:last-child{border-right:0;}
+.lv-table tbody tr:nth-child(2n) td{background:#1c1a1e;}
+.lv-table td.a{color:#FFCB5C;font-weight:700;font-size:12px;}.lv-table td.c{color:#b3aa98;font-size:10.5px;}
+.lv-table .pill{display:inline-block;min-width:29px;padding:1px 3px;border:1px solid #73531F;border-radius:4px;background:#2a2217;color:#F0D9A0;font-size:10.5px;font-weight:600;}
+.top3{display:flex;gap:6px;margin-bottom:10px;}
+.top3>div{flex:1;border:1px solid #73531F;border-radius:8px;background:#1d1812;text-align:center;padding:6px 2px;font-size:10px;color:#cdbb92;}
+.top3 b{display:block;font-size:17px;line-height:1.3;color:#FFCB5C;}
+.rules{border:1px solid #4d3a1a;border-radius:8px;background:#17130e;padding:10px 12px;font-size:11px;line-height:1.7;color:#cfc8b8;}
+.rules li{display:flex;gap:7px;margin:3px 0;}.rules li>i{flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;background:linear-gradient(180deg,#FDE19F,#B48325);color:#3e2708;font:700 10px/15px Arial;text-align:center;}
+.rules b{color:#FFCB5C;}
+/* 标注 */
+.dot{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#ef4444;color:#fff;font:700 11px/1 Arial;flex:none;vertical-align:middle;margin:0 4px;}
+.notes{background:#fff;border:1px solid #fecaca;border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.75;color:#374151;}
+.notes h4{font-weight:bold;color:#111827;margin-bottom:6px;}.notes p{display:flex;margin:4px 0;}.notes p .dot{margin:3px 8px 0 0;}
+.note-side{width:270px;flex-shrink:0;overflow-y:auto;background:#1f2329;padding:20px 14px;}
+body.clean .note-side{display:none;}
+body:not(.clean) #v-admin table th,body:not(.clean) #v-admin table td{padding-left:4px;padding-right:4px;font-size:13px;}
+body:not(.clean) #v-admin .page-body{padding:16px 12px;}
+body:not(.clean) .modal{right:270px;}
+body.clean .dot,body.clean .notes,body.clean .sim{display:none!important;}
+.note-sw{margin-left:auto;color:#d1d5db;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;}
 .sim{width:300px;background:#fff;border-radius:10px;padding:16px;font-size:13px;color:#374151;flex-shrink:0;}
 .sim input,.sim select{border:1px solid #d1d5db;border-radius:4px;padding:3px 6px;width:100%;}
 
@@ -88,6 +110,7 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
   <div class="proto-tab" data-view="v-front">前台 · 升级模式</div>
   <div class="proto-tab" data-view="v-members">后台 · 会员列表</div>
   <div class="proto-tab" data-view="v-prd">需求说明</div>
+  <label class="note-sw"><input type="checkbox" id="noteSw" checked onchange="document.body.classList.toggle('clean',!this.checked)">显示标注</label>
 </div>
 
 <!-- ==================== 后台 ==================== -->
@@ -163,6 +186,12 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
       </div>
     </div>
   </div>
+  <div class="note-side"><div class="notes">
+        <h4>本次改动（后台）</h4>
+        <p><span class="dot">1</span><span>月俸禄、周俸禄的「充值」「打码」两列合并为一列，如「上月充值/打码」。两项共用一个金额，会员充值和打码都达到才可领取。晋级礼金仍是两列，不变。</span></p>
+        <p><span class="dot">2</span><span>点「新增」或「修改」，月俸禄、周俸禄各只填一个「充值/打码」金额，因此两项必然一致。</span></p>
+        <p><span class="dot">3</span><span>上线时，已有等级的「充值/打码」默认取原来的充值金额，原打码金额不再使用。</span></p>
+  </div></div>
 </div>
 
 <!-- 弹窗：新增/修改 -->
@@ -182,7 +211,7 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
         <div class="grid grid-cols-3 gap-x-6 gap-y-4" id="form-groups"></div>
       </div>
       <div class="flex items-center">
-        <label class="w-28 text-right pr-4"><span class="text-red-500">*</span> 状态<span class="q" data-tip="关闭后前台不展示该等级，会员不可领取该等级的晋级奖励及周/月工资；会员等级晋升不受影响">?</span></label>
+        <label class="w-28 text-right pr-4"><span class="text-red-500">*</span> 状态<span class="q" data-tip="关闭后前台不展示该等级，会员不可领取该等级的晋级礼金及周/月俸禄；会员等级晋升不受影响">?</span></label>
         <label class="flex items-center mr-4 cursor-pointer"><input type="radio" name="f-on" value="1" class="mr-2" checked> 开启</label>
         <label class="flex items-center cursor-pointer"><input type="radio" name="f-on" value="0" class="mr-2"> 关闭</label>
       </div>
@@ -285,17 +314,6 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
         </div>
         <button id="closeRecordBtn" class="mt-8 w-10 h-10 rounded-full border border-[#d4a054] text-[#d4a054] flex items-center justify-center text-2xl bg-[#1a1612]">×</button>
       </div>
-      <!-- 领取条件弹窗 -->
-      <div id="reqModal" class="absolute inset-0 bg-black/70 z-[110] items-center justify-center" style="display:none" onclick="if(event.target===this)this.style.display='none'">
-        <div style="width:330px" class="bg-[#1a1612] border border-[#d4a054] rounded-xl px-4 pt-5 pb-4 shadow-2xl">
-          <div id="reqTitle" class="text-center text-[#d4a054] font-bold text-[15px] mb-3"></div>
-          <div id="reqTime" class="text-[11px] text-gray-300 mb-2"></div>
-          <div class="text-[#D8A246] text-xs font-bold mb-1">领取条件：</div>
-          <div id="reqBody" style="max-height:260px;overflow-y:auto" class="border border-[#73531F] rounded-lg"></div>
-          <div class="text-gray-400 text-[11px] mt-3 leading-relaxed">需要满足以上条件方可领取彩金。</div>
-          <button onclick="$('reqModal').style.display='none'" class="mt-4 w-full bg-gradient-to-r from-[#e6c17a] to-[#d4a054] text-[#3e2708] font-bold text-sm py-2 rounded-lg">知道了</button>
-        </div>
-      </div>
       <div id="toast"class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black/80 text-white px-6 py-3 rounded-lg text-sm z-[200] opacity-0 pointer-events-none transition-opacity duration-300 border border-[#d4a054]">领取成功</div>
     </div>
 
@@ -316,6 +334,14 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
         </div>
         <button onclick="resetClaims()" class="w-full mt-2 border border-gray-300 rounded py-1.5 text-gray-600 hover:bg-gray-50">重置领取状态</button>
       </div>
+    </div>
+    <div class="notes" style="width:300px;flex-shrink:0">
+      <h4>本次改动（前台 · 活动详情）</h4>
+      <p><span class="dot">4</span><span>新增三项最高金额，取开启等级中的最大值；某项全部为 0 时不显示该项。</span></p>
+      <p><span class="dot">5</span><span>等级表格改为例图样式：总存款、晋级礼金、周俸禄、月俸禄和领取门槛放在一张表里。充值与打码合并成一列，不再占两列。</span></p>
+      <p><span class="dot">6</span><span>某类俸禄所有等级都没有门槛时，不显示该门槛列。</span></p>
+      <p><span class="dot">7</span><span>新增「活动规则说明」，随后台配置自动生成。原来点表头打开的三个「领取条件」弹窗取消，内容已由表格和规则说明覆盖。</span></p>
+      <p style="color:#6b7280">晋级礼金若设了门槛，仍在上方「等级可领」中按等级显示。</p>
     </div>
   </div>
 </div>
@@ -3251,16 +3277,26 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
 <div class="view" id="v-prd">
   <div class="prd-wrap">
     <div class="prd">
-      <h1>VIP彩金（晋级奖励 / 周工资 / 月工资）需求说明</h1>
-      <div class="text-gray-400 text-xs">更新：2026-11-28 · 包含后台「VIP彩金配置」「会员列表变更VIP等级」与前台「升级模式」页面</div>
+      <h1>VIP彩金（晋级礼金 / 周俸禄 / 月俸禄）需求说明</h1>
+      <div class="text-gray-400 text-xs">更新：2026-12-23 · 包含后台「VIP彩金配置」「会员列表变更VIP等级」与前台「升级模式」页面</div>
+
+      <div class="chg mt-4">
+        <b>本次更新（需求来源：Cc，2026-12-19）</b>
+        <p>周俸禄、月俸禄可以设置充值和打码门槛后，前台表格只显示金额，会员要点三个弹窗才能看全条件。本次把门槛放进活动详情的等级表格；为了让充值、打码合并成一列、不占空间，后台要求两项金额一致。</p>
+        <ul>
+          <li>后台：月俸禄、周俸禄的充值、打码要求合并为一个金额（第一、二部分）。</li>
+          <li>前台：活动详情的等级表格按例图重做，新增最高金额和活动规则说明，取消三个领取条件弹窗（6.3–6.5）。</li>
+          <li>领取资格判断、俸禄按钮、等级可领列表、领取记录、公共配置、会员列表均不变。</li>
+        </ul>
+      </div>
 
       <h2>一、后台 · VIP彩金配置列表</h2>
       <ol>
-        <li><b>列表字段：</b>等级、总存款；晋级奖励（充值要求、打码要求、晋级奖励）；月工资（充值要求、打码要求、月工资）；周工资（充值要求、打码要求、周工资）；状态、创建时间、操作（修改 / 删除）。按等级从小到大排序。</li>
-        <li><b>表头随配置变化：</b>各奖励下的「充值 / 打码」表头按公共配置中的统计周期显示，例如月工资选「上月」时显示「上月充值 / 上月打码」。</li>
-        <li><b>表头提示：</b>「晋级奖励 / 月工资 / 周工资」后带「?」，悬停显示该奖励的领取时间、统计周期与过期规则，内容由公共配置自动生成。例：
-          <ul><li>月工资：每月1号领取，过期不可领取；领取条件按上月充值/打码统计</li>
-          <li>周工资：每周一领取，过期不可领取；领取条件按上周充值/打码统计</li></ul></li>
+        <li><b>列表字段：</b>等级、总存款；晋级礼金（充值要求、打码要求、晋级礼金）；月俸禄（充值/打码要求、月俸禄）；周俸禄（充值/打码要求、周俸禄）；状态、创建时间、操作（修改 / 删除）。按等级从小到大排序。</li>
+        <li><b>表头随配置变化：</b>各奖励下的「充值 / 打码」表头按公共配置中的统计周期显示，例如月俸禄选「上月」时显示「上月充值/打码」，晋级礼金选「当日」时显示「当日充值」「当日打码」两列。</li>
+        <li><b>表头提示：</b>「晋级礼金 / 月俸禄 / 周俸禄」后带「?」，悬停显示该奖励的领取时间、统计周期与过期规则，内容由公共配置自动生成。例：
+          <ul><li>月俸禄：每月1号领取，过期不可领取；领取条件按上月充值/打码统计</li>
+          <li>周俸禄：每周一领取，过期不可领取；领取条件按上周充值/打码统计</li></ul></li>
         <li><b>金额展示：</b>所有金额去掉无效的 0，如 10.00 显示 10，10.50 显示 10.5。</li>
         <li><b>查询：</b>按等级精确查询；「重置」清空条件并刷新列表。</li>
       </ol>
@@ -3270,8 +3306,10 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
         <tr><th style="width:140px">项目</th><th>规则</th></tr>
         <tr><td>等级 <span class="text-red-500">*</span></td><td>正整数，等级需连续。新增时只能填当前最高等级 + 1（无等级时为 1）；修改时不可改。</td></tr>
         <tr><td>总存款 <span class="text-red-500">*</span></td><td>会员累计充值达到该金额即晋升到此等级。需大于上一等级、小于下一等级的总存款。</td></tr>
-        <tr><td>充值要求 / 打码要求</td><td>领取该项奖励需满足的充值金额、有效投注门槛，统计周期取公共配置。填 0 表示无该项要求。</td></tr>
-        <tr><td>晋级奖励 / 月工资 / 周工资</td><td>发放金额。填 0 表示该等级无此奖励：晋级奖励为 0 时前台只显示「晋级奖 0」，不显示领取按钮和领取条件；周/月工资为 0 时前台俸禄按钮金额显示 ￥0，第二行显示「下周再来」/「下月再来」（见 6.1）。</td></tr>
+        <tr><td>晋级礼金的充值要求、打码要求</td><td>分别填写，可以不同。统计周期取公共配置。填 0 表示无该项要求。</td></tr>
+        <tr><td>月俸禄、周俸禄的充值/打码要求</td><td>各填一个金额，同时作为充值和打码的门槛，会员两项都达到该金额才可领取。统计周期取公共配置。填 0 表示无要求。</td></tr>
+        <tr><td>已有等级的默认值</td><td>上线时，月俸禄、周俸禄的「充值/打码」默认取该等级原来的充值金额，原打码金额不再使用。上线后的领取判断按新金额计算：充值、打码都要达到该金额。原充值金额为 0 的，默认值为 0，即无要求。</td></tr>
+        <tr><td>晋级礼金 / 月俸禄 / 周俸禄</td><td>发放金额。填 0 表示该等级无此奖励：晋级礼金为 0 时前台只显示「晋级奖 0」，不显示领取按钮和领取条件；周/月俸禄为 0 时前台俸禄按钮金额显示 ￥0，第二行显示「下周再来」/「下月再来」（见 6.1）。</td></tr>
         <tr><td>状态 <span class="text-red-500">*</span></td><td>默认开启。关闭后前台不展示该等级，会员不可领取该等级的各项奖励；会员等级晋升不受影响。</td></tr>
         <tr><td>输入限制</td><td>金额类均为 ≥ 0 的数字，整数部分最多 10 位，最多 2 位小数；不填按 0 处理。</td></tr>
       </table>
@@ -3283,12 +3321,12 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
       <table>
         <tr><th style="width:150px">配置项</th><th style="width:190px">选项 / 默认</th><th>说明</th></tr>
         <tr><td>稽核倍数 <span class="text-red-500">*</span></td><td>默认 1</td><td>领取的彩金需完成「彩金金额 × 倍数」的有效投注后方可提现，0 表示不需要稽核。三类奖励共用。</td></tr>
-        <tr><td colspan="3" class="bg-gray-50 font-semibold">晋级奖励配置</td></tr>
+        <tr><td colspan="3" class="bg-gray-50 font-semibold">晋级礼金配置</td></tr>
         <tr><td>领取条件统计周期</td><td>当日 / 上周 / 上月，默认当日</td><td>判断充值、打码要求时统计的时间范围（定义见 5.1）。</td></tr>
-        <tr><td>奖励领取过期天数 <span class="text-red-500">*</span></td><td>默认 30</td><td>从达到该等级起算，逾期未领取的晋级奖励失效；0 表示永久有效。</td></tr>
-        <tr><td colspan="3" class="bg-gray-50 font-semibold">周工资配置 / 月工资配置（规则相同）</td></tr>
-        <tr><td>领取条件统计周期</td><td>当日 / 上周 / 上月；周工资默认上周，月工资默认上月</td><td>判断充值、打码要求时统计的时间范围。</td></tr>
-        <tr><td>领取时间</td><td>随时可领取 / 指定日期领取；默认指定：周工资每周一，月工资每月1号</td><td>指定日期时：周工资可选周一至周日；月工资可选 1–28 号（保证每个月都有该日）。</td></tr>
+        <tr><td>奖励领取过期天数 <span class="text-red-500">*</span></td><td>默认 30</td><td>从达到该等级起算，逾期未领取的晋级礼金失效；0 表示永久有效。</td></tr>
+        <tr><td colspan="3" class="bg-gray-50 font-semibold">周俸禄配置 / 月俸禄配置（规则相同）</td></tr>
+        <tr><td>领取条件统计周期</td><td>当日 / 上周 / 上月；周俸禄默认上周，月俸禄默认上月</td><td>判断充值、打码要求时统计的时间范围。</td></tr>
+        <tr><td>领取时间</td><td>随时可领取 / 指定日期领取；默认指定：周俸禄每周一，月俸禄每月1号</td><td>指定日期时：周俸禄可选周一至周日；月俸禄可选 1–28 号（保证每个月都有该日）。</td></tr>
         <tr><td>文案内容</td><td>富文本</td><td>展示在前台「活动详情」顶部。</td></tr>
       </table>
 
@@ -3308,20 +3346,40 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
         <li><b>上月：</b>上一个自然月（1号 00:00:00 至月末 23:59:59）。</li>
         <li>充值、打码两项要求需同时满足才可领取。</li>
       </ul>
-      <h3>5.2 晋级奖励</h3>
+      <h3>5.2 晋级礼金</h3>
+      <p>晋级礼金分两步判断：先看总存款决定会员升到哪一级，再看充值、打码要求决定这一级的礼金能不能领。</p>
+      <table>
+        <tr><th style="width:110px">步骤</th><th style="width:250px">判断依据</th><th>结果</th></tr>
+        <tr><td>1. 升级</td><td>会员累计充值达到该等级的「总存款」</td><td>会员自动升到该等级，该等级的晋级礼金进入可领取范围。充值、打码要求不影响升级。</td></tr>
+        <tr><td>2. 领取礼金</td><td>该等级配置的充值要求、打码要求，按晋级礼金的统计周期计算，默认当日</td><td>两项都达到才可领取。没达到时会员仍是该等级，只是礼金暂时不能领，按钮显示「未达标」。</td></tr>
+      </table>
+      <p><b>充值、打码要求的各种配置</b></p>
+      <table>
+        <tr><th style="width:250px">后台配置</th><th>领取判断</th></tr>
+        <tr><td>充值、打码都为 0</td><td>没有领取要求，升级后即可领取。</td></tr>
+        <tr><td>只设了其中一项</td><td>只判断设了的那一项。</td></tr>
+        <tr><td>两项都设了</td><td>两项都达到才可领取。</td></tr>
+      </table>
+      <p><b>举例：</b>V20 总存款 500000，当日充值要求 1000，当日打码要求 5000，晋级礼金 288。会员累计充值已达 510000，当前为 V20：</p>
+      <table>
+        <tr><th>当日充值</th><th>当日打码</th><th>按钮</th><th>「等级可领」中的提示</th></tr>
+        <tr><td>500</td><td>5000</td><td>未达标</td><td>当日充值还差 500；当日打码 已达标</td></tr>
+        <tr><td>1000</td><td>4000</td><td>未达标</td><td>当日充值 已达标；当日打码还差 1000</td></tr>
+        <tr><td>1000</td><td>5000</td><td>立即领取</td><td>需当日充值 1000；需当日有效投注 5000</td></tr>
+      </table>
+      <p><b>其他规则</b></p>
       <ul>
-        <li>会员累计充值达到某等级总存款即视为达到该等级，该等级晋级奖励进入可领取范围，每个等级只能领取一次。</li>
+        <li>每个等级的晋级礼金只能领取一次。一次升多级时，途经的每个等级按各自的要求分别判断、分别领取。</li>
+        <li>有效期从达到该等级起算，天数取公共配置。有效期内任意时间达标都可领取；统计周期为当日时，当天没达标，之后某一天达标也可以领。超过有效期未领取显示「已过期」，不可再领。</li>
+        <li>晋级礼金配置为 0 的等级不发放，无需领取。不设领取金额封顶。</li>
         <li>后台手动变更等级成功后，以变更后的等级为准，该等级及更低等级尚未领取的晋升奖励不可领取。会员后续正常升级获得的晋升奖励按原有条件领取。</li>
-        <li>领取时需满足该等级配置的充值、打码要求（按晋级奖励的统计周期计算），未满足时前台逐项显示还差多少（见 6.2）。</li>
-        <li>晋级奖励配置为 0 的等级不发放晋级奖励，无需领取。</li>
-        <li>达到等级后超过过期天数未领取，该等级显示「已过期」，不可再领。</li>
-        <li>不设领取金额封顶。</li>
+        <li><b>前台展示位置：</b>「活动详情」表格只显示总存款和晋级礼金，不显示充值、打码要求；具体要求和差额在「等级可领」中按等级显示（见 6.2）。只要有等级设了要求，表格下方就会提示会员另需满足（见 6.4）。</li>
       </ul>
-      <h3>5.3 周工资 / 月工资</h3>
+      <h3>5.3 周俸禄 / 月俸禄</h3>
       <ul>
-        <li>按会员<b>领取时的当前等级</b>发放该等级的周 / 月工资，每个自然周 / 自然月只能领取一次。</li>
+        <li>按会员<b>领取时的当前等级</b>发放该等级的周 / 月俸禄，每个自然周 / 自然月只能领取一次。</li>
         <li>领取时需满足当前等级配置的充值、打码要求（按各自统计周期计算）。</li>
-        <li>当前等级的周 / 月工资配置为 0 时不发放，无需领取。</li>
+        <li>当前等级的周 / 月俸禄配置为 0 时不发放，无需领取。</li>
         <li>领取时间为「指定日期」时：仅当天可领，当天 23:59:59 未领取即过期，不可补领。</li>
         <li>领取时间为「随时可领取」时：本周 / 本月内任意时间可领，周期结束未领取即过期。</li>
         <li>不设领取金额封顶。</li>
@@ -3331,14 +3389,14 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
 
       <h2>六、前台 · 升级模式页面</h2>
       <h3>6.1 周俸禄 / 月俸禄按钮</h3>
-      <ul><li>按钮第一行固定显示「周俸禄 ￥金额」/「月俸禄 ￥金额」（金额为会员当前等级对应的工资），第二行显示状态。可领取时周俸禄为金黄色、月俸禄为橙色，其余状态均为银灰色。</li></ul>
+      <ul><li>按钮第一行固定显示「周俸禄 ￥金额」/「月俸禄 ￥金额」（金额为会员当前等级对应的俸禄），第二行显示状态。可领取时周俸禄为金黄色、月俸禄为橙色，其余状态均为银灰色。</li></ul>
       <table>
         <tr><th style="width:170px">状态</th><th style="width:200px">触发条件</th><th>第二行显示</th></tr>
         <tr><td>立即领取</td><td>在领取时间内、本期未领取、条件已达标</td><td>「立即领取」，点击提示「领取成功」后按已领取规则变化。</td></tr>
         <tr><td>未达标</td><td>在领取时间内、本期未领取、条件未满足</td><td>「未达标」，不显示具体条件（统计周期已结束，无法再补）。</td></tr>
         <tr><td>本期已领取（领取日当天）</td><td>已领取，且当天仍是领取日</td><td>「下周再来」/「下月再来」。</td></tr>
         <tr><td>未到领取时间</td><td>领取时间为指定日期，且今天不是领取日（含领取日之后已领取的情况）</td><td>按配置显示，如「每周一领取」/「每月1号领取」。</td></tr>
-        <tr><td>当前等级无此奖励</td><td>当前等级的周/月工资配置为 0</td><td>金额显示 ￥0，第二行显示「下周再来」/「下月再来」。</td></tr>
+        <tr><td>当前等级无此奖励</td><td>当前等级的周/月俸禄配置为 0</td><td>金额显示 ￥0，第二行显示「下周再来」/「下月再来」。</td></tr>
       </table>
       <ul><li>领取时间为「随时可领取」时，没有「未到领取时间」状态：本期已领取显示「下周再来」/「下月再来」，其余按上表判断。</li>
       <li>按钮下方展示领取提示，文案由后台配置自动生成，例：「周俸禄每周一领取，月俸禄每月1号领取，过期不可领取」。</li></ul>
@@ -3350,13 +3408,47 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
           <ul><li>未达标以外的状态（等待升级 / 立即领取 / 已领取 / 不可领取 / 已过期）：灰色显示领取条件，如「需当日充值 150 / 需当日有效投注 1000」，周期随公共配置变化。</li>
           <li>已晋级但未达标：逐项显示与门槛的差额，如「当日充值还差 50 / 当日打码还差 400」，差额标红；已满足的一项显示「已达标」。差额 = 门槛 − 会员在统计周期内的实际充值/打码，实时更新。</li>
           <li>门槛为 0 的项不展示；充值、打码门槛均为 0 时显示「无领取条件」。</li></ul></li>
-        <li>等级的晋级奖励配置为 0（即该等级不发晋级奖励）时：只显示「晋级奖 0」，不显示领取按钮，也不显示领取条件或差额提示；该等级不计入晋级礼金条件弹窗。</li>
+        <li>等级的晋级礼金配置为 0（即该等级不发晋级礼金）时：只显示「晋级奖 0」，不显示领取按钮，也不显示领取条件或差额提示。</li>
       </ul>
       <h3>6.3 其他</h3>
       <ul>
-        <li>顶部表盘、总充值、当前等级卡片（距离下一级的充值差额）按会员实际数据展示。</li>
-        <li>活动详情：上方为后台文案内容；下方表格展示各等级总存款、晋级礼金、周俸禄、月俸禄，表格只显示各等级金额，不展示领取条件。表头中「晋级礼金 / 周俸禄 / 月俸禄」做成按钮样式（带「›」），点击分别弹窗展示该奖励的说明：标题为「XX领取条件」；领取时间（晋级礼金：达到对应等级后可领取、每级限领一次及过期天数；周/月俸禄：按后台配置的领取时间，过期不可领取，按领取时的VIP等级发放）；领取条件表格列出各等级的奖励金额、充值要求、打码要求（列名随统计周期变化，如「上周充值 / 上周打码」，为 0 时显示「无要求」，奖励为 0 的等级不列出）；底部说明「需要满足以上条件方可领取彩金。」；点击「知道了」或弹窗外区域关闭。</li>
+        <li>顶部表盘、总充值、当前等级卡片（距离下一级的充值差额）按会员实际数据展示。等级超过 10 级时，表盘只显示当前等级附近的 10 级。</li>
+        <li>活动详情从上到下依次为：后台文案内容、最高金额、等级表格、活动规则说明。各项数据只取开启的等级。</li>
+        <li>最高金额：显示最高晋级礼金、最高周俸禄、最高月俸禄。某项全部为 0 时不显示该项。</li>
         <li>领取记录：展示日期、金额、类型（晋级礼金 / 周俸禄 / 月俸禄）、详情（如「v3-晋级礼金」），按时间倒序。</li>
+      </ul>
+      <h3>6.4 等级表格</h3>
+      <table>
+        <tr><th style="width:170px">列</th><th>显示规则</th></tr>
+        <tr><td>等级</td><td>V1、V2……，从小到大，显示全部开启的等级。</td></tr>
+        <tr><td>晋级福利</td><td>累计总存款、晋级礼金两列。</td></tr>
+        <tr><td>周俸禄（需上周达标）</td><td>「上周充值/打码」和「周俸禄」两列。「上周」随公共配置的统计周期变化。</td></tr>
+        <tr><td>月俸禄（需上月达标）</td><td>「上月充值/打码」和「月俸禄」两列。「上月」随公共配置的统计周期变化。</td></tr>
+      </table>
+      <ul>
+        <li>门槛只显示一个金额，表示充值与打码须同时达到该金额，表格下方有同样的说明。</li>
+        <li>门槛为 0 显示「无要求」；奖励金额为 0 时，金额和门槛都显示「-」。</li>
+        <li>某类俸禄所有等级都没有门槛时，不显示该类的门槛列和「需××达标」，只留金额列；表格下方的说明同步减少。</li>
+        <li>金额使用千分位，不显示无效的 0；数字过长时在单元格内换行，不截断。</li>
+        <li>晋级礼金的门槛不进表格。任一等级设了门槛时，表格下方提示「晋级礼金另需满足当日充值、打码要求，见「等级可领」」，周期随公共配置变化；具体金额在「等级可领」中按等级显示（见 6.2）。</li>
+      </ul>
+      <h3>6.5 活动规则说明</h3>
+      <p>由后台配置自动生成，不需要商户填写。共 5 条，某类奖励全部为 0 时不显示对应的一条：</p>
+      <ul>
+        <li><b>等级晋升：</b>按账户累计总存款自动晋升，显示开启等级的范围。</li>
+        <li><b>晋级礼金：</b>每个等级领取一次、是否有门槛、过期天数、最高金额。过期天数为 0 时不显示过期说明。</li>
+        <li><b>周俸禄、月俸禄：</b>领取时间、过期不可领取、是否需要达标、按领取时的VIP等级发放、最高金额。</li>
+        <li><b>温馨提示：</b>金额单位和解释权说明，文案固定。</li>
+      </ul>
+
+      <h2>七、验收标准</h2>
+      <ul>
+        <li>后台新增、修改等级时，月俸禄、周俸禄各只有一个「充值/打码」输入框，保存后列表和前台显示同一金额。</li>
+        <li>会员充值达标但打码未达标（或反过来）时，俸禄按钮显示「未达标」，不能领取；两项都达标才可领取。</li>
+        <li>上线后，已有等级月俸禄、周俸禄的「充值/打码」等于原充值金额；例如原充值 200、打码 400，上线后为 200，会员充值、打码都达到 200 即可领取。</li>
+        <li>前台表格的金额、门槛与后台一致；修改等级配置或公共配置后，表头周期、门槛、最高金额、规则说明同步变化。</li>
+        <li>周俸禄或月俸禄全部无门槛时，对应门槛列隐藏，其余列正常显示。</li>
+        <li>375 宽屏下 30 个等级完整显示，不需要左右滑动，内容不重叠。</li>
       </ul>
     </div>
   </div>
@@ -3368,29 +3460,26 @@ body{display:flex;flex-direction:column;background:#f0f2f5;color:#333;overflow:h
 /* ============ 数据 ============ */
 const P={day:'当日',lastweek:'上周',lastmonth:'上月'};
 const WD=['','周一','周二','周三','周四','周五','周六','周日'];
-let levels=[
- {lv:1,dep:100,  up:{r:0,b:0,a:0},    mon:{r:100,b:1000,a:100},   wk:{r:100,b:1000,a:30},   on:true,ct:'2026-07-07 15:01:18'},
- {lv:2,dep:500,  up:{r:80,b:500,a:50},    mon:{r:500,b:5000,a:300},   wk:{r:300,b:3000,a:100},  on:true,ct:'2026-07-08 10:20:00'},
- {lv:3,dep:1000, up:{r:150,b:1000,a:120}, mon:{r:1000,b:10000,a:800}, wk:{r:600,b:6000,a:250},  on:true,ct:'2026-07-09 14:15:30'},
- {lv:4,dep:3000, up:{r:300,b:2000,a:200}, mon:{r:2000,b:20000,a:1500},wk:{r:1000,b:10000,a:400},on:true,ct:'2026-07-10 09:30:12'},
- {lv:5,dep:5000, up:{r:500,b:5000,a:300}, mon:{r:3000,b:30000,a:2200},wk:{r:1500,b:15000,a:600},on:true,ct:'2026-07-10 09:32:45'},
- {lv:6,dep:10000,up:{r:1000,b:10000,a:600},mon:{r:5000,b:50000,a:3800},wk:{r:2500,b:25000,a:1000},on:true,ct:'2026-07-10 09:35:08'},
-];
+// 每级：总存款, 晋级礼金, 周俸禄, 月俸禄；周门槛 = 等级×10，月门槛 = 等级×30（取自例图）
+let levels='100,1,1,1|300,2,1,2|500,3,2,3|1000,5,3,5|2000,8,6,8|3000,9,7,10|5000,19,8,15|7500,23,10,25|10000,28,15,38|20000,33,22,48|30000,38,28,68|50000,58,38,88|75000,78,42,98|100000,88,48,108|150000,118,58,128|200000,138,62,138|250000,168,68,148|300000,198,72,158|400000,238,78,178|500000,288,88,188|750000,388,138,288|1000000,588,188,388|1500000,668,218,438|2000000,718,268,498|2500000,798,318,588|3000000,888,388,688|5000000,1688,588,988|10000000,2588,788,1288|20000000,3888,988,1988|30000000,5888,1888,2888'.split('|').map((s,i)=>{const [dep,u,w,m]=s.split(',').map(Number),lv=i+1;
+  return {lv,dep,up:{r:0,b:0,a:u},mon:{r:lv*30,b:lv*30,a:m},wk:{r:lv*10,b:lv*10,a:w},on:true,ct:`2026-03-04 10:${String(19+i).padStart(2,'0')}:29`};});
 let cfg={audit:1,
  up:{period:'day',expire:30},
  wk:{period:'lastweek',claim:'fixed',day:1},
  mon:{period:'lastmonth',claim:'fixed',day:1},
- content:'<h2 style="color:#ff9900;font-weight:bold;font-size:16px;">👑 VIP 尊享特权</h2><p style="margin-top:8px;">VIP福利全面升级，周工资、月工资惊喜不断！晋级即发丰厚奖励！</p>'};
-let sim={date:'2026-11-02',total:3500,day:{r:500,b:5000},lastweek:{r:1200,b:12000},lastmonth:{r:2500,b:26000}};
+ content:'<h2 style="color:#ff9900;font-weight:bold;font-size:16px;">👑 VIP 尊享特权</h2><p style="margin-top:8px;">VIP福利全面升级，周俸禄、月俸禄惊喜不断！晋级即发丰厚奖励！</p>'};
+let sim={date:'2026-12-21',total:510000,day:{r:500,b:5000},lastweek:{r:1200,b:1500},lastmonth:{r:2500,b:2600}};
 let claimed,records;
 function resetClaims(){
-  claimed={up:new Set([1,2]),wk:{},mon:{}};
-  records=[{d:'2026-10-20',a:50,t:'晋级礼金',x:'v2-晋级礼金'}];
+  claimed={up:new Set(Array.from({length:18},(_,i)=>i+1)),wk:{},mon:{}};
+  records=[{d:'2026-12-14',a:198,t:'晋级礼金',x:'v18-晋级礼金'},{d:'2026-12-14',a:72,t:'周俸禄',x:'v18-周俸禄'}];
   renderFront();
 }
 
 /* ============ 工具 ============ */
 const fmt=n=>String(parseFloat(Number(n||0).toFixed(2)));
+const comma=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const dot=n=>`<span class="dot">${n}</span>`;
 const money=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const $=id=>document.getElementById(id);
 const sorted=()=>[...levels].sort((a,b)=>a.lv-b.lv);
@@ -3422,28 +3511,28 @@ document.addEventListener('mouseout',e=>{if(e.target.closest('[data-tip]'))gtip.
 /* ============ 后台 ============ */
 function renderAdmin(){
   const th='px-3 py-2 font-medium text-gray-500 text-xs bg-gray-100';
-  const g=(name,k)=>`<th colspan="3" class="px-4 py-2 font-medium text-gray-500 border-b border-r border-gray-200">${name}${q(tipOf(k))}</th>`;
-  const sub=(k,label)=>`<th class="${th}">${P[cfg[k].period]}充值</th><th class="${th}">${P[cfg[k].period]}打码</th><th class="${th} border-r border-gray-200">${label}</th>`;
+  const g=(name,k)=>`<th colspan="${k==='up'?3:2}" class="px-4 py-2 font-medium text-gray-500 border-b border-r border-gray-200">${name}${q(tipOf(k))}</th>`;
+  const sub=(k,label)=>`${k==='up'?`<th class="${th}">${P[cfg[k].period]}充值</th><th class="${th}">${P[cfg[k].period]}打码</th>`:`<th class="${th}">${P[cfg[k].period]}充值/打码${dot(1)}</th>`}<th class="${th} border-r border-gray-200">${label}</th>`;
   $('adm-thead').innerHTML=`<tr>
     <th rowspan="2" class="px-4 py-3 font-medium text-gray-500 border-r border-gray-200">等级</th>
     <th rowspan="2" class="px-4 py-3 font-medium text-gray-500 border-r border-gray-200">总存款</th>
-    ${g('晋级奖励','up')}${g('月工资','mon')}${g('周工资','wk')}
+    ${g('晋级礼金','up')}${g('月俸禄','mon')}${g('周俸禄','wk')}
     <th rowspan="2" class="px-4 py-3 font-medium text-gray-500 border-r border-gray-200">状态</th>
     <th rowspan="2" class="px-4 py-3 font-medium text-gray-500 border-r border-gray-200">创建时间</th>
     <th rowspan="2" class="px-4 py-3 font-medium text-gray-500">操作</th></tr>
-    <tr>${sub('up','晋级奖励')}${sub('mon','月工资')}${sub('wk','周工资')}</tr>`;
+    <tr>${sub('up','晋级礼金')}${sub('mon','月俸禄')}${sub('wk','周俸禄')}</tr>`;
   const kw=$('level-search').value.trim();
   const rows=sorted().filter(l=>!kw||String(l.lv)===kw);
-  const cell=(o)=>`<td class="px-4 py-3">${fmt(o.r)}</td><td class="px-4 py-3">${fmt(o.b)}</td><td class="px-4 py-3 text-red-500 border-r border-gray-100">${fmt(o.a)}</td>`;
+  const cell=(o,k)=>`${k==='up'?`<td class="px-4 py-3">${fmt(o.r)}</td><td class="px-4 py-3">${fmt(o.b)}</td>`:`<td class="px-4 py-3">${fmt(o.r)}</td>`}<td class="px-4 py-3 text-red-500 border-r border-gray-100">${fmt(o.a)}</td>`;
   $('adm-tbody').innerHTML=rows.map(l=>`<tr class="hover:bg-gray-50">
     <td class="px-4 py-3">${l.lv}</td><td class="px-4 py-3">${fmt(l.dep)}</td>
-    ${cell(l.up)}${cell(l.mon)}${cell(l.wk)}
+    ${cell(l.up,'up')}${cell(l.mon,'mon')}${cell(l.wk,'wk')}
     <td class="px-4 py-3 ${l.on?'text-gray-600':'text-gray-400'}">${l.on?'开启':'关闭'}</td>
     <td class="px-4 py-3 text-gray-500">${l.ct}</td>
     <td class="px-4 py-3 space-x-2">
       <button onclick="openForm(${l.lv})" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs">修改</button>
       <button onclick="askDel(${l.lv})" class="bg-red-400 hover:bg-red-500 text-white px-3 py-1 rounded text-xs">删除</button>
-    </td></tr>`).join('')||`<tr><td colspan="16" class="py-10 text-gray-400">暂无数据</td></tr>`;
+    </td></tr>`).join('')||`<tr><td colspan="14" class="py-10 text-gray-400">暂无数据</td></tr>`;
   $('adm-count').textContent=`共 ${rows.length} 条`;
 }
 function openModal(id){$(id).style.display='block';}
@@ -3460,11 +3549,11 @@ function openForm(lv){
   const grp=(k,name)=>`<div class="bg-gray-50 p-3 rounded">
     <div class="font-medium mb-2 text-center text-gray-600">${name}${q(tipOf(k))}</div>
     <div class="space-y-2">
-      <div class="flex items-center"><label class="w-20 text-right pr-2 text-xs">${P[cfg[k].period]}充值</label><input id="f-${k}-r" value="${l?fmt(l[k].r):''}" class="flex-1 min-w-0 border border-gray-300 rounded px-2 py-1 text-sm"></div>
-      <div class="flex items-center"><label class="w-20 text-right pr-2 text-xs">${P[cfg[k].period]}打码</label><input id="f-${k}-b" value="${l?fmt(l[k].b):''}" class="flex-1 min-w-0 border border-gray-300 rounded px-2 py-1 text-sm"></div>
-      <div class="flex items-center"><label class="w-20 text-right pr-2 text-xs">${name}</label><input id="f-${k}-a" value="${l?fmt(l[k].a):''}" class="flex-1 min-w-0 border border-gray-300 rounded px-2 py-1 text-sm"></div>
+      ${k==='up'?`<div class="flex items-center"><label class="w-20 text-right pr-2 text-xs">${P[cfg[k].period]}充值</label><input id="f-${k}-r" value="${l?fmt(l[k].r):''}" class="flex-1 min-w-0 border border-gray-300 rounded px-2 py-1 text-sm"></div>
+      <div class="flex items-center"><label class="w-20 text-right pr-2 text-xs">${P[cfg[k].period]}打码</label><input id="f-${k}-b" value="${l?fmt(l[k].b):''}" class="flex-1 min-w-0 border border-gray-300 rounded px-2 py-1 text-sm"></div>`:`<div class="flex items-center"><label class="w-28 shrink-0 text-right pr-2 text-xs">${dot(2)}${P[cfg[k].period]}充值/打码${q(`会员${P[cfg[k].period]}的充值和打码都要达到该金额，才可领取${name}；填 0 表示无要求`)}</label><input id="f-${k}-rb" value="${l?fmt(l[k].r):''}" class="flex-1 min-w-0 border border-gray-300 rounded px-2 py-1 text-sm"></div>`}
+      <div class="flex items-center"><label class="${k==='up'?'w-20':'w-28 shrink-0'} text-right pr-2 text-xs">${name}</label><input id="f-${k}-a" value="${l?fmt(l[k].a):''}" class="flex-1 min-w-0 border border-gray-300 rounded px-2 py-1 text-sm"></div>
     </div></div>`;
-  $('form-groups').innerHTML=grp('up','晋级奖励')+grp('mon','月工资')+grp('wk','周工资');
+  $('form-groups').innerHTML=grp('up','晋级礼金')+grp('mon','月俸禄')+grp('wk','周俸禄');
   document.querySelector(`input[name=f-on][value="${l&&!l.on?0:1}"]`).checked=true;
   openModal('form-modal');
 }
@@ -3481,9 +3570,10 @@ function saveForm(){
   if(prev&&dep<=prev.dep)return err(`总存款须大于 ${prev.lv} 级的 ${fmt(prev.dep)}`);
   if(next&&dep>=next.dep)return err(`总存款须小于 ${next.lv} 级的 ${fmt(next.dep)}`);
   const o={};
-  for(const k of['up','mon','wk']){o[k]={};for(const f of['r','b','a']){const v=$(`f-${k}-${f}`).value.trim()||'0';if(!numOk(v))return err('金额须为≥0的数字，最多10位整数、两位小数');o[k][f]=+v;}}
+  for(const k of['up','mon','wk']){o[k]={};
+    for(const f of['r','b','a']){const v=$(k!=='up'&&f!=='a'?`f-${k}-rb`:`f-${k}-${f}`).value.trim()||'0';if(!numOk(v))return err('金额须为≥0的数字，最多10位整数、两位小数');o[k][f]=+v;}}
   const on=document.querySelector('input[name=f-on]:checked').value==='1';
-  if(editing===null){const n=new Date();levels.push({lv,dep,...o,on,ct:'2026-11-05 '+n.toTimeString().slice(0,8)});}
+  if(editing===null){const n=new Date();levels.push({lv,dep,...o,on,ct:'2026-12-23 '+n.toTimeString().slice(0,8)});}
   else Object.assign(levels.find(x=>x.lv===editing),{dep,...o,on});
   closeModal('form-modal');admToast('保存成功');renderAll();
 }
@@ -3505,12 +3595,12 @@ function openCfg(){
     return row('领取时间',radio(`c-${k}-claim`,'any',c.claim,'随时可领取')+radio(`c-${k}-claim`,'fixed',c.claim,'指定日期')+`<span class="text-gray-500 mr-1">${k==='wk'?'每周':'每月'}</span><select id="c-${k}-day" class="border border-gray-300 rounded px-2 py-1">${opts}</select>`,
       k==='wk'?'随时可领取：本周内任意时间可领，周结束未领取则过期；指定日期：仅指定当天可领，过期不可领取':'随时可领取：本月内任意时间可领，月结束未领取则过期；指定日期：仅指定当天可领，过期不可领取（仅可选1–28号）',true);};
   $('cfg-sections').innerHTML=`
-   <div><h4 class="font-bold text-gray-700 mb-3 pb-2 border-b border-gray-100">晋级奖励配置</h4><div class="space-y-3 ml-4">
+   <div><h4 class="font-bold text-gray-700 mb-3 pb-2 border-b border-gray-100">晋级礼金配置</h4><div class="space-y-3 ml-4">
      ${period('up')}
-     ${row('奖励领取过期天数',`<input id="c-up-expire" value="${cfg.up.expire}" class="border border-gray-300 rounded px-3 py-1 w-24 text-center">`,'从达到该等级起算，逾期未领取的晋级奖励失效；0表示不过期',true)}
+     ${row('奖励领取过期天数',`<input id="c-up-expire" value="${cfg.up.expire}" class="border border-gray-300 rounded px-3 py-1 w-24 text-center">`,'从达到该等级起算，逾期未领取的晋级礼金失效；0表示不过期',true)}
    </div></div>
-   <div><h4 class="font-bold text-gray-700 mb-3 pb-2 border-b border-gray-100">周工资配置</h4><div class="space-y-3 ml-4">${period('wk')}${claimRow('wk')}</div></div>
-   <div><h4 class="font-bold text-gray-700 mb-3 pb-2 border-b border-gray-100">月工资配置</h4><div class="space-y-3 ml-4">${period('mon')}${claimRow('mon')}</div></div>`;
+   <div><h4 class="font-bold text-gray-700 mb-3 pb-2 border-b border-gray-100">周俸禄配置</h4><div class="space-y-3 ml-4">${period('wk')}${claimRow('wk')}</div></div>
+   <div><h4 class="font-bold text-gray-700 mb-3 pb-2 border-b border-gray-100">月俸禄配置</h4><div class="space-y-3 ml-4">${period('mon')}${claimRow('mon')}</div></div>`;
   openModal('cfg-modal');
 }
 function saveCfg(){
@@ -3575,13 +3665,13 @@ function renderFront(){
   if(!claimed)return;
   const ls=sorted().filter(l=>l.on),cl=curLv(),n=ls.length;
   // 表盘
-  const gauge=ls.map((l,i)=>{const ang=Math.PI*(0.93-(n<2?0.43:0.86*i/(n-1)));const x=140+122*Math.cos(ang),y=140-122*Math.sin(ang)+4;
+  const ci=Math.max(0,ls.findIndex(l=>l.lv===cl)),gs=n<=10?ls:ls.slice(Math.min(Math.max(ci-5,0),n-10)).slice(0,10),gn=gs.length;
+  const gauge=gs.map((l,i)=>{const ang=Math.PI*(0.93-(gn<2?0.43:0.86*i/(gn-1)));const x=140+122*Math.cos(ang),y=140-122*Math.sin(ang)+4;
     return `<div class="gauge-label ${l.lv===cl?'cur':''}" style="left:${x}px;top:${Math.max(y,10)}px">V${l.lv}</div>`;}).join('');
   const next=sorted().find(l=>l.lv>cl);
   const curDep=(sorted().find(l=>l.lv===cl)||{dep:0}).dep;
   const pct=next?Math.min(100,(sim.total-curDep)/(next.dep-curDep)*100):100;
   const salaryHint=[['wk','周俸禄'],['mon','月俸禄']].map(([k,nm])=>`${nm}${claimWhen(k)}`).join('，')+'，过期不可领取';
-  const td=o=>`<td class="py-2">${fmt(o.a)}</td>`;
   $('app').innerHTML=`
   <header class="sticky top-0 w-full bg-[#151515] h-12 flex items-center px-4 z-40 border-b border-[#333]">
     <button class="text-gray-300 w-8 h-8 flex items-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -3619,9 +3709,7 @@ function renderFront(){
   <section class="px-4 py-4 mt-2">
     <div class="flex items-center justify-center gap-2 mb-4"><span class="text-[#D8A246] text-[10px]">◆</span><h3 class="text-[#D8A246] font-bold text-[15px] tracking-widest">活动详情</h3><span class="text-[#D8A246] text-[10px]">◆</span></div>
     <div class="mb-4 text-sm leading-relaxed bg-[#2a2015] p-3 rounded-lg border border-[#3e3427] text-gray-300">${cfg.content}</div>
-    <div class="border border-[#73531F] p-1 rounded-lg bg-[#0D0D0D]"><table class="gold-table">
-      <thead><tr class="bg-[#1A1A1A]"><th>VIP等级</th><th>总存款</th>${[['up','晋级礼金'],['wk','周俸禄'],['mon','月俸禄']].map(([k,t])=>`<th onclick="showReq('${k}')" style="cursor:pointer;padding:6px 3px"><span style="display:inline-block;border:1px solid #d4a054;background:#2a2015;border-radius:999px;padding:2px 7px;white-space:nowrap">${t} ›</span></th>`).join('')}</tr></thead>
-      <tbody>${ls.map((l,i)=>`<tr class="${i%2?'bg-[#151515]':''}"><td class="py-2">V${l.lv}</td><td class="py-2">${fmt(l.dep)}+</td>${td(l.up)}${td(l.wk)}${td(l.mon)}</tr>`).join('')}</tbody></table></div>
+    ${detail(ls)}
   </section>
   <section class="px-6 py-6 pb-12">
     <h4 class="text-center text-[#D8A246] text-[12px] mb-3">注意事项</h4>
@@ -3630,18 +3718,29 @@ function renderFront(){
   $('recordList').innerHTML=records.map((r,i)=>`<div class="flex py-3 px-4 border-b border-[#2a2015] items-center ${i%2?'':'bg-[#2a2015]/20'}"><div class="flex-[3]">${r.d}</div><div class="flex-[2] text-center text-[#d4a054]">${money(r.a)}</div><div class="flex-[2] text-center">${r.t}</div><div class="flex-[3] text-right">${r.x}</div></div>`).join('')+'<div class="text-center py-6 text-gray-600">没有更多了</div>';
   const d=D(sim.date);$('s-week').textContent=`${WD[wday(d)]} · 当前等级 VIP${cl}`;
 }
-function showReq(k){
-  const p=P[cfg[k].period],nm={up:'晋级礼金',wk:'周俸禄',mon:'月俸禄'}[k];
-  const ls=sorted().filter(l=>l.on&&l[k].a);
-  $('reqTitle').textContent=`${nm}领取条件`;
-  $('reqTime').innerHTML=k==='up'
-    ?`<span style="color:#D8A246">领取时间：</span>达到对应等级后可领取，每个等级限领一次${+cfg.up.expire>0?`，${cfg.up.expire}天内未领取则过期`:''}`
-    :`<span style="color:#D8A246">领取时间：</span>${claimWhen(k)}，过期不可领取；按领取时的VIP等级发放`;
-  const c='style="border:1px solid #3e3427;padding:6px 2px;text-align:center"';
-  $('reqBody').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:11px">
-    <thead><tr style="background:#2a2015;color:#D8A246"><th ${c}>等级</th><th ${c}>${nm}</th><th ${c}>${p}充值</th><th ${c}>${p}打码</th></tr></thead>
-    <tbody style="color:#e5e5e5">${ls.map(l=>`<tr><td ${c}>V${l.lv}</td><td ${c}>${fmt(l[k].a)}</td><td ${c}>${l[k].r?'≥ '+fmt(l[k].r):'无要求'}</td><td ${c}>${l[k].b?'≥ '+fmt(l[k].b):'无要求'}</td></tr>`).join('')||`<tr><td ${c} colspan="4">暂无</td></tr>`}</tbody></table>`;
-  $('reqModal').style.display='flex';
+function detail(ls){
+  const has=k=>ls.some(l=>l[k].a&&(l[k].r||l[k].b)), mx=k=>Math.max(0,...ls.map(l=>l[k].a)), pt=k=>P[cfg[k].period];
+  const S=[['wk','周俸禄','周'],['mon','月俸禄','月']];
+  const c=o=>!o.a?'-':!o.r&&!o.b?'无要求':comma(o.r);
+  const top=[['up','最高晋级礼金'],['wk','最高周俸禄'],['mon','最高月俸禄']].filter(([k])=>mx(k)).map(([k,t])=>`<div>${t}<b>¥${comma(mx(k))}</b></div>`).join('');
+  const col=[11,18.5,13].concat(...S.map(([k])=>has(k)?[15.5,13]:[14]));
+  const th2=S.map(([k,n],i)=>`${has(k)?`<th>${pt(k)}充值<br>/打码</th><th class="${i?'e':''}">${n}</th>`:''}`).join('');
+  const lim=S.filter(([k])=>has(k)).map(([k])=>`「${pt(k)}充值/打码」`).filter((v,i,a)=>a.indexOf(v)===i).join('');
+  const upN=has('up')?`需${pt('up')}充值、打码达到该等级要求，具体见「等级可领」`:'无充值、打码门槛，晋级即可领取';
+  const range=ls.length?`V${ls[0].lv}–V${ls[ls.length-1].lv}`:'';
+  const rules=[['等级晋升',`按账户累计总存款自动晋升 ${range}，达到对应存款额即升级。`],
+    mx('up')&&['晋级礼金',`每晋升一个等级可领取一次，${upN}${+cfg.up.expire>0?`；达到等级后 ${cfg.up.expire} 天内未领取则过期`:''}（最高 ${comma(mx('up'))} 元）。`],
+    ...S.map(([k,n,u])=>mx(k)&&[n,`${claimWhen(k)}，过期不可领取；${has(k)?`${pt(k)}充值与${pt(k)}打码需同时达到当前等级要求；`:''}按领取时的VIP等级发放（最高 ${comma(mx(k))} 元/${u}）。`]),
+    ['温馨提示','本活动金额单位均为元，最终解释权归平台所有。']].filter(Boolean);
+  return `${top?`<div style="position:relative"><span style="position:absolute;left:-14px;top:-10px">${dot(4)}</span><div class="top3">${top}</div></div>`:''}
+    <div style="position:relative;margin:0 -8px"><span style="position:absolute;left:-8px;top:-12px;z-index:2">${dot(5)}${dot(6)}</span>
+    <table class="lv-table"><colgroup>${col.map(w=>`<col style="width:${w}%">`).join('')}</colgroup>
+      <thead><tr><th rowspan="2">等级</th><th colspan="2">晋级福利</th>${S.map(([k,n],i)=>`<th class="${i?'e':''}" ${has(k)?'colspan="2"':'rowspan="2"'}>${n}${has(k)?`<small>（需${pt(k)}达标）</small>`:''}</th>`).join('')}</tr>
+      <tr><th>累计<br>总存款</th><th>晋级<br>礼金</th>${th2}</tr></thead>
+      <tbody>${ls.map(l=>`<tr><td><span class="pill">V${l.lv}</span></td><td style="font-size:10.5px;letter-spacing:-.2px">${comma(l.dep)}</td><td class="a">${l.up.a?comma(l.up.a):'-'}</td>${S.map(([k])=>`${has(k)?`<td class="c">${c(l[k])}</td>`:''}<td class="a">${l[k].a?comma(l[k].a):'-'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p style="font-size:10px;line-height:1.6;color:#9c917b;margin:6px 0 0">※ ${lim?`${lim}表示充值与打码须同时达到该金额；`:''}${has('up')?`晋级礼金另需满足${pt('up')}充值、打码要求，见「等级可领」；`:''}金额单位：元</p>
+    <div class="flex items-center justify-center gap-2 mt-6 mb-3"><span class="text-[#D8A246] text-[10px]">◆</span><h3 class="text-[#D8A246] font-bold text-[15px] tracking-widest">活动规则说明</h3><span class="text-[#D8A246] text-[10px]">◆</span>${dot(7)}</div>
+    <ol class="rules" style="list-style:none">${rules.map(([t,x],i)=>`<li><i>${i+1}</i><span><b>${t}：</b>${x}</span></li>`).join('')}</ol>`;
 }
 function toast(){const t=$('toast');t.classList.replace('opacity-0','opacity-100');setTimeout(()=>t.classList.replace('opacity-100','opacity-0'),1500);}
 function claimUp(lv){const l=levels.find(x=>x.lv===lv);claimed.up.add(lv);records.unshift({d:sim.date,a:l.up.a,t:'晋级礼金',x:`v${lv}-晋级礼金`});toast();renderFront();}
