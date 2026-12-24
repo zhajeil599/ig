@@ -50,7 +50,7 @@ th{background:#f5f7fa;color:#5a5e66;padding:10px 8px;border:1px solid #ebeef5;wh
 td{padding:10px 8px;border:1px solid #ebeef5;text-align:center}
 td.l{text-align:left;min-width:230px}td.n{white-space:nowrap}td.empty{height:140px;color:#73767a}
 .bd{display:inline-block;border-radius:3px;padding:0 8px;font-size:12px;line-height:22px;white-space:nowrap}
-.s1{background:#d9ecff;color:#1a5fb4}.s2{background:#e1f3d8;color:#2f7016}.s3{background:#faecd8;color:#8f580c}.s4{background:#fde2e2;color:#b93030}
+.s1{background:#d9ecff;color:#1a5fb4}.s2{background:#e1f3d8;color:#2f7016}.s4{background:#fde2e2;color:#b93030}
 .pg{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:14px;font-size:13px}
 .pg .btn{height:30px;padding:0 12px;font-size:13px}
 .q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid #8c9097;color:#5a5e66;font-size:10px;line-height:1;cursor:help;margin-left:4px;font-weight:400;vertical-align:middle}
@@ -81,7 +81,7 @@ td.l{text-align:left;min-width:230px}td.n{white-space:nowrap}td.empty{height:140
 <div class="top">
   <h1 class="dev">总后台 · 手动捞取注单</h1>
   <label class="sim dev" for="sim">演示：下一次捞取结果
-    <select class="c" id="sim"><option>成功</option><option>部分成功</option><option>失败</option></select></label>
+    <select class="c" id="sim"><option>成功</option><option>失败</option></select></label>
   <label><input type="checkbox" id="note" checked>显示标注</label>
 </div>
 
@@ -107,15 +107,15 @@ td.l{text-align:left;min-width:230px}td.n{white-space:nowrap}td.empty{height:140
       <div class="flt">
         <label for="fg">三方游戏<select class="c" id="fg"><option>全部</option></select></label>
         <label for="fm">商户<select class="c" id="fm"><option value="">全部</option><option>全部商户</option></select></label>
-        <label for="fs">捞取状态<select class="c" id="fs"><option>全部</option><option>进行中</option><option>成功</option><option>部分成功</option><option>失败</option></select></label>
+        <label for="fs">捞取状态<select class="c" id="fs"><option>全部</option><option>进行中</option><option>成功</option><option>失败</option></select></label>
         <label for="f1">发起日期<input class="c" type="date" id="f1"></label>
         <label for="f2">至<input class="c" type="date" id="f2"></label>
         <button class="btn p" id="fgo">查询</button><button class="btn" id="frs">重置</button><button class="btn" id="exp">导出</button>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>任务编号</th><th>三方游戏</th><th>商户</th><th>捞取时间段</th>
-          <th>捞取状态<span class="q" tabindex="0" data-t="部分成功：有部分商户没有捞取成功，具体商户和原因见「捞取结果备注」">?</span><span class="mk">4</span></th>
-          <th>捞取结果备注<span class="q" tabindex="0" data-t="补入：平台缺少、本次补上的注单；更新：平台已有但结果有变化的注单；已存在：平台已有且一致，不做处理">?</span><span class="mk">5</span></th>
+          <th>捞取状态<span class="q" tabindex="0" data-t="失败：任务超过 1 小时仍未完成，已自动结束，可重新发起捞取">?</span><span class="mk">4</span></th>
+          <th>捞取结果备注<span class="q" tabindex="0" data-t="本次从三方捞取回来的注单数量">?</span><span class="mk">5</span></th>
           <th>操作人</th><th>发起时间</th><th>完成时间</th></tr></thead>
         <tbody id="rows"></tbody></table></div>
       <div class="pg"><span id="cnt"></span><button class="btn" id="prev">上一页</button><span id="pno"></span><button class="btn" id="next">下一页</button></div>
@@ -148,7 +148,7 @@ td.l{text-align:left;min-width:230px}td.n{white-space:nowrap}td.empty{height:140
     <li>校验通过后弹出确认框，核对条件后再开始捞取。</li>
     <li><b>整个总后台同时只能有一个捞取任务</b>，不区分场馆、商户和操作人。有任务进行中时，所有账号的「开始捞取」都不可点击，页面上方显示正在进行的任务。</li>
     <li>两人同时提交时，只有先提交的生效，后提交的提示「已有捞取任务进行中，请稍后再试」。</li>
-    <li>任务超过 30 分钟未完成，自动结束并记为失败，避免一直占用、无法发起新任务。</li>
+    <li>单个任务最长执行 1 小时，超过仍未完成的自动结束并记为失败，之后可以发起新任务。</li>
     <li>手动捞取不影响系统的自动拉取。</li>
   </ul>
 
@@ -162,19 +162,16 @@ td.l{text-align:left;min-width:230px}td.n{white-space:nowrap}td.empty{height:140
 
   <h4><span class="mk">4</span>捞取状态</h4>
   <ul>
-    <li><b>进行中：</b>任务正在执行。</li>
-    <li><b>成功：</b>全部捞取完成，包括该时间段没有注单的情况。</li>
-    <li><b>部分成功：</b>有部分商户或部分时间段没有捞取成功，已捞到的注单正常保留。</li>
-    <li><b>失败：</b>没有捞取到任何数据，如三方接口异常、任务超时。</li>
+    <li><b>进行中：</b>任务正在执行。中途遇到三方接口异常时，系统自动继续捞取，状态保持进行中，不需要人工处理。</li>
+    <li><b>成功：</b>所选商户和时间段全部捞取完成，包括该时间段没有注单的情况。</li>
+    <li><b>失败：</b>任务满 1 小时仍未全部完成，自动结束。已经捞取回来的注单正常保留，重新捞取不会重复。</li>
   </ul>
 
   <h4><span class="mk">5</span>捞取结果备注</h4>
   <ul>
     <li>由系统自动填写，不需要人工录入。</li>
-    <li>成功时写明三方返回、补入、更新、已存在各多少单，前者等于后三者之和。</li>
-    <li>没有注单时写「该时间段三方无注单」。</li>
-    <li>部分成功时，在数量后写明失败的商户或时间段，以及原因。</li>
-    <li>失败时写明原因，方便判断是稍后重试还是联系三方。</li>
+    <li>成功时只显示捞取回来多少单，即三方返回的注单总数，如「捞取回来 8,264 单」。没有注单时显示「捞取回来 0 单」。</li>
+    <li>失败时显示「任务超过 1 小时未完成，已自动结束，请重新捞取」。</li>
   </ul>
 
   <h4>注单处理规则</h4>
@@ -205,27 +202,28 @@ const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
 for(const i of['game','fg'])$(i).insertAdjacentHTML('beforeend',opts(games));
 for(const i of['mer','fm'])$(i).insertAdjacentHTML('beforeend',opts(mers));
 const num=n=>n.toLocaleString('en-US');
-const res=(a,u,e)=>`三方返回 ${num(a+u+e)} 单，补入 ${num(a)} 单，更新 ${num(u)} 单，已存在 ${num(e)} 单`;
+const res=n=>`捞取回来 ${num(n)} 单`;
+const FAIL='任务超过 1 小时未完成，已自动结束，请重新捞取';
 const ALL='全部商户';
 // 任务编号, 场馆, 商户, 开始, 结束, 状态, 备注, 操作人, 发起, 完成
 const logs=[
-[1012,'PG电子',ALL,'2026-12-22 14:00:00','2026-12-22 18:00:00','成功',res(46,3,8215),'ben','2026-12-22 18:32:10','2026-12-22 18:35:42'],
-[1011,'沙巴体育','huziA','2026-12-21 00:00:00','2026-12-22 00:00:00','成功',res(0,12,634),'ben','2026-12-22 10:15:26','2026-12-22 10:16:03'],
-[1010,'AG真人',ALL,'2026-12-21 08:00:00','2026-12-21 20:00:00','部分成功',res(118,0,5402)+'。商户B 捞取失败：三方接口超时，请单独对该商户重新捞取','admin01','2026-12-21 20:40:08','2026-12-21 20:47:51'],
-[1009,'AG真人',ALL,'2026-12-21 08:00:00','2026-12-21 20:00:00','失败','三方接口无响应，未捞取到数据，请稍后重试','admin01','2026-12-21 20:21:33','2026-12-21 20:24:35'],
-[1008,'开元棋牌','test渠道','2026-12-20 12:00:00','2026-12-20 13:30:00','成功','该时间段三方无注单','ben','2026-12-20 15:02:47','2026-12-20 15:02:55'],
-[1007,'PP电子','商户A','2026-12-19 00:00:00','2026-12-19 23:59:59','成功',res(27,0,1960),'admin02','2026-12-20 09:30:12','2026-12-20 09:31:20'],
-[1006,'JDB电子',ALL,'2026-12-18 18:00:00','2026-12-19 06:00:00','成功',res(203,8,3377),'admin02','2026-12-19 10:05:39','2026-12-19 10:09:14'],
-[1005,'DB真人',ALL,'2026-12-17 00:00:00','2026-12-18 00:00:00','失败','任务超过 30 分钟未完成，已自动结束，请缩短时间段后重试','ben','2026-12-18 11:00:05','2026-12-18 11:30:05'],
-[1004,'CQ9电子','商户C','2026-12-16 09:00:00','2026-12-16 12:00:00','成功',res(5,0,418),'ben','2026-12-16 14:22:18','2026-12-16 14:22:49'],
-[1003,'PG电子','huziA','2026-12-15 20:00:00','2026-12-15 23:00:00','成功',res(0,0,926),'admin01','2026-12-16 09:12:30','2026-12-16 09:13:02'],
-[1002,'沙巴体育',ALL,'2026-12-14 12:00:00','2026-12-15 12:00:00','成功',res(31,64,7120),'admin01','2026-12-15 13:40:21','2026-12-15 13:44:58'],
-[1001,'PP电子','test渠道','2026-12-14 10:00:00','2026-12-14 11:00:00','成功',res(2,0,87),'ben','2026-12-14 15:08:44','2026-12-14 15:08:59']];
+[1012,'PG电子',ALL,'2026-12-22 14:00:00','2026-12-22 18:00:00','成功',res(8264),'ben','2026-12-22 18:32:10','2026-12-22 18:35:42'],
+[1011,'沙巴体育','huziA','2026-12-21 00:00:00','2026-12-22 00:00:00','成功',res(646),'ben','2026-12-22 10:15:26','2026-12-22 10:16:03'],
+[1010,'AG真人',ALL,'2026-12-21 08:00:00','2026-12-21 20:00:00','成功',res(5520),'admin01','2026-12-21 21:40:08','2026-12-21 21:47:51'],
+[1009,'AG真人',ALL,'2026-12-21 08:00:00','2026-12-21 20:00:00','失败',FAIL,'admin01','2026-12-21 20:21:33','2026-12-21 21:21:33'],
+[1008,'开元棋牌','test渠道','2026-12-20 12:00:00','2026-12-20 13:30:00','成功',res(0),'ben','2026-12-20 15:02:47','2026-12-20 15:02:55'],
+[1007,'PP电子','商户A','2026-12-19 00:00:00','2026-12-19 23:59:59','成功',res(1987),'admin02','2026-12-20 09:30:12','2026-12-20 09:31:20'],
+[1006,'JDB电子',ALL,'2026-12-18 18:00:00','2026-12-19 06:00:00','成功',res(3588),'admin02','2026-12-19 10:05:39','2026-12-19 10:09:14'],
+[1005,'DB真人',ALL,'2026-12-17 00:00:00','2026-12-18 00:00:00','失败',FAIL,'ben','2026-12-18 11:00:05','2026-12-18 12:00:05'],
+[1004,'CQ9电子','商户C','2026-12-16 09:00:00','2026-12-16 12:00:00','成功',res(423),'ben','2026-12-16 14:22:18','2026-12-16 14:22:49'],
+[1003,'PG电子','huziA','2026-12-15 20:00:00','2026-12-15 23:00:00','成功',res(926),'admin01','2026-12-16 09:12:30','2026-12-16 09:13:02'],
+[1002,'沙巴体育',ALL,'2026-12-14 12:00:00','2026-12-15 12:00:00','成功',res(7215),'admin01','2026-12-15 13:40:21','2026-12-15 13:44:58'],
+[1001,'PP电子','test渠道','2026-12-14 10:00:00','2026-12-14 11:00:00','成功',res(89),'ben','2026-12-14 15:08:44','2026-12-14 15:08:59']];
 const p2=n=>String(n).padStart(2,'0');
 const fmt=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
 const norm=v=>fmt(new Date(v));
 let page=1,running=null,task=null,flt={g:'全部',m:'',s:'全部',a:'',b:''};
-const PS=10,cls={进行中:'s1',成功:'s2',部分成功:'s3',失败:'s4'};
+const PS=10,cls={进行中:'s1',成功:'s2',失败:'s4'};
 let th;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(th);th=setTimeout(()=>$('toast').hidden=true,2600)};
 const hits=()=>logs.filter(r=>(flt.g==='全部'||r[1]===flt.g)&&(!flt.m||r[2]===flt.m)&&(flt.s==='全部'||r[5]===flt.s)&&(!flt.a||r[8].slice(0,10)>=flt.a)&&(!flt.b||r[8].slice(0,10)<=flt.b));
 function draw(){
@@ -276,8 +274,8 @@ $('ok').onclick=()=>{
   const want=$('sim').value;
   setTimeout(()=>{
     r[5]=want;r[9]=fmt(new Date());
-    r[6]=want==='失败'?'三方接口无响应，未捞取到数据，请稍后重试':res(38,4,2156)+(want==='部分成功'?(r[2]===ALL?'。商户B 捞取失败：三方接口超时，请单独对该商户重新捞取':`。${r[4].slice(0,16)} 前最后 1 小时捞取失败：三方接口超时，请对该时间段重新捞取`):'');
-    running=null;draw();toast('捞取任务已完成，请查看捞取记录');
+    r[6]=want==='失败'?FAIL:res(2198);
+    running=null;draw();toast('捞取任务已结束，请查看捞取记录');
   },6000);
 };
 $('fgo').onclick=()=>{flt={g:$('fg').value,m:$('fm').value,s:$('fs').value,a:$('f1').value,b:$('f2').value};page=1;draw()};
