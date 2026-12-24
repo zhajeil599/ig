@@ -137,7 +137,7 @@ td.l{text-align:left;min-width:230px}td.n{white-space:nowrap}td.empty{height:140
     <li><b>页面入口：</b>总后台「游戏管理」菜单下新增「手动捞取注单」。</li>
     <li><b>三方游戏：</b>必填，单选，选项为平台已接入的三方场馆。已下架或维护中的场馆也可以选，用于补历史注单。</li>
     <li><b>商户：</b>必填，可选「全部商户」或某一个商户。商户较多，下拉支持输入名称搜索。</li>
-    <li><b>开始、结束时间：</b>必填，精确到秒，按投注时间、北京时间计算。三方时区不同的由系统换算。</li>
+    <li><b>开始、结束时间：</b>必填，精确到秒，按投注时间、北京时间计算。三方时区不同的由系统换算。默认填好前一天 00:00:00 至当天 00:00:00，可修改；点「重置」或提交后恢复默认。</li>
   </ul>
 
   <h4><span class="mk">2</span>提交限制</h4>
@@ -264,7 +264,9 @@ $('go').onclick=()=>{
 const shut=()=>$('mask').hidden=true;
 $('x').onclick=$('no').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
-const clearForm=()=>{for(const i of F){$(i).value='';setErr(i,'')}};
+// 默认时间：前一天 00:00:00 至当天 00:00:00
+const defTime=()=>{const e=new Date();e.setHours(0,0,0,0);const b=new Date(e);b.setDate(b.getDate()-1);$('beg').value=fmt(b).replace(' ','T');$('end').value=fmt(e).replace(' ','T')};
+const clearForm=()=>{for(const i of F){$(i).value='';setErr(i,'')}defTime()};
 $('clr').onclick=clearForm;
 const resetF=()=>{$('fg').value='全部';$('fm').value='';$('fs').value='全部';$('f1').value=$('f2').value='';flt={g:'全部',m:'',s:'全部',a:'',b:''};page=1};
 $('ok').onclick=()=>{
@@ -288,7 +290,7 @@ for(const q of document.querySelectorAll('.q')){
   q.onmouseenter=q.onfocus=on;q.onmouseleave=q.onblur=off;
   q.onclick=e=>e.preventDefault();
 }
-draw();
+defTime();draw();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
