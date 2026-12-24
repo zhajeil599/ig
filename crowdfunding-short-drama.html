@@ -109,7 +109,7 @@ td small{display:block;color:#73767a;font-size:12px}
 .ftabs span{flex:none;border:1px solid #34405a;color:#9aa3b5;border-radius:4px;padding:3px 10px;font-size:12px;cursor:pointer}.ftabs span.on{border-color:#f7c75b;color:#f7c75b;background:rgba(247,199,91,.08)}
 .hero{border-radius:10px;padding:14px 16px;margin-bottom:12px;background:linear-gradient(135deg,#1c2740,#2a3550 55%,#6b5422);border:1px solid #3a4560;position:relative;overflow:hidden}.hero::after{content:"¥";position:absolute;right:12px;top:-6px;font-size:72px;font-weight:800;color:rgba(247,199,91,.15)}
 .hero b{font-size:17px;color:#f7d690}.hero p{margin:6px 0 0;font-size:12px;color:#b9c2d6;max-width:85%}
-.pcard{background:#171d29;border-radius:10px;margin-bottom:12px;display:flex;flex-direction:column;cursor:pointer;overflow:hidden;border:1px solid #232c3d}.pcard .pcv{width:auto;height:96px;border-radius:0;align-items:center;justify-content:flex-start;padding:0 14px;font-size:18px;letter-spacing:2px}.pcard .pinfo{padding:10px 12px 12px}
+.pcard{background:#171d29;border-radius:10px;margin-bottom:12px;display:flex;flex-direction:column;cursor:pointer;overflow:hidden;border:1px solid #232c3d}.pcard .phd{display:flex;gap:10px;padding:12px 12px 0}.pcard .phd .pcv{width:66px;height:88px;border-radius:6px;font-size:11px}.pcard .phd .r{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.pcard .phd .intro{color:#aaa;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pcard .pinfo{padding:8px 12px 12px}
 .pcv{width:84px;height:116px;border-radius:8px;flex:none;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;color:#fff;font-size:11px;font-weight:700;text-align:center}
 .pinfo{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px}
 .pinfo .tt{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:15px;color:#fff;font-weight:700}
@@ -211,7 +211,7 @@ body.clean .ktag{background:none!important;color:inherit!important;padding:0!imp
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.18 · 2026-12-23 · 播放器（短剧模块）</span>
+  <span class="ver">v3.19 · 2026-12-24 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver dev">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -414,9 +414,8 @@ function projForm(p){
   <div class="fr"><span>时间预览</span><div class="ro" id="fPrev"></div></div>
   <div class="fsec">前端展示</div>
   <div class="new" style="padding:10px 0 0;border-radius:4px;margin-bottom:10px">
-  <div class="fr"><span><i class="r">*</i>列表横图 ${q('投剧、成片列表卡片顶部的横图。\n推荐尺寸 710×240px。')}</span><div class="imgup"><div class="bx">${p?'已上传':'710×240'}</div><button class="btn sm">上传图片</button></div></div>
   <div class="fr"><span><i class="r">*</i>详情头图 ${q('众筹详情、我的众筹详情顶部的大图。\n推荐尺寸 750×420px。')}</span><div class="imgup"><div class="bx">${p?'已上传':'750×420'}</div><button class="btn sm">上传图片</button></div></div>
-  <div class="fr"><span><i class="r">*</i>竖版封面 ${q('收益页「我的项目」卡片左侧的小图。\n推荐尺寸 240×320px。')}</span><div class="imgup"><div class="bx v">${p?'已上传':'3:4'}</div><button class="btn sm">上传图片</button></div></div></div>
+  <div class="fr"><span><i class="r">*</i>竖版封面 ${q('投剧、成片列表卡片和收益页「我的项目」卡片左侧的封面图。\n推荐尺寸 240×320px。')}</span><div class="imgup"><div class="bx v">${p?'已上传':'3:4'}</div><button class="btn sm">上传图片</button></div></div></div>
   <div class="fr"><span>列表标签 ${q('选填，最多 3 个，用逗号分隔，展示在前端众筹卡片上。')}</span><input class="in" id="fTag" value="${p?esc(p.tagsL.join('，')):''}" placeholder="如：热门，高分成" ${dis2}></div>
   <div class="fr"><span>排序 ${q('数字越小越靠前；相同排序按开始众筹时间倒序。')}</span><input class="in" style="width:120px" value="${p?p.id%100:''}" placeholder="0" ${dis2}></div>
   <div class="fr" style="align-items:start"><span>众筹说明 ${q('展示在前端众筹详情页底部。默认带出通用说明模板，可按剧修改。')}</span><textarea class="in" style="height:120px" ${dis2}>1. 认筹后不可撤回。众筹结束时达到最低众筹金额即成功，本金不退还；未达到则全额退回账户余额。
@@ -438,7 +437,7 @@ function validate(){
   if(!n('fTg'))return'请填写题材标签';
   if(!isInt(n('fEp')))return'预计集数请输入正整数';
   if(!n('fIn'))return'请填写剧情简介';
-  if([...document.querySelectorAll('.imgup .bx')].some(x=>x.textContent!=='已上传'))return'请上传 3 张宣传图';
+  if([...document.querySelectorAll('.imgup .bx')].some(x=>x.textContent!=='已上传'))return'请上传 2 张宣传图';
   for(const [i,t] of [['fTot','众筹总金额'],['fMin','最低认筹金额'],['fMax','单用户最大认筹金额'],['fDays','众筹天数'],['fDiv','分成天数']])if(!isInt(n(i)))return`${t}请输入正整数`;
   if(+n('fMin')>+n('fMax'))return'最低认筹金额不能大于单用户最大认筹金额';
   if(+n('fMax')>+n('fTot'))return'单用户最大认筹金额不能大于众筹总金额';
@@ -686,9 +685,9 @@ const thOk=p=>thItems(p).every(x=>x[2]>=x[3]);
 const thMiss=p=>thItems(p).filter(x=>x[2]<x[3]);
 function hd(t,back,rt){return `<div class="ph-hd">${back?`<button class="bk" data-h="${back}">‹</button>`:''}${t}${rt||''}</div>`}
 function pcard(p){const s=stOf(p),b=btnState(p),n=now();
-  const cd=s==='pre'?`<div class="cdline" data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">距开抢 --</div>`:s==='ing'?`<div class="cdline" data-cd="${endAt(p).getTime()}" data-pre="距截止 ">距截止 --</div>`:s==='div'?`<div class="cdline" style="color:#6fdc8c">分红中 · 剩余 ${Math.round((addD(divEnd(p),1)-day0(n))/864e5)} 天</div>`:s==='fail'?'<div class="cdline" style="color:#ff8a8a">未达最低众筹金额 · 已全额退款</div>':s==='wait'?'<div class="cdline" style="color:#b9a3ff">众筹成功 · 短剧制作中，上线后开始分红</div>':'<div class="cdline" style="color:#888">分成期已结束</div>';
-  return `<div class="pcard" data-pid="${p.id}"><div class="pcv" style="background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))">${esc(p.name)}</div><div class="pinfo"><div class="tt"><span>《${esc(p.name)}》${iaTag(p.name)}</span><span class="st ${s}">${ST[s][2]}</span></div>
-   <div>${p.tagsL.concat(p.tags).slice(0,3).map(t=>`<span class="htag">${esc(t)}</span>`).join('')}</div>
+  const cd=s==='pre'?`<div class="cdline" data-cd="${pd(p.start).getTime()}" data-pre="距开抢 ">距开抢 --</div>`:s==='ing'?`<div class="cdline" data-cd="${endAt(p).getTime()}" data-pre="距截止 ">距截止 --</div>`:s==='div'?`<div class="cdline" style="color:#6fdc8c">分红中 · 剩余 ${Math.round((addD(divEnd(p),1)-day0(n))/864e5)} 天</div>`:s==='fail'?`<div class="cdline" style="color:#ff8a8a">${p.cancelAt?'平台取消众筹':'未达最低众筹金额'} · 已全额退款</div>`:s==='wait'?'<div class="cdline" style="color:#b9a3ff">众筹成功 · 短剧制作中，上线后开始分红</div>':'<div class="cdline" style="color:#888">分成期已结束</div>';
+  return `<div class="pcard" data-pid="${p.id}"><div class="phd new"><div class="pcv" style="background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))">竖版封面</div><div class="r"><div class="pinfo" style="padding:0"><div class="tt"><span>《${esc(p.name)}》${iaTag(p.name)}</span><span class="st ${s}">${ST[s][2]}</span></div></div>
+   <div>${p.tagsL.concat(p.tags).slice(0,3).map(t=>`<span class="htag">${esc(t)}</span>`).join('')}</div><div class="intro">${esc(p.intro)}</div></div></div><div class="pinfo">
    <div style="display:flex;justify-content:space-between"><span style="color:#ff6b7a;font-weight:700">已筹 ${pctOf(p)}%</span><span class="mut" style="color:#999">分红比例 ${p.share}%</span></div><div class="hbar"><i style="width:${pctOf(p)}%"></i></div>
    <div class="kv3"><div><b>${f0(p.total)}</b>众筹总额</div><div><b>${f0(p.min)}</b>起投</div><div><b>${f0(p.people)}</b>已认筹人数</div></div>
    ${cd}<button class="pbtn ${b.dis&&!b.hide?'gray':''}">${s==='div'||s==='done'||s==='fail'?'查看详情':b.dis?b.t:'我要认筹'}</button></div></div>`}
@@ -706,9 +705,8 @@ function renderH5(){
        <div class="new" style="border-radius:12px">${list.length?withListAds(list.map(pcard)):'<div class="empty5">暂无项目</div>'}</div></div>${cfFloat()}`}
     if(S.cft==='films'){const list=P.filter(p=>['div','done'].includes(stOf(p)));
       inner=head+`<div class="ph-bd">${adBanner('cfb')}<div style="font-size:12px;color:#999;margin-bottom:10px">众筹成功的短剧 · 认筹用户免费看全集，分红期内每天分红</div>
-       ${list.map(p=>{const s=stOf(p),h=held(p.id);return `<div class="pcard new" data-pid="${p.id}"><div class="pcv" style="background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))">${esc(p.name)}</div><div class="pinfo"><div class="tt"><span>《${esc(p.name)}》${iaTag(p.name)}</span><span class="st ${s}">${ST[s][2]}</span></div>
-        <div>${p.tags.map(t=>`<span class="htag">${esc(t)}</span>`).join('')}</div>
-        <div style="color:#aaa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.intro)}</div>
+       ${list.map(p=>{const s=stOf(p),h=held(p.id);return `<div class="pcard new" data-pid="${p.id}"><div class="phd"><div class="pcv" style="background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))">竖版封面</div><div class="r"><div class="pinfo" style="padding:0"><div class="tt"><span>《${esc(p.name)}》${iaTag(p.name)}</span><span class="st ${s}">${ST[s][2]}</span></div></div>
+        <div>${p.tags.map(t=>`<span class="htag">${esc(t)}</span>`).join('')}</div><div class="intro">${esc(p.intro)}</div></div></div><div class="pinfo">
         <div class="kv3"><div><b>${f0(p.raised)}</b>已筹</div><div><b>${f0(p.people)}</b>认筹人数</div><div><b style="color:#ffcf5c">${f2(sumDiv(p))}</b>累计分红</div></div>
         <div class="hrow">${h?`<span style="font-size:12px;color:#aab3c5">我已认筹 <b style="color:#f7c75b">${f0(h)}</b> · 累计分红 <b style="color:#f7c75b">${f2(mySum(p))}</b></span>`:'<span style="font-size:12px;color:#7d8699">众筹成功 · 已上线</span>'}<button class="pbtn" data-free="${h?1:0}">${h?'免费看全集':'去看片'}</button></div></div></div>`}).join('')||'<div class="empty5">暂无成片</div>'}</div>${cfFloat()}`}}
   if(PAGE==='detail'){const p=P.find(x=>x.id===S.pid)||P[0];const s=stOf(p);const b=btnState(p);const h=held(p.id);const left=p.total-p.raised;
@@ -967,7 +965,7 @@ const NF=()=>({
   <li>列表：项目ID、项目名称 / 关联短剧、众筹总金额 / 最低众筹金额、已认筹/进度、认筹人数、最低/单人最高、参与门槛、分成比例、众筹时间（认满会标注）、分成期、累计分红、状态。</li>
   <li>操作：详情、编辑/查看、取消众筹（众筹中、待上线）、删除（未开始）、认筹记录、分红记录（众筹失败的项目没有）。</li></ul>
   <h4>新增 / 编辑</h4><ul>
-  <li>宣传图：前端各处尺寸不同，项目单独配置 3 张宣传图——列表横图（710×240，投剧 / 成片卡片）、详情头图（750×420，众筹详情 / 我的众筹详情）、竖版封面（240×320，收益-我的项目）。均必填（众筹时短剧可能还没做好，没有封面可用）；未开始、众筹中都可修改（与列表标签一样不受众筹规则锁定），修改后前端立即生效。</li>
+  <li>宣传图：项目单独配置 2 张宣传图——详情头图（750×420，众筹详情 / 我的众筹详情顶部）、竖版封面（240×320，投剧 / 成片列表卡片左侧、收益-我的项目）。均必填（众筹时短剧可能还没做好，没有封面可用）</li>
   <li>字段：项目名称（剧名，不可重复）、题材标签、预计集数、剧情简介、众筹总金额、<b>最低众筹金额</b>、最低认筹金额、单用户最大认筹金额、参与门槛（注册满 N 天、累计充值、累计打码流水三项可同时配置，填 0 为该项不限，多项大于 0 时需同时满足）、分成比例、开始众筹时间、众筹天数、分成天数；展示类：列表标签、排序、众筹说明。</li>
   <li>保存时自动算出众筹截止时间。关联短剧不在这里选：众筹成功后在「短剧管理」编辑短剧时关联，这里只读展示。</li>
   <li>校验：金额、天数为正整数；最低认筹 ≤ 单人最高 ≤ 众筹总金额；最低众筹金额 ≤ 众筹总金额；分成比例 1-100；开始时间晚于当前时间；项目名称不重复。</li>
