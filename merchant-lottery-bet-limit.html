@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商户彩票限红 - 总后台交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.5 "Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;color:#606266;display:flex;overflow:hidden;background:#fff}
+button,input{font:inherit;color:inherit}
+#app{flex:1;min-width:0;position:relative;display:flex;overflow:hidden}
+#side{width:210px;flex:none;background:#545c64;color:#fff;overflow-y:auto;scrollbar-width:none}
+#side .logo{height:50px;line-height:50px;text-align:center;font-weight:700;background:#2b2f3a;position:sticky;top:0;z-index:2}
+#side .m{height:56px;line-height:56px;padding:0 20px;cursor:pointer;display:flex;justify-content:space-between}
+#side .m:hover{background:#434a50}#side .m.on{color:#409eff}
+#side .m i{width:7px;height:7px;border:solid #ddd;border-width:0 1px 1px 0;transform:rotate(45deg);margin-top:22px}
+#side .m.open i{transform:rotate(225deg);margin-top:27px}
+#side .s{height:50px;line-height:50px;padding:0 10px 0 40px;background:#1f2d3d;cursor:pointer;white-space:nowrap}
+#side .s:hover,#side .s.on{background:#001528}#side .s.on{color:#409eff}
+#main{flex:1;min-width:0;display:flex;flex-direction:column}
+#top{height:50px;flex:none;box-shadow:0 1px 4px rgba(0,21,41,.2);display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;z-index:1}
+#top .av{display:flex;align-items:center;gap:10px}#top .av b{width:36px;height:36px;border-radius:50%;background:#e6a23c;color:#fff;display:grid;place-items:center}
+#tabs{height:40px;flex:none;display:flex;border-bottom:1px solid #e4e7ed;overflow-x:auto;scrollbar-width:none}
+#tabs div{padding:0 20px;line-height:39px;border-right:1px solid #e4e7ed;cursor:pointer;white-space:nowrap;color:#303133}
+#tabs .on{color:#409eff}#tabs span{margin-left:8px;color:#909399}
+#page{flex:1;min-height:0;display:flex;flex-direction:column;padding:15px 20px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.bar label{font-weight:700;margin-right:-2px}.bar .sp{flex:1}
+.btn{height:32px;padding:0 15px;border:1px solid #409eff;background:#409eff;color:#fff;border-radius:4px;cursor:pointer;white-space:nowrap}
+.btn:hover{opacity:.85}.btn.sm{height:24px;padding:0 11px;font-size:12px;border-radius:3px}
+.btn.red{background:#f56c6c;border-color:#f56c6c}.btn.gr{background:#67c23a;border-color:#67c23a}.btn.or{background:#e6a23c;border-color:#e6a23c}
+.btn.pl{background:#fff;color:#606266;border-color:#dcdfe6}
+.tw{flex:1;min-height:0;overflow:auto;border:1px solid #ebeef5}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th,td{padding:8px 10px;text-align:center;border-bottom:1px solid #ebeef5;border-right:1px solid #ebeef5}
+th{background:#f5f7fa;color:#909399;white-space:nowrap;position:sticky;top:0;z-index:2}
+.tw th:last-child,.tw td:last-child{position:sticky;right:0;background:#fff;box-shadow:-4px 0 6px -4px rgba(0,0,0,.18);z-index:1}
+.tw th:last-child{background:#f5f7fa;z-index:3}
+tbody tr:hover td{background:#f5f7fa}
+.ops{display:flex;gap:8px;justify-content:center}
+.ok{color:#67c23a}.off{color:#909399}.mut{color:#909399}
+.pg{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding-top:18px;flex:none}
+.pg a{cursor:pointer;min-width:20px;text-align:center}.pg a.on{color:#409eff;font-weight:700}
+.q{display:inline-block;width:14px;height:14px;line-height:14px;border-radius:50%;background:#f56c6c;color:#fff;font-size:11px;font-weight:700;text-align:center;cursor:help;margin-left:5px;vertical-align:1px}
+#tip{position:fixed;z-index:99;background:#303133;color:#fff;font-size:12px;padding:8px 11px;border-radius:4px;max-width:280px;pointer-events:none;display:none}
+.in{height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:0 10px;outline:0;background:#fff;width:100%}
+.in:focus{border-color:#409eff}.in:disabled{background:#f5f7fa;color:#a8abb2;cursor:not-allowed}.in.bad,.sel.bad{border-color:#f56c6c}
+.sel{position:relative;min-height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:2px 28px 2px 8px;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:#fff}
+.sel:after{content:"";position:absolute;right:12px;top:10px;width:7px;height:7px;border:solid #a8abb2;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.sel .ph{color:#a8abb2;padding-left:3px}.sel .tg{background:#f4f4f5;color:#909399;font-size:12px;padding:1px 6px;border-radius:3px}
+.sel .tg b{margin-left:4px;cursor:pointer;font-weight:400}
+#dd{position:fixed;z-index:60;background:#fff;border:1px solid #e4e7ed;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.12);display:none;padding:8px}
+#dd .l{max-height:230px;overflow:auto;margin-top:6px}#dd .o{padding:6px 10px;cursor:pointer;border-radius:3px}#dd .o:hover{background:#f5f7fa}#dd .o.on{color:#409eff;font-weight:700}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:20;overflow:auto;padding:36px 16px}
+.dlg{background:#fff;border-radius:4px;width:800px;max-width:100%;margin:0 auto;padding:16px}
+.dlg h3{margin:0 0 16px;font-weight:400;font-size:18px;color:#303133;padding-bottom:14px;border-bottom:1px solid #e4e7ed;display:flex;justify-content:space-between}
+.dlg h3 a{cursor:pointer;color:#909399}
+.f{display:flex;margin-bottom:18px}.f>label{width:140px;flex:none;text-align:right;padding-right:12px;line-height:32px;font-weight:700}
+.f>label.r:before{content:"* ";color:#f56c6c}.f>div{flex:1;min-width:0}
+.err{color:#f56c6c;font-size:12px;margin-top:3px}
+.ft{display:flex;justify-content:flex-end;gap:12px}
+.lt{max-height:330px;overflow:auto;border:1px solid #ebeef5}.lt td{padding:5px 8px}.lt .in{height:28px;text-align:center}
+.fill{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.fill .in{width:110px}
+.rd{display:inline-flex;gap:6px;line-height:32px;margin-right:26px;cursor:pointer;align-items:center}
+#toast{position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:50;background:#f0f9eb;color:#67c23a;border:1px solid #e1f3d8;padding:9px 18px;border-radius:4px;display:none}
+.ph0{flex:1;display:grid;place-items:center;font-size:22px;color:#909399}
+/* 标注 */
+#notes{width:390px;flex:none;border-left:3px solid #7a3ff2;background:#faf8ff;overflow-y:auto;padding:16px 18px 80px;color:#37304a}
+#notes h2{margin:0 0 4px;font-size:18px}#notes h4{margin:22px 0 6px;font-size:15px;display:flex;gap:8px;align-items:center}
+#notes ul{margin:0;padding-left:18px}#notes li{margin:5px 0}#notes p{margin:6px 0}
+#notes section{border-radius:6px;scroll-margin-top:10px;transition:background .3s}#notes section.hl{background:#e6dbff}
+.mk{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:10px;background:#7a3ff2;color:#fff;font-size:12px;font-weight:700;cursor:pointer;flex:none;margin-left:5px;line-height:1;vertical-align:middle;padding:0 4px}
+#notes h4 .mk{margin:0}
+#notes table{font-size:13px;background:#fff;border:1px solid #ddd3f5;border-bottom:0;border-right:0}#notes th,#notes td{padding:6px;border-color:#ddd3f5;position:static}#notes th{white-space:normal;background:#efe8ff;color:#37304a}
+#sim{background:#fff;border:1px solid #ddd3f5;border-radius:6px;padding:12px;margin-top:8px}#sim select,#sim input{width:100%;height:32px;border:1px solid #cfc3ee;border-radius:4px;padding:0 8px;margin:2px 0 8px;background:#fff}
+#simr{padding:8px 10px;border-radius:4px;background:#f3f0fa}
+#tg{position:fixed;left:52px;bottom:14px;z-index:90;height:36px;border:0;border-radius:18px;background:#7a3ff2;color:#fff;padding:0 16px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+body.clean #notes,body.clean .mk{display:none}body.clean #tg{opacity:.25}body.clean #tg:hover{opacity:1}
+</style></head><body>
+<div id="app"><nav id="side"></nav><div id="main"><div id="top"><span>☰</span><div class="av"><b>b</b>ben</div></div><div id="tabs"></div><div id="page"></div></div><div id="dlg"></div><div id="dlg2"></div><div id="toast"></div></div>
+<aside id="notes">
+<h2>商户彩票限红 · 需求说明</h2>
+<p>左下角可关闭标注，关闭后即为上线后的页面效果。点页面上的紫色编号可定位到对应说明。</p>
+<h4>背景与现状</h4>
+<ul><li>现网限红在「游戏管理 → 彩票列表 → 编辑彩种」的最小/最大下注金额，按彩种设置，所有商户共用一套。</li>
+<li>各商户的会员体量和风险承受能力不同，需要能给指定商户单独设置限红，没有设置的商户保持现状。</li></ul>
+<h4>本次范围</h4>
+<ul><li>总后台「游戏管理」下新增页面「商户彩票限红」。</li><li>「彩票列表 → 编辑彩种」的两个限红字段补充说明，作为平台默认限红。</li><li>会员下注时，按所属商户取限红。</li></ul>
+<section id="n1"><h4><b class="mk">1</b>限红取值规则（核心）</h4>
+<table><tr><th>该商户该彩种的配置</th><th>下注时使用</th></tr><tr><td>有配置，状态启用</td><td>商户限红</td></tr><tr><td>有配置，状态停用</td><td>平台默认限红</td></tr><tr><td>没有配置</td><td>平台默认限红</td></tr></table>
+<ul><li>按「商户 + 彩种」逐个判断：某商户只配了一分快三，它的其他彩种仍用平台默认。</li>
+<li>限红只设置到彩种，同一彩种下的所有玩法共用，不按玩法单独设置。</li>
+<li>商户限红整组替换平台默认，最小和最大不混用两边的值。</li>
+<li>商户限红可以高于或低于平台默认，不受平台默认约束。</li>
+<li>金额口径与现网彩种的最小/最大下注金额一致，本次只改变取哪一套值，不改变计算方式。</li>
+<li>跟随商户：子商户按自己的配置取值，不继承主商户的限红；子商户没有配置就用平台默认。</li></ul></section>
+<section id="n2"><h4><b class="mk">2</b>列表与筛选</h4>
+<ul><li>一行是一个商户的一个彩种，按最后操作时间倒序。</li><li>可按渠道商（支持搜 ID 或名称）、彩种、状态组合筛选；重置后恢复全部。</li>
+<li>「平台默认限红」实时取彩票列表的当前值，方便对比；平台默认修改后，这一列同步变化，商户限红不变。</li>
+<li>彩种在彩票列表里关闭时，配置保留，彩种恢复后继续生效。</li></ul></section>
+<section id="n3"><h4><b class="mk">3</b>导出</h4><ul><li>按当前已查询的筛选条件导出全部结果，不限当前页，列与列表一致（不含操作列）。</li><li>没有数据时提示「暂无可导出的数据」。</li></ul></section>
+<section id="n4"><h4><b class="mk">4</b>新增：选择渠道商</h4><ul><li>可多选，一次给多个商户设置同一套限红；提交后按「商户 × 彩种」逐条生成。</li><li>可选范围为渠道商列表中的全部渠道商。</li></ul></section>
+<section id="n5"><h4><b class="mk">5</b>新增：设置彩种限红</h4><ul><li>列出彩票列表的全部彩种，勾选后才能填写，并自动带入平台默认值，在此基础上修改。</li>
+<li>「应用到已勾选」把上方金额一次填入所有已勾选的彩种，填完仍可单独改。</li>
+<li>校验：至少选 1 个渠道商、1 个彩种；金额必填，为大于 0 的整数；最大下注金额不能小于最小下注金额。不通过时在对应位置标红，不提交。</li></ul></section>
+<section id="n6"><h4><b class="mk">6</b>新增：遇到已有配置</h4><ul><li>同一商户同一彩种只保留一条配置。</li><li>提交时如有重复，弹窗列出原限红和新限红，由操作人选择：
+<br>覆盖：已有的更新为新值和新状态，其余正常新增；<br>跳过已有：只新增没有配置过的；<br>取消：返回继续编辑，已填内容保留。</li></ul></section>
+<section id="n7"><h4><b class="mk">7</b>编辑、启停、删除</h4><ul><li>编辑时渠道商和彩种不可改，只改金额和状态，校验同新增。</li><li>停用、删除需二次确认，确认后该商户该彩种恢复使用平台默认限红；停用保留数值，可随时启用。</li></ul></section>
+<section id="n8"><h4><b class="mk">8</b>平台默认限红（彩票列表）</h4><ul><li>原有的最小/最大下注金额位置和用法不变，字段后加「?」提示，说明已单独设置的商户不受这里影响。</li><li>编辑弹窗里的图标、玩法图片、内容等其余字段不变，原型未画出。</li></ul></section>
+<section><h4>会员端下注</h4><ul><li>页面展示的限红、金额输入校验、提交注单时的校验，都用该会员所属商户当前生效的限红。</li>
+<li>所有能下注平台彩种的入口规则一致，包括从视频、直播间、聊天室进入的下注。</li>
+<li>超限提示沿用现网文案，只把其中的金额换成生效值。</li>
+<li>保存后对新下注立即生效，已提交的注单不受影响。会员停留在旧页面下注时，以提交那一刻的限红为准。</li>
+<li>第三方平台的彩票限红由第三方控制，不在本次范围。</li></ul></section>
+<section><h4>权限与日志</h4><ul><li>新页面及新增、编辑、启停、删除、导出按钮纳入「系统管理 → 角色管理」授权。</li><li>新增、编辑、启停、删除、覆盖都写入「日志查询 → 日志列表」，记录操作人、时间、商户、彩种和修改前后的值。</li><li>仅总后台可配置，商户后台不提供入口。</li></ul></section>
+<section><h4>取值规则演示</h4><p>选商户和彩种，输入下注金额，查看用哪套限红。数据跟随左侧页面的操作实时变化。</p>
+<div id="sim">会员所属商户<select id="sm"></select>彩种<select id="sl"></select>下注金额<input id="sa" value="50"><div id="simr"></div></div></section>
+<p class="mut" style="margin-top:20px">原型中的商户限红，以及部分彩种的平台默认金额为示例数据。</p>
+</aside>
+<button id="tg">标注：开</button><div id="dd"></div><div id="tip"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MENU=[['首页'],['用户管理','会员头像'],['奖池管理','聊天卡可用范围','聊天卡管理','聊天卡订单管理','聊天卡额度管理','聊天卡使用记录','奖池记录'],['财务管理','支付管理'],['游戏管理','游戏类型列表','平台列表','渠道商平台账户配置','平台游戏列表','彩票列表','商户彩票限红','彩票玩法','彩种结果','单控操盘'],['聊天室管理','聊天室栏目','聊天室列表','用户消息统计','群聊天监控'],['主播管理','主播分类','主播列表','IM聊天记录'],['视频管理','视频列表','短视频列表','短剧管理'],['渠道商管理','渠道商列表','商户跟随配置','余额管理','渠道商后台菜单管理','渠道商服务费模板','渠道商月账单','渠道统计'],['日志查询','日志列表','登录日志'],['短信模版平台','短信模板平台列表'],['风控管理','拦截黑名单','用户限速配置'],['支付托管','托管渠道商列表'],['系统管理','角色管理','管理员','菜单管理']];
+const MER=[[1,'test渠道'],[1000081,'baize1'],[720124,'aaa'],[720123,'ice'],[19999,'huzi999'],[18888,'huziA9'],[11000,'11000'],[10091,'huziAA8'],[1999,'白泽'],[1125,'迪迦子商户-有托管'],[1123,'迪迦子商户-无托管'],[1122,'迪迦主商户-无托管'],[1121,'迪迦普通商户'],[1120,'迪迦'],[333,'beita33'],[325,'beita08'],[194,'huziA'],[77,'综合盘'],[69,'mengduo69'],[20,'test20']];
+// id,名称,标识,最小,最大,状态,视频详情页,短视频推荐,排序
+const LOT=[[1,'一分时时彩','ssc',1,111111,1,0,0,1],[2,'一分赛车','car',1,100000,1,0,0,2],[3,'一分11选5','choose',1,100000,1,0,0,3],[4,'一分快三','three',2,1000000000,1,1,1,4],[5,'一分六合彩','six',5,55555,1,1,0,5],[6,'一分快乐十分','happy',1,100000,1,1,0,6],[7,'鱼虾蟹','fish',1,100000,1,0,0,7],[8,'百人牛牛','cows',1,88888,1,1,0,8],[9,'香港六合彩','hksix',9,99999,1,0,1,9],[10,'老澳门六合彩','macausix',1,100000,1,1,0,10],[15,'澳门六合彩','newmacausix',1,100000,1,1,0,11],[16,'正澳门六合彩','zmacausix',1,100000,1,1,0,12],[17,'三分快三','three3min',1,100000,1,1,0,9],[18,'三分六合','six3min',1,100000,0,1,0,10],[19,'视讯五分快三','three5video',1,100000,0,1,0,9],[20,'视讯十分六合','six10video',1,100000,0,1,0,10],[30,'极速百家乐','baccarat30s',1,100000,1,1,0,1],[31,'PC28','pc28',1,100000,1,1,0,13],[32,'快乐8','kl8',1,100000,0,0,0,10],[101,'秒开快三','mkthree',1,100000,1,0,0,1],[102,'秒开牛牛','mkcows',1,100000,1,0,0,0],[103,'秒开百家乐','mkbaccarat',1,100000,1,1,0,1]].map(a=>({id:a[0],n:a[1],k:a[2],min:a[3],max:a[4],st:a[5],v:a[6],sv:a[7],so:a[8]}));
+let nid=1;
+let DATA=[[1120,4,10,5000,1,'ben','2026-12-24 15:20:11'],[1120,5,10,20000,1,'ben','2026-12-24 15:20:11'],[1120,9,10,20000,1,'ben','2026-12-24 15:20:11'],[77,4,5,50000,1,'dijiaz','2026-12-24 14:02:36'],[77,8,5,30000,0,'dijiaz','2026-12-24 14:02:36'],[333,30,20,10000,1,'beita','2026-12-23 18:45:03'],[333,31,20,10000,1,'beita','2026-12-23 18:45:03'],[1999,1,2,200000,1,'huzi','2026-12-23 11:07:52'],[1999,2,2,200000,1,'huzi','2026-12-23 11:07:52'],[69,18,5,8000,1,'mengduo','2026-12-22 17:56:25'],[69,103,5,8000,1,'mengduo','2026-12-22 17:56:25'],[20,17,1,3000,0,'ben','2026-12-22 10:12:40']].reverse().map(a=>({id:nid++,m:a[0],l:a[1],min:a[2],max:a[3],st:a[4],by:a[5],t:a[6]})).reverse();
+const mer=i=>MER.find(x=>x[0]==i),lot=i=>LOT.find(x=>x.id==i),ml=i=>i+'/'+mer(i)[1];
+const mk=n=>`<b class="mk" data-n="${n}">${n}</b>`,q=t=>`<i class="q" style="font-style:normal" data-tip="${esc(t)}">?</i>`;
+const now=()=>{const d=new Date,p=x=>String(x).padStart(2,0);return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+const T={p:'「彩票列表」中该彩种当前的最小/最大下注金额。渠道商没有单独设置或已停用时使用。'};
+T.m='该渠道商的会员下注此彩种时使用的金额范围，启用后优先于平台默认限红。';
+let cur='商户彩票限红',open='游戏管理',tabs=['首页','彩票列表','商户彩票限红'],F={m:'',l:'',s:''},A={...F},pg=1,size=10,add=null,ed=null,led=null,conf=null;
+function toast(t,bad){const e=$('#toast');e.textContent=t;e.style.cssText='display:block'+(bad?';background:#fef0f0;color:#f56c6c;border-color:#fde2e2':'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+function side(){$('#side').innerHTML='<div class="logo">播放器</div>'+MENU.map(([m,...s])=>`<div class="m ${open==m?'open':''} ${cur==m?'on':''}" data-m="${m}">${m}${s.length?'<i></i>':''}</div>`+(open==m?s.map(x=>`<div class="s ${cur==x?'on':''}" data-s="${x}">${x}</div>`).join(''):'')).join('')}
+function go(p){cur=p;if(!tabs.includes(p))tabs.push(p);const g=MENU.find(m=>m.slice(1).includes(p));if(g)open=g[0];draw()}
+const list=()=>DATA.filter(d=>(!A.m||d.m==A.m)&&(!A.l||d.l==A.l)&&(A.s===''||d.st==A.s)).sort((a,b)=>b.t.localeCompare(a.t)||b.id-a.id);
+const sel=(k,v,ph,w)=>`<div class="sel" style="width:${w}px" data-dd="${k}">${v?`<span style="padding-left:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v)}</span>`:`<span class="ph">${ph}</span>`}</div>`;
+function page(){
+ if(cur=='商户彩票限红'){const L=list(),n=Math.max(1,Math.ceil(L.length/size));pg=Math.min(pg,n);
+ return `<div class="bar"><label>渠道商</label>${sel('fm',F.m&&ml(F.m),'请选择',190)}<label>彩种</label>${sel('fl',F.l&&lot(F.l).n,'请选择',150)}<label>状态</label>${sel('fs',F.s===''?'':F.s==1?'启用':'停用','请选择',110)}
+ <button class="btn" data-a="query">查询</button>${mk(2)}<button class="btn" data-a="add">新增</button>${mk(4)}<button class="btn" data-a="export">导出</button>${mk(3)}<span class="sp"></span><button class="btn" data-a="reset">重置</button><button class="btn" data-a="refresh" aria-label="刷新">⟳</button></div>
+ <div class="tw"><table><thead><tr><th>ID</th><th>渠道商（ID/名称）</th><th>彩种</th><th>最小下注金额${q(T.m)}${mk(1)}</th><th>最大下注金额${q(T.m)}</th><th>平台默认限红${q(T.p)}</th><th>状态</th><th>操作人/时间</th><th>操作${mk(7)}</th></tr></thead><tbody>${L.slice((pg-1)*size,pg*size).map(d=>{const l=lot(d.l);return `<tr><td>${d.id}</td><td>${esc(ml(d.m))}</td><td style="white-space:nowrap">${l.n}${l.st?'':'<br><span class="mut">彩种已关闭</span>'}</td><td>${d.min}</td><td>${d.max}</td><td class="mut" style="white-space:nowrap">${l.min} - ${l.max}</td><td class="${d.st?'ok':'off'}" style="white-space:nowrap">${d.st?'启用':'停用'}</td><td style="white-space:nowrap">${d.by}<br>${d.t}</td><td><div class="ops"><button class="btn sm" data-a="edit" data-i="${d.id}">编辑</button>${d.st?`<button class="btn sm or" data-a="off" data-i="${d.id}">停用</button>`:`<button class="btn sm gr" data-a="on" data-i="${d.id}">启用</button>`}<button class="btn sm red" data-a="del" data-i="${d.id}">删除</button></div></td></tr>`}).join('')||'<tr><td colspan="9" class="mut" style="padding:50px">暂无数据</td></tr>'}</tbody></table></div>
+ <div class="pg"><span>共 ${L.length} 条</span>${sel('ps',size+'条/页','',110)}<a data-p="${pg-1}">‹</a>${Array.from({length:n},(_,i)=>`<a class="${pg==i+1?'on':''}" data-p="${i+1}">${i+1}</a>`).join('')}<a data-p="${pg+1}">›</a></div>`}
+ if(cur=='彩票列表')return `<div class="bar"><span class="sp"></span><button class="btn" data-a="refresh" aria-label="刷新">⟳</button></div><div class="tw"><table><thead><tr>${['ID','彩种名称','三方唯一标识','玩法图片','状态','视频详情页显示','短视频推荐显示','排序'].map(x=>`<th>${x}</th>`).join('')}<th>操作${mk(8)}</th></tr></thead><tbody>${LOT.map(l=>`<tr><td>${l.id}</td><td>${l.n}</td><td>${l.k}</td><td></td><td>${l.st?'正常':'关闭'}</td><td>${l.v?'显示':'不显示'}</td><td>${l.sv?'显示':'不显示'}</td><td>${l.so}</td><td><button class="btn sm" data-a="ledit" data-i="${l.id}">编辑</button></td></tr>`).join('')}</tbody></table></div><div class="pg"><span>共 22 条</span><span>50条/页</span><a>‹</a><a class="on">1</a><a>›</a></div>`;
+ return `<div class="ph0">${cur}</div>`}
+function draw(){side();$('#tabs').innerHTML=tabs.map(t=>`<div class="${t==cur?'on':''}" data-t="${t}">${t}${t==cur&&t!='首页'?'<span data-x="1">×</span>':''}</div>`).join('');$('#page').innerHTML=page();sim()}
+const rad=(n,v,o)=>o.map(([k,t])=>`<label class="rd"><input type="radio" name="${n}" value="${k}" ${v==k?'checked':''}>${t}</label>`).join('');
+const shell=(t,b,f,w)=>`<div class="mask"><div class="dlg" ${w?`style="width:${w}px"`:''}><h3><span>${t}</span><a data-a="close">✕</a></h3>${b}<div class="ft">${f}</div></div></div>`;
+const chk=(a,b)=>{const r=/^[1-9]\d*$/;if(!r.test(a)||!r.test(b))return '请输入大于0的整数';if(+b<+a)return '最大下注金额不能小于最小下注金额';return ''};
+function dlg(){const old=$('#dlg .lt'),st=old?old.scrollTop:0,ms=$('#dlg .mask'),mt=ms?ms.scrollTop:0;let h='';
+ if(add){const n=LOT.filter(l=>add.r[l.id].on).length;
+ h=shell('新增商户彩票限红',`<div class="f"><label class="r">渠道商${mk(4)}</label><div><div class="sel ${add.e.m?'bad':''}" data-dd="am">${add.m.map(i=>`<span class="tg">${esc(ml(i))}<b data-rm="${i}">×</b></span>`).join('')||'<span class="ph">请选择，可多选</span>'}</div>${add.e.m?`<div class="err">${add.e.m}</div>`:''}</div></div>
+ <div class="f"><label class="r">彩种限红${q('勾选需要单独设置的彩种。未勾选的彩种继续使用平台默认限红。')}${mk(5)}</label><div><div class="fill"><input class="in" id="bmin" inputmode="numeric" placeholder="最小金额" value="${esc(add.b[0])}">-<input class="in" id="bmax" inputmode="numeric" placeholder="最大金额" value="${esc(add.b[1])}"><button class="btn pl" data-a="fill">应用到已勾选</button><span class="mut">已选 ${n} 个彩种</span></div>
+ <div class="lt"><table><thead><tr><th><input type="checkbox" data-all ${n==LOT.length?'checked':''} aria-label="全选"></th><th>彩种</th><th>平台默认限红</th><th>最小下注金额</th><th>最大下注金额</th></tr></thead><tbody>${LOT.map(l=>{const r=add.r[l.id],e=add.e[l.id];return `<tr><td><input type="checkbox" data-c="${l.id}" ${r.on?'checked':''} aria-label="${l.n}"></td><td style="white-space:nowrap">${l.n}${l.st?'':'<span class="mut">（已关闭）</span>'}</td><td class="mut" style="white-space:nowrap">${l.min} - ${l.max}</td><td><input class="in ${e?'bad':''}" inputmode="numeric" data-r="${l.id}" data-k="min" value="${esc(r.min)}" ${r.on?'':'disabled'}></td><td><input class="in ${e?'bad':''}" inputmode="numeric" data-r="${l.id}" data-k="max" value="${esc(r.max)}" ${r.on?'':'disabled'}>${e?`<div class="err">${e}</div>`:''}</td></tr>`}).join('')}</tbody></table></div>${add.e.l?`<div class="err">${add.e.l}</div>`:''}</div></div>
+ <div class="f"><label class="r">状态${q('停用时保留设置，但会员下注仍使用平台默认限红。')}</label><div>${rad('ast',add.st,[[1,'启用'],[0,'停用']])}</div></div>`,`<button class="btn pl" data-a="close">关 闭</button><button class="btn" data-a="addok">提交</button>${mk(6)}`)}
+ if(ed){const l=lot(ed.l);h=shell('编辑商户彩票限红',`<div class="f"><label class="r">渠道商</label><div><input class="in" disabled value="${esc(ml(ed.m))}"></div></div><div class="f"><label class="r">彩种</label><div><input class="in" disabled value="${l.n}"></div></div><div class="f"><label>平台默认限红${q(T.p)}</label><div style="line-height:32px">${l.min} - ${l.max}</div></div><div class="f"><label class="r">最小下注金额${q(T.m)}</label><div><input class="in ${ed.e?'bad':''}" id="emin" inputmode="numeric" value="${esc(ed.min)}"></div></div><div class="f"><label class="r">最大下注金额${q(T.m)}</label><div><input class="in ${ed.e?'bad':''}" id="emax" inputmode="numeric" value="${esc(ed.max)}">${ed.e?`<div class="err">${ed.e}</div>`:''}</div></div><div class="f"><label class="r">状态</label><div>${rad('est',ed.st,[[1,'启用'],[0,'停用']])}</div></div>`,`<button class="btn pl" data-a="close">关 闭</button><button class="btn" data-a="edok">提交</button>${mk(7)}`,640)}
+ if(led){const i=(t,v,r)=>`<div class="f"><label class="${r?'r':''}">${t}</label><div><input class="in" value="${v}" readonly></div></div>`,lt='平台默认限红。没有在「商户彩票限红」单独设置的渠道商使用此金额；已单独设置并启用的渠道商不受影响。';
+ h=shell('编辑彩种',i('彩种名称',led.n,1)+i('三方唯一标识',led.k,1)+`<div class="f"><label>最小下注金额${q(lt)}${mk(8)}</label><div><input class="in ${led.e?'bad':''}" id="lmin" inputmode="numeric" value="${esc(led.min)}"></div></div><div class="f"><label>最大下注金额${q(lt)}</label><div><input class="in ${led.e?'bad':''}" id="lmax" inputmode="numeric" value="${esc(led.max)}">${led.e?`<div class="err">${led.e}</div>`:''}</div></div>`+i('排序',led.so),`<button class="btn pl" data-a="close">关 闭</button><button class="btn" data-a="ledok">提交</button>`)}
+ $('#dlg').innerHTML=h;if($('#dlg .lt'))$('#dlg .lt').scrollTop=st;if($('#dlg .mask'))$('#dlg .mask').scrollTop=mt;
+ $('#dlg2').innerHTML=conf?`<div style="position:absolute;inset:0;z-index:30">${shell(conf.t,conf.b,conf.f,conf.w||460)}</div>`:''}
+const ask=(t,b,ok)=>{conf={t,b:`<p style="margin:0 0 20px">${b}</p>`,f:'<button class="btn pl" data-a="cno">取消</button><button class="btn" data-a="cok">确定</button>',ok};dlg()};
+function save(items,mode){const t=now();let a=0,u=0;items.forEach(x=>{const d=DATA.find(y=>y.m==x.m&&y.l==x.l);if(d){if(mode=='over'){Object.assign(d,x,{by:'ben',t});u++}}else{DATA.push({id:nid++,...x,by:'ben',t});a++}});
+ conf=add=null;pg=1;dlg();draw();toast(`提交成功，新增 ${a} 条`+(u?`，更新 ${u} 条`:''))}
+let pend;
+const act={query(){A={...F};pg=1;draw()},reset(){F={m:'',l:'',s:''};A={...F};pg=1;draw()},refresh(){draw();toast('已刷新')},
+ export(){const L=list();if(!L.length)return toast('暂无可导出的数据',1);const rows=[['ID','渠道商','彩种','最小下注金额','最大下注金额','平台默认限红','状态','操作人','操作时间'],...L.map(d=>[d.id,ml(d.m),lot(d.l).n,d.min,d.max,lot(d.l).min+' - '+lot(d.l).max,d.st?'启用':'停用',d.by,d.t])];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\r\n')],{type:'text/csv'}));a.download='商户彩票限红.csv';a.click();toast(`已导出 ${L.length} 条`)},
+ add(){add={m:[],r:Object.fromEntries(LOT.map(l=>[l.id,{on:false,min:'',max:''}])),b:['',''],st:1,e:{}};dlg()},
+ fill(){const e=chk(...add.b);if(e)return toast(e,1);const s=LOT.filter(l=>add.r[l.id].on);if(!s.length)return toast('请先勾选彩种',1);s.forEach(l=>{add.r[l.id].min=add.b[0];add.r[l.id].max=add.b[1];delete add.e[l.id]});dlg()},
+ addok(){add.e={};const s=LOT.filter(l=>add.r[l.id].on);if(!add.m.length)add.e.m='请选择渠道商';if(!s.length)add.e.l='请至少勾选一个彩种';s.forEach(l=>{const e=chk(add.r[l.id].min,add.r[l.id].max);if(e)add.e[l.id]=e});if(Object.keys(add.e).length){dlg();const b=$('#dlg .bad');b&&b.scrollIntoView({block:'center'});return}
+  pend=add.m.flatMap(m=>s.map(l=>({m,l:l.id,min:+add.r[l.id].min,max:+add.r[l.id].max,st:add.st})));const dup=pend.filter(x=>DATA.some(y=>y.m==x.m&&y.l==x.l));if(!dup.length)return save(pend);
+  conf={t:'已有限红设置',w:620,b:`<p style="margin:0 0 10px">以下 ${dup.length} 项已有设置，请选择处理方式：</p><div class="lt" style="max-height:240px;margin-bottom:18px"><table><thead><tr><th>渠道商</th><th>彩种</th><th>原限红</th><th>新限红</th></tr></thead><tbody>${dup.map(x=>{const o=DATA.find(y=>y.m==x.m&&y.l==x.l);return `<tr><td>${esc(ml(x.m))}</td><td>${lot(x.l).n}</td><td>${o.min} - ${o.max}</td><td>${x.min} - ${x.max}</td></tr>`}).join('')}</tbody></table></div>`,f:`${mk(6)}<button class="btn pl" data-a="cno">取消</button><button class="btn pl" data-a="skip">跳过已有</button><button class="btn" data-a="over">覆盖</button>`};dlg()},
+ skip(){save(pend,'skip')},over(){save(pend,'over')},
+ edit(i){ed={...DATA.find(d=>d.id==i),e:''};dlg()},
+ edok(){ed.e=chk(ed.min,ed.max);if(ed.e)return dlg();Object.assign(DATA.find(d=>d.id==ed.id),{min:+ed.min,max:+ed.max,st:ed.st,by:'ben',t:now()});ed=null;dlg();draw();toast('提交成功')},
+ on(i){Object.assign(DATA.find(d=>d.id==i),{st:1,by:'ben',t:now()});draw();toast('已启用')},
+ off(i){const d=DATA.find(d=>d.id==i),l=lot(d.l);ask('停用',`停用后，${esc(ml(d.m))} 的「${l.n}」将使用平台默认限红 ${l.min} - ${l.max}，确定停用吗？`,()=>{Object.assign(d,{st:0,by:'ben',t:now()});toast('已停用')})},
+ del(i){const d=DATA.find(d=>d.id==i),l=lot(d.l);ask('删除',`删除后，${esc(ml(d.m))} 的「${l.n}」将使用平台默认限红 ${l.min} - ${l.max}，确定删除吗？`,()=>{DATA=DATA.filter(x=>x!=d);toast('已删除')})},
+ cok(){const f=conf.ok;conf=null;f();dlg();draw()},cno(){conf=null;dlg()},
+ ledit(i){led={...lot(i),e:''};dlg()},ledok(){led.e=chk(led.min,led.max);if(led.e)return dlg();Object.assign(lot(led.id),{min:+led.min,max:+led.max});led=null;dlg();draw();toast('提交成功')},
+ close(){if(conf)conf=null;else add=ed=led=null;dlg()}};
+/* 下拉 */
+let D=null;
+function dd(k,el){const O={fm:MER.map(m=>[m[0],ml(m[0])]),am:MER.map(m=>[m[0],ml(m[0])]),fl:LOT.map(l=>[l.id,l.n]),fs:[[1,'启用'],[0,'停用']],ps:[[10,'10条/页'],[20,'20条/页'],[50,'50条/页']]}[k];
+ D={k,O};const r=el.getBoundingClientRect(),b=$('#dd');b.style.cssText=`display:block;left:${r.left}px;width:${Math.max(r.width,150)}px`;b.innerHTML=(O.length>5?'<input class="in" id="ds" placeholder="搜索">':'')+'<div class="l"></div>';ddl('');b.style.top=(r.bottom+b.offsetHeight+6>innerHeight?Math.max(4,r.top-b.offsetHeight-4):r.bottom+4)+'px';$('#ds')&&$('#ds').focus()}
+function ddl(s){const on=v=>D.k=='am'?add.m.includes(v):({fm:F.m,fl:F.l,fs:F.s,ps:size})[D.k]===v;$('#dd .l').innerHTML=D.O.filter(o=>o[1].toLowerCase().includes(s.toLowerCase())).map(o=>`<div class="o ${on(o[0])?'on':''}" data-o="${o[0]}">${esc(o[1])}</div>`).join('')||'<div class="mut" style="padding:8px">无匹配数据</div>'}
+const ddx=()=>{D=null;$('#dd').style.display='none'};
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
+ if(x=c('.o')){const v=+x.dataset.o;if(D.k=='am'){add.m=add.m.includes(v)?add.m.filter(i=>i!=v):[...add.m,v];delete add.e.m;dlg();ddl($('#ds').value);return}if(D.k=='ps'){size=v;pg=1}else F[{fm:'m',fl:'l',fs:'s'}[D.k]]=v;ddx();draw();return}
+ if(c('#dd'))return;
+ if(x=c('.mk')){if(document.body.classList.contains('clean'))return;const n=$('#n'+(x.dataset.n||x.textContent));if(n){n.scrollIntoView({behavior:'smooth'});n.classList.add('hl');setTimeout(()=>n.classList.remove('hl'),1500)}return}
+ if(c('.q'))return;
+ if(x=c('[data-rm]')){add.m=add.m.filter(i=>i!=x.dataset.rm);ddx();dlg();return}
+ if(x=c('[data-dd]')){if(D&&D.k==x.dataset.dd)ddx();else dd(x.dataset.dd,x);return}
+ ddx();
+ if(x=c('[data-a]'))return act[x.dataset.a](x.dataset.i);
+ if(c('[data-x]')){const i=tabs.indexOf(cur);tabs.splice(i,1);go(tabs[Math.max(0,i-1)]);return}
+ if(x=c('[data-t]'))return go(x.dataset.t);if(x=c('[data-s]'))return go(x.dataset.s);
+ if(x=c('[data-m]')){const m=x.dataset.m;if(m=='首页')return go(m);open=open==m?'':m;side();return}
+ if(x=c('[data-p]')){const n=Math.ceil(list().length/size);pg=Math.min(Math.max(1,+x.dataset.p),n||1);draw()}
+ if(c('#tg')){const o=document.body.classList.toggle('clean');$('#tg').textContent='标注：'+(o?'关':'开')}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='ds')return ddl(t.value);
+ if(t.dataset.r)add.r[t.dataset.r][t.dataset.k]=t.value.trim();
+ const v=t.value.trim();({bmin:()=>add.b[0]=v,bmax:()=>add.b[1]=v,emin:()=>ed.min=v,emax:()=>ed.max=v,lmin:()=>led.min=v,lmax:()=>led.max=v}[t.id]||(()=>{}))();if(t.closest('#sim'))sim()});
+document.addEventListener('change',e=>{const t=e.target,on=(l,c)=>{const r=add.r[l.id];if(c&&!r.on){r.min=String(l.min);r.max=String(l.max)}if(!c){r.min=r.max='';delete add.e[l.id]}r.on=c};
+ if(t.dataset.c){on(lot(t.dataset.c),t.checked);delete add.e.l;dlg()}else if('all'in t.dataset){LOT.forEach(l=>on(l,t.checked));delete add.e.l;dlg()}else if(t.name=='ast')add.st=+t.value;else if(t.name=='est')ed.st=+t.value});
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.q'),b=$('#tip');if(!t)return b.style.display='none';b.textContent=t.dataset.tip;b.style.display='block';const r=t.getBoundingClientRect();b.style.left=Math.max(6,Math.min(innerWidth-b.offsetWidth-6,r.left+7-b.offsetWidth/2))+'px';b.style.top=(r.top-b.offsetHeight-7<4?r.bottom+7:r.top-b.offsetHeight-7)+'px'});
+$('#dlg').addEventListener('scroll',ddx,true);
+$('#sm').innerHTML=MER.map(m=>`<option value="${m[0]}" ${m[0]==1120?'selected':''}>${esc(ml(m[0]))}</option>`).join('');$('#sl').innerHTML=LOT.map(l=>`<option value="${l.id}" ${l.id==4?'selected':''}>${l.n}</option>`).join('');
+function sim(){const l=lot($('#sl').value),d=DATA.find(x=>x.m==$('#sm').value&&x.l==l.id),u=d&&d.st?d:l,a=$('#sa').value.trim(),n=Number(a);
+ $('#simr').innerHTML=`使用：<b>${u==d?'商户限红':'平台默认限红'}</b>${d&&!d.st?'（商户设置已停用）':''}<br>范围：${u.min} - ${u.max}<br>结果：<b>${!l.st?'彩种已关闭，不可下注':!a||!(n>0)?'请输入下注金额':n<u.min?'低于最小下注金额，不可下注':n>u.max?'高于最大下注金额，不可下注':'可以下注'}</b>`}
+draw();
+</script></body></html>
