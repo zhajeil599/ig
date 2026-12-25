@@ -124,6 +124,13 @@ td small{display:block;color:#73767a;font-size:12px}
 .htag{display:inline-block;border:1px solid #5a4a2a;color:#f3c56c;border-radius:4px;padding:0 5px;font-size:10px;margin-right:4px}
 .hbar{height:6px;background:#263042;border-radius:3px;overflow:hidden}.hbar i{display:block;height:100%;background:linear-gradient(90deg,#f7c75b,#e8912d)}
 .kv3{display:flex;text-align:center;font-size:11px;color:#999}.kv3>div{flex:1}.kv3 b{display:block;color:#fff;font-size:13px}
+.sd-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;font-size:17px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.05);flex:none;background:#0d0d12}.sd-bar .l{display:flex;align-items:center;gap:8px}.sd-bar .bk{width:26px;cursor:pointer;display:flex;align-items:center}.sd-bar .r{display:flex;align-items:center;gap:15px;font-size:14px}
+.sd-tabs{display:flex;gap:20px;padding:6px 18px 8px;font-size:15px;color:#888;overflow-x:auto;white-space:nowrap;scrollbar-width:none;flex:none}.sd-tabs::-webkit-scrollbar{display:none}.sd-tabs span{cursor:pointer;padding-bottom:6px;position:relative}.sd-tabs span.on{color:#fff;font-weight:700}.sd-tabs span.on:after{content:'';position:absolute;left:50%;bottom:0;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:#ff2a55}.sd-tabs.c{justify-content:center;gap:40px}
+.sd-scroll{flex:1;overflow-y:auto}.sd-scroll::-webkit-scrollbar{display:none}
+.sd-ad{margin:12px 15px 0;height:80px;border-radius:8px;background:linear-gradient(160deg,hsl(170,40%,48%),hsl(210,45%,18%));display:flex;align-items:center;justify-content:center}.sd-ad span{background:rgba(0,0,0,.5);padding:5px 15px;border-radius:15px;font-weight:700;font-size:14px}
+.sd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}.sd-card{background:#1c1c22;border-radius:8px;overflow:hidden;position:relative;cursor:pointer}.sd-cover{height:220px;position:relative}.sd-eps{position:absolute;bottom:6px;right:6px;font-size:11px;background:rgba(0,0,0,.7);padding:3px 6px;border-radius:4px}.sd-tag{position:absolute;top:6px;right:6px;font-size:10px;padding:3px 6px;border-radius:4px;font-weight:700;color:#fff}.sd-tag.free{background:linear-gradient(135deg,#00e676,#00c853)}.sd-tag.paid{background:linear-gradient(135deg,#ff5252,#ff1744)}.sd-tag.unl{background:linear-gradient(135deg,#ffa726,#f57c00)}.sd-ia{position:absolute;top:6px;left:6px;font-size:10px;font-weight:700;padding:3px 6px;border-radius:4px;color:#fff;background:linear-gradient(135deg,#b14cff,#ff2a8a)}.sd-cf{position:absolute;top:4px;left:4px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;color:#2a1a00;background:linear-gradient(135deg,#f7c75b,#e8912d)}.sd-info{padding:12px 10px}.sd-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sd-sub{font-size:11px;color:#999;margin-top:4px}
+.sd-float{position:absolute;right:15px;bottom:100px;width:52px;height:52px;background:linear-gradient(135deg,#ff4081,#ff2a55);border-radius:50%;display:flex;justify-content:center;align-items:center;flex-direction:column;color:#fff;font-size:11px;font-weight:700;line-height:1.2;box-shadow:0 6px 16px rgba(255,42,85,.4);z-index:5}
+.md-list{padding:10px 15px;display:flex;flex-direction:column;gap:15px}.md-card{display:flex;background:#1c1c22;border-radius:8px;padding:10px;gap:12px}.md-cv{width:80px;height:110px;border-radius:6px;flex:none;position:relative}.md-info{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.md-title{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.md-meta{font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:4px}.md-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:5px}.md-cost{font-size:13px;color:#ff2a55;font-weight:700}.md-cost.cf{color:#f7c75b}.md-btn{background:linear-gradient(135deg,#ff4081,#ff2a55);color:#fff;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer}.md-empty{text-align:center;color:#777;padding:90px 0;font-size:13px}.md-more{text-align:center;color:#666;font-size:12px;padding:4px 0 16px}
 .pbtn{align-self:flex-end;background:linear-gradient(90deg,#f7c75b,#e8912d);color:#2a1a00;font-weight:700;border:0;border-radius:6px;padding:4px 14px;font-size:12px;cursor:pointer}
 .pbtn.gray{background:#3a3a44;color:#aaa}
 .cdline{font-size:12px;color:#ffc46b}
@@ -211,7 +218,7 @@ body.clean .ktag{background:none!important;color:inherit!important;padding:0!imp
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.23 · 2026-12-25 · 播放器（短剧模块）</span>
+  <span class="ver">v3.25 · 2026-12-25 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver dev">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -298,7 +305,7 @@ const adsOf=k=>CFG_ON?ADS.filter(a=>a.pos===k&&a.on&&!(a.jump==='指定众筹项
 const jumpTxt=a=>a.jump==='指定众筹项目'?`众筹详情《${(P.find(x=>x.id===a.pid)||{name:'-'}).name}》`:a.jump==='众筹短剧'?'众筹短剧页':a.jump;
 const ENDS={
  o:{name:'需求概述',pages:{ov:'需求背景与目标'}},
- h:{name:'客户端（H5 / APP）',pages:{video:'视频首页',list:'众筹短剧',detail:'众筹详情',mydetail:'我的众筹详情',trade:'交易记录'}},
+ h:{name:'客户端（H5 / APP）',pages:{video:'视频首页',list:'众筹短剧',detail:'众筹详情',mydetail:'我的众筹详情',trade:'交易记录',aidrama:'AI短剧',mydrama:'我的短剧'}},
  p:{name:'总后台',pages:{drama:'短剧管理',proj:'众筹项目',pdetail:'项目详情',sub:'认筹记录',div:'分红记录',bal:'余额管理'}},
  m:{name:'商户后台（代理后台）',pages:{msub:'认筹记录',mdiv:'分红记录',funds:'资金明细',quota:'额度管理',cfg:'渠道配置',ad:'广告列表'}}
 };
@@ -672,7 +679,7 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <h2>八、本期不做</h2>
 <ul><li>竞品的「进群交流」。</li><li>认筹份额转让、提前赎回。</li></ul>
 <h2>九、修改日志（2026-12-25 · 禅道问题确认）</h2>
-<p class="mut">以下为测试在禅道提出、产品确认后补充到需求中的内容，对应原型 v3.20–v3.23。</p>
+<p class="mut">以下为测试在禅道提出、产品确认后补充到需求中的内容，对应原型 v3.20–v3.25。</p>
 <table><thead><tr><th style="width:70px">禅道</th><th style="width:190px">问题</th><th>确认结果（已写入需求）</th><th style="width:150px">涉及位置</th></tr></thead><tbody>
 <tr><td>#5163</td><td>投剧「全部」众筹项目的排序规则</td><td>先按状态：众筹中 → 即将开抢 → 待上线 → 众筹失败；同一状态内按后台「排序」值从小到大，相同按开始众筹时间倒序。各筛选页签同此规则。成片按「排序」值从小到大，相同按开始众筹时间倒序。投剧说明补充「待上线」状态及筛选页签。</td><td>客户端 · 投剧、成片</td></tr>
 <tr><td>#5155</td><td>已发分红后短剧退款，分红如何计算</td><td>已发放的分红不追回；退款退回的平台分成从<b>退款当天</b>的平台抽成中扣减，扣减后为负数当天分红按 0，不结转。退款在分成期结束后的不影响分红。</td><td>资金规则 · 短剧退款对分红的影响</td></tr>
@@ -681,7 +688,7 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <tr><td>#5199</td><td>关闭众筹入口后，从收益进入众筹中项目能否继续认筹</td><td>不能。从任何路径进入众筹中 / 即将开抢的项目详情，底部认筹栏改为「众筹暂未开放」，服务端同时拦截；已认筹用户的退款、分红、免费观看不受影响。</td><td>客户端 · 众筹详情；商户开关</td></tr>
 <tr><td>#5171</td><td>取消众筹后前端仍显示「未达最低众筹金额」</td><td>平台取消的项目文案改为「众筹已取消，认筹金额已全额退回账户余额」（众筹详情、我的众筹详情），投剧卡片为「众筹已取消 · 已全额退款」；状态标签仍为「众筹失败」。未达成功线的文案不变。</td><td>客户端 · 众筹详情、我的众筹详情、投剧</td></tr>
 <tr><td>#5170</td><td>众筹详情与我的众筹详情可无限互相跳转</td><td>目标页面就是上一页时直接返回，不新开页面：从众筹详情进入我的众筹详情后点项目卡片 = 返回；从收益进入时点卡片打开众筹详情，再点「查看分红 / 退款」= 返回。两个页面最多各一层。</td><td>客户端 · 众筹详情、我的众筹详情</td></tr>
-<tr><td>#5164</td><td>成片上线后，认筹用户的「我的短剧」是否显示</td><td>显示，带「众筹」标签，点击直接免费观看全集；不算购买、不进购买记录、不产生账变；短剧下架期间按现网规则隐藏；已自行购买过的只显示一条；众筹失败的项目不显示。</td><td>客户端 · 我的短剧（现网页面）</td></tr>
+<tr><td>#5164</td><td>成片上线后，认筹用户的「我的短剧」是否显示</td><td>显示。「我的短剧」顶部新增「已购买 / 众筹」两个页签，默认「已购买」（同现网）。「众筹」页签只展示关联短剧已正式上线（分红中、已结束）的认筹项目：竖版封面、剧名、全 N 集、「众筹权益 · 免费看全集」、我的认筹金额，「去观看」直接免费观看；按上线时间倒序；短剧下架期间按现网规则隐藏。两个页签数据源独立，既购买又认筹的两边各显示一条，不去重。不算购买、不进购买记录、不产生账变。</td><td>客户端 · 我的短剧（现网页面，新增页签）</td></tr>
 </tbody></table>
 <p class="mut" style="margin-top:22px">各端详细交互与规则见顶部切换到对应端，右侧为每个页面的需求说明。</p>
 </div>`}
@@ -709,7 +716,7 @@ function renderH5(){
   let inner='',bottom='';
   if(PAGE==='video'){
     inner=`<div class="vhd"><div class="av"></div><div class="srch">🔍 极品专区</div><span>📜</span><span>👍</span></div>
-     <div class="vtabs"><span class="on">推荐</span><span class="pill">AI短剧</span>${CFG_ON?'<span class="pill2 new" data-h="list" data-cft0="invest">众筹短剧</span><span class="mk" style="margin:0">1</span>':''}<span>网暴吃瓜</span><span>国产精品</span><span>自拍偷拍</span></div>
+     <div class="vtabs"><span class="on">推荐</span><span class="pill" data-h="aidrama" style="cursor:pointer">AI短剧</span>${CFG_ON?'<span class="pill2 new" data-h="list" data-cft0="invest">众筹短剧</span><span class="mk" style="margin:0">1</span>':''}<span>网暴吃瓜</span><span>国产精品</span><span>自拍偷拍</span></div>
      <div class="ph-bd"><div class="ph" style="border-color:#333;color:#777;height:520px;font-size:13px">视频首页内容<span class="dev">（同现网）</span></div></div>
      <div class="bnav">${[['📺','视频',1],['🎵','抖阴'],['💬','聊天'],['🏀','体育'],['🎮','游戏'],['👤','我的']].map(([i,t,on])=>`<div class="${on?'on':''}" ${t==='我的'?'data-my0="1"':''}><i>${i}</i>${t}</div>`).join('')}</div>`}
   if(PAGE==='list'&&S.cft!=='earn'){const head=cfHead();
@@ -762,6 +769,25 @@ function renderH5(){
      :`<div class="blk new"><div class="kv3"><div><b style="color:#ffcf5c;font-size:18px">${f2(s==='div'||s==='done'?mySum(p):0)}</b>累计分红</div><div><b style="font-size:18px">${f0(h)}</b>我的认筹</div><div><b style="font-size:18px">${(h/p.total*100).toFixed(2)}%</b>分红占比</div></div><div style="font-size:11px;color:#777;margin-top:8px;text-align:center">分红占比 = 我的认筹 ÷ 众筹总额 ${f0(p.total)}</div>${s==='div'||s==='done'?'<button class="mainbtn" style="width:100%;margin-top:10px;height:34px" data-free="1">免费看全集</button>':`<div style="font-size:11px;color:#888;text-align:center;margin-top:6px">${s==='wait'?'短剧制作中，正式上线后可免费观看全集':'众筹成功、短剧上线后可免费观看全集'}</div>`}</div>`}
      <div class="blk"><h5>认筹记录</h5>${(ME.rec[p.id]||[]).map(([a,t])=>`<div class="drow"><span>${t}</span><span>认筹 -${f0(a)}</span></div>`).join('')}${s==='fail'?`<div class="drow"><span>${fd(refAt(p))}:00</span><span style="color:#6fdc8c">众筹退款 +${f0(h)}</span></div>`:''}</div>
      ${s==='fail'?'':`<div class="blk new"><h5>每日分红</h5>${rows.length?rows.map(r=>`<div class="drow"><div>${r.d}<div class="s">当日分红池 ${f2(r.pool)} × ${(h/p.total*100).toFixed(2)}% · 打码量 ×1</div></div><b style="color:#ffcf5c">+${f2(myDiv(p,r))}</b></div>`).join(''):`<div class="empty5">${s==='wait'?'短剧制作中，上线当天起开始分红':'众筹成功、短剧上线后开始分红'}</div>`}</div>`}</div>`}
+  if(PAGE==='aidrama'||PAGE==='mydrama'){S.sdc=S.sdc||'全部';S.mdt=S.mdt||'buy';
+    const BK=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+    const G=(h1,h2)=>`linear-gradient(160deg,hsl(${h1},40%,48%),hsl(${h2},45%,18%))`;
+    if(PAGE==='aidrama'){
+      const SD=[['抉择之夜','都市','paid','全7集',1,'部分剧集可选择剧情',270],['闪婚后大叔天天宠','都市','unl','全60集',0,'',6],['绝世神医在都市','都市','free','更新至80集 / 100集',0,'',0],['重生之千金归来','重生','paid','全120集',0,'',299],['霸道总裁爱上我','都市','unl','全99集',0,'',353],['穿越古代做王妃','古装','paid','更新至12集 / 80集',0,'',281],['极品战神归来','古装','free','全88集',0,'',336],['我在八零当首富','重生','paid','更新至30集',0,'',273]];
+      const TG={free:'免费',paid:'未付费',unl:'已付费'};const cats=['全部','都市','重生','古装'];const list=SD.filter(x=>S.sdc==='全部'||x[1]===S.sdc);
+      inner=`<div class="sd-bar"><div class="l"><span class="bk" data-h="video">${BK}</span><span>AI短剧</span></div><div class="r"><span style="font-size:18px;cursor:pointer" data-sdt="搜索（现网）">🔍</span><span style="color:#ff2a55;cursor:pointer" data-h="mydrama">我的短剧</span></div></div>
+      <div class="sd-tabs">${cats.map(c=>`<span class="${S.sdc===c?'on':''}" data-sdc="${c}">${c}</span>`).join('')}</div>
+      <div class="sd-scroll"><div class="sd-ad"><span>👑 VIP开通特权 - 畅看全站</span></div><div class="sd-grid">${list.map(x=>`<div class="sd-card" data-sdt="进入《${x[0]}》详情（现网）"><div class="sd-cover" style="background:${G(x[6],x[6]+40)}">${x[4]?'<span class="sd-ia">互动</span>':''}<span class="sd-tag ${x[2]}">${TG[x[2]]}</span><span class="sd-eps">${x[3]}</span></div><div class="sd-info"><div class="sd-name">${x[0]}</div>${x[5]?`<div class="sd-sub">${x[5]}</div>`:''}</div></div>`).join('')}</div></div>
+      <div class="sd-float">悬浮<br>图标</div><div class="dev" style="position:absolute;left:12px;bottom:12px;font-size:10px;color:#888;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:4px">AI短剧页同现网，不改；右上角「我的短剧」进入</div>`;
+    } else {
+      const cf=P.filter(p=>held(p.id)&&['div','done'].includes(stOf(p))&&!dOff(p)).sort((a,b)=>pd(b.online)-pd(a.online));
+      const BUY=[['抉择之夜',270,1,'7集','已解锁：1 集 · 开场 1 集 · 场景 3 个','今天 10:26','19.40','21'],['午夜来电',210,1,'5集','已解锁：场景 3 个','今天 09:12','9',''],['重生之千金归来',299,0,'120集','已付费：10集','2026-12-20 18:02','120','150']];
+      const buyH=`<div class="md-list">${BUY.map(b=>`<div class="md-card"><div class="md-cv" style="background:${G(b[1],b[1]+40)}">${b[2]?'<span class="sd-ia" style="top:4px;left:4px">互动</span>':''}</div><div class="md-info"><div class="md-title">${b[0]}</div><div class="md-meta"><span>总集数：${b[3]}</span><span>${b[4]}</span><span>上次购买：${b[5]}</span></div><div class="md-bottom"><span class="md-cost">合计消费：${b[6]}${b[7]?` <s style="color:#888;font-weight:normal;font-size:11px">原价${b[7]}</s>`:''}</span><div class="md-btn" data-sdt="进入播放页（现网）">去观看</div></div></div></div>`).join('')}</div><div class="md-more">没有更多了</div>`;
+      const cfH=cf.length?`<div class="md-list">${cf.map(p=>`<div class="md-card new"><div class="md-cv" style="background:linear-gradient(160deg,hsl(${p.hue},55%,45%),hsl(${p.hue+30},50%,15%))"><span class="sd-cf">众筹</span>${isIa(p.name)?'<span class="sd-ia" style="top:auto;bottom:4px;left:4px">互动</span>':''}</div><div class="md-info"><div class="md-title">${esc(p.name)}</div><div class="md-meta"><span>总集数：${p.eps}集</span><span>我的认筹：¥${f0(held(p.id))}</span><span>上线时间：${fd(pd(p.online),false)}</span></div><div class="md-bottom"><span class="md-cost cf">众筹权益 · 免费看全集</span><div class="md-btn" data-mdw="${p.id}">去观看</div></div></div></div>`).join('')}</div><div class="md-more">没有更多了</div>`:'<div class="md-empty">暂无众筹短剧</div>';
+      inner=`<div class="sd-bar"><div class="l"><span class="bk" data-h="aidrama">${BK}</span><span>我的短剧</span></div></div>
+      <div class="sd-tabs c new">${[['buy','已购买'],['cf','众筹']].map(t=>`<span class="${S.mdt===t[0]?'on':''}" data-mdt="${t[0]}">${t[1]}</span>`).join('')}</div>
+      <div class="sd-scroll">${S.mdt==='buy'?buyH:cfH}</div>`;
+    }}
   if(PAGE==='trade'){const ev=fundEv('h');
     inner=hd('交易记录','earn')+`<div class="ph-bd"><div style="display:flex;justify-content:space-between;font-size:13px;color:#aaa;margin:-4px -4px 10px">${['充值','提现','消费','场馆','活动','主播','划转','众筹'].map(t=>`<span style="cursor:pointer;padding:4px 3px;${t==='众筹'?'color:#ff4757;font-weight:700;border-bottom:2px solid #ff4757':''}" class="${t==='众筹'?'new':''}" ${t==='众筹'?'':'data-same5'}>${t}</span>`).join('')}</div><div style="font-size:12px;color:#ccc;margin-bottom:8px;display:flex;gap:14px;align-items:center"><select class="new" id="tfK" style="background:transparent;color:#ddd;border:0;font-size:12px;outline:none">${[['','全部'],['众筹认筹','众筹认筹'],['众筹退款','众筹退款'],['众筹分红','众筹分红']].map(([v,t])=>`<option value="${v}" style="color:#000" ${S.tfk===v?'selected':''}>${t}</option>`).join('')}</select><span>时间 ▾</span></div>
      ${ev.filter(e=>!S.tfk||e.kind===S.tfk).map(e=>`<div class="tcard"><div class="r1"><span>${e.kind}</span><span class="ok">成功</span></div><div style="display:flex;justify-content:space-between"><span>订单号：${e.ord}</span><span class="amt" style="color:${e.amt<0?'#ff6b7a':'#6fdc8c'}">${e.amt<0?'':'+'}${f2(e.amt)}</span></div><div>时间：${e.t}</div><div>${esc(e.desc)}</div></div>`).join('')}<div class="empty5">没有更多了</div></div>`}
@@ -793,6 +819,10 @@ function bindH5(){
   document.querySelectorAll('[data-flt]').forEach(e=>e.onclick=()=>{S.flt=e.dataset.flt;go()});
   document.querySelectorAll('[data-pt]').forEach(e=>e.onclick=()=>{S.ptab=e.dataset.pt;go()});
   document.querySelectorAll('[data-pid]').forEach(e=>e.onclick=()=>{S.detFrom=PAGE==='mydetail'?'my':'list';S.pid=+e.dataset.pid;PAGE='detail';go()});
+  document.querySelectorAll('[data-sdc]').forEach(e=>e.onclick=()=>{S.sdc=e.dataset.sdc;go()});
+  document.querySelectorAll('[data-sdt]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();ht(e.dataset.sdt)});
+  document.querySelectorAll('[data-mdt]').forEach(e=>e.onclick=()=>{S.mdt=e.dataset.mdt;go()});
+  document.querySelectorAll('[data-mdw]').forEach(e=>e.onclick=()=>{const p=P.find(x=>x.id==e.dataset.mdw);ht(isIa(p.name)?'进入互动剧播放页，众筹权益：全部开场和付费场景免费':'进入播放页，众筹权益：全集免费观看')});
   document.querySelectorAll('[data-my]').forEach(e=>e.onclick=()=>{S.myFrom='earn';S.pid=+e.dataset.my;PAGE='mydetail';go()});
   document.querySelectorAll('[data-free]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();{const pp=P.find(x=>x.id==(e.closest('[data-pid]')||{dataset:{}}).dataset.pid);const ia=pp&&isIa(pp.name);ht(e.dataset.free==='0'?(ia?'进入互动剧播放页（按互动剧规则付费：开场 / 本集 / 场景 / 全剧由用户在弹窗中选择，不自动扣费；打码达标享折扣）':'进入短剧播放页（按普通短剧购买，打码达标享折扣）'):(ia?'进入互动剧播放页：全集开场和全部场景已解锁，进入各集和选择场景都不弹付费窗、不扣费':'进入短剧播放页：众筹用户全集已解锁，无需购买'))}});
   document.querySelectorAll('[data-same5]').forEach(e=>e.onclick=()=>ht('现网页面'));
@@ -969,8 +999,15 @@ const NF=()=>({
   <li>众筹中：显示「众筹成功、短剧上线后开始分红」「众筹成功、短剧上线后可免费观看全集」。</li><li>待上线：显示「短剧制作中，上线后开始分红」，每日分红为空。</li>
   <li>众筹失败（含平台取消）：显示我的认筹、已退款金额和退款时间；认筹记录中同时列出认筹和退款两条。平台取消的项目文案为「众筹已取消，认筹金额已全额退回账户余额」（众筹详情、我的众筹详情；投剧卡片为「众筹已取消 · 已全额退款」），状态标签仍为「众筹失败」；未达成功线的文案不变。</li>
   <li><b>页面跳转</b>：众筹详情与我的众筹详情互相跳转时，目标页面就是上一页的，直接返回上一页、不新开页面。从众筹详情点「查看分红 / 退款」进入我的众筹详情后，点顶部项目卡片 = 返回众筹详情；从「收益-我的项目」进入我的众筹详情时，点项目卡片打开众筹详情，在众筹详情再点「查看分红 / 退款」= 返回。两个页面最多各一层。</li>
-  <li><b>我的短剧</b>（现网页面）：关联短剧正式上线后，认筹用户的「我的短剧」中显示该剧，带「众筹」标签，点击直接免费观看全集；不算购买，不进购买记录、不产生账变；短剧下架期间按现网规则隐藏；用户已自行购买过该剧的只显示一条。众筹失败的项目不显示。</li>
+  <li><b>我的短剧</b>（现网页面）：顶部新增「已购买 / 众筹」两个页签，默认「已购买」（同现网，不改）。「众筹」页签展示认筹用户关联短剧已正式上线（分红中、已结束）的项目，卡片显示竖版封面、剧名、全 N 集、「众筹权益 · 免费看全集」、我的认筹金额，「去观看」直接免费观看；按上线时间倒序；短剧下架期间按现网规则隐藏；众筹中、待上线、众筹失败的项目不显示。两个页签数据源独立，既购买又认筹的两边各显示一条，不去重。不算购买，不进购买记录、不产生账变</li>
   <li>关联短剧上线后在「短剧管理」中关闭（下架）期间：认筹用户在「我的项目」和我的众筹详情中仍能看到该项目，状态旁显示「短剧已下架」；关闭期间平台抽成为 0，没有分红，免费观看入口不可用；重新开启后恢复。</li></ul>`,
+ 'h:aidrama':`<h4>AI短剧（现网页面）</h4><ul><li>页面不改，按互动剧需求原型绘制：顶部返回、搜索、「我的短剧」入口；分类页签、横幅广告、两列短剧卡片（免费 / 未付费 / 已付费、互动标签、集数）、悬浮图标。</li><li>右上角「我的短剧」进入我的短剧页。</li></ul>`,
+ 'h:mydrama':`<h4>我的短剧（现网页面，新增页签）</h4><ul>
+  <li>顶部新增「<b>已购买 / 众筹</b>」两个页签，默认「已购买」。</li>
+  <li><b>已购买</b>：同现网列表，不改：封面（互动剧带「互动」标签）、剧名、总集数、已解锁内容、上次购买时间、合计消费（原价划线）、去观看；按购买时间倒序。</li>
+  <li><b>众筹</b>：只展示用户认筹过、且关联短剧已正式上线（分红中、已结束）的项目；卡片样式与已购买一致：竖版封面（左上角「众筹」标签，互动剧另带「互动」标签）、剧名、总集数、我的认筹金额、上线时间，底部「众筹权益 · 免费看全集」和按钮「去观看」直接免费观看（互动剧含全部开场和付费场景）。按短剧上线时间倒序，分页加载每页 20 条，无数据显示「暂无众筹短剧」。</li>
+  <li>众筹中、待上线、众筹失败的项目不显示（在「收益-我的项目」查看）；短剧下架期间按现网规则隐藏，重新开启后恢复。</li>
+  <li>两个页签各用各的数据源：同一部剧既购买又认筹的，两个页签各显示一条，不去重。众筹免费观看不算购买，不进购买记录、不产生账变。</li></ul>`,
  'h:trade':`<h4>交易记录（现网页面，新增「众筹」标签）</h4><ul>
   <li>位置：我的 › 交易记录，在「划转」后新增「众筹」标签，其余标签同现网。</li>
   <li>展示三种记录，卡片样式同现网：<b>众筹认筹</b>（负数）、<b>众筹退款</b>（正数，众筹失败时）、<b>众筹分红</b>（正数，每天一条/每个项目）。</li>
