@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>聊天室排序方案配置原型</title>
-<meta name="claude:search" content="播放器总后台聊天室排序方案配置的交互原型。可在聊天室列表里配置彩种排序和每日随机时间，并在前端H5里对比两个商户的热门推荐房间顺序。右侧带需求说明，可用开关隐藏。">
+<meta name="claude:search" content="播放器总后台聊天室排序方案配置的交互原型。可在聊天室列表里配置排序模板、商户展示方式和每日随机时间，并在前端H5里对比两个商户的热门推荐房间顺序。右侧带需求说明，可用开关隐藏。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--b:#409eff;--r:#f56c6c;--t:#606266;--h:#303133;--l:#ebeef5;--ln:#dcdfe6;--n:#e6700a}
@@ -204,49 +204,52 @@ body:not(.notes-on) .nt{display:none}
 </style>
 <aside class="nt" id="nt">
   <h2>聊天室排序方案</h2>
-  <p style="margin:0 0 12px">前端聊天室各栏目目前按房间排序值展示，后台没有按商户区分的排序配置。改为：总后台给每个栏目配置彩种排序，规定每个序号展示哪种聊天室类型、哪个彩种的房间；各商户的序号规则一致，具体展示的房间不同，并每天自动随机一次。</p>
+  <p style="margin:0 0 12px">前端聊天室各栏目目前按房间排序值展示，后台没有按商户区分的排序配置。改为：总后台给每个栏目配置一套排序模板，规定每个位置出现哪种类型、哪个游戏的聊天室；可选择全部商户展示一样，或每个商户展示不一样，并每天自动随机一次。</p>
 
   <section id="n1"><h3><i>1</i>入口与栏目</h3><ul>
     <li>位置：总后台 - 聊天室管理 - 聊天室列表，在「付费语音配置」后增加「排序方案配置」按钮，点击打开配置弹窗。</li>
-    <li>「热门推荐」和「聊天室栏目」里的每个栏目都可单独配置：各自启用、各自设置彩种排序，对所有商户生效。</li><li>「关注栏目」展示用户自己关注的房间，不参与配置，保持现状。</li><li>栏目按「热门推荐」在前、其余按栏目排序值展示；新建的栏目自动出现在这里，默认不启用；删除栏目后对应配置一起移除。</li><li>「应用到全部栏目」把当前栏目的启用状态和彩种排序复制到其他栏目，点保存才生效，取消则不生效。</li></ul></section>
+    <li>「热门推荐」和「聊天室栏目」里的每个栏目都可单独配置：各自启用、各自设置排序模板，对所有商户生效。</li><li>「关注栏目」展示用户自己关注的房间，不参与配置，保持现状。</li><li>栏目按「热门推荐」在前、其余按栏目排序值展示；新建的栏目自动出现在这里，默认不启用；删除栏目后对应配置一起移除。</li><li>「应用到全部栏目」把当前栏目的启用状态和排序模板复制到其他栏目，点保存才生效，取消则不生效。</li></ul></section>
 
   <section id="n2"><h3><i>2</i>启用方案</h3><ul>
     <li>按栏目启用，互不影响。上线默认全部关闭，关闭的栏目按现有排序规则展示（原型为方便演示，默认开启）。</li>
-    <li>开启并保存后立即生效，马上为每个商户生成一次随机顺序，不用等到每日随机时间。</li>
-    <li>关闭后立即恢复现有排序规则，已配置的彩种排序保留。</li></ul></section>
+    <li>开启并保存后立即生效，马上按商户展示方式随机一次，不用等到每日随机时间。</li>
+    <li>关闭后立即恢复现有排序规则，已配置的排序模板保留。</li></ul></section>
 
-  <section id="n3"><h3><i>3</i>彩种排序</h3><ul>
-    <li>一个序号对应前端一个房间位置，从左到右、从上到下编号，每行 2 间。</li>
-    <li><b>两个条件：</b>每个序号可设「聊天室类型」和「彩种」，房间必须同时符合才能排到该位置，再从符合的房间里随机。</li>
-    <li><b>对调：</b>把一个序号拖到另一个序号上，两者的类型和彩种一起互换，其他序号不变。例：序号 7 六合彩与序号 8 百家乐对调后，7 为百家乐、8 为六合彩。</li>
-    <li>相同条件可以占多个序号。</li>
-    <li>每个序号后显示该栏目当前符合条件的开启房间数，0 间标红，仍可保存，前端跳过该序号。</li>
-    <li>可添加、删除序号，最少 1 个，最多 100 个；添加的排在最后，默认为「普通/游戏/跟单 + 不限彩种」；删除后后面的序号依次前移。</li>
-    <li>保存后立即按新的规则展示，当天已随机出的房间先后不变。</li>
-    <li>每个栏目的默认排序为以下 22 个序号，其中语音、体育为对应聊天室类型 + 不限彩种，其余为「普通/游戏/跟单」+ 对应彩种：</li></ul>
-    <table><tr><th>1～6</th><td>快三、快三、快三、快三、语音、语音</td></tr><tr><th>7～12</th><td>六合彩、百家乐、快三、快三、语音、语音</td></tr><tr><th>13～18</th><td>赛车、PC28、牛牛、体育、六合彩、百家乐</td></tr><tr><th>19～22</th><td>语音、语音、快三、快三</td></tr></table>
-    <p style="margin:0 0 4px"><b>聊天室类型</b></p>
-    <table><tr><th>普通/游戏/跟单</th><td>三种类型都可以，适合只关心彩种的位置</td></tr><tr><th>单个类型</th><td>普通、游戏、语音、体育、跟单、PG聊天室，只展示该类型的房间；语音聊天室收费、免费都算</td></tr></table>
-    <p style="margin:0 0 4px"><b>彩种</b></p>
-    <table><tr><th>不限彩种</th><td>只看聊天室类型</td></tr><tr><th>指定彩种</th><td>按房间的自营彩票游戏归类。例：一分快三、三分快三、秒开快三都归快三；一分六合彩、正澳门六合彩都归六合彩</td></tr><tr><th>PG聊天室</th><td>没有自营彩票，固定为不限彩种，不可选</td></tr></table>
+  <section id="n3"><h3><i>3</i>排序模板</h3><ul>
+    <li>一个序号对应前端一个聊天室位置，从左到右、从上到下编号，每行 2 间。</li>
+    <li><b>先选类型：</b>普通、游戏、语音、体育、跟单、PG聊天室，单选；语音聊天室收费、免费都算。</li>
+    <li><b>再选游戏：</b>可指定具体的自营彩票游戏，也可选「随机」。游戏选项与聊天室里可选的自营彩票游戏一致。</li></ul>
+    <table><tr><th>指定游戏</th><td>从该类型且游戏完全一致的聊天室里随机一间。选一分快三，不会出现三分快三、秒开快三</td></tr><tr><th>随机</th><td>从该类型的全部聊天室里随机一间，不看游戏</td></tr><tr><th>PG聊天室</th><td>没有自营彩票游戏，固定为随机</td></tr></table>
     <p style="margin:0 0 4px"><b>配置示例</b></p>
-    <table><tr><th>跟单聊天室 + 快三</th><td>只展示玩快三的跟单聊天室</td></tr><tr><th>普通/游戏/跟单 + 快三</th><td>这三类聊天室里玩快三的都可以</td></tr><tr><th>语音聊天室 + 不限彩种</th><td>任意语音聊天室</td></tr></table></section>
+    <table><tr><th>1</th><td>普通聊天室 - 随机</td></tr><tr><th>2</th><td>普通聊天室 - 一分快三</td></tr><tr><th>3</th><td>游戏聊天室 - 一分快三</td></tr><tr><th>4</th><td>游戏聊天室 - 极速百家乐</td></tr><tr><th>5</th><td>游戏聊天室 - 一分快三</td></tr><tr><th>6</th><td>游戏聊天室 - 随机</td></tr></table>
+    <ul><li><b>对调：</b>把一个序号拖到另一个序号上，两者的类型和游戏一起互换，其他序号不变。</li>
+    <li>相同的类型和游戏可以占多个序号。</li>
+    <li>每个序号后显示该栏目当前符合条件的开启聊天室数，0 间标红，仍可保存，前端跳过该序号。</li>
+    <li>可添加、删除序号，最少 1 个，最多 100 个；添加的排在最后，默认为「游戏聊天室 - 随机」；删除后后面的序号依次前移。</li>
+    <li>保存后立即按新模板展示，当天已随机出的先后不变。</li>
+    <li>每个栏目初始为 22 个序号：</li></ul>
+    <table><tr><th>1～4、9～10、21～22</th><td>游戏聊天室 - 一分快三</td></tr><tr><th>5～6、11～12、19～20</th><td>语音聊天室 - 随机</td></tr><tr><th>7、17</th><td>游戏聊天室 - 一分六合彩</td></tr><tr><th>8、18</th><td>游戏聊天室 - 极速百家乐</td></tr><tr><th>13</th><td>游戏聊天室 - 一分赛车</td></tr><tr><th>14</th><td>游戏聊天室 - PC28</td></tr><tr><th>15</th><td>游戏聊天室 - 百人牛牛</td></tr><tr><th>16</th><td>体育聊天室 - 随机</td></tr></table></section>
 
   <section id="n4"><h3><i>4</i>每日随机时间</h3><ul>
-    <li>所有栏目共用一个时间。每天到设定时间，自动给每个商户、每个已启用的栏目重新随机所有彩种的房间，序号规则不变。默认 00:00（每天 12 点），按北京时间，可选间隔为 30 分钟。</li>
+    <li>所有栏目共用一个时间。每天到设定时间，每个已启用的栏目自动重新随机聊天室，模板不变。默认 00:00（每天 12 点），按北京时间，可选间隔为 30 分钟。</li>
     <li>修改时间后从下一个到达的时间点开始执行。</li>
     <li>自动随机失败时继续使用上一次的顺序，不能出现空列表。</li></ul></section>
 
-  <section id="n5"><h3><i>5</i>房间排序值</h3><ul>
+  <section id="n5"><h3><i>5</i>商户展示方式</h3><ul>
+    <li>所有商户共用同一套排序模板，不支持给某个商户单独配置模板。展示方式二选一，所有栏目共用：</li></ul>
+    <table><tr><th>每个商户不同（默认）</th><td>每个商户各自随机。同一个序号，各商户出现的类型和游戏一样，但具体聊天室不同</td></tr><tr><th>全部商户相同</th><td>只随机一次，所有商户看到的聊天室和顺序完全一样</td></tr></table>
+    <ul><li>两种方式都会在每日随机时间重新随机。切换并保存后立即生效。</li><li>子商户按普通商户处理，不跟随主商户。</li></ul></section>
+
+  <section id="n6"><h3><i>6</i>房间排序值</h3><ul>
     <li>栏目启用方案后，房间不再按「排序」展示；未启用的栏目仍按排序值展示。</li>
     <li>修改弹窗的「排序」后加说明图标，避免运营改了排序却看不到变化。</li></ul></section>
 
-  <section id="n6"><h3><i>6</i>前端展示规则</h3><ul>
+  <section id="n7"><h3><i>7</i>前端展示规则</h3><ul>
     <li><b>生效范围：</b>已启用方案的「热门推荐」和各聊天室栏目；每个栏目只排自己的房间，各栏目分别随机。</li>
-    <li><b>商户不同：</b>所有商户的序号规则一致；符合同一条件的房间，每个商户独立随机，先后不同。所有商户都能看到该栏目全部开启的房间。子商户也单独随机，不跟随主商户。房间足够时，任意两个商户的顺序不能完全相同。</li>
+    <li><b>不隐藏房间：</b>所有商户都能看到该栏目全部开启的房间，区别只在先后顺序。选「每个商户不同」且房间足够时，任意两个商户的顺序不能完全相同。</li>
     <li><b>同商户一致：</b>同一商户的所有用户（含未登录）看到的顺序相同，刷新、翻页、重新进入都不变，直到下次随机。</li>
     <li><b>循环：</b>最后一个序号排完后，从序号 1 的条件重新开始，直到房间排完。</li>
-    <li><b>条件重叠：</b>同一轮里条件更具体的序号先挑房间，避免被条件宽的序号占用。例：序号 1 为普通/游戏/跟单的快三，序号 2 跟单快三，只有一间跟单快三时留给序号 2。</li>
+    <li><b>指定游戏优先：</b>同一轮里，指定了游戏的序号先挑房间，再轮到「随机」的序号。例：序号 1 为普通聊天室 - 随机，序号 2 为普通聊天室 - 一分快三，只有一间一分快三时留给序号 2。</li>
     <li><b>不重复：</b>同一房间在同一栏目里只出现一次。</li></ul>
     <table>
     <tr><th>情况</th><th>处理</th></tr>
@@ -254,13 +257,13 @@ body:not(.notes-on) .nt{display:none}
     <tr><td>房间不符合任何序号的条件</td><td>排在列表最后，按现有排序值展示</td></tr>
     <tr><td>当天关闭或删除房间</td><td>立即不展示，符合同一条件的后面房间依次补上</td></tr>
     <tr><td>当天新增或重新开启房间</td><td>排在符合同一条件房间的最后，下次随机时一起参与</td></tr>
-    <tr><td>当天修改房间类型或彩票游戏</td><td>按新的类型和彩种匹配序号</td></tr></table>
+    <tr><td>当天修改房间类型或彩票游戏</td><td>按新的类型和游戏匹配序号</td></tr></table>
     <ul><li>用户停留在列表时到了随机时间，当前页面不跳动，下次刷新或重新进入后显示新顺序。</li></ul></section>
 
   <section><h3>原型演示方法</h3><ul>
-    <li>顶部切到「前端H5」，左右两台手机对比两个商户，手机上方可切换商户，手机内可切换栏目。</li>
+    <li>顶部切到「前端H5」，左右两台手机对比两个商户；在后台切换「商户展示方式」后回来可看到差异。手机上方可切换商户，手机内可切换栏目。</li>
     <li>点「进入下一天」模拟到达每日随机时间。</li>
-    <li>房间左上角的橙色标签表示对应的序号和条件，随需求说明一起隐藏。</li></ul></section>
+    <li>房间左上角的橙色标签表示对应的序号、类型和游戏，随需求说明一起隐藏。</li></ul></section>
 </aside>
 </div>
 
@@ -324,18 +327,24 @@ const RAW=`867029313|aa迪迦|110783947|语音收费聊天室|0|||1|一分快三
 820114309|赛车跟单房|100037017|游戏狂欢|4|||77|一分赛车|2|1
 820114310|PC28幸运房|100036685|游戏狂欢|1|||95|PC28|2|1
 820114311|足球赛事聊天室|100037288|体育聊天室|3|||2210|一分快三|2|1
+820114313|快三交流1群|100036685|游戏狂欢|1|||410|一分快三|2|1
+820114314|快三交流2群|100036685|游戏狂欢|1|||356|一分快三|2|1
+820114315|快三老玩家|100039436|游戏狂欢|1|||702|一分快三|2|1
+820114316|快三计划房|100039436|测试迪迦|1|||189|一分快三|2|1
+820114317|快三新手房|100037288|测试迪迦|1|||264|一分快三|2|1
+820114318|极速百家乐3房|100037288|测试迪迦|1|||215|极速百家乐|2|1
 820114312|篮球赛事聊天室|100037288|体育聊天室|3|||1530|一分快三|2|1`;
 const KINDS=['快三','六合彩','百家乐','赛车','PC28','牛牛','时时彩','11选5','快乐十分','鱼虾蟹','体育','PG','语音'];
 const kind=r=>r.type===2?'语音':r.type===3?'体育':r.type===5?'PG':KINDS.find(k=>r.game.includes(k))||'';
-const LOT=KINDS.slice(0,10),TOPT=[['g','普通/游戏/跟单'],...TYPES.map((t,i)=>[i,t])];
-const lot=r=>r.type===5?'':LOT.find(k=>r.game.includes(k))||'';
-const fit=(r,s)=>(s.t==='g'?[0,1,4].includes(r.type):r.type===+s.t)&&(!s.k||lot(r)===s.k);
+const GAMES=['一分时时彩','一分赛车','一分11选5','一分快三','一分六合彩','一分快乐十分','鱼虾蟹','百人牛牛','正澳门六合彩','三分快三','极速百家乐','PC28','秒开快三','秒开牛牛','秒开百家乐'];
+const fit=(r,s)=>r.type===+s.t&&(!s.k||r.game===s.k);
 const pool=tab=>S.rooms.filter(r=>r.st&&(tab==='热门推荐'||r.col===tab));
-const sname=s=>s.t==='g'?s.k||'不限彩种':TYPES[s.t].replace('聊天室','')+(s.k?'·'+s.k:'');
-const DEF=()=>({on:true,slots:'快三 快三 快三 快三 语音 语音 六合彩 百家乐 快三 快三 语音 语音 赛车 PC28 牛牛 体育 六合彩 百家乐 语音 语音 快三 快三'.split(' ').map(k=>k==='语音'?{t:'2',k:''}:k==='体育'?{t:'3',k:''}:{t:'g',k})}),TABS=['热门推荐',...COLS.map(c=>c[0])];
+const sname=s=>TYPES[s.t].replace('聊天室','')+'-'+(s.k||'随机');
+const MAP={快三:'一分快三',六合彩:'一分六合彩',百家乐:'极速百家乐',赛车:'一分赛车',PC28:'PC28',牛牛:'百人牛牛'};
+const DEF=()=>({on:true,slots:'快三 快三 快三 快三 语音 语音 六合彩 百家乐 快三 快三 语音 语音 赛车 PC28 牛牛 体育 六合彩 百家乐 语音 语音 快三 快三'.split(' ').map(k=>k==='语音'?{t:'2',k:''}:k==='体育'?{t:'3',k:''}:{t:'1',k:MAP[k]})}),TABS=['热门推荐',...COLS.map(c=>c[0])];
 let cur='热门推荐';const D=()=>draft.by[cur],er=()=>errs[cur]||(errs[cur]={});
 let S={v:'admin',page:'rooms',notes:true,day:0,ph:['1','2'],tab:['热门推荐','热门推荐'],pay:['5','188.88'],
- cfg:{time:'00:00',by:Object.fromEntries(TABS.map(t=>[t,DEF()]))},
+ cfg:{time:'00:00',mode:'diff',by:Object.fromEntries(TABS.map(t=>[t,DEF()]))},
  rooms:RAW.split('\n').map((l,i)=>{const a=l.split('|');return{i,id:a[0],name:a[1],own:a[2],col:a[3],type:+a[4],fee:a[5],note:a[6],on:+a[7],game:a[8],sort:+a[9],st:+a[10]}})};
 let flt={},draft=null,edit=null,errs={},timer;
 const HUE=['#c2410c','#15803d','#b45309','#0369a1','#4d7c0f','#a16207','#0f766e','#1d4ed8','#9f1239','#0e7490','#166534','#be185d','#7c3aed'];
@@ -344,14 +353,14 @@ const label=r=>['语音','体育','PG'].includes(kind(r))?kind(r):r.game;
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);return(h^h>>>16)>>>0};
 const byId=(a,b)=>a.sort-b.sort||a.i-b.i;
 
-// 按商户+日期得到随机先后，再按彩种依次填入序号
+// 按商户+日期得到随机先后，再按模板依次填入序号
 function arrange(m,tab){
-  const c=S.cfg.by[tab],open=pool(tab).sort(byId),key=r=>hash(m+'#'+tab+'#'+S.day+'#'+r.id);
+  const c=S.cfg.by[tab],open=pool(tab).sort(byId),key=r=>hash((S.cfg.mode==='same'?'all':m)+'#'+tab+'#'+S.day+'#'+r.id);
   if(!c.on)return open.map(r=>({r}));
   const q=open.slice().sort((a,b)=>key(a)-key(b)),out=[];
   for(let round=1,hit=true;hit;round++){hit=false;
     // 条件越具体的序号越先挑房间，再按序号顺序展示
-    const got=[],lv=s=>(s.t!=='g')+!!s.k;
+    const got=[],lv=s=>+!!s.k;
     c.slots.map((s,i)=>[s,i]).sort((a,b)=>lv(b[0])-lv(a[0])||a[1]-b[1]).forEach(([s,i])=>{const x=q.findIndex(r=>fit(r,s));if(x<0)return;got[i]={r:q.splice(x,1)[0],tag:`${round>1?'第'+round+'轮 ':''}序号${i+1} ${sname(s)}`};hit=true});
     out.push(...got.filter(Boolean))}
   return out.concat(q.sort(byId).map(r=>({r,tag:'不符合任何序号'})));
@@ -395,13 +404,14 @@ const TIMES=Array.from({length:48},(_,i)=>String(i>>1).padStart(2,'0')+(i%2?':30
 function cfgDlg(){
   const y=document.querySelector('.bd2')?.scrollTop||0,cy=$('ct')?.scrollTop||0,ry=document.querySelector('.cr')?.scrollTop||0,d=D(),errs=er();$('dlg').style.width='1080px';
   wrap('排序方案配置',`
-  <div class="fr"><div class="lb"><span class="rq"></span>每日随机时间${q('每天到该时间，自动为每个商户重新随机房间顺序（北京时间）。所有栏目共用。')}${mk(4)}</div><div><select class="ipt" id="cTime" style="width:180px">${opts(TIMES,draft.time)}</select></div></div>
+  <div class="fr"><div class="lb"><span class="rq"></span>每日随机时间${q('每天到该时间，自动重新随机聊天室（北京时间）。所有栏目共用。')}${mk(4)}</div><div><select class="ipt" id="cTime" style="width:180px">${opts(TIMES,draft.time)}</select></div></div>
+  <div class="fr"><div class="lb"><span class="rq"></span>商户展示方式${q('全部商户相同：所有商户看到的聊天室顺序一样。每个商户不同：按同一套模板，每个商户各自随机，看到的聊天室不一样。所有栏目共用。')}${mk(5)}</div><div class="rd"><label><input type="radio" name="mode" value="diff" ${draft.mode==='diff'?'checked':''}> 每个商户不同</label><label><input type="radio" name="mode" value="same" ${draft.mode==='same'?'checked':''}> 全部商户相同</label></div></div>
   <div class="two"><div class="ct" id="ct"><div class="cth">聊天室栏目${mk(1)}</div>${TABS.map(t=>`<button type="button" data-ct="${esc(t)}" class="${t===cur?'on':''}"><span>${esc(t)}</span><small class="${draft.by[t].on?'y':''}">${draft.by[t].on?'已启用':'未启用'}</small></button>`).join('')}</div><div class="cr">
-  <div class="fr"><div class="lb">启用方案${q('开启后，前端该栏目按下方彩种排序展示房间；关闭后按房间的排序值展示。')}${mk(2)}</div><div><button class="sw" id="cOn" role="switch" aria-checked="${d.on}" aria-label="启用方案"><i></i></button></div></div>
-  <div class="fr"><div class="lb"><span class="rq"></span>彩种排序${q('序号就是前端房间的位置，从左到右、从上到下排列，每行2间。每个序号可指定聊天室类型和彩种，两个条件都符合的房间才会排到该位置。拖动一个序号到另一个序号上，两者互换位置。右侧数字为该栏目当前符合条件的开启房间数，为0时前端会跳过该序号。')}${mk(3)}</div><div>
-   <div class="gd">${d.slots.map((v,i)=>{const n=pool(cur).filter(r=>fit(r,v)).length;return`<div class="cell" draggable="true" data-i="${i}"><span class="hd" title="拖动对调">⠿</span><b>${i+1}</b><select class="ipt" id="t${i}" data-t="${i}" aria-label="序号${i+1}的聊天室类型" style="flex:none;width:132px">${opts(TOPT,v.t)}</select><select class="ipt" id="k${i}" data-k="${i}" aria-label="序号${i+1}的彩种" ${v.t==='5'?'disabled':''}>${opts(LOT,v.k,'不限彩种')}</select><span class="ct0 ${n?'':'z'}">${n}间</span><button type="button" class="lk d" data-rm="${i}" aria-label="删除序号${i+1}" ${d.slots.length>1?'':'disabled'}>删除</button></div>`}).join('')}</div>
+  <div class="fr"><div class="lb">启用方案${q('开启后，前端该栏目按下方排序模板展示房间；关闭后按房间的排序值展示。')}${mk(2)}</div><div><button class="sw" id="cOn" role="switch" aria-checked="${d.on}" aria-label="启用方案"><i></i></button></div></div>
+  <div class="fr"><div class="lb"><span class="rq"></span>排序模板${q('序号就是前端房间的位置，从左到右、从上到下排列，每行2间。每个序号先选聊天室类型，再指定游戏或选随机；选随机时，该类型下任意游戏的聊天室都可能出现。拖动一个序号到另一个序号上，两者互换位置。右侧数字为该栏目当前符合条件的开启房间数，为0时前端会跳过该序号。')}${mk(3)}</div><div>
+   <div class="gd">${d.slots.map((v,i)=>{const n=pool(cur).filter(r=>fit(r,v)).length;return`<div class="cell" draggable="true" data-i="${i}"><span class="hd" title="拖动对调">⠿</span><b>${i+1}</b><select class="ipt" id="t${i}" data-t="${i}" aria-label="序号${i+1}的聊天室类型" style="flex:none;width:106px">${opts(TYPES.map((t,x)=>[x,t]),v.t)}</select><select class="ipt" id="k${i}" data-k="${i}" aria-label="序号${i+1}的游戏" ${v.t==='5'?'disabled':''}>${opts(GAMES,v.k,'随机')}</select><span class="ct0 ${n?'':'z'}">${n}间</span><button type="button" class="lk d" data-rm="${i}" aria-label="删除序号${i+1}" ${d.slots.length>1?'':'disabled'}>删除</button></div>`}).join('')}</div>
    <div style="display:flex;align-items:center;gap:14px;margin-top:10px"><button class="btn p" id="add" ${d.slots.length<100?'':'disabled'}>添加序号</button><span class="sum" style="margin:0">共 ${d.slots.length} 个序号，排完后循环</span></div></div></div>
-  <button class="btn p" id="copy">应用到全部栏目</button>${q('把当前栏目的启用状态和彩种排序复制到全部栏目，点保存后生效。')}</div></div>`,'保 存');
+  <button class="btn p" id="copy">应用到全部栏目</button>${q('把当前栏目的启用状态和排序模板复制到全部栏目，点保存后生效。')}</div></div>`,'保 存');
   document.querySelector('.bd2').scrollTop=y;$('ct').scrollTop=cy;document.querySelector('.cr').scrollTop=ry;
 }
 function saveCfg(){
@@ -412,7 +422,7 @@ function editDlg(r){
   const f=(l,c,rq=1,w)=>`<div class="fr${w?' w':''}"><div class="lb ${rq?'rq':''}">${l}</div><div>${c}</div></div>`,i=v=>`<input class="ipt" style="text-align:center" value="${esc(v)}">`,s=(a,v)=>`<select class="ipt">${opts(a,v)}</select>`;
   wrap('修改',`<div class="g2">${f('群名称:',`<input class="ipt" id="eName" value="${esc(r.name)}">`)}${f('栏目:',`<select class="ipt" id="eCol">${opts(COLS.map(c=>c[0]),r.col)}</select>`)}${f('群头像:',`<div class="av" style="margin:0;width:64px;height:64px;background:${cover(r)}">${esc(label(r).slice(-2))}</div>`,1,1)}${f('群公告:',`<textarea class="ipt" id="eNote" style="height:52px;padding:6px 10px">${esc(r.note)}</textarea>`,0,1)}
   ${f('房主ID:',i(r.own),0)}${f('虚假在线人数:',i(r.on))}${f('发言条件:',s(['无需绑定手机号','绑定手机号','禁止发言']))}${f('未绑定可用权限',i('文字、图片、语音'))}${f('发图片金额门槛:',i(1))}${f('类型',`<select class="ipt" id="eType">${opts(TYPES.map((t,k)=>[k,t]),r.type)}</select>`)}${f('文件存储类型',s(['保留1天']))}${f('自营彩票游戏',i(r.game))}${f('虚拟下注机器人数量',i(1))}${f('计划表模版',i(r.game),0)}${f('抢红包充值门槛:',i(0))}${f('体育游戏分成比例(%)',i('0.00'))}${f('未绑定手机号发言字数限制:',i(10))}
-  ${f(`排序${q('栏目启用排序方案后，房间按彩种排序方案展示，不再按该值排序；未启用方案的栏目仍按该值排序。')}:${mk(5)}`,`<input class="ipt" id="eSort" inputmode="numeric" style="text-align:center" value="${r.sort}">`)}${f('发图片打码量金额门槛:',i(0))}${f('发消息打码量金额门槛:',i(0))}
+  ${f(`排序${q('栏目启用排序方案后，房间按排序模板展示，不再按该值排序；未启用方案的栏目仍按该值排序。')}:${mk(6)}`,`<input class="ipt" id="eSort" inputmode="numeric" style="text-align:center" value="${r.sort}">`)}${f('发图片打码量金额门槛:',i(0))}${f('发消息打码量金额门槛:',i(0))}
   ${f('状态:',`<div class="rd"><label><input type="radio" name="est" value="1" ${r.st?'checked':''}> 开启</label><label><input type="radio" name="est" value="0" ${r.st?'':'checked'}> 关闭</label></div>`)}${f('是否开启计划助手:','<div class="rd"><label><input type="radio" name="ep" checked> 否</label><label><input type="radio" name="ep"> 是</label></div>')}</div>`,'提交','关 闭');
 }
 function payDlg(){
@@ -432,8 +442,8 @@ document.addEventListener('click',e=>{
   if('old'in d)return old();
   if('m'in d){menuOpen=!menuOpen;return shell()}
   if(d.p){S.page=d.p;return shell()}
-  if(d.v){close();S.v=d.v;view();h5();return hot(d.v==='h5'?6:1)}
-  if(d.e){editDlg(S.rooms.find(r=>r.id===d.e));return hot(5)}
+  if(d.v){close();S.v=d.v;view();h5();return hot(d.v==='h5'?7:1)}
+  if(d.e){editDlg(S.rooms.find(r=>r.id===d.e));return hot(6)}
   if('x'in d)return close();
   if(d.tab){S.tab[d.tab]=d.c;return h5()}
   if(d.ct){cur=d.ct;cfgDlg();return document.querySelector('.bd2').scrollTop=0}
@@ -445,7 +455,7 @@ document.addEventListener('click',e=>{
     case'copy':TABS.forEach(t=>t!==cur&&(draft.by[t]=JSON.parse(JSON.stringify(D()))));errs={};cfgDlg();toast('已应用到全部栏目，保存后生效');break;
     case'payBtn':payDlg();break;
     case'cOn':D().on=!D().on;cfgDlg();break;
-    case'add':D().slots.push({t:'g',k:''});cfgDlg();document.querySelector('.cr').scrollTop=9999;break;
+    case'add':D().slots.push({t:'1',k:''});cfgDlg();document.querySelector('.cr').scrollTop=9999;break;
     case'ok':if(draft)saveCfg();
       else if(edit){const n=$('eName').value.trim(),s=$('eSort').value.trim();if(!n)return $('eName').classList.add('err');if(!/^\d+$/.test(s))return $('eSort').classList.add('err');
         Object.assign(edit,{name:n,col:$('eCol').value,note:$('eNote').value,type:+$('eType').value,sort:+s,st:+document.querySelector('[name=est]:checked').value});close();rooms();h5();toast('操作成功')}
@@ -460,12 +470,12 @@ document.addEventListener('dragstart',e=>{const c=e.target.closest?.('.cell');if
 document.addEventListener('dragover',e=>{const c=e.target.closest?.('.cell');if(from===null||!c)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));if(+c.dataset.i!==from)c.classList.add('over')});
 document.addEventListener('drop',e=>{const c=e.target.closest?.('.cell');if(from===null||!c)return;e.preventDefault();const a=D().slots,j=+c.dataset.i;[a[from],a[j]]=[a[j],a[from]];errs[cur]={};from=null;cfgDlg()});
 document.addEventListener('dragend',()=>{from=null;document.querySelectorAll('.drag,.over').forEach(x=>x.classList.remove('drag','over'))});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k||t.dataset.t){const id=t.id,v=D().slots[t.dataset.k||t.dataset.t];if(t.dataset.k)v.k=t.value;else{v.t=t.value;if(v.t==='5')v.k=''}cfgDlg();$(id).focus()}if(t.id==='cTime')draft.time=t.value;if(t.dataset.mer){S.ph[t.dataset.mer]=t.value;h5()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k||t.dataset.t){const id=t.id,v=D().slots[t.dataset.k||t.dataset.t];if(t.dataset.k)v.k=t.value;else{v.t=t.value;if(v.t==='5')v.k=''}cfgDlg();$(id).focus()}if(t.name==='mode')draft.mode=t.value;if(t.id==='cTime')draft.time=t.value;if(t.dataset.mer){S.ph[t.dataset.mer]=t.value;h5()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mask').hidden)close()});
 const tipOff=()=>document.querySelector('.tip')?.remove();
 const tipOn=e=>{const t=e.target.closest?.('.q');if(!t)return;tipOff();const p=document.createElement('div'),b=t.getBoundingClientRect();p.className='tip';p.textContent=t.dataset.tip;document.body.append(p);p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,b.left+7-p.offsetWidth/2))+'px';p.style.top=(b.top-p.offsetHeight-8>0?b.top-p.offsetHeight-8:b.bottom+8)+'px'};
 document.addEventListener('mouseover',tipOn);document.addEventListener('focusin',tipOn);document.addEventListener('mouseout',tipOff);document.addEventListener('focusout',tipOff);
-const start=d=>{if(d?.cfg?.by?.['热门推荐']?.slots?.[0]?.t)S=d;
+const start=d=>{if(d?.cfg?.mode)S=d;
   $('fCol').innerHTML=opts(COLS.map(c=>c[0]),'','请选择');$('fType').innerHTML=opts(TYPES.map((t,k)=>[k,t]),'','请选择');$('fGame').innerHTML=opts([...new Set(S.rooms.map(r=>r.game).filter(Boolean))],'','请选择');
   shell();rooms();cols();h5();view()};
 window.claude?.hot?.snapshot?.(()=>S);
