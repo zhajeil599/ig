@@ -13,7 +13,7 @@
 <aside class="toc">
 <div class="toc-head">
 <h1>AI短剧 · 互动剧</h1>
-<p>需求原型 v2.38 · 2026-12-21<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
+<p>需求原型 v2.39 · 2026-12-28<br>红色虚线框 + <span class="mk" style="width:14px;height:14px;font-size:9px;">1</span> 为本期改动点，对应右侧说明；「不改」为已上线、本期未改动的页面</p>
 <div class="anno-sw" onclick="toggleAnno()"><span class="sw on" id="annoSw"></span><span id="annoTxt">标注与说明：显示</span></div>
 </div>
 <div class="toc-list">
@@ -45,7 +45,15 @@
 <div class="stage">
 <div class="doc">
 <h2>AI短剧 · 互动剧（分支剧情）需求说明</h2>
-<div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.38 &nbsp;|&nbsp; 2026-12-21 &nbsp;|&nbsp; 需求来源：自来也</div>
+<div class="meta">涉及端：总后台 / 代理后台 / H5·APP &nbsp;|&nbsp; 版本 v2.39 &nbsp;|&nbsp; 2026-12-28 &nbsp;|&nbsp; 需求来源：自来也</div>
+<div class="chglog">
+<div class="chglog-h">修改日志（2026-12-28 · 禅道 #5324）</div>
+<p class="chglog-p">测试反馈：众筹分红按退款当天扣减平台抽成，但短剧购买记录只能按购买时间查询，无法核对某天退回的平台分成。</p>
+<table>
+<tr><th style="width:150px">模块</th><th>修改内容</th></tr>
+<tr><td>总后台 / 代理后台<br>短剧购买记录</td><td>时间筛选前新增时间类型下拉：<b>购买时间</b>（默认）/ <b>退款时间</b>。选「退款时间」时只查在所选时间内退款的订单，列表、统计行、导出都按此口径。已有的退款时间、退款金额等列不变。</td></tr>
+</table>
+</div>
 <div class="chglog">
 <div class="chglog-h">修改日志（2026-12-21）</div>
 <p class="chglog-p">新需求：互动剧集支持「一开始就是剧情选择」和「同一集内汇入主剧情」。剧情段较短时不用拆到下一集，用户也方便回到选择点看其他选择。正文已按以下规则更新。</p>
@@ -2737,7 +2745,7 @@ document.getElementById(&#39;txList&#39;).innerHTML = `<div class="tx-flt"><span
 <select class="ipt" id="fDiscA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
 <div class="f hl" style="padding:2px 6px;"><span class="mk abs">6</span><span>订单状态</span>
 <select class="ipt" id="fStA" style="width:100px" onchange="renderAdmin()"><option value="">全部</option><option value="ok">正常</option><option value="rf">已退款</option></select></div>
-<div class="f"><span>购买时间</span><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
+<div class="f hl" style="padding:2px 6px;"><span class="mk abs">7</span><select class="ipt" style="width:96px"><option>购买时间</option><option>退款时间</option></select><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
 <span class="btn">查询</span><span class="btn">导出</span><span class="btn plain">重置</span>
 </div>
 <div class="summary hl old" style="display:inline-flex;padding:2px 8px;" id="sumAdmin"></div>
@@ -2815,6 +2823,14 @@ document.getElementById(&#39;txList&#39;).innerHTML = `<div class="tx-flt"><span
 <li>统计行新增「累计用户退款金额」「累计返还商户额度」「退款笔数」：只统计已退款订单，随筛选变化；订单状态选「已退款」时原有几项为 0、退款几项有值。</li>
 </ul>
 </div>
+<div class="note">
+<div class="note-title"><span class="mk">7</span>按退款时间查询（12-28 新增）</div>
+<ul>
+<li>时间筛选前加时间类型下拉：<b>购买时间</b>（默认，同现网）/ <b>退款时间</b>。</li>
+<li>选「退款时间」时，只查在所选时间内退款的订单（自动只含已退款订单），列表、统计行、导出都按此口径。</li>
+<li>用途：短剧退款从<b>退款当天</b>的平台抽成中扣减（众筹分红按此计算），按退款时间查询可直接核对某天退回的平台分成。</li>
+</ul>
+</div>
 </aside>
 </section>
 <!-- ================= 代理后台-短剧购买记录 ================= -->
@@ -2871,7 +2887,7 @@ document.getElementById(&#39;txList&#39;).innerHTML = `<div class="tx-flt"><span
 <select class="ipt" id="fDiscB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
 <div class="f hl" style="padding:2px 6px;"><span class="mk abs">6</span><span>订单状态</span>
 <select class="ipt" id="fStB" style="width:100px" onchange="renderAgent()"><option value="">全部</option><option value="ok">正常</option><option value="rf">已退款</option></select></div>
-<div class="f"><span>购买时间</span><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
+<div class="f hl" style="padding:2px 6px;"><span class="mk abs">7</span><select class="ipt" style="width:96px"><option>购买时间</option><option>退款时间</option></select><input class="ipt" placeholder="开始时间 - 结束时间" style="width:220px"></div>
 <span class="btn">查询</span><span class="btn" onclick="toast('导出成功')">导出</span><span class="btn plain">重置</span>
 </div>
 <div class="summary hl old" style="display:inline-flex;padding:2px 8px;" id="sumAgent"></div>
@@ -2936,6 +2952,12 @@ document.getElementById(&#39;txList&#39;).innerHTML = `<div class="tx-flt"><span
 <li><b>用户退款金额</b>：退回用户余额，= 实付金额；商户代购的订单用户没付款，为 0。<b>返还额度</b>：退回本商户额度，用户购买 = 购买时扣的短剧抽成，商户代购 = 代购金额（演示订单 497）。</li>
 <li>累计金额和购买人数不统计已退款订单。统计行新增「累计用户退款金额」「累计返还额度」「退款笔数」，随筛选变化。</li>
 <li>新增「导出」，按当前筛选条件导出。</li>
+</ul>
+</div>
+<div class="note">
+<div class="note-title"><span class="mk">7</span>按退款时间查询（12-28 新增）</div>
+<ul>
+<li>时间筛选前加时间类型下拉：<b>购买时间</b>（默认，同现网）/ <b>退款时间</b>。选「退款时间」时只查在所选时间内退款的订单，列表、统计、导出同口径。</li>
 </ul>
 </div>
 </aside>
