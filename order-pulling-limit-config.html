@@ -421,6 +421,7 @@ table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
     <h4>修改记录</h4>
     <table>
       <tr><th style="width:52px">日期</th><th>内容</th></tr>
+      <tr><td>12/29</td><td>总后台托管拉单限制记录的商户筛选，改为展示全部商户，当前托管中的标注「（托管中）」并排在前面（原为只展示当前及曾经托管的商户）。</td></tr>
       <tr><td>12/29</td><td>限制阶梯新增档位改为在末尾顺序追加（原为插在最后一档前面，导致已填的第1次时长被挤到第2次）。</td></tr>
       <tr><td>12/28</td><td>补充「会员可同时并行充值笔数」统计口径：只统计上线后创建且仍在申请中的订单，上线前订单不计；修改笔数不重置统计，修改前的申请中订单继续计入（测试 梦多多 提问）。</td></tr>
       <tr><td>12/23</td><td>「会员可同时并行充值笔数」「充值申请频率」「相同金额防刷设置」每行新增「前端提示文案」，由商户自行配置（托管由总后台配置），取代原系统固定文案。</td></tr>
@@ -452,7 +453,7 @@ table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
     <h4><span class="n">7</span>记录弹窗列表说明</h4>
     <ul>
       <li>展示所有托管商户在托管配置下触发的记录，按触发时间倒序。</li>
-      <li><b>筛选：</b>商户（下拉，选项为当前及曾经托管的商户）、用户ID（精确）、状态、触发时间（默认今日）；支持按当前筛选导出。</li>
+      <li><b>筛选：</b>商户（下拉，展示全部商户，与总后台其他页面一致；当前托管中的商户在名称后标注「（托管中）」并排在前面，其余商户按原有顺序排在后面。选到没有托管记录的商户时显示「暂无数据」）、用户ID（精确）、状态、触发时间（默认今日）；支持按当前筛选导出。</li>
       <li>列表字段（含命中方案）、状态、解除方式、触发次数、限制时长的口径与商户后台记录弹窗一致（见页面①说明）。</li>
       <li><b>操作：</b>「限制中」显示「解除限制」，二次确认，备注选填，可勾选「同时清零触发次数」。</li>
       <li>商户关闭托管后，其托管期间的记录仍在此保留至 90 天，不同步到商户后台。</li>
@@ -536,7 +537,7 @@ table.rt .inl{flex-wrap:nowrap;white-space:nowrap}
     <div class="dh">托管拉单限制记录<i onclick="closeRec('h')">✕</i></div>
     <div class="db" style="padding-bottom:18px">
       <div class="flt">
-        <span><label>商户</label><select class="ipt" id="hMer" style="width:110px"><option value="">全部</option><option>苹果</option><option>西瓜</option><option>葡萄</option></select></span>
+        <span><label>商户</label><select class="ipt" id="hMer" style="width:110px"><option value="">全部</option><option value="苹果">苹果（托管中）</option><option value="西瓜">西瓜（托管中）</option><option value="葡萄">葡萄</option><option value="香蕉">香蕉</option><option value="熊猫">熊猫</option><option value="kaisa">kaisa</option></select></span>
 <span><label>用户ID</label><input class="ipt" id="hUid" placeholder="请输入用户ID" style="width:140px"></span>
         <span><label>状态</label><select class="ipt" id="hSt" style="width:110px"><option value="">全部</option><option>限制中</option><option>已到期</option><option>已解除</option></select></span>
         <span><label>触发时间</label><input class="ipt" value="2026-12-04 00:00:00" style="width:150px"> - <input class="ipt" value="2026-12-04 23:59:59" style="width:150px"></span>
