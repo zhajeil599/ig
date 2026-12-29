@@ -103,6 +103,12 @@ body.clean .nwbox{box-shadow:none}
 .rs-top .me{margin-left:auto;font-size:13px;color:var(--text3)}
 .rs-body{padding:18px 22px}
 .card{background:#fff;border-radius:6px;padding:16px 18px}
+.login2{height:760px;background:#f0f2f5;display:flex;align-items:center;justify-content:center;border-radius:6px;min-width:1060px}
+.login2 .box{width:760px;height:420px;background:#fff;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.1);padding:40px 48px}
+.login2 h3{margin:0 0 40px;font-size:22px;font-weight:500;color:#303133}
+.login2 .bd{display:flex;align-items:center;gap:40px}
+.login2 .ill{width:300px;height:200px;border:1px dashed #dcdfe6;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#909399;font-size:13px;flex:none}
+.login2 .fm{flex:1}.login2 .lr{display:flex;align-items:center;gap:10px;margin-bottom:14px}.login2 .lr label{width:40px;text-align:right;font-size:13px;color:#606266;flex:none}.login2 .lr .ipt{flex:1;height:32px}
 .login{height:760px;background:linear-gradient(135deg,#1e1b4b,#4c1d95 55%,#831843);display:flex;align-items:center;justify-content:center;border-radius:6px;min-width:1060px}
 .login .box{width:380px;background:#fff;border-radius:10px;padding:32px 34px}
 .login h3{margin:0 0 4px;font-size:20px}.login .sub{color:var(--text3);font-size:13px;margin-bottom:22px}
@@ -279,7 +285,7 @@ body.clean .nwbox{box-shadow:none}
 <body>
 <div class="layout">
   <div class="toc">
-    <div class="hd"><b>小说 · 漫画</b><div>需求原型 v1.9 · 2026-12-22<br><span class="dev">红色虚线框为本期新增 / 改动点</span><br><span class="chk" style="margin-top:6px"><input type="checkbox" id="markChk" checked onchange="document.body.classList.toggle('clean',!this.checked)">标注</span></div></div>
+    <div class="hd"><b>小说 · 漫画</b><div>需求原型 v1.10 · 2026-12-29<br><span class="dev">红色虚线框为本期新增 / 改动点</span><br><span class="chk" style="margin-top:6px"><input type="checkbox" id="markChk" checked onchange="document.body.classList.toggle('clean',!this.checked)">标注</span></div></div>
     <div id="tocList"></div>
   </div>
   <div class="main">
@@ -450,7 +456,7 @@ function render() {
 function vDoc() {
   $('stage').innerHTML = `<div class="doc">
   <h2>小说 · 漫画 需求说明</h2>
-  <div class="meta">需求原型 v1.9 · 2026-12-22 · 需求来源：自来也 · 产品：ben</div>
+  <div class="meta">需求原型 v1.10 · 2026-12-29 · 需求来源：自来也 · 产品：ben</div>
 
   <h3>一、背景与目标</h3>
   <ul>
@@ -487,6 +493,8 @@ function vDoc() {
   </table>
 
   <h3>三、资源后台（新）</h3>
+  <h5>0. 页面样式</h5>
+  <ul><li>页面结构与现有商户后台保持一致：左侧深色菜单（Logo「播放器 · 资源后台」，菜单 作品管理 › 作品列表 / 章节管理）、顶部栏（右侧显示厂商名称和账号、退出）、页签栏、列表页筛选 + 查询 / 重置 / 新增按钮（作品列表：查询 / 重置 / 新增；章节管理：按作品、章节名称查询，查询 / 重置 / 新增话或新增章）、表格、分页、弹窗表单，控件样式同商户后台。</li><li>登录页同现网后台登录页样式：标题「播放器-资源后台」，账号、密码登录（不需要谷歌验证码）。</li></ul>
   <h5>1. 账号与登录</h5>
   <ul>
     <li>资源后台是独立后台，只给资源方使用。账号由总后台在「视频管理-厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到、上传本厂商的作品。</li>
@@ -640,18 +648,23 @@ function vDoc() {
   <h3>八、通用规则</h3>
   <ul><li><b>导出</b>：总后台作品管理、章节管理、分类管理、购买记录、厂商管理，商户后台广告列表、购买记录都支持导出，按当前筛选条件导出 Excel，导出列与列表一致。资源后台只用于上传资源，不提供导出。</li></ul>
 
+  <h3>九、修改日志</h3>
+  <table class="t"><thead><tr><th style="width:96px">日期</th><th style="width:56px">版本</th><th>修改内容</th></tr></thead><tbody>
+    <tr><td>2026-12-29</td><td>v1.10</td><td>资源后台页面样式调整为与现有商户后台一致：左侧深色菜单（作品管理 › 作品列表 / 章节管理）+ 顶部栏 + 页签栏；作品列表、章节管理都改为筛选 + 查询 / 重置 / 新增（章节管理新增按章节名称查询），分页同后台；登录页改为现网后台登录页样式（标题「播放器-资源后台」，账号 + 密码）。名称统一为「资源后台」。功能和规则不变。</td></tr>
+  </tbody></table>
   </div>`;
 }
 
 // ======================= 资源后台 =======================
+const RS_MENU = [['作品管理', [['作品列表', 'rs-works'], ['章节管理', 'rs-ch']]]];
 function rsFrame(nav, inner) {
-  return `<div class="rs"><div class="rs-top"><div class="lg"><i></i>资源上传后台</div><div class="nav">${['作品列表', '章节上传'].map((n, i) => `<span class="${nav === i ? 'on' : ''}" onclick="go('${i ? 'rs-ch' : 'rs-works'}')">${n}</span>`).join('')}</div><div class="me">${VENDORS[RS_ME]}（${RS_ACCTS[RS_ME].acc}） · <a style="color:var(--pri);cursor:pointer" onclick="go('rs-login')">退出</a></div></div><div class="rs-body">${inner}</div></div>`;
+  return admFrame(nav ? '作品管理 / 章节管理' : '作品管理 / 作品列表', inner, RS_MENU, '播放器 · 资源后台', { noSys: 1, right: `${VENDORS[RS_ME]}（${RS_ACCTS[RS_ME].acc}）<a style="color:var(--pri);cursor:pointer;margin-left:12px" onclick="go('rs-login')">退出</a>` });
 }
 function vRsLogin() {
-  $('stage').innerHTML = `<div class="login newmk"><div class="box"><h3>资源上传后台</h3><div class="sub">小说 · 漫画资源方专用</div>
-    <input class="ipt" id="lgA" placeholder="账号" value="xingman01"><input class="ipt" id="lgP" type="password" placeholder="密码" value="123456">
-    <button class="btn pri" style="width:100%;height:40px;justify-content:center" onclick="rsLogin()">登 录</button>
-    <div class="muted" style="margin-top:12px">账号由平台创建，忘记密码请联系平台重置</div></div></div>`;
+  $('stage').innerHTML = `<div class="login2 newmk"><div class="box"><h3>播放器-资源后台</h3><div class="bd"><div class="ill">登录页插图<span class="dev">（同现网后台）</span></div>
+    <div class="fm"><div class="lr"><label>账号</label><input class="ipt" id="lgA" value="xingman01"></div><div class="lr"><label>密码</label><input class="ipt" id="lgP" type="password" value="123456"></div>
+    <div class="lr"><label></label><button class="btn pri" style="flex:1;justify-content:center" onclick="rsLogin()">登录</button></div>
+    <div class="lr"><label></label><span class="muted" style="font-size:12px">账号由平台创建，忘记密码请联系平台重置</span></div></div></div></div></div>`;
 }
 function rsLogin() {
   const a = $('lgA').value.trim(), p = $('lgP').value;
@@ -665,17 +678,17 @@ let RSF = { t: '', q: '', fin: '', st: '' };
 const platSt = w => w.on ? ['已上架', 'ok'] : w.everOn ? ['已下架', 'off'] : ['待上架', 'warn'];
 function vRsWorks() {
   const rows = WORKS.filter(w => w.vd === RS_ME && (!RSF.t || w.t === RSF.t) && (!RSF.q || w.name.includes(RSF.q)) && (RSF.fin === '' || w.fin === +RSF.fin) && (!RSF.st || platSt(w)[0] === RSF.st));
-  $('stage').innerHTML = rsFrame(0, `<div class="card newmk">
+  $('stage').innerHTML = rsFrame(0, `<div class="newmk">
     <div class="filters">
       <label>类型<select class="sel" onchange="RSF.t=this.value;vRsWorks()"><option value="">全部</option><option value="c" ${RSF.t === 'c' ? 'selected' : ''}>漫画</option><option value="n" ${RSF.t === 'n' ? 'selected' : ''}>小说</option></select></label>
       <label>作品名称<input class="ipt" value="${esc(RSF.q)}" onchange="RSF.q=this.value.trim();vRsWorks()" placeholder="请输入"></label>
       <label>连载状态<select class="sel" onchange="RSF.fin=this.value;vRsWorks()"><option value="">全部</option><option value="0" ${RSF.fin === '0' ? 'selected' : ''}>连载中</option><option value="1" ${RSF.fin === '1' ? 'selected' : ''}>已完结</option></select></label>
       <label>平台状态<select class="sel" onchange="RSF.st=this.value;vRsWorks()"><option value="">全部</option>${['待上架', '已上架', '已下架'].map(x => `<option ${RSF.st === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-      <button class="btn pri" style="margin-left:auto" onclick="rsEditWork()">＋ 新建作品</button></div>
+      <button class="btn pri" onclick="vRsWorks()">查询</button><button class="btn" onclick="RSF={t:'',q:'',fin:'',st:''};vRsWorks()">重置</button><button class="btn pri" onclick="rsEditWork()">新增</button></div>
     <table class="t"><thead><tr><th>封面</th><th>作品名称</th><th>类型</th><th>作者</th><th>分类</th><th>章节数</th><th>连载状态</th><th>平台状态${qt('由平台决定，资源方不能修改。新建作品为「待上架」，平台配置收费方式并上架后，前端用户才能看到。')}</th><th>最近更新</th><th>操作</th></tr></thead>
     <tbody>${rows.map(w => { const s = platSt(w); return `<tr><td><div class="cover" style="background:${grad(w.hue)}">封面</div></td><td>${esc(w.name)}</td><td><span class="pill ${w.t}">${TN(w.t)}</span></td><td>${esc(w.au)}</td><td>${w.cats.join('、')}</td><td>${w.ch.length}</td><td>${w.fin ? '已完结' : '连载中'}</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td>${w.ch.length ? w.ch[w.ch.length - 1].up : '-'}</td>
       <td><button class="btn link" onclick="rsEditWork(${w.id})">编辑</button><button class="btn link" onclick="RS_W=${w.id};go('rs-ch')">章节管理</button><button class="btn link" onclick="RS_W=${w.id};go('rs-ch');setTimeout(rsUpload,50)">上传章节</button></td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">暂无数据</td></tr>'}</tbody></table>
-    <div class="pager">共 ${rows.length} 条　<span class="btn sm">‹</span><span class="btn sm pri">1</span><span class="btn sm">›</span></div></div>`);
+    <div class="pager">共 ${rows.length} 条　50条/页　<span class="btn sm">‹</span><span class="btn sm pri">1</span><span class="btn sm">›</span></div></div>`);
 }
 function rsEditWork(id) {
   const w = id ? W(id) : null, t = w ? w.t : 'c';
@@ -702,16 +715,17 @@ function rsSaveWork(id) {
   else WORKS.push({ id: 900 + WORKS.length, t, name: n, au: a, vd: RS_ME, cats, fin, desc: d, pay: { m: '', free: 0, ch: 0, all: 0, vip: 1 }, on: 0, sort: 99, reads: 0, favs: 0, hue: Math.floor(Math.random() * 360), ch: [] });
   closeDlg(); toast(id ? '保存成功' : '创建成功，请上传章节'); vRsWorks();
 }
-let RS_W = 101, UPQ = [];
+let RS_W = 101, UPQ = [], RSQ = '';
 function vRsCh() {
   const mine = WORKS.filter(w => w.vd === RS_ME); if (!mine.find(w => w.id === RS_W)) RS_W = mine[0].id;
   const w = W(RS_W), s = platSt(w);
-  $('stage').innerHTML = rsFrame(1, `<div class="card newmk">
+  $('stage').innerHTML = rsFrame(1, `<div class="newmk">
     <div class="filters"><label>作品<select class="sel" style="min-width:240px" onchange="RS_W=+this.value;vRsCh()">${mine.map(x => `<option value="${x.id}" ${x.id === RS_W ? 'selected' : ''}>【${TN(x.t)}】${esc(x.name)}</option>`).join('')}</select></label>
-      <span class="muted">共 ${w.ch.length} ${CU(w.t)} · ${w.fin ? '已完结' : '连载中'} · 平台状态 <span class="pill ${s[1]}">${s[0]}</span></span>
-      <button class="btn pri" style="margin-left:auto" onclick="rsChEdit()">＋ 新增${CU(w.t)}</button></div>
+      <label>${CU(w.t)}名称<input class="ipt" id="rsQ" value="${esc(RSQ)}" placeholder="请输入"></label>
+      <button class="btn pri" onclick="RSQ=$('rsQ').value.trim();vRsCh()">查询</button><button class="btn" onclick="RSQ='';vRsCh()">重置</button><button class="btn pri" onclick="rsChEdit()">新增${CU(w.t)}</button>
+      <span class="muted">共 ${w.ch.length} ${CU(w.t)} · ${w.fin ? '已完结' : '连载中'} · 平台状态 <span class="pill ${s[1]}">${s[0]}</span></span></div>
     <table class="t"><thead><tr><th>序号</th><th>章节名</th><th>${w.t === 'c' ? '图片数' : '字数'}</th><th>更新时间</th><th>操作</th></tr></thead>
-    <tbody>${w.ch.slice().reverse().map(c => `<tr><td>${c.no}</td><td>${esc(c.title)}</td><td>${c.size}</td><td>${c.up}</td>
+    <tbody>${w.ch.slice().reverse().filter(c => !RSQ || c.title.includes(RSQ)).map(c => `<tr><td>${c.no}</td><td>${esc(c.title)}</td><td>${c.size}</td><td>${c.up}</td>
       <td><button class="btn link" onclick="rsChEdit(${c.no})">编辑</button>${!w.on && !w.everOn ? `<button class="btn link" style="color:var(--red)" onclick="rsDelCh(${c.no})">删除</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="5" class="muted">还没有章节，点右上角「新增${CU(w.t)}」</td></tr>`}</tbody></table></div>`);
 }
 function rsDelCh(no) { const w = W(RS_W); w.ch = w.ch.filter(c => c.no !== no); w.ch.forEach((c, i) => c.no = i + 1); toast('已删除'); vRsCh(); }
@@ -774,10 +788,10 @@ function rsChSave(no, next) {
 
 // ======================= 总后台 =======================
 const ADM_MENU = [['渠道商管理', [['渠道商列表', ''], ['余额管理', '']]], ['视频管理', [['短剧管理', ''], ['厂商管理', 'ad-vd', 'mod']]], ['小说漫画', [['作品管理', 'ad-works', 'new'], ['章节管理', 'ad-ch', 'new'], ['分类管理', 'ad-cats', 'new'], ['购买记录', 'ad-buy', 'new']]]];
-function admFrame(title, inner, menu, logo) {
-  menu = menu || ADM_MENU;
-  return `<div class="adm"><div class="adm-side"><div class="logo">${logo || '播放器 · 总后台'}</div><div class="m">首页</div>${menu.map(g => `<div class="m g">${g[0]}</div>${g[1].map(s => `<div class="s ${s[1] === VIEW ? 'on' : ''}" onclick="${s[1] ? `go('${s[1]}')` : ''}">${s[0]}${s[2] ? `<span class="tg ${s[2]}">${s[2] === 'new' ? '新增' : '修改'}</span>` : ''}</div>`).join('')}`).join('')}<div class="m">系统管理</div></div>
-  <div class="adm-body"><div class="adm-top">☰ <span>${title}</span><span style="margin-left:auto">ben</span></div><div class="adm-tabs"><span>首页</span><span class="on">${title.split(' / ').pop()}</span></div><div class="adm-main">${inner}</div></div></div>`;
+function admFrame(title, inner, menu, logo, opt) {
+  menu = menu || ADM_MENU; opt = opt || {};
+  return `<div class="adm"><div class="adm-side"><div class="logo">${logo || '播放器 · 总后台'}</div><div class="m">首页</div>${menu.map(g => `<div class="m g">${g[0]}</div>${g[1].map(s => `<div class="s ${s[1] === VIEW ? 'on' : ''}" onclick="${s[1] ? `go('${s[1]}')` : ''}">${s[0]}${s[2] ? `<span class="tg ${s[2]}">${s[2] === 'new' ? '新增' : '修改'}</span>` : ''}</div>`).join('')}`).join('')}${opt.noSys ? '' : '<div class="m">系统管理</div>'}</div>
+  <div class="adm-body"><div class="adm-top">☰ <span>${title}</span><span style="margin-left:auto">${opt.right || 'ben'}</span></div><div class="adm-tabs"><span>首页</span><span class="on">${title.split(' / ').pop()}</span></div><div class="adm-main">${inner}</div></div></div>`;
 }
 let AWF = { t: '', q: '', vd: '', cat: '', m: '', on: '', fin: '' };
 function vAdWorks() {
@@ -898,7 +912,7 @@ function vAdBuy() {
 function vAdVd() {
   const rows = [...DRAMA_VD.map(d => ({ n: d[0], t: 0, sh: d[1], cnt: d[2], i: -1 })), ...VENDORS.map((v, i) => ({ n: v, t: VD_TYPE[i], i, cnt: 0 }))];
   $('stage').innerHTML = admFrame('视频管理 / 厂商管理', `<div class="filters"><label>厂商名称<input class="ipt" placeholder="请输入"></label><label class="newmk">厂商类型${qt('短剧厂商：提供短剧，按分成比例分成。小说漫画厂商：只在资源后台上传漫画、小说，不参与分成。')}<select class="sel"><option>全部</option><option>短剧</option><option>小说漫画</option></select></label><button class="btn pri">查询</button><button class="btn pri" onclick="adVdEdit()">新增</button><button class="btn pri" style="margin-left:auto">重置</button><button class="btn pri">⟳</button><button class="btn" onclick="toast('导出成功')">导出</button></div>
-    <table class="t"><thead><tr><th>厂商名称</th><th class="newmk">厂商类型</th><th>分成比例（%）</th><th>IP白名单</th><th>关联短剧数量</th><th class="newmk">资源后台账号${qt('小说漫画厂商登录「资源上传后台」使用的账号，一个厂商一个账号，只能看到和上传自己的漫画、小说。短剧厂商没有资源后台账号。')}</th><th class="newmk">账号状态${qt('关闭后不能登录资源上传后台，已上传的作品不受影响。')}</th><th>操作人</th><th>操作时间</th><th>操作</th></tr></thead>
+    <table class="t"><thead><tr><th>厂商名称</th><th class="newmk">厂商类型</th><th>分成比例（%）</th><th>IP白名单</th><th>关联短剧数量</th><th class="newmk">资源后台账号${qt('小说漫画厂商登录「资源后台」使用的账号，一个厂商一个账号，只能看到和上传自己的漫画、小说。短剧厂商没有资源后台账号。')}</th><th class="newmk">账号状态${qt('关闭后不能登录资源后台，已上传的作品不受影响。')}</th><th>操作人</th><th>操作时间</th><th>操作</th></tr></thead>
     <tbody>${rows.map(r => { const a = r.t ? RS_ACCTS.find(x => x.vd === r.i) : null; return `<tr><td>${esc(r.n)}</td><td>${r.t ? '小说漫画' : '短剧'}</td><td>${r.t ? '-' : r.sh}</td><td class="muted">${r.t ? '-' : XW('现网')}</td><td>${r.t ? '-' : r.cnt}</td><td>${r.t ? (a ? a.acc : '<span class="muted">未创建</span>') : '-'}</td><td>${a ? sw(a.on, `RS_ACCTS.find(x=>x.vd===${r.i}).on^=1;vAdVd()`) : '-'}</td><td>ben</td><td>${r.t ? (RS_TIME[r.i] || '2026-12-22 15:00:00') : '2026-11-20 14:10:00'}</td>
       <td><button class="btn link" ${r.t ? `onclick="adVdEdit(${r.i})"` : ''}>编辑</button>${r.t ? (a ? `<button class="btn link" onclick="toast('已重置密码，新密码已复制')">重置密码</button>` : `<button class="btn link" onclick="adVdAcc(${r.i})">创建账号</button>`) : ''}<span class="muted">${XW('现网其他操作')}</span></td></tr>`; }).join('')}</tbody></table>
     <div class="pager">共 ${rows.length} 条　50条/页</div>`);
@@ -1268,9 +1282,9 @@ function pHolder() { return `<div class="pg on"><div class="sbar">9:41</div><div
 
 // ======================= 右侧说明 =======================
 const NOTES = {
-  'rs-login': () => `<div class="path">资源上传后台 · 登录（新）</div><h4><span class="mk">1</span>账号</h4><ul><li>资源后台是独立后台，只给资源方使用。</li><li>账号由总后台在「视频管理-厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到和上传本厂商的作品。</li><li>账号 + 密码登录；账号或密码错误提示「账号或密码错误」；账号被停用提示「账号已停用，请联系平台」。</li><li>演示账号：xingman01 / 123456。</li></ul>`,
-  'rs-works': () => `<div class="path">资源上传后台 · 作品列表（新）</div><h4><span class="mk">1</span>作品列表</h4><ul><li>只显示本资源方的作品，不提供导出，可按类型、作品名称、连载状态、平台状态筛选。</li><li>平台状态由总后台决定：新建作品为「待上架」，总后台配置收费方式并上架后变为「已上架」。</li></ul><h4><span class="mk">2</span>新建 / 编辑作品</h4><ul><li>类型（漫画 / 小说）、作品名称、作者、封面、简介、分类、连载状态均必填。</li><li>分类从平台设置的对应类型分类中多选，停用的分类不显示。</li><li>同一资源方同类型作品名称不能重复；作品创建后类型不能修改。</li></ul>`,
-  'rs-ch': () => `<div class="path">资源上传后台 · 章节管理（新）</div><h4><span class="mk">1</span>富文本上传</h4><ul><li>每一章用富文本编辑器上传：「新增话 / 新增章」打开弹窗，填章节名称和内容，序号自动接在已有章节后。</li><li>漫画：工具栏「插入图片」可一次多选，按文件名数字顺序插入；从上到下即阅读顺序，可拖动调整。jpg / png / webp，单张 ≤ 5MB，一话 1–200 张。演示：点「插入示例图片」。</li><li>小说：直接输入或粘贴正文（自动去掉网页格式），支持段落、小标题、加粗、斜体、下划线、对齐、插图。演示：点「填入示例正文」。</li><li>连续录入：「保存并新增下一话 / 章」。</li><li>校验：名称必填且不重复；漫画至少 1 张图，小说正文不能为空。</li></ul><h4><span class="mk">2</span>编辑与删除</h4><ul><li>已有章节可「编辑」，章节号和价格不变；上架过的作品保存后前端立即更新。</li><li>未上架过的作品可删除章节；已上架过的作品不能删除，需联系平台在总后台下架。</li><li>已上架作品新增的章节保存后自动上架，按作品收费方式定价。</li></ul><h4>导出</h4><ul><li>资源后台只用于上传资源，不提供导出。</li></ul>`,
+  'rs-login': () => `<div class="path">资源后台 · 登录（新）</div><h4><span class="mk">1</span>账号</h4><ul><li>资源后台是独立后台，只给资源方使用。</li><li>账号由总后台在「视频管理-厂商管理」中为厂商创建，一个厂商一个账号；资源方只能看到和上传本厂商的作品。</li><li>账号 + 密码登录；账号或密码错误提示「账号或密码错误」；账号被停用提示「账号已停用，请联系平台」。</li><li>演示账号：xingman01 / 123456。</li></ul>`,
+  'rs-works': () => `<div class="path">资源后台 · 作品列表（新）</div><h4><span class="mk">1</span>作品列表</h4><ul><li>只显示本资源方的作品，不提供导出，可按类型、作品名称、连载状态、平台状态筛选。</li><li>平台状态由总后台决定：新建作品为「待上架」，总后台配置收费方式并上架后变为「已上架」。</li></ul><h4><span class="mk">2</span>新建 / 编辑作品</h4><ul><li>类型（漫画 / 小说）、作品名称、作者、封面、简介、分类、连载状态均必填。</li><li>分类从平台设置的对应类型分类中多选，停用的分类不显示。</li><li>同一资源方同类型作品名称不能重复；作品创建后类型不能修改。</li></ul>`,
+  'rs-ch': () => `<div class="path">资源后台 · 章节管理（新）</div><h4><span class="mk">1</span>富文本上传</h4><ul><li>每一章用富文本编辑器上传：「新增话 / 新增章」打开弹窗，填章节名称和内容，序号自动接在已有章节后。</li><li>漫画：工具栏「插入图片」可一次多选，按文件名数字顺序插入；从上到下即阅读顺序，可拖动调整。jpg / png / webp，单张 ≤ 5MB，一话 1–200 张。演示：点「插入示例图片」。</li><li>小说：直接输入或粘贴正文（自动去掉网页格式），支持段落、小标题、加粗、斜体、下划线、对齐、插图。演示：点「填入示例正文」。</li><li>连续录入：「保存并新增下一话 / 章」。</li><li>校验：名称必填且不重复；漫画至少 1 张图，小说正文不能为空。</li></ul><h4><span class="mk">2</span>编辑与删除</h4><ul><li>已有章节可「编辑」，章节号和价格不变；上架过的作品保存后前端立即更新。</li><li>未上架过的作品可删除章节；已上架过的作品不能删除，需联系平台在总后台下架。</li><li>已上架作品新增的章节保存后自动上架，按作品收费方式定价。</li></ul><h4>导出</h4><ul><li>资源后台只用于上传资源，不提供导出。</li></ul>`,
   'ad-works': () => `<div class="path">总后台 · 小说漫画 › 作品管理（新）</div><h4><span class="mk">1</span>列表</h4><ul><li>资源方上传后自动生成作品记录，总后台不上传资源、不配置资源地址。</li><li>收费列：免费 / 前 N 章免费 · 单章价格 · 整本价格；资源方新建、还未配置的显示「未配置」。</li></ul><h4><span class="mk">2</span>上架</h4><ul><li>首次上架前需已配置收费方式，且至少有 1 个章节，否则拦截提示。</li><li>下架后前端列表、搜索不展示；收藏和历史中显示「作品已下架」。</li></ul><h4><span class="mk">3</span>编辑</h4><ul><li>作品信息只读（资源方维护）；可改分类、排序、收费方式。</li><li>收费：免费章节数、单章价格（&gt;0）、整本价格（0 = 不支持整本）、VIP 免费看（默认开）。</li><li>修改后立即生效，已购买内容不受影响。</li></ul>`,
   'ad-ch': () => `<div class="path">总后台 · 小说漫画 › 章节管理（新）</div><h4><span class="mk">1</span>章节</h4><ul><li>章节由资源方上传生成，这里可预览、改价、上下架。</li><li>价格默认跟随作品单章价格，单独改价后显示「单独」；前 N 章免费章节不能改价。</li><li>章节下架后前端目录不显示，已购买的用户也不能看；重新上架恢复。</li></ul>`,
   'ad-cats': () => `<div class="path">总后台 · 小说漫画 › 分类管理（新）</div><ul><li>漫画、小说分类分开维护：名称（最多 6 字，同类型不能重复）、排序、状态。</li><li>前端分类标签和资源后台的分类选项都按这里的排序和状态展示。</li><li>停用分类不影响已关联的作品，只是不再展示。</li></ul>`,
