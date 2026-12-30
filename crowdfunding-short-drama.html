@@ -218,7 +218,7 @@ body.clean .ktag{background:none!important;color:inherit!important;padding:0!imp
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.33 · 2026-12-30 · 播放器（短剧模块）</span>
+  <span class="ver">v3.34 · 2026-12-30 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver dev">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -253,7 +253,8 @@ const MERS=['test渠道','金沙娱乐','威尼斯人'];
 /* ================= mock data ================= */
 const P=[
  {id:1001,name:'雨夜迷局',ia:1,hue:330,tags:['悬疑','都市'],eps:24,intro:'暴雨夜，一通陌生来电把她卷进二十年前的旧案。每一个选择都可能改写结局。',total:20000,lim:16000,min:50,max:2000,th:{rc:200,bet:5000,reg:7},share:50,start:'2026-12-08 20:00',days:7,divDays:90,raised:12350,people:86,tagsL:['热门','高分成']},
- {id:1002,name:'重生之我是首富',hue:30,tags:['逆袭','都市'],eps:60,intro:'破产当天重生回到十年前，这一次他要把错过的一切都拿回来。',total:30000,lim:24000,min:100,max:3000,th:{rc:500,bet:0,reg:30},share:40,start:'2026-12-12 20:00',days:5,divDays:60,raised:0,people:0,tagsL:['即将开抢']},
+ {id:1002,sortV:2,name:'重生之我是首富',hue:30,tags:['逆袭','都市'],eps:60,intro:'破产当天重生回到十年前，这一次他要把错过的一切都拿回来。',total:30000,lim:24000,min:100,max:3000,th:{rc:500,bet:0,reg:30},share:40,start:'2026-12-12 20:00',days:5,divDays:60,raised:0,people:0,tagsL:['即将开抢']},
+ {id:1007,name:'夜色心跳',hue:330,tags:['都市','悬疑'],eps:48,intro:'深夜电台主播接到一通神秘来电，平静的生活从此失控。',total:25000,lim:20000,min:100,max:2500,th:{rc:0,bet:0},share:45,start:'2026-12-14 20:00',days:5,divDays:60,raised:0,people:0,tagsL:['即将开抢'],sortV:2},
  {id:1003,name:'盛开的百合',hue:290,tags:['校园','甜宠'],eps:36,intro:'开朗的尚伊在大学遇见高冷学姐林晚，一段校园里的双向奔赴。',total:20000,lim:16000,min:50,max:2000,th:{rc:0,bet:3000},share:60,start:'2026-11-18 20:00',days:7,divDays:90,raised:20000,people:132,fullAt:'2026-11-19 21:36',online:'2026-11-28 10:00',drama:'盛开的百合',tagsL:['已满额']},
  {id:1004,name:'锦衣夜行',ia:1,hue:20,tags:['古装','权谋'],eps:48,intro:'锦衣卫千户夜查京城血案，牵出朝堂最深的秘密。',total:20000,lim:15000,min:50,max:2000,th:{rc:0,bet:0},share:50,start:'2026-11-25 20:00',days:7,divDays:60,raised:16200,people:104,tagsL:[]},
  {id:1005,name:'旧梦',hue:200,tags:['民国','虐恋'],eps:30,intro:'民国乱世，一纸婚约，两个人的半生纠缠。',total:10000,lim:8000,min:50,max:1000,th:{rc:0,bet:2000},share:50,start:'2026-09-01 20:00',days:7,divDays:60,raised:10000,people:77,fullAt:'2026-09-03 12:10',online:'2026-09-20 10:00',drama:'旧梦',tagsL:[]},
@@ -271,6 +272,7 @@ const held=pid=>(ME.rec[pid]||[]).reduce((a,x)=>a+x[0],0);
 const endAt=p=>{const e=addD(pd(p.start),p.days);return p.fullAt&&pd(p.fullAt)<e?pd(p.fullAt):p.cancelFrom==='ing'?pd(p.cancelAt):e};
 const dOff=p=>{const d=DR.find(x=>x.pid===p.id);return !!(d&&p.online&&!d.on)};   // 已上线后在短剧管理关闭
 const SORD={ing:0,pre:1,wait:2,fail:3},psort=p=>p.sortV??(p.id%100);
+const tsort=(a,b)=>stOf(a)==='pre'&&stOf(b)==='pre'?pd(a.start)-pd(b.start):pd(b.start)-pd(a.start);   // 即将开抢：越快开抢越靠前；其余：新开的在前
 const rfDone=p=>!p.rf||p.rf.done>=p.rf.n;   // 退款为异步处理：rf={n 总笔数, done 已退笔数, doneAt 最后一笔完成时间}
 const refAt=p=>p.rf&&p.rf.doneAt?pd(p.rf.doneAt):p.cancelAt?pd(p.cancelAt):endAt(p);
 const rfAmt=p=>rfDone(p)?p.raised:Math.round(p.raised*p.rf.done/p.rf.n);
@@ -432,7 +434,7 @@ function projForm(p){
   <div class="fr"><span><i class="r">*</i>详情头图 ${q('众筹详情、我的众筹详情顶部的大图。\n推荐尺寸 750×420px。')}</span><div class="imgup"><div class="bx">${p?'已上传':'750×420'}</div><button class="btn sm">上传图片</button></div></div>
   <div class="fr"><span><i class="r">*</i>竖版封面 ${q('投剧、成片列表卡片和收益页「我的项目」卡片左侧的封面图。\n推荐尺寸 240×320px。')}</span><div class="imgup"><div class="bx v">${p?'已上传':'3:4'}</div><button class="btn sm">上传图片</button></div></div></div>
   <div class="fr"><span>列表标签 ${q('选填，最多 3 个，用逗号分隔，展示在前端众筹卡片上。')}</span><input class="in" id="fTag" value="${p?esc(p.tagsL.join('，')):''}" placeholder="如：热门，高分成" ${dis2}></div>
-  <div class="fr"><span>排序 ${q('数字越小越靠前；相同排序按开始众筹时间倒序。')}</span><input class="in" id="fSort" style="width:120px" value="${p?psort(p):''}" placeholder="0" ${dis2}></div>
+  <div class="fr"><span>排序 ${q('数字越小越靠前。排序相同时：即将开抢的项目按开抢时间从早到晚（越快开抢越靠前），其他状态按开始众筹时间从晚到早。')}</span><input class="in" id="fSort" style="width:120px" value="${p?psort(p):''}" placeholder="0" ${dis2}></div>
   <div class="fr" style="align-items:start"><span>众筹说明 ${q('展示在前端众筹详情页底部。默认带出通用说明模板，可按剧修改。')}</span><textarea class="in" style="height:120px" ${dis2}>1. 认筹后不可撤回。众筹结束时达到最低众筹金额即成功，本金不退还；未达到则全额退回账户余额。
 2. 众筹成功后短剧进入制作，正式上线后认筹用户可免费观看本剧全集。
 3. 分成期从短剧正式上线当天起算。分成期内，每天凌晨按前一天该剧平台抽成 × 分成比例计算分红池，再按「你的认筹金额 ÷ 众筹总金额」分配，分红直接发放到账户余额；分红需完成 1 倍打码量后才能提现。
@@ -696,8 +698,9 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <h2>八、本期不做</h2>
 <ul><li>竞品的「进群交流」。</li><li>认筹份额转让、提前赎回。</li></ul>
 <h2>九、修改日志</h2>
-<p class="mut">按时间倒序记录需求变更：测试在禅道提出、产品确认后补充的内容，以及产品主动调整。当前版本 v3.33。</p>
+<p class="mut">按时间倒序记录需求变更：测试在禅道提出、产品确认后补充的内容，以及产品主动调整。当前版本 v3.34。</p>
 <table><thead><tr><th style="width:96px">日期</th><th style="width:56px">版本</th><th style="width:86px">来源</th><th style="width:180px">问题 / 调整项</th><th>修改内容（已写入需求）</th><th style="width:150px">涉及位置</th></tr></thead><tbody>
+<tr><td>2026-12-30</td><td>v3.34</td><td>禅道 #5442</td><td>即将开抢按开抢时间从晚到早，先开抢的排在后面</td><td>投剧排序调整：同一状态内仍按后台「排序」值从小到大；排序值相同时，<b>即将开抢</b>改为按开始众筹时间<b>从早到晚</b>（越快开抢越靠前），众筹中、待上线、众筹失败仍按开始众筹时间从晚到早。状态顺序（众筹中 → 即将开抢 → 待上线 → 众筹失败）和成片排序不变。「全部」和「即将开抢」页签都按此规则。</td><td>客户端 · 投剧；总后台 · 众筹项目「排序」提示</td></tr>
 <tr><td>2026-12-30</td><td>v3.33</td><td>产品调整</td><td>众筹退款合计显示笔数</td><td>商户后台认筹记录「众筹退款合计」卡片显示「已加回商户额度 · N 笔」；认筹记录（总后台 / 商户后台）当前条件合计显示「其中已退款 X 元 · N 笔」。退款笔数按退款记录计：每个会员在每个项目退款一笔（退该项目认筹合计），与额度管理「众筹退款」记录条数一致，不按已退款的认筹单数；只统计已到账的退款，退款中的不计。</td><td>商户后台 · 认筹记录；总后台 · 认筹记录</td></tr>
 <tr><td>2026-12-30</td><td>v3.32</td><td>产品调整（自来也确认）</td><td>厂商分成不参与众筹计算；新增分成流转图</td><td>众筹剧的厂商分成由平台线下另外结算，<b>众筹计算中去掉厂商分成</b>：平台抽成全部用于众筹分配，用户分红 = 平台抽成 × 用户分成比例 × 已认筹占比，商户分成 = 平台抽成 × 商户分成比例 × 已认筹占比，平台留存 = 平台抽成 − 用户分红 − 商户分成。用户分成比例 + 商户分成比例 ≤ 100%（可配到 100%），平台留存不会小于 0。厂商管理中的分成比例保持现网，不影响众筹；众筹项目不需要选择厂商，关联短剧不校验厂商。需求概述新增「分成流转图」及各比例配置位置。</td><td>资金规则；总后台 · 众筹项目「?」提示</td></tr>
 <tr><td>2026-12-28</td><td>v3.29</td><td>产品调整（自来也）</td><td>每部剧增加分给商户的比例</td><td>众筹项目新增「<b>商户分成比例</b>」，原「分成比例」改名「用户分成比例」，两者相加不超过 100%（商户可填 0）。每天：用户分红池 = 平台抽成 × 用户分成比例；<b>商户分成 = 平台抽成 × 商户分成比例 × 该商户会员认筹金额 ÷ 众筹总金额</b>，加到商户额度，新增资金类型「<b>众筹商户分成</b>」（入款，每个项目每个商户每天一条）。例：平台抽成 3 万、用户 80%、商户 20% → 用户 2.4 万、商户 0.6 万。平台留存 = 平台抽成 − 厂商分成 − 用户分红 − 商户分成。总后台众筹项目列表 / 新增编辑 / 详情（汇总卡片、每日分红汇总、商户汇总）、余额管理，商户后台额度管理、分红记录同步。</td><td>总后台 · 众筹项目、余额管理；商户后台 · 额度管理、分红记录；资金规则</td></tr>
@@ -750,7 +753,7 @@ function renderH5(){
      <div class="ph-bd"><div class="ph" style="border-color:#333;color:#777;height:520px;font-size:13px">视频首页内容<span class="dev">（同现网）</span></div></div>
      <div class="bnav">${[['📺','视频',1],['🎵','抖阴'],['💬','聊天'],['🏀','体育'],['🎮','游戏'],['👤','我的']].map(([i,t,on])=>`<div class="${on?'on':''}" ${t==='我的'?'data-my0="1"':''}><i>${i}</i>${t}</div>`).join('')}</div>`}
   if(PAGE==='list'&&S.cft!=='earn'){const head=cfHead();
-    if(S.cft==='invest'){const fl=S.flt;const base=P.filter(p=>['pre','ing','wait','fail'].includes(stOf(p))).sort((a,b)=>SORD[stOf(a)]-SORD[stOf(b)]||psort(a)-psort(b)||pd(b.start)-pd(a.start));const list=base.filter(p=>fl==='all'||stOf(p)===fl);
+    if(S.cft==='invest'){const fl=S.flt;const base=P.filter(p=>['pre','ing','wait','fail'].includes(stOf(p))).sort((a,b)=>SORD[stOf(a)]-SORD[stOf(b)]||psort(a)-psort(b)||tsort(a,b));const list=base.filter(p=>fl==='all'||stOf(p)===fl);
       inner=head+`<div class="ph-bd">${adBanner('cfb','<div class="hero"><b>短剧众筹 · 一起投好剧</b><p>认筹热门短剧，众筹成功后免费看全集，按认筹占比每天分红</p></div>')}
        <div class="ftabs">${[['all','全部'],['pre','即将开抢'],['ing','众筹中'],['wait','待上线'],['fail','众筹失败']].map(([k,t])=>`<span class="${fl===k?'on':''}" data-flt="${k}">${t}</span>`).join('')}</div>
        <div class="new" style="border-radius:12px">${list.length?withListAds(list.map(pcard)):'<div class="empty5">暂无项目</div>'}</div></div>${cfFloat()}`}
@@ -974,7 +977,7 @@ const NF=()=>({
   <li>顶部分段页签：<b>投剧 / 成片 / 收益</b>，默认「投剧」。从「我的众筹」进入时默认「收益」。</li></ul>
   <h4>投剧</h4><ul>
   <li>展示还没进入分红的项目：即将开抢、众筹中、待上线、众筹失败（失败项目保留展示，标注已全额退款）。可按 全部 / 即将开抢 / 众筹中 / 待上线 / 众筹失败 筛选。</li>
-  <li>排序：先按状态 <b>众筹中 → 即将开抢 → 待上线 → 众筹失败</b>；同一状态内按后台「排序」值从小到大，排序值相同按开始众筹时间倒序（新开的在前）。各筛选页签内同样按此排序。</li>
+  <li>排序：先按状态 <b>众筹中 → 即将开抢 → 待上线 → 众筹失败</b>；同一状态内按后台「排序」值从小到大；排序值相同时，<b>即将开抢按开始众筹时间从早到晚（越快开抢越靠前）</b>，众筹中、待上线、众筹失败按开始众筹时间从晚到早（新开的在前）。各筛选页签内同样按此排序。</li>
   <li>卡片：封面、剧名、状态、标签（最多 3 个）、已筹进度、分红比例、众筹总额、起投、已认筹人数、倒计时（距开抢 / 距截止 / 已全额退款）。按钮：即将开抢（置灰）、我要认筹、查看详情。点卡片进入详情。</li></ul>
   <h4>广告位</h4><ul>
   <li>投剧、成片顶部：众筹短剧横幅（多条轮播）；未配置时投剧顶部展示默认说明横幅。</li>
