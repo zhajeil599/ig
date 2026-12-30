@@ -218,7 +218,7 @@ body.clean .ktag{background:none!important;color:inherit!important;padding:0!imp
 <body>
 <div class="top">
   <h1>众筹短剧 · 需求交互原型</h1>
-  <span class="ver">v3.32 · 2026-12-30 · 播放器（短剧模块）</span>
+  <span class="ver">v3.33 · 2026-12-30 · 播放器（短剧模块）</span>
   <div class="ends" id="ends"></div>
   <span class="ver dev">红色虚线框/编号 = 本期新增，编号对应右侧说明</span>
   <label class="sw on" id="annoSw" style="margin-left:auto"><b></b><span>标注与需求说明</span></label>
@@ -511,15 +511,16 @@ function pDetailPage(){
   </tbody></table></div>`:`<div class="tbl new"><table><thead><tr><th>商户</th><th>认筹人数</th><th>认筹金额 ${q('该商户会员的认筹金额合计，认筹时已从该商户额度中扣除。')}<small>已扣商户额度</small></th><th>累计分红 ${q('发给该商户会员的分红合计，分红时已给该商户加等额额度。')}<small>已加商户额度</small></th><th class="new">累计商户分成 ${q('分给该商户的商户分成合计 = 平台抽成 × 商户分成比例 × 该商户会员认筹金额 ÷ 众筹总金额，已加商户额度。')}<small>已加商户额度</small></th></tr></thead><tbody>
    ${mer.map(x=>`<tr><td>${x.m}</td><td>${f0(x.n)}</td><td class="red">-${f0(x.amt)}</td><td class="grn">+${f2(x.div)}</td><td class="grn">+${f2(x.ms)}</td></tr>`).join('')}</tbody></table></div>`}`;
 }
+const refStat=rows=>{const f=rows.filter(x=>stOf(x.p)==='fail'&&rfDone(x.p));return{amt:f.reduce((a,x)=>a+x.amt,0),n:new Set(f.map(x=>x.p.id+'|'+x.uid)).size}};
 function subRows(scope){const r=rnd(19),out=[];const ps=P.filter(p=>p.raised>0&&(!S.qpid||p.id===S.qpid));
   ps.forEach(p=>{const n=Math.min(6,p.people);for(let i=0;i<n;i++){const amt=Math.max(p.min,Math.round((r()*p.max*.4)/10)*10);const el=Math.max(0.01,Math.min(p.days,(Math.min(now(),endAt(p))-pd(p.start))/864e5));const t=new Date(pd(p.start).getTime()+r()*el*864e5*0.98);out.push({p,t:fd(t)+':'+pad(Math.floor(r()*60)),mer:MERS[Math.floor(r()*3)],uid:String(1000400+Math.floor(r()*90000)),amt,ord:'ZC'+fd(t).replace(/\D/g,'').slice(2)+pad(Math.floor(r()*99))})}});
   Object.entries(ME.rec).forEach(([pid,arr])=>{const p=P.find(x=>x.id==pid);if(!p||(S.qpid&&S.qpid!==p.id))return;arr.forEach(([a,t])=>out.push({p,t,mer:'test渠道',uid:ME.id,amt:a,ord:'ZC'+t.replace(/\D/g,'').slice(2,14)}))});
   return out.filter(x=>scope==='m'?x.mer==='test渠道':true).sort((a,b)=>b.t.localeCompare(a.t))}
 function projSel(){return `<select class="sel" id="qP" style="width:170px"><option value="">全部项目</option>${P.map(p=>`<option value="${p.id}" ${S.qpid===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`}
 const subSt=p=>{const s=stOf(p);return s==='fail'?(rfDone(p)?'<span class="tag t-fail">已退款</span>':'<span class="tag t-wait">退款中</span>'):s==='ing'?'<span class="tag t-ing">众筹中</span>':'<span class="tag t-div">已生效</span>'};
-function subPage(scope){const rows=subRows(scope);const sum=rows.reduce((a,x)=>a+x.amt,0),ref=rows.filter(x=>stOf(x.p)==='fail').reduce((a,x)=>a+x.amt,0);
+function subPage(scope){const rows=subRows(scope);const sum=rows.reduce((a,x)=>a+x.amt,0),rs=refStat(rows),ref=rs.amt;
   return `<div class="bar">${timeBar()}<label>众筹项目</label>${projSel()}${scope==='p'?`<label>商户</label><select class="sel"><option>全部商户</option>${MERS.map(m=>`<option>${m}</option>`).join('')}</select>`:''}<label>用户ID</label><input class="in" placeholder="请输入用户ID"><button class="btn p" id="qGo">查询</button><button class="btn">重置</button><button class="btn" data-exp>导出</button></div>
-  <div class="tip new"><span>当前条件合计：认筹 <b>${f0(sum)}</b> 元 · ${rows.length} 笔　其中已退款 <b>${f0(ref)}</b> 元</span>${scope==='m'?'<span class="mut">认筹时从本商户额度全额扣除；众筹失败退款时加回</span>':''}</div>
+  <div class="tip new"><span>当前条件合计：认筹 <b>${f0(sum)}</b> 元 · ${rows.length} 笔　其中已退款 <b>${f0(ref)}</b> 元 · ${rs.n} 笔</span>${scope==='m'?'<span class="mut">认筹时从本商户额度全额扣除；众筹失败退款时加回</span>':''}</div>
   <div class="tbl new"><table><thead><tr><th>认筹时间</th><th>认筹单号</th><th>众筹项目</th>${scope==='p'?'<th>商户</th>':''}<th>用户ID</th><th>认筹金额</th><th>认筹占比 ${q('本笔认筹金额 ÷ 众筹总金额。')}</th>${scope==='m'?'<th>扣除商户额度</th>':''}<th>认筹状态 ${q('众筹中：项目还在众筹；已生效：众筹成功，本金不退；已退款：众筹失败，已全额退回用户余额。')}</th><th>项目状态</th></tr></thead><tbody>
   ${rows.map(x=>`<tr><td>${x.t}</td><td>${x.ord}</td><td>${esc(x.p.name)}</td>${scope==='p'?`<td>${x.mer}</td>`:''}<td>${x.uid}</td><td>${f0(x.amt)}</td><td>${pctS(x.amt,x.p.total)}%</td>${scope==='m'?`<td class="red">-${f0(x.amt)}</td>`:''}<td>${subSt(x.p)}</td><td>${stTag(x.p)}</td></tr>`).join('')||'<tr><td class="empty" colspan="10">暂无数据</td></tr>'}
   </tbody></table></div><div class="pg"><span>共 ${rows.length} 条</span><span class="b on">1</span></div>`}
@@ -596,8 +597,8 @@ function cfgPage(){return `<div class="etabs">${['页面布局','内置客服','
 /* ================= 商户后台 ================= */
 function renderM(){
   let body='';
-  if(PAGE==='msub'){const sub=subRows('m');const ref=sub.filter(x=>stOf(x.p)==='fail').reduce((a,x)=>a+x.amt,0);
-    body=`<div class="cards new"><div class="card"><div class="k">会员认筹合计 ${q('本商户会员在所选时间内的认筹金额合计，认筹时已从本商户额度中全额扣除。')}</div><div class="v red">${f0(sub.reduce((a,x)=>a+x.amt,0))}</div><div class="s">已扣商户额度 · ${sub.length} 笔</div></div><div class="card"><div class="k">众筹退款合计 ${q('众筹失败时退回会员的认筹金额合计，已加回本商户额度。')}</div><div class="v blu">${f0(ref)}</div><div class="s">已加回商户额度</div></div></div>${subPage('m')}`}
+  if(PAGE==='msub'){const sub=subRows('m');const rs=refStat(sub),ref=rs.amt;
+    body=`<div class="cards new"><div class="card"><div class="k">会员认筹合计 ${q('本商户会员在所选时间内的认筹金额合计，认筹时已从本商户额度中全额扣除。')}</div><div class="v red">${f0(sub.reduce((a,x)=>a+x.amt,0))}</div><div class="s">已扣商户额度 · ${sub.length} 笔</div></div><div class="card"><div class="k">众筹退款合计 ${q('众筹失败时退回会员的认筹金额合计，已加回本商户额度。\n笔数按退款记录计：每个会员在每个项目退款一笔（退该项目的认筹合计），与额度管理中「众筹退款」记录条数一致。只统计已到账的退款，退款中的不计。')}</div><div class="v blu">${f0(ref)}</div><div class="s">已加回商户额度 · <span class="new">${rs.n} 笔</span></div></div></div>${subPage('m')}`}
   if(PAGE==='mdiv'){const dv=divRows('m');
     body=`<div class="cards new"><div class="card"><div class="k">会员分红合计 ${q('本商户会员在所选时间内收到的众筹分红合计，平台已给本商户加等额额度。')}</div><div class="v grn">${f2(dv.reduce((a,x)=>a+x.v,0))}</div><div class="s">已加商户额度 · ${dv.length} 笔</div></div><div class="card new"><div class="k">商户分成合计 ${q('平台分给本商户的众筹商户分成合计 = 平台抽成 × 商户分成比例 × 本商户会员认筹金额 ÷ 众筹总金额，每个项目每天一条，已加商户额度（资金类型「众筹商户分成」）。')}</div><div class="v grn">${f2(mshEv('m').reduce((a,x)=>a+x.amt,0))}</div><div class="s">已加商户额度 · 明细见额度管理</div></div></div>${divPage('m')}`}
   if(PAGE==='funds')body=fundsPage();
@@ -695,8 +696,9 @@ function renderO(){$('stage').innerHTML=`<div class="ov">
 <h2>八、本期不做</h2>
 <ul><li>竞品的「进群交流」。</li><li>认筹份额转让、提前赎回。</li></ul>
 <h2>九、修改日志</h2>
-<p class="mut">按时间倒序记录需求变更：测试在禅道提出、产品确认后补充的内容，以及产品主动调整。当前版本 v3.32。</p>
+<p class="mut">按时间倒序记录需求变更：测试在禅道提出、产品确认后补充的内容，以及产品主动调整。当前版本 v3.33。</p>
 <table><thead><tr><th style="width:96px">日期</th><th style="width:56px">版本</th><th style="width:86px">来源</th><th style="width:180px">问题 / 调整项</th><th>修改内容（已写入需求）</th><th style="width:150px">涉及位置</th></tr></thead><tbody>
+<tr><td>2026-12-30</td><td>v3.33</td><td>产品调整</td><td>众筹退款合计显示笔数</td><td>商户后台认筹记录「众筹退款合计」卡片显示「已加回商户额度 · N 笔」；认筹记录（总后台 / 商户后台）当前条件合计显示「其中已退款 X 元 · N 笔」。退款笔数按退款记录计：每个会员在每个项目退款一笔（退该项目认筹合计），与额度管理「众筹退款」记录条数一致，不按已退款的认筹单数；只统计已到账的退款，退款中的不计。</td><td>商户后台 · 认筹记录；总后台 · 认筹记录</td></tr>
 <tr><td>2026-12-30</td><td>v3.32</td><td>产品调整（自来也确认）</td><td>厂商分成不参与众筹计算；新增分成流转图</td><td>众筹剧的厂商分成由平台线下另外结算，<b>众筹计算中去掉厂商分成</b>：平台抽成全部用于众筹分配，用户分红 = 平台抽成 × 用户分成比例 × 已认筹占比，商户分成 = 平台抽成 × 商户分成比例 × 已认筹占比，平台留存 = 平台抽成 − 用户分红 − 商户分成。用户分成比例 + 商户分成比例 ≤ 100%（可配到 100%），平台留存不会小于 0。厂商管理中的分成比例保持现网，不影响众筹；众筹项目不需要选择厂商，关联短剧不校验厂商。需求概述新增「分成流转图」及各比例配置位置。</td><td>资金规则；总后台 · 众筹项目「?」提示</td></tr>
 <tr><td>2026-12-28</td><td>v3.29</td><td>产品调整（自来也）</td><td>每部剧增加分给商户的比例</td><td>众筹项目新增「<b>商户分成比例</b>」，原「分成比例」改名「用户分成比例」，两者相加不超过 100%（商户可填 0）。每天：用户分红池 = 平台抽成 × 用户分成比例；<b>商户分成 = 平台抽成 × 商户分成比例 × 该商户会员认筹金额 ÷ 众筹总金额</b>，加到商户额度，新增资金类型「<b>众筹商户分成</b>」（入款，每个项目每个商户每天一条）。例：平台抽成 3 万、用户 80%、商户 20% → 用户 2.4 万、商户 0.6 万。平台留存 = 平台抽成 − 厂商分成 − 用户分红 − 商户分成。总后台众筹项目列表 / 新增编辑 / 详情（汇总卡片、每日分红汇总、商户汇总）、余额管理，商户后台额度管理、分红记录同步。</td><td>总后台 · 众筹项目、余额管理；商户后台 · 额度管理、分红记录；资金规则</td></tr>
 <tr><td>2026-12-28</td><td>v3.28</td><td>禅道 #5362</td><td>当日无分红时，客户端每日分红要不要显示计算比例</td><td>两端统一简化：我的众筹详情「每日分红」只显示日期和我的分红金额，<b>不显示计算过程那一行</b>（当日分红池 × 占比 · 打码量）；当天无分红显示 +0.00。</td><td>客户端 · 我的众筹详情</td></tr>
@@ -1074,7 +1076,7 @@ const NF=()=>({
   <li>备注格式同现网「购买短剧」：众筹认筹：项目名，用户：ID，订单：单号；众筹退款：项目名，未达最低众筹金额（平台取消时为「平台取消众筹」），认筹金额全额退回，用户：ID，订单：单号；众筹分红：项目名 分红日期 分红，用户：ID，订单：单号；众筹商户分成：项目名 分红日期 商户分成，订单：单号（不关联具体用户）。操作人为空（系统自动）。资金类型筛选增加这 4 项，其余同现网。</li></ul>`,
  'm:msub':`<h4>认筹记录（商户后台新增，独立页面）</h4><ul>
   <li>位置：视频管理 › 认筹记录，与「分红记录」是两个独立菜单页面。只看本商户会员的数据，众筹项目由总后台统一创建。</li>
-  <li>顶部统计：会员认筹合计（已扣商户额度）、众筹退款合计（已加回商户额度），随筛选变化。</li>
+  <li>顶部统计：会员认筹合计（已扣商户额度，笔数 = 认筹单数）、众筹退款合计（已加回商户额度，笔数 = 退款记录数：每个会员在每个项目退款一笔，与额度管理「众筹退款」记录条数一致；只统计已到账的退款），随筛选变化。</li>
   <li>列表：认筹时间、单号、项目、用户ID、认筹金额、占比、扣除商户额度、认筹状态、项目状态；筛选、导出同总后台认筹记录，固定为本商户。</li></ul>`,
  'm:mdiv':`<h4>分红记录（商户后台新增，独立页面）</h4><ul>
   <li>位置：视频管理 › 分红记录，与「认筹记录」是两个独立菜单页面。只看本商户会员的数据。</li>
